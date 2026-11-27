@@ -115,7 +115,7 @@ var L7=[
     for(var j=n;j>=1;j--){var rr=R*j/n;
       rg+=(j===n?'<circle r="'+rr.toFixed(1)+'" style="fill:'+SOFT+';stroke:var(--ink);stroke-width:2.2"/>':'<circle r="'+rr.toFixed(1)+'" class="shell"/>');}
     o+=G(te,'<g transform="translate('+cx+' '+cy2+')"><g class="sz" style="--d:'+te+'s;--dur:1.4s;--s0:.55;--s1:1">'+rg+'</g><circle r="7" style="fill:var(--flame);stroke:var(--ink);stroke-width:1.2"/></g>')
-      +orbE(cx,cy2,R*(n-1)/n,te+1,3+i,i,6.5)
+      +orbE(cx,cy2,R,te+1,3+i,i,6.5)
       +tt(cx,276,c[0],te+.4,24,"nm")+tt(cx,300,c[3]+"・電子殻 "+n+"つ",te+.6,14,"mut")+tt(cx,320,c[1]+" pm",te+1,13,"mut");});
   o+=tt(400,44,"1族(アルカリ金属) 下へいくほど 大きくなる",48.4,18,"hv")+G(48,'<path d="M170 58 L610 58" style="stroke:var(--flame);stroke-width:3.5;stroke-linecap:round"/><path d="M626 58 L608 49 L608 67Z" style="fill:var(--flame)"/>');
   return o;}},
