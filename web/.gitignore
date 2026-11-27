@@ -1,0 +1,4 @@
+node_modules/
+*.json.key
+サービスアカウント*
+秘密鍵*

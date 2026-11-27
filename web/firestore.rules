@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function mail() { return request.auth.token.email.lower(); }
+    function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
+    function isMember() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/members/$(mail()))
+        && get(/databases/$(database)/documents/members/$(mail())).data.get('active', true) != false;
+    }
+    // 購入者リスト: 自分のメールの書類だけ読める。書き込みはコンソール(管理者)のみ
+    match /members/{email} {
+      allow read: if signedIn() && mail() == email;
+      allow write: if false;
+    }
+    // 教材の中身: 購入者だけ読める
+    match /content/{doc} {
+      allow read: if isMember();
+      allow write: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

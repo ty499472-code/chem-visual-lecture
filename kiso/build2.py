@@ -76,3 +76,25 @@ tail=tail.replace('applyEd();showCover();','var sv=null;try{sv=localStorage.getI
 assert 'setBook(sv' in tail and 'BK.name' in tail and 'data-book' in tail
 gl=open(d+'part_gloss.js').read()+open(d+'part_quiz.js').read()
 open('/home/claude/chem-all.html','w').write(head+'\n'+front+'\n'+o+'\n'+k+lessons+kws+books+gl+tail)
+
+# ===== WEB BUILD: 購入者ゲート版(中身は別配信) =====
+import os,json
+W='/home/claude/chem-visual-lecture/web/'
+os.makedirs(W+'public',exist_ok=True)
+q=open(d+'part_quiz.js').read()
+qi=q.index('/* ---- 問題データ ---- */')
+qeng,qdat=q[:qi],q[qi:]
+dbgline='window.__dbg=function(){return {S:S,CLR:CLR};};'
+qdat=qdat.replace(dbgline,'')
+gl_eng=open(d+'part_gloss.js').read()+qeng+dbgline+'\n'
+books_w=books.replace('vid:{1:L1,2:L2,"補2":L2S,3:L3,"補3":L3S,4:L4,5:L5,"補5":L5S,6:L6,7:L7}','vid:{}')
+assert books_w!=books
+gate=open(d+'part_gate.js').read()
+tail_w=tail.replace('var sv=null;try{sv=localStorage.getItem("chem-book");}catch(er){}\napplyEd();setBook(sv||"kiso");','applyEd();GATE.start();')
+assert 'GATE.start' in tail_w
+content=lessons+kws+qdat+'\nBOOKS[0].vid={1:L1,2:L2,"補2":L2S,3:L3,"補3":L3S,4:L4,5:L5,"補5":L5S,6:L6,7:L7};\n'
+cdn='<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script src="config.js"></script>\n'
+open(W+'public/index.html','w').write(head+'\n'+cdn+front+'\n'+o+'\n'+k+books_w+gl_eng+gate+tail_w)
+os.makedirs(W+'content',exist_ok=True)
+open(W+'content/kiso.js','w').write(content)
+print('WEB',len(content),os.path.getsize(W+'public/index.html'))
