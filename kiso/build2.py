@@ -17,13 +17,15 @@ head=head.replace('</style>','''.mv{animation:mv var(--dur,2s) linear infinite b
 @keyframes tilt{from{transform:rotate(0)}to{transform:rotate(var(--a,50deg))}}
 .tilt{animation:tilt var(--dur,2s) ease-in-out both;animation-delay:calc(var(--d,0s) - var(--t,0s))}
 text.atxb{font-family:var(--sans)}
+@keyframes sz{from{transform:scale(var(--s0,1))}to{transform:scale(var(--s1,1))}}
+.sz{animation:sz var(--dur,2s) ease-in-out both;animation-delay:calc(var(--d,0s) - var(--t,0s))}
 @keyframes orb{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 .orb{animation:orb var(--dur,4s) linear infinite;animation-delay:calc(var(--d,0s) - var(--t,0s))}
 @keyframes vib{from{transform:translate(calc(var(--ax,2px)*-1),calc(var(--ay,2px)*-.7))}to{transform:translate(var(--ax,2px),calc(var(--ay,2px)*.7))}}
 .vib{animation:vib var(--dur,.4s) ease-in-out infinite alternate;animation-delay:calc(var(--d,0s) - var(--t,0s))}
 @keyframes shk{from{transform:translate(0,0) rotate(0)}to{transform:translate(7px,-5px) rotate(5deg)}}
-.stage.paused .mv,.stage.paused .lvl,.stage.paused .draw,.stage.paused .jit,.stage.paused .trv,.stage.paused .vib,.stage.paused .orb,.stage.paused .tilt,.stage.paused .shk{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.mv,.lvl,.trv,.tilt,.vib,.orb,.shk,.jit,.draw{animation:none}}
+.stage.paused .mv,.stage.paused .lvl,.stage.paused .draw,.stage.paused .jit,.stage.paused .trv,.stage.paused .vib,.stage.paused .orb,.stage.paused .sz,.stage.paused .tilt,.stage.paused .shk{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.mv,.lvl,.trv,.tilt,.vib,.orb,.sz,.shk,.jit,.draw{animation:none}}
 .kw.ref{border-style:dashed}
 .retbar{margin:0 0 10px}
 .tabs{display:flex;gap:4px;overflow-x:auto;max-width:100%}

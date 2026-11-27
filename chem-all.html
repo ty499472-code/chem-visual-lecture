@@ -196,13 +196,15 @@ h1{margin:6px 0 10px;font-family:var(--serif);font-weight:800;font-size:clamp(48
 @keyframes tilt{from{transform:rotate(0)}to{transform:rotate(var(--a,50deg))}}
 .tilt{animation:tilt var(--dur,2s) ease-in-out both;animation-delay:calc(var(--d,0s) - var(--t,0s))}
 text.atxb{font-family:var(--sans)}
+@keyframes sz{from{transform:scale(var(--s0,1))}to{transform:scale(var(--s1,1))}}
+.sz{animation:sz var(--dur,2s) ease-in-out both;animation-delay:calc(var(--d,0s) - var(--t,0s))}
 @keyframes orb{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 .orb{animation:orb var(--dur,4s) linear infinite;animation-delay:calc(var(--d,0s) - var(--t,0s))}
 @keyframes vib{from{transform:translate(calc(var(--ax,2px)*-1),calc(var(--ay,2px)*-.7))}to{transform:translate(var(--ax,2px),calc(var(--ay,2px)*.7))}}
 .vib{animation:vib var(--dur,.4s) ease-in-out infinite alternate;animation-delay:calc(var(--d,0s) - var(--t,0s))}
 @keyframes shk{from{transform:translate(0,0) rotate(0)}to{transform:translate(7px,-5px) rotate(5deg)}}
-.stage.paused .mv,.stage.paused .lvl,.stage.paused .draw,.stage.paused .jit,.stage.paused .trv,.stage.paused .vib,.stage.paused .orb,.stage.paused .tilt,.stage.paused .shk{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.mv,.lvl,.trv,.tilt,.vib,.orb,.shk,.jit,.draw{animation:none}}
+.stage.paused .mv,.stage.paused .lvl,.stage.paused .draw,.stage.paused .jit,.stage.paused .trv,.stage.paused .vib,.stage.paused .orb,.stage.paused .sz,.stage.paused .tilt,.stage.paused .shk{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.mv,.lvl,.trv,.tilt,.vib,.orb,.sz,.shk,.jit,.draw{animation:none}}
 .kw.ref{border-style:dashed}
 .retbar{margin:0 0 10px}
 .tabs{display:flex;gap:4px;overflow-x:auto;max-width:100%}
@@ -2803,19 +2805,34 @@ var L7=[
   var K=[[12,"アルカリ金属","価電子1 → 1価の陽イオン"],[24,"アルカリ土類金属","価電子2 → 2価の陽イオン"],[38,"ハロゲン","価電子7 → 1価の陰イオン"],[48,"貴ガス","価電子0 → 安定"]];
   K.forEach(function(k,i){var x=60+i*178;o+=G(k[0],'<rect x="'+x+'" y="294" width="170" height="40" rx="8" style="fill:var(--surface);stroke:var(--line,#c9d3d0);stroke-width:1.4"/>')+tt(x+85,311,k[1],k[0]+.2,15,"nm")+tt(x+85,328,k[2],k[0]+.4,12,"cl");});
   return o;}},
-/* 5 原子半径 */
-{d:50,caps:[[0,"原子の大きさを表すのに、原子半径を使います。第2周期と第3周期の原子半径を、グラフにしてみましょう。貴ガスは、比べにくいので入れていません。"],[16,"同じ周期では、原子番号が大きくなるほど、原子半径は小さくなります。原子核の正の電荷が増えて、電子が強く引きつけられるからです。"],[32,"同じ族では、周期が大きくなるほど、原子半径は大きくなります。電子殻の数が増えるからです。"]],
+/* 5 原子半径(図で理解) */
+{d:58,caps:[[0,"原子の大きさは、原子半径で表します。"],[10,"第2周期を、左から右へ並べます。電子殻の数は同じなのに、原子核の+は、3から9へ増えていきます。"],[21,"核の+が増えるほど、電子が強く引きつけられて、原子は小さくなります。"],[31,"同じ族では、下へいくほど電子殻が増えるので、原子は大きくなります。"]],
  svg:function(){
-  var o="",X0=66,Y0=282,B=[["Li",152],["Be",112],["B",85],["C",77],["N",75],["O",73],["F",72],["Na",186],["Mg",160],["Al",143],["Si",118],["P",110],["S",104],["Cl",99]],i;
-  o+='<g class="fadein" style="--d:.3s"><line x1="'+X0+'" y1="62" x2="'+X0+'" y2="'+Y0+'" style="stroke:var(--ink);stroke-width:2.2"/><line x1="'+X0+'" y1="'+Y0+'" x2="500" y2="'+Y0+'" style="stroke:var(--ink);stroke-width:2.2"/></g>';
-  o+=tt(X0+8,56,"原子半径[pm]",.4,14,"mut","start");
-  [0,100,200].forEach(function(v){o+=tt(X0-8,Y0-v*1.1+5,v,.5,12,"mut","end");});
-  B.forEach(function(b,i){var x=X0+12+i*30+(i>=7?14:0),h=b[1]*1.1,col=i<7?"#E8A03C":"#3FA88F";
-    o+=lvl('<rect x="'+x+'" y="'+(Y0-h)+'" width="22" height="'+h+'" rx="3" style="fill:'+col+'"/>',1.5+i*.5,1.2,0,1)+tt(x+11,Y0+16,b[0],1.5+i*.5,13,"nm")+tt(x+11,Y0-h-6,b[1],5+i*.4,11,"mut");});
-  o+=tt(X0+12+3*30+11,Y0+36,"第2周期",3,14,"hv")+tt(X0+12+10*30+25,Y0+36,"第3周期",3.5,14,"hv");
-  o+=G(16,'<path d="M110 92 L226 164" style="stroke:var(--flame);stroke-width:3;fill:none"/><path d="M216 152 L230 168 L212 168 Z" style="fill:var(--flame)"/>')+tt(126,84,"小さくなる",16.5,15,"hv","start");
-  o+=G(16.5,'<path d="M336 66 L488 146" style="stroke:var(--flame);stroke-width:3;fill:none"/><path d="M478 134 L492 148 L474 148 Z" style="fill:var(--flame)"/>');
-  o+=cardR(530,52,250,236,16)+tt(655,86,"原子半径の傾向",16.3,18,"nm")+tt(655,122,"同じ周期",17,15,"mut")+tt(655,148,"右ほど小さい",17.4,19,"hv")+tt(655,182,"(核の電荷が増える)",18,13,"cl")+tt(655,224,"同じ族",32,15,"mut")+tt(655,250,"下ほど大きい",32.4,19,"hv")+tt(655,276,"(電子殻が増える)",33,13,"cl");
+  var o="",SOFT="#F6E3B4";
+  /* A: 原子半径とは */
+  var A=G(.4,'<circle cx="400" cy="165" r="104" style="fill:'+SOFT+';stroke:var(--ink);stroke-width:2.4"/><circle cx="400" cy="165" r="8" style="fill:var(--flame);stroke:var(--ink);stroke-width:1.4"/>')+line1(408,165,504,165,1.6,"var(--flame)",4)+G(1.6,'<path d="M504 165 L490 157 L490 173Z" style="fill:var(--flame)"/>')+tt(440,148,"原子半径",2,22,"hv");
+  A+=orbE(400,165,70,1.2,5,.4,7);
+  o+=ko(9.6,A);
+  /* B: 第2周期 */
+  var B=[["Li",152,3],["Be",112,4],["B",85,5],["C",77,6],["N",75,7],["O",73,8],["F",72,9]],k=.33,cy=140,i;
+  var Bo="";
+  B.forEach(function(b,i){var cx=70+i*110,rf=b[1]*k,te=10.2+i*.35;
+    var arr="";[0,90,180,270].forEach(function(a){arr+='<g transform="rotate('+a+')"><line x1="'+(rf*.86)+'" y1="0" x2="'+(rf*.42)+'" y2="0" style="stroke:var(--flame);stroke-width:'+(1.2+(b[2]-3)*.55).toFixed(2)+';stroke-linecap:round"/><path d="M'+(rf*.34)+' 0 L'+(rf*.5)+' -5 L'+(rf*.5)+' 5Z" style="fill:var(--flame)"/></g>';});
+    Bo+=G(te,'<g transform="translate('+cx+' '+cy+')"><g class="sz" style="--d:21s;--dur:4s;--s0:'+(50/rf).toFixed(3)+';--s1:1"><circle r="'+rf.toFixed(1)+'" style="fill:'+SOFT+';stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke"/></g><circle r="7" style="fill:var(--flame);stroke:var(--ink);stroke-width:1.2"/></g>')
+       +G(21.4,'<g transform="translate('+cx+' '+cy+')">'+arr+'</g>')
+       +tt(cx,244,b[0],te+.2,22,"nm")+tt(cx,270,"+"+b[2],te+.3,20,"hv")+tt(cx,296,b[1]+" pm",24.5+i*.15,13,"mut");
+  });
+  Bo+=G(25,'<path d="M160 322 L560 322" style="stroke:var(--flame);stroke-width:3.5;stroke-linecap:round"/><path d="M574 322 L556 313 L556 331Z" style="fill:var(--flame)"/>')+tt(590,328,"小さくなる",25.4,16,"hv","start");
+  o+=ko(30.6,Bo);
+  /* C: 同じ族 */
+  var C=[["Li",152,2,"第2周期"],["Na",186,3,"第3周期"],["K",227,4,"第4周期"]],k2=.4,cy2=160;
+  C.forEach(function(c,i){var cx=170+i*230,R=c.length&&c[1]*k2,te=31.6+i*5.6,n=c[2],rg="";
+    for(var j=n;j>=1;j--){var rr=R*j/n;
+      rg+=(j===n?'<circle r="'+rr.toFixed(1)+'" style="fill:'+SOFT+';stroke:var(--ink);stroke-width:2.2"/>':'<circle r="'+rr.toFixed(1)+'" class="shell"/>');}
+    o+=G(te,'<g transform="translate('+cx+' '+cy2+')"><g class="sz" style="--d:'+te+'s;--dur:1.4s;--s0:.55;--s1:1">'+rg+'</g><circle r="7" style="fill:var(--flame);stroke:var(--ink);stroke-width:1.2"/></g>')
+      +orbE(cx,cy2,R*(n-1)/n,te+1,3+i,i,6.5)
+      +tt(cx,276,c[0],te+.4,24,"nm")+tt(cx,300,c[3]+"・電子殻 "+n+"つ",te+.6,14,"mut")+tt(cx,320,c[1]+" pm",te+1,13,"mut");});
+  o+=tt(400,44,"1族(アルカリ金属) 下へいくほど 大きくなる",48.4,18,"hv")+G(48,'<path d="M170 58 L610 58" style="stroke:var(--flame);stroke-width:3.5;stroke-linecap:round"/><path d="M626 58 L608 49 L608 67Z" style="fill:var(--flame)"/>');
   return o;}},
 /* 6 イオン化エネルギー */
 {d:62,caps:[[0,"原子から電子を1個とりさって、1価の陽イオンにするのに必要なエネルギーを、第一イオン化エネルギーといいます。たとえば、ナトリウムでは、1モルあたり496キロジュールです。"],[16,"原子番号1から20までのグラフです。貴ガスで最も大きく、アルカリ金属で最も小さくなっています。"],[34,"イオン化エネルギーが小さい原子ほど、電子を放出しやすく、陽イオンになりやすい原子です。"],[46,"同じ周期では、右へいくほど、おおむね大きくなります。同じ族では、下へいくほど小さくなります。"]],
@@ -2867,7 +2884,7 @@ addHd2(L7,1,[[0,14,"周期律"],[14,28,"価電子のくり返し"],[28,40,"周�
 addHd2(L7,2,[[0,14,"周期表"],[14,28,"周期"],[28,44,"族"],[44,56,"f-ブロック"]]);
 addHd2(L7,3,[[0,14,"典型元素"],[14,28,"遷移元素"],[28,42,"金属・非金属"],[42,52,"金属元素"],[52,60,"非金属元素"]]);
 addHd2(L7,4,[[0,12,"同族元素"],[12,24,"アルカリ金属"],[24,38,"アルカリ土類"],[38,48,"ハロゲン"],[48,60,"貴ガス"]]);
-addHd2(L7,5,[[0,16,"原子半径"],[16,32,"同じ周期"],[32,50,"同じ族"]]);
+addHd2(L7,5,[[0,10,"原子半径"],[10,31,"同じ周期"],[31,58,"同じ族"]]);
 addHd2(L7,6,[[0,16,"イオン化エネルギー"],[16,34,"グラフ"],[34,46,"陽イオン"],[46,62,"周期的変化"]]);
 addHd2(L7,7,[[0,30,"電子親和力"],[30,66,"電気陰性度"]]);
 addHd2(L7,8,[[0,56,"確認問題"]]);
