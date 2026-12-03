@@ -129,6 +129,21 @@ function pq(o){
     s+=o.fig(r);
     return s;}};
 }
+/* ========== 問いかけ(各回に1つ。選ばせず、考える時間をとってから答えを見せる) ==========
+   ask({q,cap,think,ac,figQ,figA}) → 場面。 q: 問題文('|'で改行) figQ():問いの図(左) figA(r):答えの図(右、時刻r以降) */
+function askCue(t0,n,x,y,sz,lab){var s=tt(x,y-sz-4,lab||"考えてみよう",t0,20,"hv"),k;for(k=0;k<n;k++)s+=ko(t0+k+1,tt(x,y,String(n-k),t0+k,sz,"hv"));return s;}
+function ask(o){
+  var qc=o.cap||o.q.replace("|",""),tq=Math.max(8,Math.ceil(qc.length/5)+2),TH=o.think||8,r=tq+TH,d=r+Math.ceil(o.ac.length/5)+Math.max(6,o.hold||8);
+  return {d:d,tq:tq,r:r,caps:[[0,qc],[tq,"少し考えてみましょう。頭の中で、または声に出して、答えてから、続きを聞いてください。"],[r,o.ac]],
+   svg:function(){
+    var s=cardR(24,36,752,66,.3);
+    o.q.split("|").forEach(function(t,k){s+=tt(44,64+k*26,t,.5,17,"nm","start");});
+    s+=o.figQ(r);
+    s+=ko(r,askCue(tq,TH,608,214,64))+G(r,'<rect x="450" y="118" width="316" height="34" rx="17" style="fill:var(--accent);opacity:.14"/>')+tt(608,142,o.ans?"答え: "+o.ans:"答え",r,20,"hv");
+    s+=o.figA(r);
+    return s;}};
+}
+function askAdd(A,sc,at){A.splice(at<0?A.length+at:at,0,sc);var i=A.indexOf(sc);addHd2(A,i,[[0,sc.tq,"問いかけ"],[sc.tq,sc.r,"考えよう"],[sc.r,sc.d,"答え"]]);}
 /* ========== 第1回 物質の分類 ========== */
 var L1=[
 {d:6,caps:[[0,"第1回は、物質をどう分類するかを学びます。"]],svg:title1("元素・単体・化合物・純物質・混合物・同素体")},
@@ -2259,6 +2274,41 @@ addHd2(L7S,4,[[0,10,"同じ族"],[10,22,"距離"],[22,34,"さえぎり"],[34,60,
 addHd2(L7S,5,[[0,14,"へこみ"],[14,30,"軌道"],[30,46,"B のへこみ"],[46,66,"O のへこみ"]]);
 addHd2(L7S,6,[[0,22,"ハロゲン"],[22,34,"放出"],[34,48,"貴ガス"],[48,66,"アルカリ金属"]]);
 addHd2(L7S,7,[[0,40,"まとめ"]]);
+/* ========== 問いかけ(各回に1つ) ========== */
+/* 第4回 */
+askAdd(L4,ask({ans:"上がらない",q:"氷と水が混ざった状態で、加熱し続けます。|氷が残っているあいだ、温度は上がるでしょうか。",cap:"氷と水が混ざった状態で、加熱し続けます。氷が残っているあいだ、温度は上がるでしょうか。",
+ ac:"答えは、上がりません。氷がとけきるまで、温度は0℃のまま、一定です。加えた熱は、分子間の引力を切るために使われるからです。",
+ figQ:function(){var s=bkr(90,150,230,130,.6)+G(.6,'<rect x="91" y="176" width="228" height="103" style="fill:#CFE6F5"/>');
+  [[118,160],[188,166],[246,158]].forEach(function(p,i){s+=G(.8+i*.2,'<rect x="'+p[0]+'" y="'+p[1]+'" width="42" height="38" rx="6" style="fill:#EEF6FB;stroke:#3F7FD0;stroke-width:2"/>');});
+  s+=tt(205,134,"氷 + 水",.8,17,"nm")+flameIc(170,300,.7,"#F0A040",1,1)+flameIc(240,300,.7,"#F0A040",1.2,1);
+  s+=G(.8,'<rect x="352" y="150" width="14" height="116" rx="7" style="fill:#fff;stroke:var(--ink);stroke-width:2"/><rect x="355" y="236" width="8" height="28" rx="4" style="fill:#C8203F"/>')+tt(359,290,"0℃",.9,17,"hv");return s;},
+ figA:function(r){var s=G(r,'<line x1="470" y1="170" x2="470" y2="290" style="stroke:var(--ink);stroke-width:2.5"/><line x1="470" y1="290" x2="760" y2="290" style="stroke:var(--ink);stroke-width:2.5"/><path d="M480 274 L530 250" style="stroke:var(--ink);stroke-width:4;fill:none"/><path d="M650 250 L720 196" style="stroke:var(--ink);stroke-width:4;fill:none"/>')+tt(500,162,"温度",r,14,"mut")+tt(740,310,"時間",r,14,"mut");
+  s+=G(r+1,'<path d="M530 250 L650 250" style="stroke:#2E9E6B;stroke-width:8;fill:none;stroke-linecap:round"/>')+tt(590,236,"0℃ のまま 一定",r+1.4,17,"hv")+tt(590,272,"熱 → 引力を切る",r+3,15,"cl");
+  s+=tt(608,184,"",r,1,"cl");return s;}}),-1);
+/* 第5回 */
+(function(){function nucl(cx,cy,d){var s="",i,a,rr;for(i=0;i<14;i++){a=i*2.4;rr=10*Math.sqrt(i+.4);s+=ptS((cx+rr*Math.cos(a)).toFixed(1),(cy+rr*Math.sin(a)).toFixed(1),i<6?1:0,d,12);}return s;}
+ askAdd(L5,ask({ans:"質量数14・電子6個",q:"陽子が6個、中性子が8個の原子があります。|質量数は、いくつでしょう。また、中性のとき、電子は何個でしょう。",cap:"陽子が6個、中性子が8個の原子があります。質量数は、いくつでしょう。また、この原子が中性のとき、電子は何個でしょう。",
+ ac:"答えは、質量数が14、電子が6個です。質量数は、陽子と中性子の数の和です。中性の原子では、電子の数は、陽子の数に等しくなります。",
+ figQ:function(){return nucl(230,200,.6)+tt(230,298,"陽子 6個 ・ 中性子 8個",.8,16,"nm");},
+ figA:function(r){var s="",i;for(i=0;i<6;i++){var a=(-90+60*i)*Math.PI/180;s+=edot((230+60*Math.cos(a)).toFixed(1),(200+60*Math.sin(a)).toFixed(1),r+.4+i*.15,"var(--accent)",6);}
+  s+=G(r,'<circle cx="230" cy="200" r="60" style="fill:none;stroke:#7C8B90;stroke-width:1.4"/>');
+  return s+tt(608,184,"質量数 = 6 + 8 = 14",r+.6,20,"hv")+tt(608,222,"電子 = 陽子 = 6個",r+2,20,"hv")+tt(608,250,"(原子は電気的に中性)",r+3,15,"cl")+tt(608,282,"= 炭素14",r+4,18,"nm");}}),-1);})();
+/* 第6回 */
+askAdd(L6,ask({ans:"2個放出・Ne と同じ",q:"マグネシウム Mg(原子番号12)が、安定な陽イオンになります。|電子を何個放出して、どの貴ガスと同じ電子配置になるでしょう。",cap:"マグネシウム、原子番号12が、安定な陽イオンになります。電子を何個放出して、どの貴ガスと同じ電子配置になるでしょう。",
+ ac:"答えは、電子を2個放出して、ネオンと同じ電子配置になります。Mg は、最外殻の電子2個を放して、K殻2個、L殻8個の、Mg²⁺ になります。",
+ figQ:function(r){return ko(r,ec(230,200,12,18,20,.6,{hl:true,er:3.8})+tt(230,286,"Mg(K2 L8 M2)",.8,17,"nm"));},
+ figA:function(r){return ec(230,200,12,18,20,r,{sh:[2,8],er:3.8})+tt(230,286,"Mg²⁺(K2 L8)",r+.2,17,"nm")+ko(r+4.5,G(r,'<g class="trv" style="--d:'+r+'s;--dur:4s;--mx:-80px;--my:-34px"><circle cx="230" cy="144" r="6" style="fill:var(--flame);stroke:var(--ink);stroke-width:1.2"/></g><g class="trv" style="--d:'+r+'s;--dur:4s;--mx:-80px;--my:34px"><circle cx="230" cy="256" r="6" style="fill:var(--flame);stroke:var(--ink);stroke-width:1.2"/></g>'))+tt(608,184,"電子 2個 を放出",r+.4,20,"hv")+tt(608,220,"Mg → Mg²⁺ + 2e⁻",r+1.6,19,"nm")+tt(608,256,"K2 L8 = Ne と同じ",r+3,20,"hv");}}),-1);
+/* 第7回: 確認問題 → 問いかけ(考える時間つき) */
+(function(){var Q=[["問いかけ ①","第3周期(貴ガスを除く)で、原子半径が最大の元素は?","Na",0,9,17],["問いかけ ②","第2周期で、第一イオン化エネルギーが最小の元素は?","Li",25,32,40],["問いかけ ③","電気陰性度が最大の元素は?","F(4.0)",48,53,61],["問いかけ ④","ハロゲンの価電子の数と、できやすい陰イオンの価数は?","7個・1価",66,73,81]];
+ var sc={d:90,caps:[[0,"問いかけです。第1問。第3周期で、貴ガスをのぞいて、原子半径が最も大きい元素は、どれでしょう。"],[9,"少し考えてみましょう。"],[17,"答えは、ナトリウムです。同じ周期では、左ほど原子半径が大きくなります。"],[25,"第2問。第2周期で、第一イオン化エネルギーが最も小さい元素は、どれでしょう。"],[32,"少し考えてみましょう。"],[40,"答えは、リチウムです。アルカリ金属で、陽イオンになりやすい元素です。"],[48,"第3問。電気陰性度が最も大きい元素は、どれでしょう。"],[53,"少し考えてみましょう。"],[61,"答えは、フッ素で、値は4.0です。"],[66,"第4問。ハロゲンの価電子の数と、できやすい陰イオンの価数は、それぞれいくつでしょう。"],[73,"少し考えてみましょう。"],[81,"価電子は7個で、1価の陰イオンになりやすい元素です。"]],
+ svg:function(){var o="";
+  Q.forEach(function(q,i){var x=24+(i%2)*382,y=50+Math.floor(i/2)*138,d=q[3]+.3;
+   o+=cardR(x,y,368,126,d)+tt(x+16,y+30,q[0],d+.2,18,"nm","start")+tt(x+184,y+62,q[1],d+.5,14,"cl");
+   o+=ko(q[5],askCue(q[4],8,x+184,y+118,26,"考えてみよう"));
+   o+=G(q[5],'<rect x="'+(x+84)+'" y="'+(y+80)+'" width="200" height="34" rx="17" style="fill:var(--accent);opacity:.14"/><text x="'+(x+184)+'" y="'+(y+104)+'" text-anchor="middle" class="hv" style="font-size:19px">答え:'+q[2]+'</text>');});
+  return o;}};
+ var i=0;for(;i<L7.length;i++)if(L7[i].caps[0][1].indexOf("確認問題です")===0)break;
+ L7[i]=sc;addHd2(L7,i,[[0,25,"問いかけ ①"],[25,48,"問いかけ ②"],[48,66,"問いかけ ③"],[66,90,"問いかけ ④"]]);})();
 KW_K[1]=[
  ["原子",1,"物質をつくる基本の粒。"],
  ["分子",1,"原子がいくつか結びついてできた粒。例:水分子 H₂O。"],
