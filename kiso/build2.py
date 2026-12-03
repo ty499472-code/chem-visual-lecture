@@ -7,6 +7,8 @@ head=head.replace('</style>','''.mv{animation:mv var(--dur,2s) linear infinite b
 @keyframes mv{0%{transform:translate(0,0);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translate(var(--mx,0px),var(--my,0px));opacity:0}}
 .lvl{transform-box:fill-box;transform-origin:50% 100%;animation:lvl var(--dur,10s) linear both;animation-delay:calc(var(--d,0s) - var(--t,0s))}
 @keyframes lvl{from{transform:scaleY(var(--s0,.1))}to{transform:scaleY(var(--s1,1))}}
+.bx{animation:bxk var(--px,3s) linear infinite alternate;animation-delay:calc(var(--d,0s) - var(--t,0s) - var(--ph,0s))}@keyframes bxk{from{transform:translateX(0)}to{transform:translateX(var(--rx,0px))}}
+.by{animation:byk var(--px,3s) linear infinite alternate;animation-delay:calc(var(--d,0s) - var(--t,0s) - var(--ph,0s))}@keyframes byk{from{transform:translateY(0)}to{transform:translateY(var(--rx,0px))}}
 .jit{animation:jit var(--dur,.4s) ease-in-out infinite alternate;animation-delay:calc(var(--d,0s) - var(--t,0s))}
 @keyframes jit{from{transform:translate(0,0)}to{transform:translate(var(--mx,0px),var(--my,0px))}}
 .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw var(--dur,2s) linear both;animation-delay:calc(var(--d,0s) - var(--t,0s))}
@@ -24,8 +26,8 @@ text.atxb{font-family:var(--sans)}
 @keyframes vib{from{transform:translate(calc(var(--ax,2px)*-1),calc(var(--ay,2px)*-.7))}to{transform:translate(var(--ax,2px),calc(var(--ay,2px)*.7))}}
 .vib{animation:vib var(--dur,.4s) ease-in-out infinite alternate;animation-delay:calc(var(--d,0s) - var(--t,0s))}
 @keyframes shk{from{transform:translate(0,0) rotate(0)}to{transform:translate(7px,-5px) rotate(5deg)}}
-.stage.paused .mv,.stage.paused .lvl,.stage.paused .draw,.stage.paused .jit,.stage.paused .trv,.stage.paused .vib,.stage.paused .orb,.stage.paused .sz,.stage.paused .tilt,.stage.paused .shk{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.mv,.lvl,.trv,.tilt,.vib,.orb,.sz,.shk,.jit,.draw{animation:none}}
+.stage.paused .mv,.stage.paused .lvl,.stage.paused .draw,.stage.paused .jit,.stage.paused .bx,.stage.paused .by,.stage.paused .trv,.stage.paused .vib,.stage.paused .orb,.stage.paused .sz,.stage.paused .tilt,.stage.paused .shk{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.mv,.lvl,.trv,.tilt,.vib,.orb,.sz,.shk,.jit,.draw,.bx,.by{animation:none}}
 .kw.ref{border-style:dashed}
 .retbar{margin:0 0 10px}
 .tabs{display:flex;gap:4px;overflow-x:auto;max-width:100%}
