@@ -30,6 +30,8 @@ function setClr(p){CLR[clrKey(p)]=1;try{localStorage.setItem(CLR_KEY,JSON.string
     ".qz .qf strong{display:block;margin-bottom:2px}",
     ".qz .qa{margin-top:10px;display:flex;justify-content:flex-end}",
     ".qz .qa button{padding:9px 20px;border-radius:99px;border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;cursor:pointer;min-height:44px}",
+    ".qzp{position:absolute;left:0;top:0;width:100%;aspect-ratio:800/340;z-index:5;pointer-events:none}.qzp button[data-popt]{position:absolute;background:transparent;border:0;border-radius:10px;cursor:pointer;pointer-events:auto;padding:0}.qzp button[data-popt]:hover:not(:disabled){outline:3px solid var(--accent)}.qzp button[data-popt].ok{outline:3px solid #1E9E5A;background:rgba(30,158,90,.14)}.qzp button[data-popt].ng{outline:3px solid #D14343;background:rgba(209,67,67,.14)}",
+    ".qzp #pfb{position:absolute;width:46.5%;pointer-events:auto}.qzp .pf{font-size:clamp(12px,2.1cqw,17px);display:flex;align-items:center;gap:10px;flex-wrap:wrap}.qzp .pf.hint{color:var(--muted)}.qzp .pf.ok strong{color:#0F5A32}.qzp .pf.ng strong{color:#B3261E}.qzp .pf button{padding:6px 14px;border-radius:99px;border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;cursor:pointer}",
     ".clrm{display:inline-block;margin-left:.6em;padding:1px 9px;border-radius:99px;background:#1E9E5A;color:#fff;font-size:.78em;font-weight:700;vertical-align:middle}",
     ".st.clr{color:#1E9E5A}"
   ].join("\n");
@@ -38,8 +40,11 @@ function setClr(p){CLR[clrKey(p)]=1;try{localStorage.setItem(CLR_KEY,JSON.string
 
 function qzTriggers(){
   var p=PAGES[S.pi],d=QZ[p.tag],a=[],starts=[],acc=0;
-  if(!d)return a;
   S.scenes.forEach(function(s){starts.push(acc);acc+=s.d;});
+  /* 問題ページ: 各問題の「答えを見せる直前」で止めて、選択肢を押してもらう */
+  S.scenes.forEach(function(s,i){if(s.pqd)a.push({t:starts[i]+s.r,pqd:s.pqd,qs:[],fin:false});});
+  if(a.length)return a;
+  if(!d)return a;
   (d.mid||[]).forEach(function(m){if(starts[m.before]!=null)a.push({t:starts[m.before],qs:[m],fin:false});});
   if(d.fin)a.push({t:(starts[d.fin.before]!=null?starts[d.fin.before]:acc),qs:d.fin.qs,fin:true});
   a.sort(function(x,y){return x.t-y.t;});
@@ -122,7 +127,25 @@ function qzShuffle(n){
   for(i=n-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t;}
   return a;
 }
+var KANA="アイウエ";
+function qzPShow(tr){
+  S.qzOpen=true;S.qzs={tr:tr,i:0,sel:null};
+  var stg=$("#stage");if(!stg)return;
+  var old=$("#qz");if(old)old.remove();
+  var d=document.createElement("div"),n=tr.pqd.opts.length;d.className="qzp";d.id="qz";d.setAttribute("role","group");d.setAttribute("aria-label","答えを選ぶ");
+  d.innerHTML=tr.pqd.opts.map(function(t,i){return '<button data-popt="'+i+'" aria-label="'+KANA.charAt(i)+' '+esc(t)+'" style="left:3.75%;top:'+((124+i*40)/3.4).toFixed(2)+'%;width:46.5%;height:'+(32/3.4).toFixed(2)+'%"></button>';}).join("")+'<div id="pfb" style="left:3.75%;top:'+((124+n*40+2)/3.4).toFixed(2)+'%"></div>';
+  stg.appendChild(d);
+  var h=document.createElement("div");h.id="pfb0";
+  d.querySelector("#pfb").innerHTML='<div class="pf hint">答えを選んでください</div>';
+}
+function qzPPick(k){
+  var z=S.qzs,q=z.tr.pqd,box=$("#qz");if(!box||z.sel!=null)return;
+  z.sel=k;var ok=(k===q.a);
+  box.querySelectorAll("button[data-popt]").forEach(function(b){var v=+b.getAttribute("data-popt");b.disabled=true;if(v===q.a)b.classList.add("ok");else if(v===k)b.classList.add("ng");});
+  box.querySelector("#pfb").innerHTML='<div class="pf '+(ok?'ok':'ng')+'"><strong>'+(ok?'✓ 正解!':'✗ 不正解。正解は '+KANA.charAt(q.a)+' です')+'</strong><button data-qgo="done">解説を見る ▶</button></div>';
+}
 function qzShow(tr){
+  if(tr.pqd){qzPShow(tr);return;}
   S.qzOpen=true;S.qzs={tr:tr,i:0,sel:null};
   var stg=$("#stage");if(!stg)return;
   var old=$("#qz");if(old)old.remove();
@@ -170,6 +193,7 @@ function qzGo(w){
 function qzClose(){var b=$("#qz");if(b)b.remove();S.qzOpen=false;}
 document.addEventListener("click",function(e){
   var t=e.target.closest("button");if(!t)return;
+  if(t.hasAttribute("data-popt")){qzPPick(+t.getAttribute("data-popt"));return;}
   if(t.hasAttribute("data-qopt")){qzPick(+t.getAttribute("data-qopt"));return;}
   if(t.hasAttribute("data-qgo")){qzGo(t.getAttribute("data-qgo"));return;}
 });

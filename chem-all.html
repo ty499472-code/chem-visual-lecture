@@ -1213,6 +1213,26 @@ var GW={
  /* ガラス管(ゴム管): パスと太さ */
  hose:function(d,w){return tube(d,w,"#C9BFAE");}
 };
+/* ========== 問題ページ共通(選択 → 解説動画) ==========
+   pq({k,q,cap,opts,ans,ac,fig}) : 問題文と選択肢 → 答えを選ぶ → 図で解説 */
+function pqBox(x,y,w,h,kind,d,col){
+  var q=G(d,'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" style="fill:'+(kind==="l"?'#EAF3F9':'none')+';stroke:var(--ink);stroke-width:2"/>'),i,c=col||"#9DB7E8";
+  if(kind==="s")for(i=0;i<9;i++)q+=ptc(x+w*.2+(i%3)*w*.3,y+h*.22+Math.floor(i/3)*h*.28,6,c,d+.2,1.3,1,.12+(i%3)*.02);
+  if(kind==="l")for(i=0;i<8;i++)q+=ptc(x+w*.18+(i%4)*w*.22,y+h*.52+Math.floor(i/4)*h*.26,6,c,d+.2,(i%2?w*.09:-w*.09),(i%3?6:-6),.5+(i%3)*.12);
+  if(kind==="g")[[.18,.22],[.8,.2],[.2,.78],[.8,.8],[.5,.15],[.5,.85]].forEach(function(p,k){q+=ptc(x+w*p[0],y+h*p[1],6,c,d+.2+k*.04,(p[0]<.5?1:-1)*w*(.3+.1*(k%3)),(p[1]<.5?1:-1)*h*(.3+.08*(k%2)),.7+(k%3)*.12);});
+  return q;
+}
+function pq(o){
+  var qcap=o.cap||o.q.replace("|",""),r=Math.max(10,Math.ceil(qcap.length/5)+3),d=r+Math.ceil(o.ac.length/5)+4,L="アイウエ";
+  return {d:d,r:r,pqd:{opts:o.opts,a:o.ans},caps:[[0,qcap],[r,o.ac]],svg:function(){
+    var s=cardR(24,36,752,66,.3),i;
+    o.q.split("|").forEach(function(t,k){s+=tt(44,64+k*26,t,.5,17,"nm","start");});
+    o.opts.forEach(function(t,i){var y=124+i*40,dd=1+i*.5;
+      s+=G(dd,'<rect x="30" y="'+y+'" width="372" height="32" rx="10" style="fill:var(--surface);stroke:var(--line);stroke-width:1.5"/>')+tt(46,y+22,L.charAt(i)+"  "+t,dd,15,"nm","start");
+      if(i===o.ans)s+=G(r,'<rect x="30" y="'+y+'" width="372" height="32" rx="10" style="fill:none;stroke:#1E9E5A;stroke-width:3.5"/>')+tt(386,y+24,"○",r,20,"hv","end");});
+    s+=o.fig(r);
+    return s;}};
+}
 /* ========== 第1回 物質の分類 ========== */
 var L1=[
 {d:6,caps:[[0,"第1回は、物質をどう分類するかを学びます。"]],svg:title1("元素・単体・化合物・純物質・混合物・同素体")},
@@ -2426,26 +2446,7 @@ addHd2(L4,6,[[0,36,"まとめ"]]);
 /* 第4回 補完: 状態変化中に温度が上がらない理由(第1回から移した図解場面) */
 L4.splice(6,0,{d:WHY_RAW.d,caps:WHY_RAW.caps,svg:WHY_RAW.svg});
 addHd2(L4,6,[[0,6,"疑問"],[6,16,"分子間の引力"],[16,32,"融解中の熱"],[32,44,"全部が水に"],[44,58,"沸騰"],[58,64,"まとめ"]]);
-/* ========== 第4回 問題ページ(ドリル / 基礎問 / 発展問) ==========
-   各問題は1場面: 問題文と選択肢 → 考える時間 → 答えと、図による解説 */
-function pqBox(x,y,w,h,kind,d,col){
-  var q=G(d,'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" style="fill:'+(kind==="l"?'#EAF3F9':'none')+';stroke:var(--ink);stroke-width:2"/>'),i,c=col||"#9DB7E8";
-  if(kind==="s")for(i=0;i<9;i++)q+=ptc(x+w*.2+(i%3)*w*.3,y+h*.22+Math.floor(i/3)*h*.28,6,c,d+.2,1.3,1,.12+(i%3)*.02);
-  if(kind==="l")for(i=0;i<8;i++)q+=ptc(x+w*.18+(i%4)*w*.22,y+h*.52+Math.floor(i/4)*h*.26,6,c,d+.2,(i%2?w*.09:-w*.09),(i%3?6:-6),.5+(i%3)*.12);
-  if(kind==="g")[[.18,.22],[.8,.2],[.2,.78],[.8,.8],[.5,.15],[.5,.85]].forEach(function(p,k){q+=ptc(x+w*p[0],y+h*p[1],6,c,d+.2+k*.04,(p[0]<.5?1:-1)*w*(.3+.1*(k%3)),(p[1]<.5?1:-1)*h*(.3+.08*(k%2)),.7+(k%3)*.12);});
-  return q;
-}
-function pq(o){
-  var qcap=o.cap||o.q.replace("|",""),r=Math.max(10,Math.ceil(qcap.length/5)+3),d=r+Math.ceil(o.ac.length/5)+4,L="アイウエ";
-  return {d:d,r:r,caps:[[0,qcap],[r,o.ac]],svg:function(){
-    var s=cardR(24,36,752,66,.3),i;
-    o.q.split("|").forEach(function(t,k){s+=tt(44,64+k*26,t,.5,17,"nm","start");});
-    o.opts.forEach(function(t,i){var y=124+i*40,dd=1+i*.5;
-      s+=G(dd,'<rect x="30" y="'+y+'" width="372" height="32" rx="10" style="fill:var(--surface);stroke:var(--line);stroke-width:1.5"/>')+tt(46,y+22,L.charAt(i)+"  "+t,dd,15,"nm","start");
-      if(i===o.ans)s+=G(r,'<rect x="30" y="'+y+'" width="372" height="32" rx="10" style="fill:none;stroke:#1E9E5A;stroke-width:3.5"/>')+tt(386,y+24,"○",r,20,"hv","end");});
-    s+=o.fig(r);
-    return s;}};
-}
+/* ========== 第4回 問題ページ(ドリル / 基礎問 / 発展問) ========== */
 /* ---- ドリル ---- */
 var L4D=[
 {d:6,caps:[[0,"第4回のドリルです。短い問題で、用語を確かめましょう。問題を見て、答えを考えてから、解説を見てください。"]],svg:title1("第4回 ドリル")},
@@ -3226,6 +3227,8 @@ function setClr(p){CLR[clrKey(p)]=1;try{localStorage.setItem(CLR_KEY,JSON.string
     ".qz .qf strong{display:block;margin-bottom:2px}",
     ".qz .qa{margin-top:10px;display:flex;justify-content:flex-end}",
     ".qz .qa button{padding:9px 20px;border-radius:99px;border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;cursor:pointer;min-height:44px}",
+    ".qzp{position:absolute;left:0;top:0;width:100%;aspect-ratio:800/340;z-index:5;pointer-events:none}.qzp button[data-popt]{position:absolute;background:transparent;border:0;border-radius:10px;cursor:pointer;pointer-events:auto;padding:0}.qzp button[data-popt]:hover:not(:disabled){outline:3px solid var(--accent)}.qzp button[data-popt].ok{outline:3px solid #1E9E5A;background:rgba(30,158,90,.14)}.qzp button[data-popt].ng{outline:3px solid #D14343;background:rgba(209,67,67,.14)}",
+    ".qzp #pfb{position:absolute;width:46.5%;pointer-events:auto}.qzp .pf{font-size:clamp(12px,2.1cqw,17px);display:flex;align-items:center;gap:10px;flex-wrap:wrap}.qzp .pf.hint{color:var(--muted)}.qzp .pf.ok strong{color:#0F5A32}.qzp .pf.ng strong{color:#B3261E}.qzp .pf button{padding:6px 14px;border-radius:99px;border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;cursor:pointer}",
     ".clrm{display:inline-block;margin-left:.6em;padding:1px 9px;border-radius:99px;background:#1E9E5A;color:#fff;font-size:.78em;font-weight:700;vertical-align:middle}",
     ".st.clr{color:#1E9E5A}"
   ].join("\n");
@@ -3234,8 +3237,11 @@ function setClr(p){CLR[clrKey(p)]=1;try{localStorage.setItem(CLR_KEY,JSON.string
 
 function qzTriggers(){
   var p=PAGES[S.pi],d=QZ[p.tag],a=[],starts=[],acc=0;
-  if(!d)return a;
   S.scenes.forEach(function(s){starts.push(acc);acc+=s.d;});
+  /* 問題ページ: 各問題の「答えを見せる直前」で止めて、選択肢を押してもらう */
+  S.scenes.forEach(function(s,i){if(s.pqd)a.push({t:starts[i]+s.r,pqd:s.pqd,qs:[],fin:false});});
+  if(a.length)return a;
+  if(!d)return a;
   (d.mid||[]).forEach(function(m){if(starts[m.before]!=null)a.push({t:starts[m.before],qs:[m],fin:false});});
   if(d.fin)a.push({t:(starts[d.fin.before]!=null?starts[d.fin.before]:acc),qs:d.fin.qs,fin:true});
   a.sort(function(x,y){return x.t-y.t;});
@@ -3318,7 +3324,25 @@ function qzShuffle(n){
   for(i=n-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t;}
   return a;
 }
+var KANA="アイウエ";
+function qzPShow(tr){
+  S.qzOpen=true;S.qzs={tr:tr,i:0,sel:null};
+  var stg=$("#stage");if(!stg)return;
+  var old=$("#qz");if(old)old.remove();
+  var d=document.createElement("div"),n=tr.pqd.opts.length;d.className="qzp";d.id="qz";d.setAttribute("role","group");d.setAttribute("aria-label","答えを選ぶ");
+  d.innerHTML=tr.pqd.opts.map(function(t,i){return '<button data-popt="'+i+'" aria-label="'+KANA.charAt(i)+' '+esc(t)+'" style="left:3.75%;top:'+((124+i*40)/3.4).toFixed(2)+'%;width:46.5%;height:'+(32/3.4).toFixed(2)+'%"></button>';}).join("")+'<div id="pfb" style="left:3.75%;top:'+((124+n*40+2)/3.4).toFixed(2)+'%"></div>';
+  stg.appendChild(d);
+  var h=document.createElement("div");h.id="pfb0";
+  d.querySelector("#pfb").innerHTML='<div class="pf hint">答えを選んでください</div>';
+}
+function qzPPick(k){
+  var z=S.qzs,q=z.tr.pqd,box=$("#qz");if(!box||z.sel!=null)return;
+  z.sel=k;var ok=(k===q.a);
+  box.querySelectorAll("button[data-popt]").forEach(function(b){var v=+b.getAttribute("data-popt");b.disabled=true;if(v===q.a)b.classList.add("ok");else if(v===k)b.classList.add("ng");});
+  box.querySelector("#pfb").innerHTML='<div class="pf '+(ok?'ok':'ng')+'"><strong>'+(ok?'✓ 正解!':'✗ 不正解。正解は '+KANA.charAt(q.a)+' です')+'</strong><button data-qgo="done">解説を見る ▶</button></div>';
+}
 function qzShow(tr){
+  if(tr.pqd){qzPShow(tr);return;}
   S.qzOpen=true;S.qzs={tr:tr,i:0,sel:null};
   var stg=$("#stage");if(!stg)return;
   var old=$("#qz");if(old)old.remove();
@@ -3366,6 +3390,7 @@ function qzGo(w){
 function qzClose(){var b=$("#qz");if(b)b.remove();S.qzOpen=false;}
 document.addEventListener("click",function(e){
   var t=e.target.closest("button");if(!t)return;
+  if(t.hasAttribute("data-popt")){qzPPick(+t.getAttribute("data-popt"));return;}
   if(t.hasAttribute("data-qopt")){qzPick(+t.getAttribute("data-qopt"));return;}
   if(t.hasAttribute("data-qgo")){qzGo(t.getAttribute("data-qgo"));return;}
 });
