@@ -33,3 +33,8 @@ Firebase コンソール → Firestore → `members` コレクション → 「�
 
 ## 注意
 - 有機化学のタブの中身は、まだ枠(public/index.html)に入っています。販売する前に、中身も同じ方法で分ける予定です
+
+## 教材PDFの登録(教材ページのダウンロード用)
+- PDFは `/home/claude/kyozai`(原稿 `data.js`、作成 `node build.js`)で作り、`python3 build2.py` で `content/kyozai.pack` にまとまります
+- 管理ページの「①-2 教材PDFを登録」で `kyozai.pack` を選んで登録(Firestore の `content/kz{回}_{番号}`。購入者だけ読めます)
+- ダウンロード時に、ログイン中のメールアドレスが各ページへ透かしで入ります(pdf-lib をCDNから読み込み)

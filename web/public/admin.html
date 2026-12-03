@@ -16,6 +16,9 @@ table{border-collapse:collapse;width:100%;margin-top:12px}td{border-top:1px soli
  <div class="box"><h2>① 教材の中身を登録(更新)</h2>
   <p style="font-size:14px;color:#52625E;margin:0 0 10px"><code>web/content/kiso.pack</code> を選んで「登録」を押します。内容を直すたびに、もう一度登録します。</p>
   <input type="file" id="f" accept=".pack"> <button id="up">登録</button><div class="msg" id="m1"></div></div>
+ <div class="box"><h2>①-2 教材PDFを登録(更新)</h2>
+  <p style="font-size:14px;color:#52625E;margin:0 0 10px"><code>web/content/kyozai.pack</code> を選んで「PDFを登録」を押します。PDFを作り直したら、もう一度登録します。</p>
+  <input type="file" id="fk" accept=".pack,.json"> <button id="upk">PDFを登録</button><div class="msg" id="m1k"></div></div>
  <div class="box"><h2>② 購入者の管理</h2>
   <input type="email" id="em" placeholder="購入者のメールアドレス"> <button id="add">追加</button><div class="msg" id="m2"></div>
   <table id="tb"></table></div>
@@ -61,6 +64,14 @@ function adminUI(){
     var r=new FileReader();r.onload=function(){var code=String(r.result);
       code=code.trim();if(code.length<1000||!/^[A-Za-z0-9+\/=]+$/.test(code)){say("m1","中身のファイルではないようです(kiso.pack を選んでください)。",false);return;}
       db.doc("content/kiso").set({pack:code,updated:new Date().toISOString()}).then(function(){say("m1","登録しました("+code.length+"文字)。",true);}).catch(function(){say("m1","登録できませんでした。",false);});};
+    r.readAsText(f,"utf-8");};
+  $("upk").onclick=function(){var f=$("fk").files[0];if(!f){say("m1k","ファイルを選んでください。",false);return;}
+    var r=new FileReader();r.onload=function(){var o;try{o=JSON.parse(String(r.result));}catch(e){say("m1k","中身のファイルではないようです(kyozai.pack を選んでください)。",false);return;}
+      var ks=Object.keys(o).filter(function(k){return /^kz\d+_\d+$/.test(k)&&o[k]&&typeof o[k].d==="string";}),i=0;
+      if(!ks.length){say("m1k","教材PDFの中身が見つかりません。",false);return;}
+      say("m1k","登録中…(0/"+ks.length+")",true);
+      (function next(){if(i>=ks.length){say("m1k","登録しました("+ks.length+"件)。",true);return;}
+        db.doc("content/"+ks[i]).set({d:o[ks[i]].d,updated:new Date().toISOString()}).then(function(){i++;say("m1k","登録中…("+i+"/"+ks.length+")",true);next();}).catch(function(){say("m1k","登録できませんでした("+ks[i]+")。",false);});})();};
     r.readAsText(f,"utf-8");};
   $("add").onclick=function(){var v=$("em").value.trim().toLowerCase();
     if(!/^[^@\s\/]+@[^@\s\/]+\.[^@\s\/]+$/.test(v)){say("m2","メールアドレスを確認してください。",false);return;}

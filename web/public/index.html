@@ -196,6 +196,9 @@ h1{margin:6px 0 10px;font-family:var(--serif);font-weight:800;font-size:clamp(48
 @keyframes trv{from{transform:translate(0,0)}to{transform:translate(var(--mx,0px),var(--my,0px))}}
 .shk{animation:shk .3s ease-in-out var(--n,10) alternate both;animation-delay:calc(var(--d,0s) - var(--t,0s))}
 @keyframes tilt{from{transform:rotate(0)}to{transform:rotate(var(--a,50deg))}}
+.rot3{transform-box:view-box;transform-origin:0 0;animation:rot3 var(--dur,3s) ease-in-out both;animation-delay:calc(var(--d,0s) - var(--t,0s))}
+@keyframes rot3{from{transform:none}to{transform:var(--tf)}}
+.stage.paused .rot3{animation-play-state:paused}
 .tilt{animation:tilt var(--dur,2s) ease-in-out both;animation-delay:calc(var(--d,0s) - var(--t,0s))}
 text.atxb{font-family:var(--sans)}
 @keyframes sz{from{transform:scale(var(--s0,1))}to{transform:scale(var(--s1,1))}}
@@ -1388,6 +1391,86 @@ var _sc=showCover;
 showCover=function(){qzClose();_sc();};
 
 window.__dbg=function(){return {S:S,CLR:CLR};};
+/* ========== ホーム(動画学習 / 教材) と 教材PDFのダウンロード ========== */
+(function(){
+var st=document.createElement("style");st.textContent=
+".homegrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0 10px}@media(max-width:640px){.homegrid{grid-template-columns:1fr}}"+
+".hcard{display:block;text-align:left;font:inherit;border:1.5px solid var(--line);border-radius:18px;background:var(--surface);padding:26px 24px;cursor:pointer;color:var(--ink);transition:transform .15s,box-shadow .15s}"+
+".hcard:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.09);border-color:var(--accent)}"+
+".hcard .hi{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.08em}.hcard h2{font-size:26px;margin:6px 0 8px}.hcard p{margin:0;color:var(--muted);font-size:15px;line-height:1.75}"+
+".hcard .go{display:inline-block;margin-top:16px;padding:8px 18px;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:14px}"+
+".homebtn{margin-left:auto;font:inherit;font-weight:700;font-size:13px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}"+
+"body[data-v=home] .homebtn{display:none}body[data-v=home] #tabs{display:none}body[data-v=kyozai] #tabs{display:none}"+
+".kzrow{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:0 0 8px}"+
+".kzrow .no{min-width:30px;font-weight:700;color:var(--accent);font-size:18px}.kzrow .tl{flex:1;font-weight:700}.kzrow .tl small{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:2px}"+
+".kzbtn{font:inherit;font-weight:700;font-size:14px;padding:8px 16px;border-radius:99px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer;white-space:nowrap}.kzbtn:disabled{opacity:.6;cursor:default}"+
+".kzsoon{color:var(--muted);font-size:13px}.kzmsg{color:#B3412F;font-size:13px;margin:8px 0}";
+document.head.appendChild(st);
+var tw=document.querySelector(".top .wrap");
+if(tw&&!tw.querySelector(".homebtn"))tw.insertAdjacentHTML("beforeend",'<button class="homebtn" data-go="home">ホーム</button>');
+})();
+var _sc0=showCover;
+showCover=function(){document.body.setAttribute("data-v","video");_sc0();};
+function showHome(){
+  cancelAnimationFrame(S.raf);S.playing=false;S.view="home";document.body.setAttribute("data-v","home");
+  $("#app").innerHTML='<main class="wrap"><header class="mast"><div><p class="eyebrow-h">大学受験 化学</p><h1>化学 ビジュアル講義</h1><p class="lead">動く図で学ぶ「動画学習」と、動画に沿った解説・演習のPDF「教材」が使えます。</p></div></header>'+
+   '<div class="homegrid"><button class="hcard" data-go="video"><div class="hi">VIDEO</div><h2>動画学習</h2><p>動く図と字幕で、原子の構造から有機化学まで。章を開くと、各回の動画が順に再生されます。</p><span class="go">動画を見る ▶</span></button>'+
+   '<button class="hcard" data-go="kyozai"><div class="hi">TEXT</div><h2>教材</h2><p>動画の図をのせた解説と、演習問題・解答をまとめたPDF。回ごとにダウンロードして、紙でも使えます。</p><span class="go">教材を開く ▶</span></button></div></main>';
+  window.scrollTo(0,0);
+}
+function showKyozai(){
+  cancelAnimationFrame(S.raf);S.playing=false;S.view="kyozai";document.body.setAttribute("data-v","kyozai");
+  var kz=(BOOKS[0].kz)||{},h='<main class="wrap"><header class="mast"><div><p class="eyebrow-h">大学受験 化学 ・ 化学基礎</p><h1>教材</h1><p class="lead">各回の「解説・確認問題・演習問題・解答」をまとめたPDFです。動画の図をそのままのせています。</p></div></header><div id="kzmsg" class="kzmsg"></div>';
+  CH_K.forEach(function(c){
+    var rows=c.pages.filter(function(p){return typeof p[0]==="number";});
+    h+='<section class="chap" style="display:block"><div class="roman">第'+c.roman+'章</div><h2 style="margin:2px 0 12px">'+esc(c.title)+'</h2>'+rows.map(function(p){
+      var m=kz[p[0]];
+      return '<div class="kzrow"><span class="no">'+p[0]+'</span><span class="tl">'+esc(p[1])+(m?'<small>解説・確認問題・演習問題・解答 ／ '+m.p+'ページ</small>':'')+'</span>'+(m?'<button class="kzbtn" data-kz="'+p[0]+'">PDFをダウンロード</button>':'<span class="kzsoon">準備中</span>')+'</div>';}).join("")+'</section>';
+  });
+  $("#app").innerHTML=h+'<p class="foot">ダウンロードしたPDFには、ご購入者のメールアドレスが透かしで入ります。無断での転載・再配布はご遠慮ください。</p></main>';
+  window.scrollTo(0,0);
+}
+function kzB64(b){var bin=atob(b),u=new Uint8Array(bin.length),i;for(i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;}
+function kzFetch(n){
+  if(typeof KZ_LOCAL!=="undefined"&&KZ_LOCAL[n])return Promise.resolve(KZ_LOCAL[n]);
+  var m=BOOKS[0].kz[n],ps=[],i;
+  for(i=0;i<m.c;i++)ps.push(GATE.getDoc("content/kz"+n+"_"+i).then(function(d){if(!d.exists)throw new Error("none");return d.data().d;}));
+  return Promise.all(ps).then(function(a){return a.join("");});
+}
+function kzLib(){
+  if(window.PDFLib)return Promise.resolve(window.PDFLib);
+  return new Promise(function(res,rej){var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";s.onload=function(){window.PDFLib?res(window.PDFLib):rej();};s.onerror=rej;document.head.appendChild(s);});
+}
+function kzEmail(){var e="";try{e=(typeof GATE!=="undefined"&&GATE.email&&GATE.email())||"";}catch(x){}return e||"preview@example.com";}
+/* 購入者のメールアドレスを、全ページに薄い斜め文字と下部の1行で入れる(PDFの情報欄にも記録) */
+function kzStamp(P,bytes,email){
+  var asc=email.replace(/[^\x20-\x7e]/g,"?");
+  return P.PDFDocument.load(bytes).then(function(doc){return doc.embedFont(P.StandardFonts.Helvetica).then(function(f){
+    doc.getPages().forEach(function(pg){var w=pg.getWidth(),h=pg.getHeight(),x,y,r=0;
+      for(y=-60;y<h+260;y+=130){r++;for(x=-120+(r%2?0:140);x<w+120;x+=280){pg.drawText(asc,{x:x,y:y,size:20,font:f,color:P.rgb(.45,.45,.45),opacity:.11,rotate:P.degrees(32)});}}
+      pg.drawText("Licensed to "+asc+"  -  do not copy or distribute",{x:28,y:10,size:7,font:f,color:P.rgb(.3,.3,.3),opacity:.85});});
+    doc.setSubject("Licensed to "+asc);doc.setKeywords([asc]);doc.setProducer("chem-visual-lecture");
+    return doc.save();});});
+}
+function kzDownload(n,btn){
+  var m=BOOKS[0].kz[n],msg=document.getElementById("kzmsg"),old=btn.textContent;
+  btn.disabled=true;btn.textContent="準備中…";msg.textContent="";
+  Promise.all([kzFetch(n),kzLib()]).then(function(r){return kzStamp(r[1],kzB64(r[0]),kzEmail());}).then(function(out){
+    var url=URL.createObjectURL(new Blob([out],{type:"application/pdf"})),a=document.createElement("a");
+    a.href=url;a.download="化学基礎_第"+n+"回_"+m.t+".pdf";document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},60000);
+    btn.disabled=false;btn.textContent=old;
+  }).catch(function(e){btn.disabled=false;btn.textContent=old;msg.textContent="ダウンロードできませんでした。通信を確認して、もう一度お試しください。";try{console.error("kz:",e&&e.message);}catch(x){}});
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("button");if(!t)return;
+  if(t.hasAttribute("data-go")){var g=t.getAttribute("data-go");
+    if(g==="home")showHome();
+    else if(g==="kyozai")showKyozai();
+    else if(g==="video"){var sv=null;try{sv=localStorage.getItem("chem-book");}catch(x){}setBook(sv||"kiso");}
+    return;}
+  if(t.hasAttribute("data-kz"))kzDownload(+t.getAttribute("data-kz"),t);
+});
 /* ================= 購入者ゲート(Firebase) =================
    ・授業の中身(lessons/kw/問題)は、ログイン済みの購入者にだけ Firestore から配信される
    ・ログインはメールリンク。購入者は members/{メール} に登録されている人 */
@@ -1395,7 +1478,7 @@ function evalContent(code){eval(code);}
 function unpack(b64){var bin=atob(b64),u=new Uint8Array(bin.length),i;for(i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
   return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}
 var GATE=(function(){
-  var fb=null,auth=null,db=null,box=null;
+  var fb=null,auth=null,db=null,box=null,curEmail="";
   function el(h){var d=document.createElement("div");d.innerHTML=h;return d.firstChild;}
   function show(html){
     if(!box){box=el('<div id="gate" style="position:fixed;inset:0;z-index:99999;background:#F1F3EE;display:flex;align-items:center;justify-content:center;padding:20px;font-family:var(--sans,sans-serif)"></div>');document.body.appendChild(box);}
@@ -1427,7 +1510,7 @@ var GATE=(function(){
   }
   function loadContent(user){
     show(H+'<p style="color:#52625E;font-size:15px">読み込み中…</p>');
-    var email=(user.email||"").toLowerCase();
+    var email=(user.email||"").toLowerCase();curEmail=email;
     db.doc("members/"+email).get().then(function(m){
       if(!m.exists||m.data().active===false){denied(email);return null;}
       return db.doc("content/kiso").get();
@@ -1438,7 +1521,7 @@ var GATE=(function(){
         var code=r[0];
         evalContent(code);
         var sv=null;try{sv=localStorage.getItem("chem-book");}catch(e){}
-        setBook(sv||"kiso");hide();addOut(email);
+        setBook(sv||"kiso");showHome();hide();addOut(email);
       });
     }).catch(function(e){
       try{console.error("gate:",e&&e.message);}catch(x){}
@@ -1464,7 +1547,7 @@ var GATE=(function(){
     var b=el('<button id="gLogout" style="position:fixed;right:10px;bottom:10px;z-index:9999;font-size:12px;padding:6px 10px;border:1px solid #9FB3AC;border-radius:8px;background:#fff;color:#52625E;cursor:pointer">ログアウト</button>');
     b.title=email;b.onclick=function(){auth.signOut().then(function(){location.reload();});};document.body.appendChild(b);
   }
-  return {start:function(){
+  return {getDoc:function(p){return db.doc(p).get();},email:function(){return curEmail;},start:function(){
     fb=window.firebase;
     if(!fb||!window.FIREBASE_CONFIG){show(H+'<p style="color:#B3412F;font-size:15px">接続の設定が見つかりません。</p>');return;}
     fb.initializeApp(window.FIREBASE_CONFIG);auth=fb.auth();db=fb.firestore();
