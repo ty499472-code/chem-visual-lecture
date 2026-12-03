@@ -1505,19 +1505,19 @@ var L4S=[
 /* 3 融解 */
 {d:42,caps:[[0,"氷がとけて水になると、水素結合が切れて、この六角形のならびがこわれます。"],[10,"水分子は、まん中のすき間に入りこみます。"],[18,"同じ数の水分子が、より小さな体積の中に入るようになり、水面が下がります。"],[26,"その結果、水の体積は、氷より約9%小さくなります。"]],
  svg:function(){
-  var o="",H=hexV(230,176,56),F=hexV(230,176,44),rr=lcg(4),i,sp=[[34,40,196,150],[40,36,230,142],[36,44,264,150],[44,38,264,202],[38,42,230,210],[42,36,196,202]];
+  var o="",H=hexV(230,176,70),F=hexV(230,176,32),rr=lcg(4),i,sp=[[34,40,196,150],[40,36,230,142],[36,44,264,150],[44,38,264,202],[38,42,230,210],[42,36,196,202]];
   o+=bkr(130,86,200,180,.4);
   o+=ko(18,G(.4,'<rect x="131" y="86" width="198" height="179" style="fill:#EEF6FB"/>'))+G(18,'<rect x="131" y="101" width="198" height="164" style="fill:#CFE6F5"/>');
   o+=ko(18,tt(230,70,"氷",.5,20,"hv"))+tt(230,70,"水",18.4,20,"hv");
   H.forEach(function(p,i){var q=H[(i+1)%6],dx=q[0]-p[0],dy=q[1]-p[1],L=Math.sqrt(dx*dx+dy*dy);
     o+=ko(7,G(1.5,'<line x1="'+(p[0]+dx/L*17).toFixed(1)+'" y1="'+(p[1]+dy/L*17).toFixed(1)+'" x2="'+(q[0]-dx/L*17).toFixed(1)+'" y2="'+(q[1]-dy/L*17).toFixed(1)+'" style="stroke:#3F7FD0;stroke-width:2.8;stroke-dasharray:5 4"/>'));});
   o+=ko(7,tt(405,150,"水素結合が",4,15,"hv","start")+tt(405,172,"切れる",4.2,15,"hv","start")+G(4,'<path d="M402 160 L378 176" style="stroke:#3F7FD0;stroke-width:2;fill:none"/>'));
-  o+=ko(12,G(1.5,'<circle cx="230" cy="176" r="30" style="fill:rgba(30,158,90,.14);stroke:#1E9E5A;stroke-width:2.5;stroke-dasharray:6 4"/>')+tt(230,181,"すき間",2,15,"hv"));
+  o+=ko(16.2,G(1.5,'<g transform="translate(230 176)"><g class="sz" style="--d:10s;--dur:6s;--s0:1;--s1:.02"><circle r="46" style="fill:rgba(30,158,90,.16);stroke:#1E9E5A;stroke-width:2.5;stroke-dasharray:6 4;vector-effect:non-scaling-stroke"/></g></g>'))+ko(10,tt(230,181,"すき間",2,15,"hv"))+ko(16.2,G(10,tt(230,181,"うまる",10.2,13,"hv")));
   H.forEach(function(p,i){
     var q=F[i],rot=Math.round((rr()-.5)*40);
-    o+=ko(7.5,'<g class="vib" style="--ax:1.5px;--ay:1.5px;--dur:.25s;--d:.8s">'+mol("H2O",p[0].toFixed(1),p[1].toFixed(1),.8,.8+i*.2,rot)+'</g>');
-    o+=ko(17.5,G(7.4,'<g class="trv" style="--d:7.5s;--dur:9.5s;--mx:'+(q[0]-p[0]).toFixed(1)+'px;--my:'+(q[1]-p[1]).toFixed(1)+'px">'+mol("H2O",p[0].toFixed(1),p[1].toFixed(1),.8,7.5,rot)+'</g>'));
-    o+=bncG(150,116,310,236,15,17.5,22+i*3,20+(i%3)*4,q[0],q[1],mol("H2O",0,0,.8,17.5,rot));});
+    o+=ko(10,'<g class="vib" style="--ax:1.5px;--ay:1.5px;--dur:.25s;--d:.8s">'+mol("H2O",p[0].toFixed(1),p[1].toFixed(1),.8,.8+i*.2,rot)+'</g>');
+    o+=ko(16,G(9.9,'<g class="trv" style="--d:10s;--dur:6s;--mx:'+(q[0]-p[0]).toFixed(1)+'px;--my:'+(q[1]-p[1]).toFixed(1)+'px">'+mol("H2O",p[0].toFixed(1),p[1].toFixed(1),.8,10,rot)+'</g>'));
+    o+=bncG(150,116,310,236,15,16,22+i*3,20+(i%3)*4,q[0],q[1],mol("H2O",0,0,.8,16,rot));});
   /* 水位 */
   o+=G(18,'<line x1="130" y1="86" x2="352" y2="86" style="stroke:#C8203F;stroke-width:1.8;stroke-dasharray:5 4"/>')+tt(358,90,"氷の水面",18.4,13,"cl","start");
   o+=G(19,'<line x1="130" y1="101" x2="352" y2="101" style="stroke:#1F6FB5;stroke-width:2.2"/>')+tt(358,114,"水の水面",19.4,13,"cl","start");
