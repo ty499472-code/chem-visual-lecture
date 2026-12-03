@@ -1183,13 +1183,14 @@ document.addEventListener("click",function(e){
    ・fin: 5問。1問でも間違えたら最初から。5問正解でクリア(印は端末に保存)
 */
 var QZ={};
-var CLR={};try{CLR=JSON.parse(localStorage.getItem("chem-clear")||"{}");}catch(er){CLR={};}
+var CLR={},CLR_KEY="chem-clear",CLR_HOOK=null;try{CLR=JSON.parse(localStorage.getItem(CLR_KEY)||"{}");}catch(er){CLR={};}
 function clrKey(p){return (BK?BK.id:"")+":"+p.tag;}
 function isClr(p){return !!CLR[clrKey(p)];}
-function setClr(p){CLR[clrKey(p)]=1;try{localStorage.setItem("chem-clear",JSON.stringify(CLR));}catch(er){}}
+function setClr(p){CLR[clrKey(p)]=1;try{localStorage.setItem(CLR_KEY,JSON.stringify(CLR));}catch(er){}if(CLR_HOOK){try{CLR_HOOK(CLR);}catch(er){}}}
 (function(){
   var st=document.createElement("style");
   st.textContent=[
+    ".supbar{margin:0 0 10px}.supbtn{font:inherit;font-weight:700;font-size:14px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent);cursor:pointer}.supbtn.back{background:none}",
     ".qz{position:absolute;inset:0;z-index:5;background:var(--surface);display:flex;flex-direction:column;padding:clamp(10px,2.2cqw,22px) clamp(12px,3cqw,30px);overflow:auto}",
     ".qz .qh{display:flex;align-items:center;gap:10px;margin-bottom:8px}",
     ".qz .qtag{background:var(--accent-soft);color:var(--accent);border:1.5px solid var(--accent);border-radius:99px;padding:3px 12px;font-weight:700;font-size:clamp(12px,2cqw,15px)}",
@@ -1245,13 +1246,37 @@ setPlaying=function(v){
   _sp(v);
 };
 var _op=openPage;
+function isSup(p){return typeof p.tag==="string"&&p.tag.charAt(0)==="補";}
+function supUI(){
+  if(S.view!=="player")return;
+  var p=PAGES[S.pi],pt=document.querySelector(".ptitle"),k,x,b="";
+  document.querySelectorAll(".plist .pi").forEach(function(e){var n=e.querySelector(".no");if(n&&n.textContent.charAt(0)==="補")e.remove();});
+  if(!pt)return;
+  if(isSup(p)){for(k=0;k<PAGES.length;k++){x=PAGES[k];if(String(x.tag)===p.tag.slice(1)&&x.ch===p.ch)b='<button class="supbtn back" data-open="'+x.i+'">← 本編にもどる</button>';}}
+  else{for(k=0;k<PAGES.length;k++){x=PAGES[k];if(x.tag==="補"+p.tag&&VIDEOS[x.tag])b='<button class="supbtn" data-open="'+x.i+'">補足(発展)を見る ▶</button>';}}
+  if(b&&!pt.querySelector(".supbtn"))pt.insertAdjacentHTML("afterbegin",'<div class="supbar">'+b+'</div>');
+}
 openPage=function(i,auto){
   S.qzOpen=false;
   S.qz={trig:[],done:{}};
   _op(i,auto);
   S.qz.trig=qzTriggers();
   markClear();
+  supUI();
 };
+var _row2=rowHTML;
+rowHTML=function(p){return isSup(p)?"":_row2(p);};
+function fixCnt(){document.querySelectorAll(".chap").forEach(function(s){var n=s.querySelectorAll(".rows .row").length,c=s.querySelector(".cnt");if(c)c.textContent=n+"回";});
+  var m=document.querySelector(".meta");if(m){var a=PAGES.filter(function(x){return !isSup(x)}),r=a.filter(function(x){return VIDEOS[x.tag]}).length;m.textContent=m.textContent.replace(/(\d+)回 ・ 動画あり (\d+)回/,a.length+"回 ・ 動画あり "+r+"回");}}
+var _sc2=showCover;
+showCover=function(){_sc2();fixCnt();};
+document.addEventListener("click",function(e){
+  var t=e.target.closest&&e.target.closest("button");if(!t)return;
+  var d=t.hasAttribute("data-next")?1:t.hasAttribute("data-prev")?-1:0;if(!d||S.view!=="player")return;
+  var j=S.pi+d;while(j>=0&&j<PAGES.length&&isSup(PAGES[j]))j+=d;
+  e.stopImmediatePropagation();e.preventDefault();
+  if(j>=0&&j<PAGES.length)openPage(j);
+},true);
 function markClear(){
   if(S.view!=="player")return;
   var p=PAGES[S.pi],h=document.querySelector(".tline h2");
@@ -1382,7 +1407,8 @@ var GATE=(function(){
     }).then(function(c){
       if(c===null||c===undefined)return;
       if(!c.exists||!c.data().pack){show(H+'<p style="color:#B3412F">教材を取得できませんでした。</p>');return;}
-      return unpack(c.data().pack).then(function(code){
+      return Promise.all([unpack(c.data().pack),loadProgress(email)]).then(function(r){
+        var code=r[0];
         evalContent(code);
         var sv=null;try{sv=localStorage.getItem("chem-book");}catch(e){}
         setBook(sv||"kiso");hide();addOut(email);
@@ -1392,6 +1418,19 @@ var GATE=(function(){
       if(e&&e.code==="permission-denied")denied(email);
       else show(H+'<p style="color:#B3412F;font-size:15px">読み込めませんでした。通信を確認して、ページを更新してください。</p>');
     });
+  }
+  /* 学習の記録(Clear)は、メールアドレスごとに Firestore へ保存。端末が変わっても引き継がれる */
+  function loadProgress(email){
+    var loc={},path="members/"+email+"/progress/clear";
+    CLR_KEY="chem-clear:"+email;
+    try{loc=JSON.parse(localStorage.getItem(CLR_KEY)||"{}");}catch(e){loc={};}
+    CLR_HOOK=function(c){db.doc(path).set({c:c}).catch(function(){});};
+    return db.doc(path).get().then(function(d){
+      var r=d.exists&&d.data().c?d.data().c:{},m={},k,more=false;
+      for(k in r)m[k]=1;for(k in loc){if(!m[k])more=true;m[k]=1;}
+      CLR=m;try{localStorage.setItem(CLR_KEY,JSON.stringify(m));}catch(e){}
+      if(more)CLR_HOOK(m);
+    },function(){CLR=loc;});
   }
   function addOut(email){
     if(document.getElementById("gLogout"))return;

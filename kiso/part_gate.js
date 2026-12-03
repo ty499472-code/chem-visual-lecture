@@ -44,7 +44,8 @@ var GATE=(function(){
     }).then(function(c){
       if(c===null||c===undefined)return;
       if(!c.exists||!c.data().pack){show(H+'<p style="color:#B3412F">教材を取得できませんでした。</p>');return;}
-      return unpack(c.data().pack).then(function(code){
+      return Promise.all([unpack(c.data().pack),loadProgress(email)]).then(function(r){
+        var code=r[0];
         evalContent(code);
         var sv=null;try{sv=localStorage.getItem("chem-book");}catch(e){}
         setBook(sv||"kiso");hide();addOut(email);
@@ -54,6 +55,19 @@ var GATE=(function(){
       if(e&&e.code==="permission-denied")denied(email);
       else show(H+'<p style="color:#B3412F;font-size:15px">読み込めませんでした。通信を確認して、ページを更新してください。</p>');
     });
+  }
+  /* 学習の記録(Clear)は、メールアドレスごとに Firestore へ保存。端末が変わっても引き継がれる */
+  function loadProgress(email){
+    var loc={},path="members/"+email+"/progress/clear";
+    CLR_KEY="chem-clear:"+email;
+    try{loc=JSON.parse(localStorage.getItem(CLR_KEY)||"{}");}catch(e){loc={};}
+    CLR_HOOK=function(c){db.doc(path).set({c:c}).catch(function(){});};
+    return db.doc(path).get().then(function(d){
+      var r=d.exists&&d.data().c?d.data().c:{},m={},k,more=false;
+      for(k in r)m[k]=1;for(k in loc){if(!m[k])more=true;m[k]=1;}
+      CLR=m;try{localStorage.setItem(CLR_KEY,JSON.stringify(m));}catch(e){}
+      if(more)CLR_HOOK(m);
+    },function(){CLR=loc;});
   }
   function addOut(email){
     if(document.getElementById("gLogout"))return;

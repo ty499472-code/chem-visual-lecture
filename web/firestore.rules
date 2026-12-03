@@ -14,6 +14,10 @@ service cloud.firestore {
       allow read: if (signedIn() && mail() == email) || isAdmin();
       allow write: if isAdmin();
     }
+    // 学習の記録(Clear): 本人だけが読み書きできる
+    match /members/{email}/progress/{doc} {
+      allow read, write: if (isMember() && mail() == email) || isAdmin();
+    }
     // 教材の中身: 購入者だけ読める
     match /content/{doc} {
       allow read: if isMember() || isAdmin();

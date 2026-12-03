@@ -1,0 +1,17 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1500,height:900}});
+const errs=[];p.on('pageerror',e=>errs.push(String(e)));
+await p.goto('file:///home/claude/chem-all.html');await p.waitForTimeout(500);
+console.log('rows',await p.$$eval('.chap',s=>s.slice(0,1).map(x=>x.querySelectorAll('.row').length+' '+x.querySelector('.cnt').textContent+' '+[...x.querySelectorAll('.no')].map(n=>n.textContent).join(','))));
+console.log('meta',await p.$eval('.meta',e=>e.textContent));
+await p.click('.row[data-open="0"]');await p.waitForTimeout(300);
+await p.click('[data-next]');await p.waitForTimeout(300);
+console.log('after next',await p.$eval('.tline h2',e=>e.textContent), await p.$$eval('.plist .pi .no',a=>a.map(n=>n.textContent).join(',')));
+console.log('supbtn at 2:',await p.$$eval('.supbtn',a=>a.map(x=>x.textContent)));
+await p.click('.supbtn');await p.waitForTimeout(300);
+console.log('sup page',await p.$eval('.tline h2',e=>e.textContent),await p.$$eval('.supbtn',a=>a.map(x=>x.textContent)));
+await p.click('[data-next]');await p.waitForTimeout(300);
+console.log('next from sup',await p.$eval('.tline h2',e=>e.textContent));
+await p.click('[data-prev]');await p.waitForTimeout(300);await p.click('[data-prev]');await p.waitForTimeout(300);
+console.log('prev x2',await p.$eval('.tline h2',e=>e.textContent));
+await p.screenshot({path:'sup.png'});console.log(errs);await b.close();})();
