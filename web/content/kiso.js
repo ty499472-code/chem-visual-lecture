@@ -1311,30 +1311,50 @@ var L4=[
   o+=G(.3,'<line x1="76" y1="40" x2="76" y2="296" style="stroke:var(--ink);stroke-width:2.5"/><line x1="76" y1="296" x2="610" y2="296" style="stroke:var(--ink);stroke-width:2.5"/>')+tt(98,60,"温度",.5,15,"mut","middle")+tt(610,320,"加えた熱量",.5,15,"mut","end");
   o+=G(.6,'<line x1="70" y1="232" x2="610" y2="232" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4"/><line x1="70" y1="112" x2="610" y2="112" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4"/>')+tt(66,237,"0℃",.7,15,"cl","end")+tt(66,117,"100℃",.7,15,"cl","end");
   function seg(d,dur,pts,col){return '<path d="'+pts+'" pathLength="1" class="draw" style="--d:'+d+'s;--dur:'+dur+'s;stroke:'+col+';stroke-width:5;fill:none;stroke-linecap:round"/>';}
-  o+=seg(3,5,"M90 270 L170 232","#4A7FD6")+seg(10,9,"M170 232 L300 232","#2E9E6B")+seg(30,4,"M300 232 L390 112","#4A7FD6")+seg(44,10,"M390 112 L520 112","#2E9E6B")+seg(56,5,"M520 112 L600 52","#4A7FD6");
-  o+=tt(112,240,"氷",3.5,16,"hv","middle")+tt(235,252,"氷+水(融解)",10,15,"hv","middle")+tt(385,200,"水",32,16,"hv","middle")+tt(455,134,"水+水蒸気(沸騰)",46,15,"hv","middle")+tt(535,84,"水蒸気",58,16,"hv","middle");
-  o+=tt(250,278,"融点 0℃",19.5,15,"cl","middle")+tt(455,98,"沸点 100℃",44,15,"cl","middle");
-  /* 右: 粒子のようす(グラフの状態に合わせて、動きが変わる) */
+  var SG=[[8,5,90,270,170,232,"#4A7FD6"],[13,21,170,232,300,232,"#2E9E6B"],[34,9,300,232,390,112,"#4A7FD6"],[43,13,390,112,520,112,"#2E9E6B"],[56,6,520,112,600,52,"#4A7FD6"]];
+  SG.forEach(function(s,k){o+=seg(s[0],s[1],"M"+s[2]+" "+s[3]+" L"+s[4]+" "+s[5],s[6]);
+    var nx=SG[k+1]?SG[k+1][0]:64;
+    o+=ko(nx,G(k?s[0]:.8,'<g class="trv" style="--d:'+s[0]+'s;--dur:'+s[1]+'s;--mx:'+(s[4]-s[2])+'px;--my:'+(s[5]-s[3])+'px"><circle cx="'+s[2]+'" cy="'+s[3]+'" r="7" style="fill:#E8651A;stroke:var(--ink);stroke-width:1.5"/></g>'));});
+  o+=tt(112,240,"氷",8.5,16,"hv","middle")+tt(235,252,"氷+水(融解)",19,15,"hv","middle")+tt(385,200,"水",36,16,"hv","middle")+tt(455,134,"水+水蒸気(沸騰)",46,15,"hv","middle")+tt(535,84,"水蒸気",58,16,"hv","middle");
+  o+=tt(250,278,"融点 0℃",14,15,"cl","middle")+tt(455,98,"沸点 100℃",44,15,"cl","middle");
+  /* 右: 水分子のようす。グラフの進みに合わせて、温度と分子の動きが変わる */
   (function(){
-    var rr=lcg(31),i,c,r,base=[],liq=[],gas=[],q="",col="#9DB7E8";
-    for(i=0;i<9;i++){c=i%3;r=Math.floor(i/3);base.push([662+c*42,104+r*34]);liq.push([660+c*42+(rr()-.5)*10,148+r*22+(rr()-.5)*6]);gas.push([652+rr()*106,92+rr()*108]);}
-    var dot=function(x,y){return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="7" style="fill:'+col+';stroke:var(--ink);stroke-width:1.3"/>';};
-    var vb=function(ax,dur,d,x,y){return '<g class="vib" style="--ax:'+ax+'px;--ay:'+ax+'px;--dur:'+dur+'s;--d:'+d+'s">'+dot(x,y)+'</g>';};
-    q+=cardR(626,36,158,226,.4)+tt(705,60,"粒子のようす",.5,14,"nm");
-    q+=G(.6,'<rect class="glass" x="640" y="74" width="130" height="136" rx="8"/>');
-    for(i=0;i<9;i++){var b=base[i],l=liq[i],g=gas[i],a=21+(i%5)*1.1,tl=45+i*1.1;
-      q+=ko(8,G(.8,vb(1.1,.3,.8,b[0],b[1])));
-      q+=ko(13,G(8,vb(2.4,.2,8,b[0],b[1])));
-      q+=ko(19,G(13,vb(4,.14,13,b[0],b[1])));
-      q+=ko(34,G(19,'<g class="trv" style="--d:'+a+'s;--dur:4s;--mx:'+(l[0]-b[0]).toFixed(1)+'px;--my:'+(l[1]-b[1]).toFixed(1)+'px">'+vb(4,.14,19,b[0],b[1])+'</g>'));
-      var lvx=42+(i%4)*8,lvy=30+(i%3)*8,gv1x=100+(i%3)*18,gv1y=80+(i%2)*20,
-          lx=bpos(641,769,7,lvx,l[0],tl-34),ly=bpos(140,209,7,lvy,l[1],tl-34),
-          g1x=bpos(641,769,7,gv1x,lx,56-tl),g1y=bpos(75,209,7,gv1y,ly,56-tl);
-      q+=ko(tl,bnc(641,140,769,209,7,col,34,lvx,lvy,l[0],l[1]));
-      q+=ko(56,bnc(641,75,769,209,7,col,tl,gv1x,gv1y,lx,ly));
-      q+=bnc(641,75,769,209,7,col,56,gv1x*1.8,gv1y*1.8,g1x,g1y);}
-    var lb=function(t0,t1,t){var z=tt(705,236,t,t0,13,"cl");return t1?G(t0,ko(t1,z)):G(t0,z);};
-    q+=lb(.8,8,"固体:小さく振動")+lb(8,19,"振動が激しくなる")+lb(19,34,"引力がゆるみ、動きだす")+lb(34,43,"液体:すべるように動く")+lb(43,56,"飛び出して、気体になる")+lb(56,64,"気体:激しく飛びまわる");
+    var rr=lcg(41),i,c,r,n,q="",base=[],liq=[],rot=[],ts=[],te=[],SC=.75;
+    for(i=0;i<9;i++){c=i%3;r=Math.floor(i/3);base.push([662+c*44,124+r*36]);liq.push([660+c*46+(rr()-.5)*12,168+r*21+(rr()-.5)*4]);rot.push(Math.round((rr()-.5)*70));ts.push(21+i*1.1);te.push(21+i*1.1+3.5);}
+    var M=function(d){return function(x,y,k){return mol("H2O",x,y,SC,d,rot[k]);};};
+    var vb=function(ax,dur,d,inner){return '<g class="vib" style="--ax:'+ax+'px;--ay:'+ax+'px;--dur:'+dur+'s;--d:'+d+'s">'+inner+'</g>';};
+    q+=cardR(626,36,158,230,.4)+tt(705,56,"いまの温度",.5,12,"mut");
+    q+=G(.6,'<rect class="glass" x="640" y="102" width="130" height="116" rx="8"/>');
+    /* 温度の表示 */
+    var T=[[.8,8,"−3℃"],[8,9.7,"−3℃"],[9.7,11.4,"−2℃"],[11.4,13,"−1℃"],[13,34,"0℃"]],k;
+    for(k=1;k<=10;k++)T.push([34+(k-1)*.9,k<10?34+k*.9:56,(k*10)+"℃"]);
+    [[56,58,"110℃"],[58,60,"120℃"],[60,64,"130℃"]].forEach(function(t){T.push(t);});
+    T.forEach(function(t,m){q+=(m===0?G(t[0],ko(t[1],tt(705,88,t[2],t[0],24,"hv"))):G(t[0],ko(t[1],tt(705,88,t[2],t[0],24,"hv"))));});
+    /* 氷: 引力(破線)で固定され、温度が上がるほど振動が激しくなる */
+    var bonds=[],bi=0;
+    for(i=0;i<9;i++){c=i%3;r=Math.floor(i/3);
+      if(c<2)bonds.push([base[i][0]+14,base[i][1],base[i+1][0]-14,base[i+1][1],Math.min(ts[i],ts[i+1])-.3]);
+      if(r<2)bonds.push([base[i][0],base[i][1]+13,base[i+3][0],base[i+3][1]-13,Math.min(ts[i],ts[i+3])-.3]);}
+    bonds.forEach(function(b){q+=ko(b[4],G(.9,'<line x1="'+b[0]+'" y1="'+b[1]+'" x2="'+b[2]+'" y2="'+b[3]+'" style="stroke:#3F7FD0;stroke-width:2.4;stroke-dasharray:4 3"/>'));});
+    for(i=0;i<9;i++){var b0=base[i],l=liq[i];
+      q+=ko(8,G(.8,vb(1,.3,.8,M(.8)(b0[0],b0[1],i))));
+      q+=ko(13,G(8,vb(2.4,.2,8,M(8)(b0[0],b0[1],i))));
+      q+=ko(ts[i],G(13,vb(3.6,.14,13,M(13)(b0[0],b0[1],i))));
+      /* 融解: 引力が切れた分子から、動きだす */
+      q+=ko(te[i],G(ts[i],'<g class="trv" style="--d:'+ts[i]+'s;--dur:3.5s;--mx:'+(l[0]-b0[0]).toFixed(1)+'px;--my:'+(l[1]-b0[1]).toFixed(1)+'px">'+vb(3.6,.14,ts[i],M(ts[i])(b0[0],b0[1],i))+'</g>'));
+      var tl=45+i*1.1,v1x=34+(i%4)*7,v1y=26+(i%3)*6,v2x=v1x*1.8,v2y=v1y*1.8,v3x=v2x*1.8,v3y=v2y*1.8,
+          a1x=bpos(641,769,13,v1x,l[0],34-te[i]),a1y=bpos(150,217,13,v1y,l[1],34-te[i]),
+          a2x=bpos(641,769,13,v2x,a1x,5),a2y=bpos(150,217,13,v2y,a1y,5),
+          a3x=bpos(641,769,13,v3x,a2x,tl-39),a3y=bpos(150,217,13,v3y,a2y,tl-39),
+          g1x=100+(i%3)*16,g1y=80+(i%2)*18,
+          b1x=bpos(641,769,13,g1x,a3x,56-tl),b1y=bpos(103,217,13,g1y,a3y,56-tl);
+      q+=ko(34,bncG(641,150,769,217,13,te[i],v1x,v1y,l[0],l[1],M(te[i])(0,0,i)));
+      q+=ko(39,bncG(641,150,769,217,13,34,v2x,v2y,a1x,a1y,M(34)(0,0,i)));
+      q+=ko(tl,bncG(641,150,769,217,13,39,v3x,v3y,a2x,a2y,M(39)(0,0,i)));
+      q+=ko(56,bncG(641,103,769,217,13,tl,g1x,g1y,a3x,a3y,M(tl)(0,0,i)));
+      q+=bncG(641,103,769,217,13,56,g1x*1.9,g1y*1.9,b1x,b1y,M(56)(0,0,i));}
+    var lb=function(t0,t1,t){var z=tt(705,238,t,t0,12,"cl");return t1?G(t0,ko(t1,z)):G(t0,z);};
+    q+=lb(.8,8,"氷:引力で固定されている")+lb(8,13,"温度が上がり、振動が激しくなる")+lb(13,21,"0℃:引力に打ち勝ちはじめる")+lb(21,34,"融解:引力が切れて、動きだす")+lb(34,43,"水:温度が上がり、速く動く")+lb(43,56,"沸騰:引力を切って、飛び出す")+lb(56,64,"水蒸気:さらに速く飛びまわる");
     o+=ko(64,q);
   })();
   o+=cardR(630,100,150,176,64)+tt(705,130,"融解熱",64.4,15,"hv")+tt(705,152,"6.01 kJ/mol",64.8,15,"cl")+tt(705,196,"蒸発熱",66,15,"hv")+tt(705,218,"40.7 kJ/mol",66.4,15,"cl")+tt(705,252,"(水の場合)",67,13,"mut");
