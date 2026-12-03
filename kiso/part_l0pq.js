@@ -3,7 +3,7 @@
 function pqBox(x,y,w,h,kind,d,col){
   var q=G(d,'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" style="fill:'+(kind==="l"?'#EAF3F9':'none')+';stroke:var(--ink);stroke-width:2"/>'),i,c=col||"#9DB7E8";
   if(kind==="s")for(i=0;i<9;i++)q+=ptc(x+w*.2+(i%3)*w*.3,y+h*.22+Math.floor(i/3)*h*.28,6,c,d+.2,1.3,1,.12+(i%3)*.02);
-  if(kind==="l")for(i=0;i<8;i++)q+=ptc(x+w*.18+(i%4)*w*.22,y+h*.52+Math.floor(i/4)*h*.26,6,c,d+.2,(i%2?w*.09:-w*.09),(i%3?6:-6),.5+(i%3)*.12);
+  if(kind==="l")for(i=0;i<8;i++)q+=bnc(x+1,y+h*.35,x+w-1,y+h-1,6,c,d+.2,w*(.45+.1*(i%3)),h*(.35+.08*(i%2)),x+w*.18+(i%4)*w*.22,y+h*.52+Math.floor(i/4)*h*.26);
   if(kind==="g")[[.18,.22],[.8,.2],[.2,.78],[.8,.8],[.5,.15],[.5,.85]].forEach(function(p,k){q+=bnc(x+1,y+1,x+w-1,y+h-1,6,c,d+.2+k*.04,w*(1.1+.25*(k%3)),h*(1.0+.2*(k%2)),x+w*p[0],y+h*p[1]);});
   return q;
 }

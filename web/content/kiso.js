@@ -114,7 +114,7 @@ var GW={
 function pqBox(x,y,w,h,kind,d,col){
   var q=G(d,'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" style="fill:'+(kind==="l"?'#EAF3F9':'none')+';stroke:var(--ink);stroke-width:2"/>'),i,c=col||"#9DB7E8";
   if(kind==="s")for(i=0;i<9;i++)q+=ptc(x+w*.2+(i%3)*w*.3,y+h*.22+Math.floor(i/3)*h*.28,6,c,d+.2,1.3,1,.12+(i%3)*.02);
-  if(kind==="l")for(i=0;i<8;i++)q+=ptc(x+w*.18+(i%4)*w*.22,y+h*.52+Math.floor(i/4)*h*.26,6,c,d+.2,(i%2?w*.09:-w*.09),(i%3?6:-6),.5+(i%3)*.12);
+  if(kind==="l")for(i=0;i<8;i++)q+=bnc(x+1,y+h*.35,x+w-1,y+h-1,6,c,d+.2,w*(.45+.1*(i%3)),h*(.35+.08*(i%2)),x+w*.18+(i%4)*w*.22,y+h*.52+Math.floor(i/4)*h*.26);
   if(kind==="g")[[.18,.22],[.8,.2],[.2,.78],[.8,.8],[.5,.15],[.5,.85]].forEach(function(p,k){q+=bnc(x+1,y+1,x+w-1,y+h-1,6,c,d+.2+k*.04,w*(1.1+.25*(k%3)),h*(1.0+.2*(k%2)),x+w*p[0],y+h*p[1]);});
   return q;
 }
@@ -1214,6 +1214,12 @@ function bnc(x0,y0,x1,y1,r,col,d,vx,vy,sx,sy){
   var W=x1-x0-2*r,H=y1-y0-2*r,px=W/vx,py=H/vy,fx=Math.min(1,Math.max(0,(sx-x0-r)/W)),fy=Math.min(1,Math.max(0,(sy-y0-r)/H));
   return G(d,'<g class="bx" style="--d:'+d+'s;--rx:'+W.toFixed(1)+'px;--px:'+px.toFixed(2)+'s;--ph:'+(fx*px).toFixed(2)+'s"><g class="by" style="--d:'+d+'s;--rx:'+H.toFixed(1)+'px;--px:'+py.toFixed(2)+'s;--ph:'+(fy*py).toFixed(2)+'s"><circle cx="'+(x0+r)+'" cy="'+(y0+r)+'" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.3"/></g></g>');
 }
+/* 分子の図(mol)などを、壁で跳ね返りながら動かす。inner は原点(0,0)中心で描いたもの */
+function bncG(x0,y0,x1,y1,r,d,vx,vy,sx,sy,inner){
+  var W=x1-x0-2*r,H=y1-y0-2*r,px=W/vx,py=H/vy,fx=Math.min(1,Math.max(0,(sx-x0-r)/W)),fy=Math.min(1,Math.max(0,(sy-y0-r)/H));
+  return G(d,'<g class="bx" style="--d:'+d+'s;--rx:'+W.toFixed(1)+'px;--px:'+px.toFixed(2)+'s;--ph:'+(fx*px).toFixed(2)+'s"><g class="by" style="--d:'+d+'s;--rx:'+H.toFixed(1)+'px;--px:'+py.toFixed(2)+'s;--ph:'+(fy*py).toFixed(2)+'s"><g transform="translate('+(x0+r)+' '+(y0+r)+')">'+inner+'</g></g></g>');
+}
+function bpos(lo,hi,r,v,s,t){var W=hi-lo-2*r,px=W/v,f=Math.min(1,Math.max(0,(s-lo-r)/W)),u=((f*px+t)/px)%2;return lo+r+W*(u<=1?u:2-u);}
 function lcg(seed){var s=seed;return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296;};}
 function ok(x,y,good,d){return G(d,'<circle cx="'+x+'" cy="'+y+'" r="14" style="fill:'+(good?'var(--accent)':'#C8203F')+'"/><text x="'+x+'" y="'+(y+7)+'" text-anchor="middle" style="font:700 20px var(--sans);fill:#fff">'+(good?'○':'×')+'</text>');}
 var L4=[
@@ -1229,7 +1235,7 @@ var L4=[
     if(i===1)o+=G(D[i]-6,'<path d="M'+(x0+30)+' 104 L'+(x0+30)+' 218 L'+(x0+210)+' 218 L'+(x0+210)+' 104" style="'+KS+'"/><rect x="'+(x0+31)+'" y="140" width="178" height="77" style="fill:#BFE0F0;opacity:.6"/>');
     if(i===2)o+=G(D[i]-6,'<path d="M'+(x0+30)+' 104 L'+(x0+30)+' 218 L'+(x0+210)+' 218 L'+(x0+210)+' 104 Z" style="'+KS+'"/>');
     if(i===0){for(var r=0;r<4;r++)for(var c=0;c<5;c++)o+=ptc(x0+48+c*36,122+r*26,9,"#9DB7E8",D[i]-5+(r*5+c)*.04,1.6,1.2,.12+((r+c)%3)*.02);}
-    if(i===1){for(var k=0;k<14;k++)o+=ptc(x0+48+((k%5)*35)+(R()*10-5),156+Math.floor(k/5)*26+(R()*8-4),9,"#9DB7E8",D[i]-5+k*.04,((k%5)<2?16:-16),(k<5?9:(k<10?(k%2?7:-7):-9)),.55+(k%4)*.12);}
+    if(i===1){for(var k=0;k<14;k++)o+=bnc(x0+32,142,x0+208,217,9,"#9DB7E8",D[i]-5+k*.04,50+(k%4)*12,36+(k%3)*10,x0+48+((k%5)*35)+(R()*10-5),156+Math.floor(k/5)*26+(R()*8-4));}
     if(i===2){var P=[[44,120,150,110],[190,126,120,150],[60,196,170,90],[180,200,130,130],[116,116,110,170],[120,200,190,100],[40,160,140,120]];P.forEach(function(q,k){o+=bnc(x0+31,106,x0+209,216,8,"#9DB7E8",D[i]-5+k*.05,q[2],q[3],x0+q[0],q[1]);});}
     T[i].forEach(function(t,k){o+=tt(x0+120,244+k*20,t,D[i]+.5+k*.5,14,"cl");});
   });
@@ -1256,8 +1262,9 @@ var L4=[
   var o="",R=lcg(11);
   o+=cardR(30,60,500,240,.4);
   o+=ko(28,G(.6,'<rect x="50" y="76" width="460" height="208" rx="6" style="fill:none;stroke:var(--ink);stroke-width:2"/>'));
-  for(var k=0;k<22;k++){var sx=70+R()*70,sy=96+R()*168,tx=70+R()*430,ty=96+R()*168;
-    o+=ko(28,G(2+k*.05,'<g class="trv" style="--d:14s;--dur:'+(7+R()*4).toFixed(1)+';--mx:'+(tx-sx).toFixed(0)+'px;--my:'+(ty-sy).toFixed(0)+'px"><g class="jit" style="--d:2s;--mx:'+(8+R()*10).toFixed(0)+'px;--my:'+(6+R()*8).toFixed(0)+'px;--dur:'+(.5+R()*.6).toFixed(2)+'s"><circle cx="'+sx.toFixed(0)+'" cy="'+sy.toFixed(0)+'" r="7" style="fill:#C69B5E;stroke:var(--ink);stroke-width:1.2"/></g></g>'));}
+  for(var k=0;k<22;k++){var sx=62+R()*80,sy=96+R()*168,vx=110+R()*60,vy=90+R()*60,d0=2+k*.05,vx2=vx*1.1,
+      x1=bpos(52,150,7,vx,sx,14-d0),y1=bpos(78,282,7,vy,sy,14-d0);
+    o+=ko(14,bnc(52,78,150,282,7,"#C69B5E",d0,vx,vy,sx,sy))+ko(28,bnc(52,78,508,282,7,"#C69B5E",14,vx2,vy,x1,y1));}
   o+=ko(28,tt(280,52,"気体の粒子が広がる(拡散)",14,15,"cl"));
   /* 28秒〜: 状態による熱運動の違い(固体は小さく振動、液体はすべる、気体は飛びまわる) */
   var bx0=[50,215,380],bw=150,by=100,bh=136,e,q;
@@ -1265,7 +1272,7 @@ var L4=[
     var x=bx0[i],g=28+i*3,r=0;q=tt(x+75,88,n[0],g,20,"hv")+G(g,'<rect x="'+x+'" y="'+by+'" width="'+bw+'" height="'+bh+'" rx="6" style="fill:none;stroke:var(--ink);stroke-width:2"/>');
     if(i===1)q+=G(g,'<rect x="'+(x+1)+'" y="140" width="'+(bw-2)+'" height="95" style="fill:#BFE0F0;opacity:.6"/>');
     if(i===0)for(e=0;e<12;e++)q+=ptc(x+30+(e%4)*30,124+Math.floor(e/4)*34,7,"#9DB7E8",g+.3+e*.03,1.4,1.1,.11+(e%3)*.02);
-    if(i===1)for(e=0;e<9;e++)q+=ptc(x+26+(e%3)*48+(e*7%9)-4,160+Math.floor(e/3)*30,7,"#9DB7E8",g+.3+e*.03,(e%3<2?13:-13),(e<3?8:-8),.5+(e%4)*.1);
+    if(i===1)for(e=0;e<9;e++)q+=bnc(x+1,141,x+bw-1,by+bh-1,7,"#9DB7E8",g+.3+e*.03,45+(e%4)*10,32+(e%3)*9,x+26+(e%3)*48+(e*7%9)-4,160+Math.floor(e/3)*30);
     if(i===2){[[24,118,150,110],[126,122,120,160],[28,214,170,100],[124,216,130,140],[76,112,110,180]].forEach(function(t,k){q+=bnc(x+1,by+1,x+bw-1,by+bh-1,7,"#9DB7E8",g+.3+k*.04,t[2],t[3],x+t[0],t[1]);});}
     q+=tt(x+75,262,n[1],g+.6,15,"cl");
     o+=ko(38,q);
@@ -1288,7 +1295,7 @@ var L4=[
   [[30,"低温",.5,4,3,.9],[250,"高温",3,22,16,.25]].forEach(function(b,i){
     o+=cardR(b[0],60,200,230,b[2]-.2)+tt(b[0]+100,92,b[1],b[2],20,"hv");
     o+=G(b[2],'<rect x="'+(b[0]+14)+'" y="108" width="172" height="164" rx="6" style="fill:none;stroke:var(--ink);stroke-width:2"/>');
-    for(var k=0;k<8;k++)o+=ptc(b[0]+40+(k%4)*38+R()*6,140+Math.floor(k/4)*72+R()*10,8,i?"#E8651A":"#9DB7E8",b[2]+.2+k*.05,b[3],b[4]*.8,b[5]+(k%3)*.05);
+    for(var k=0;k<8;k++)o+=bnc(b[0]+15,109,b[0]+185,271,8,i?"#E8651A":"#9DB7E8",b[2]+.2+k*.05,(i?230:36)*(1+.15*(k%3)),(i?190:30)*(1-.1*(k%2)),b[0]+40+(k%4)*38+R()*6,140+Math.floor(k/4)*72+R()*10);
   });
   o+=cardR(470,60,310,230,12);
   o+=G(12.4,'<line x1="520" y1="80" x2="520" y2="270" style="stroke:var(--ink);stroke-width:3"/>');
@@ -1318,11 +1325,12 @@ var L4=[
       q+=ko(13,G(8,vb(2.4,.2,8,b[0],b[1])));
       q+=ko(19,G(13,vb(4,.14,13,b[0],b[1])));
       q+=ko(34,G(19,'<g class="trv" style="--d:'+a+'s;--dur:4s;--mx:'+(l[0]-b[0]).toFixed(1)+'px;--my:'+(l[1]-b[1]).toFixed(1)+'px">'+vb(4,.14,19,b[0],b[1])+'</g>'));
-      q+=ko(38,G(34,vb(6,.3,34,l[0],l[1])));
-      q+=ko(tl,G(38,vb(10,.18,38,l[0],l[1])));
-      q+=ko(56,G(tl,'<g class="trv" style="--d:'+tl+'s;--dur:2s;--mx:'+(g[0]-l[0]).toFixed(1)+'px;--my:'+(g[1]-l[1]).toFixed(1)+'px">'+vb(12,.12,tl,l[0],l[1])+'</g>'));
-      var gx=(g[0]<705?1:-1)*(26+(i%3)*10),gy=(g[1]<140?1:-1)*(22+(i%2)*14);
-      q+=bnc(641,75,769,209,7,col,56,150+(i%3)*30,120+(i%2)*40,g[0],g[1]);}
+      var lvx=42+(i%4)*8,lvy=30+(i%3)*8,gv1x=100+(i%3)*18,gv1y=80+(i%2)*20,
+          lx=bpos(641,769,7,lvx,l[0],tl-34),ly=bpos(140,209,7,lvy,l[1],tl-34),
+          g1x=bpos(641,769,7,gv1x,lx,56-tl),g1y=bpos(75,209,7,gv1y,ly,56-tl);
+      q+=ko(tl,bnc(641,140,769,209,7,col,34,lvx,lvy,l[0],l[1]));
+      q+=ko(56,bnc(641,75,769,209,7,col,tl,gv1x,gv1y,lx,ly));
+      q+=bnc(641,75,769,209,7,col,56,gv1x*1.8,gv1y*1.8,g1x,g1y);}
     var lb=function(t0,t1,t){var z=tt(705,236,t,t0,13,"cl");return t1?G(t0,ko(t1,z)):G(t0,z);};
     q+=lb(.8,8,"固体:小さく振動")+lb(8,19,"振動が激しくなる")+lb(19,34,"引力がゆるみ、動きだす")+lb(34,43,"液体:すべるように動く")+lb(43,56,"飛び出して、気体になる")+lb(56,64,"気体:激しく飛びまわる");
     o+=ko(64,q);
@@ -1398,7 +1406,7 @@ pq({k:"基礎問 3/4",q:"27℃を絶対温度で表すと、何 K か?",opts:["2
   s+=G(r,'<path d="M430 218 L430 228 L700 228 L700 218" style="stroke:#1E9E5A;stroke-width:3;fill:none"/>')+tt(565,256,"273 + 27 = 300 K",r,22,"hv");return s;}}),
 pq({k:"基礎問 4/4",q:"同じ温度の気体では、すべての粒子が同じ速さで動いている。|この記述は、正しいか、誤りか。",opts:["正しい","誤り"],ans:1,ac:"答えは、イ、誤りです。同じ温度でも、速い粒子もあれば、遅い粒子もあります。温度は、粒子の運動の平均で決まります。",
  fig:function(r){var s=G(.6,'<rect x="440" y="130" width="320" height="150" rx="8" style="fill:none;stroke:var(--ink);stroke-width:2"/>');
-  [[470,160,60,50,.35,"#E8651A"],[530,250,50,-40,.45,"#9DB7E8"],[600,160,10,8,.9,"#9DB7E8"],[640,240,70,-60,.4,"#E8651A"],[700,170,-30,40,.6,"#9DB7E8"],[500,210,6,6,1.0,"#9DB7E8"],[720,250,-8,-6,1.0,"#9DB7E8"]].forEach(function(p,i){s+=ptc(p[0],p[1],7,p[5],.8+i*.05,p[2],p[3],p[4]);});
+  [[470,160,60,50,.35,"#E8651A"],[530,250,50,-40,.45,"#9DB7E8"],[600,160,10,8,.9,"#9DB7E8"],[640,240,70,-60,.4,"#E8651A"],[700,170,-30,40,.6,"#9DB7E8"],[500,210,6,6,1.0,"#9DB7E8"],[720,250,-8,-6,1.0,"#9DB7E8"]].forEach(function(p,i){var f=p[5]==="#E8651A"?230:(Math.abs(p[2])<20?30:90);s+=bnc(441,131,759,279,7,p[5],.8+i*.05,f,f*.8,p[0],p[1]);});
   s+=tt(600,306,"速い粒子も、遅い粒子も、混じっている",r,15,"hv")+G(r,'<rect x="430" y="122" width="340" height="166" rx="10" style="fill:none;stroke:#1E9E5A;stroke-width:3"/>');return s;}})
 ];
 /* ---- 発展問 ---- */
@@ -1413,13 +1421,13 @@ pq({k:"発展問 1/3",q:"水の蒸発熱は、融解熱よりずっと大きい�
 pq({k:"発展問 2/3",q:"香水のにおいは、夏と冬では、どちらが速く部屋に広がるか。|その理由とともに選びなさい。",cap:"香水のにおいは、夏と冬のどちらが速く部屋に広がるか、理由とともに選びます。",
  opts:["夏。高温ほど熱運動が激しいから","冬。低温ほど粒子が軽いから","差はない"],ans:0,ac:"答えは、アです。高温では、粒子の熱運動が激しくなり、拡散が速く進みます。",
  fig:function(r){var s=pqBox(430,150,150,110,"n",.6)+pqBox(620,150,150,110,"n",.6)+tt(505,140,"冬(低温)",.6,15,"nm")+tt(695,140,"夏(高温)",.6,15,"nm");
-  for(var i=0;i<5;i++){s+=ptc(446,175+i*17,6,"#C69B5E",1+i*.1,12+i%2*6,8,1.2)+ptc(636,175+i*17,6,"#C69B5E",1+i*.1,100,(i%2?30:-30),.5+i*.05);}
+  for(var i=0;i<5;i++){s+=bnc(431,151,505,259,6,"#C69B5E",1+i*.1,30+i*4,24+i*3,446,175+i*17)+bnc(621,151,769,259,6,"#C69B5E",1+i*.1,200+i*15,160+i*10,636,175+i*17);}
   s+=G(r,'<rect x="612" y="144" width="166" height="122" rx="10" style="fill:none;stroke:#1E9E5A;stroke-width:3.5"/>')+tt(695,290,"速く広がる",r,17,"hv");return s;}}),
 pq({k:"発展問 3/3",q:"−300℃という温度は存在するか。理由とともに選びなさい。",opts:["存在する。極低温の物質で使う","存在しない。−273℃が下限だから","存在する。0 K より低い"],ans:1,ac:"答えは、イです。−273℃が0 K、絶対零度で、熱運動が停止するとみなされる温度です。これより低い温度は存在しません。",
  fig:function(r){var s=G(.6,'<line x1="470" y1="130" x2="470" y2="260" style="stroke:var(--ink);stroke-width:4"/><line x1="450" y1="260" x2="490" y2="260" style="stroke:#C8203F;stroke-width:4"/>')+tt(500,138,"0℃ = 273 K",.8,15,"nm","start")+tt(500,266,"−273℃ = 0 K",1,15,"hv","start")
   +G(r,'<path d="M455 292 L485 312 M485 292 L455 312" style="stroke:#C8203F;stroke-width:4;fill:none"/>')+tt(500,308,"−300℃ は存在しない",r,15,"cl","start");
   s+=G(.6,'<rect x="640" y="140" width="130" height="110" rx="8" style="fill:none;stroke:var(--ink);stroke-width:2"/>');
-  for(var i=0;i<6;i++)s+=ko(r+2,ptc(655+(i%3)*45,165+Math.floor(i/3)*55,7,"#9DB7E8",.8+i*.05,3,2,.2))+G(r+2,'<circle cx="'+(655+(i%3)*45)+'" cy="'+(165+Math.floor(i/3)*55)+'" r="7" style="fill:#9DB7E8;stroke:var(--ink);stroke-width:1.4"/>');
+  for(var i=0;i<6;i++)s+=ko(r+2,bnc(641,141,769,249,7,"#9DB7E8",.8+i*.05,26+i*4,20+i*3,655+(i%3)*45,165+Math.floor(i/3)*55))+G(r+2,'<circle cx="'+(655+(i%3)*45)+'" cy="'+(165+Math.floor(i/3)*55)+'" r="7" style="fill:#9DB7E8;stroke:var(--ink);stroke-width:1.4"/>');
   s+=tt(705,276,"粒子の運動が止まる",r+2.4,13,"cl");return s;}})
 ];
 (function(){[L4D,L4B,L4A].forEach(function(A){A.forEach(function(sc,i){if(i>0)addHd2(A,i,[[0,sc.r,"問題"],[sc.r,sc.d,"解説"]]);});});})();

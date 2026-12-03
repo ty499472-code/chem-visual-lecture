@@ -5,6 +5,12 @@ function bnc(x0,y0,x1,y1,r,col,d,vx,vy,sx,sy){
   var W=x1-x0-2*r,H=y1-y0-2*r,px=W/vx,py=H/vy,fx=Math.min(1,Math.max(0,(sx-x0-r)/W)),fy=Math.min(1,Math.max(0,(sy-y0-r)/H));
   return G(d,'<g class="bx" style="--d:'+d+'s;--rx:'+W.toFixed(1)+'px;--px:'+px.toFixed(2)+'s;--ph:'+(fx*px).toFixed(2)+'s"><g class="by" style="--d:'+d+'s;--rx:'+H.toFixed(1)+'px;--px:'+py.toFixed(2)+'s;--ph:'+(fy*py).toFixed(2)+'s"><circle cx="'+(x0+r)+'" cy="'+(y0+r)+'" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.3"/></g></g>');
 }
+/* 分子の図(mol)などを、壁で跳ね返りながら動かす。inner は原点(0,0)中心で描いたもの */
+function bncG(x0,y0,x1,y1,r,d,vx,vy,sx,sy,inner){
+  var W=x1-x0-2*r,H=y1-y0-2*r,px=W/vx,py=H/vy,fx=Math.min(1,Math.max(0,(sx-x0-r)/W)),fy=Math.min(1,Math.max(0,(sy-y0-r)/H));
+  return G(d,'<g class="bx" style="--d:'+d+'s;--rx:'+W.toFixed(1)+'px;--px:'+px.toFixed(2)+'s;--ph:'+(fx*px).toFixed(2)+'s"><g class="by" style="--d:'+d+'s;--rx:'+H.toFixed(1)+'px;--px:'+py.toFixed(2)+'s;--ph:'+(fy*py).toFixed(2)+'s"><g transform="translate('+(x0+r)+' '+(y0+r)+')">'+inner+'</g></g></g>');
+}
+function bpos(lo,hi,r,v,s,t){var W=hi-lo-2*r,px=W/v,f=Math.min(1,Math.max(0,(s-lo-r)/W)),u=((f*px+t)/px)%2;return lo+r+W*(u<=1?u:2-u);}
 function lcg(seed){var s=seed;return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296;};}
 function ok(x,y,good,d){return G(d,'<circle cx="'+x+'" cy="'+y+'" r="14" style="fill:'+(good?'var(--accent)':'#C8203F')+'"/><text x="'+x+'" y="'+(y+7)+'" text-anchor="middle" style="font:700 20px var(--sans);fill:#fff">'+(good?'○':'×')+'</text>');}
 var L4=[
@@ -20,7 +26,7 @@ var L4=[
     if(i===1)o+=G(D[i]-6,'<path d="M'+(x0+30)+' 104 L'+(x0+30)+' 218 L'+(x0+210)+' 218 L'+(x0+210)+' 104" style="'+KS+'"/><rect x="'+(x0+31)+'" y="140" width="178" height="77" style="fill:#BFE0F0;opacity:.6"/>');
     if(i===2)o+=G(D[i]-6,'<path d="M'+(x0+30)+' 104 L'+(x0+30)+' 218 L'+(x0+210)+' 218 L'+(x0+210)+' 104 Z" style="'+KS+'"/>');
     if(i===0){for(var r=0;r<4;r++)for(var c=0;c<5;c++)o+=ptc(x0+48+c*36,122+r*26,9,"#9DB7E8",D[i]-5+(r*5+c)*.04,1.6,1.2,.12+((r+c)%3)*.02);}
-    if(i===1){for(var k=0;k<14;k++)o+=ptc(x0+48+((k%5)*35)+(R()*10-5),156+Math.floor(k/5)*26+(R()*8-4),9,"#9DB7E8",D[i]-5+k*.04,((k%5)<2?16:-16),(k<5?9:(k<10?(k%2?7:-7):-9)),.55+(k%4)*.12);}
+    if(i===1){for(var k=0;k<14;k++)o+=bnc(x0+32,142,x0+208,217,9,"#9DB7E8",D[i]-5+k*.04,50+(k%4)*12,36+(k%3)*10,x0+48+((k%5)*35)+(R()*10-5),156+Math.floor(k/5)*26+(R()*8-4));}
     if(i===2){var P=[[44,120,150,110],[190,126,120,150],[60,196,170,90],[180,200,130,130],[116,116,110,170],[120,200,190,100],[40,160,140,120]];P.forEach(function(q,k){o+=bnc(x0+31,106,x0+209,216,8,"#9DB7E8",D[i]-5+k*.05,q[2],q[3],x0+q[0],q[1]);});}
     T[i].forEach(function(t,k){o+=tt(x0+120,244+k*20,t,D[i]+.5+k*.5,14,"cl");});
   });
@@ -47,8 +53,9 @@ var L4=[
   var o="",R=lcg(11);
   o+=cardR(30,60,500,240,.4);
   o+=ko(28,G(.6,'<rect x="50" y="76" width="460" height="208" rx="6" style="fill:none;stroke:var(--ink);stroke-width:2"/>'));
-  for(var k=0;k<22;k++){var sx=70+R()*70,sy=96+R()*168,tx=70+R()*430,ty=96+R()*168;
-    o+=ko(28,G(2+k*.05,'<g class="trv" style="--d:14s;--dur:'+(7+R()*4).toFixed(1)+';--mx:'+(tx-sx).toFixed(0)+'px;--my:'+(ty-sy).toFixed(0)+'px"><g class="jit" style="--d:2s;--mx:'+(8+R()*10).toFixed(0)+'px;--my:'+(6+R()*8).toFixed(0)+'px;--dur:'+(.5+R()*.6).toFixed(2)+'s"><circle cx="'+sx.toFixed(0)+'" cy="'+sy.toFixed(0)+'" r="7" style="fill:#C69B5E;stroke:var(--ink);stroke-width:1.2"/></g></g>'));}
+  for(var k=0;k<22;k++){var sx=62+R()*80,sy=96+R()*168,vx=110+R()*60,vy=90+R()*60,d0=2+k*.05,vx2=vx*1.1,
+      x1=bpos(52,150,7,vx,sx,14-d0),y1=bpos(78,282,7,vy,sy,14-d0);
+    o+=ko(14,bnc(52,78,150,282,7,"#C69B5E",d0,vx,vy,sx,sy))+ko(28,bnc(52,78,508,282,7,"#C69B5E",14,vx2,vy,x1,y1));}
   o+=ko(28,tt(280,52,"気体の粒子が広がる(拡散)",14,15,"cl"));
   /* 28秒〜: 状態による熱運動の違い(固体は小さく振動、液体はすべる、気体は飛びまわる) */
   var bx0=[50,215,380],bw=150,by=100,bh=136,e,q;
@@ -56,7 +63,7 @@ var L4=[
     var x=bx0[i],g=28+i*3,r=0;q=tt(x+75,88,n[0],g,20,"hv")+G(g,'<rect x="'+x+'" y="'+by+'" width="'+bw+'" height="'+bh+'" rx="6" style="fill:none;stroke:var(--ink);stroke-width:2"/>');
     if(i===1)q+=G(g,'<rect x="'+(x+1)+'" y="140" width="'+(bw-2)+'" height="95" style="fill:#BFE0F0;opacity:.6"/>');
     if(i===0)for(e=0;e<12;e++)q+=ptc(x+30+(e%4)*30,124+Math.floor(e/4)*34,7,"#9DB7E8",g+.3+e*.03,1.4,1.1,.11+(e%3)*.02);
-    if(i===1)for(e=0;e<9;e++)q+=ptc(x+26+(e%3)*48+(e*7%9)-4,160+Math.floor(e/3)*30,7,"#9DB7E8",g+.3+e*.03,(e%3<2?13:-13),(e<3?8:-8),.5+(e%4)*.1);
+    if(i===1)for(e=0;e<9;e++)q+=bnc(x+1,141,x+bw-1,by+bh-1,7,"#9DB7E8",g+.3+e*.03,45+(e%4)*10,32+(e%3)*9,x+26+(e%3)*48+(e*7%9)-4,160+Math.floor(e/3)*30);
     if(i===2){[[24,118,150,110],[126,122,120,160],[28,214,170,100],[124,216,130,140],[76,112,110,180]].forEach(function(t,k){q+=bnc(x+1,by+1,x+bw-1,by+bh-1,7,"#9DB7E8",g+.3+k*.04,t[2],t[3],x+t[0],t[1]);});}
     q+=tt(x+75,262,n[1],g+.6,15,"cl");
     o+=ko(38,q);
@@ -79,7 +86,7 @@ var L4=[
   [[30,"低温",.5,4,3,.9],[250,"高温",3,22,16,.25]].forEach(function(b,i){
     o+=cardR(b[0],60,200,230,b[2]-.2)+tt(b[0]+100,92,b[1],b[2],20,"hv");
     o+=G(b[2],'<rect x="'+(b[0]+14)+'" y="108" width="172" height="164" rx="6" style="fill:none;stroke:var(--ink);stroke-width:2"/>');
-    for(var k=0;k<8;k++)o+=ptc(b[0]+40+(k%4)*38+R()*6,140+Math.floor(k/4)*72+R()*10,8,i?"#E8651A":"#9DB7E8",b[2]+.2+k*.05,b[3],b[4]*.8,b[5]+(k%3)*.05);
+    for(var k=0;k<8;k++)o+=bnc(b[0]+15,109,b[0]+185,271,8,i?"#E8651A":"#9DB7E8",b[2]+.2+k*.05,(i?230:36)*(1+.15*(k%3)),(i?190:30)*(1-.1*(k%2)),b[0]+40+(k%4)*38+R()*6,140+Math.floor(k/4)*72+R()*10);
   });
   o+=cardR(470,60,310,230,12);
   o+=G(12.4,'<line x1="520" y1="80" x2="520" y2="270" style="stroke:var(--ink);stroke-width:3"/>');
@@ -109,11 +116,12 @@ var L4=[
       q+=ko(13,G(8,vb(2.4,.2,8,b[0],b[1])));
       q+=ko(19,G(13,vb(4,.14,13,b[0],b[1])));
       q+=ko(34,G(19,'<g class="trv" style="--d:'+a+'s;--dur:4s;--mx:'+(l[0]-b[0]).toFixed(1)+'px;--my:'+(l[1]-b[1]).toFixed(1)+'px">'+vb(4,.14,19,b[0],b[1])+'</g>'));
-      q+=ko(38,G(34,vb(6,.3,34,l[0],l[1])));
-      q+=ko(tl,G(38,vb(10,.18,38,l[0],l[1])));
-      q+=ko(56,G(tl,'<g class="trv" style="--d:'+tl+'s;--dur:2s;--mx:'+(g[0]-l[0]).toFixed(1)+'px;--my:'+(g[1]-l[1]).toFixed(1)+'px">'+vb(12,.12,tl,l[0],l[1])+'</g>'));
-      var gx=(g[0]<705?1:-1)*(26+(i%3)*10),gy=(g[1]<140?1:-1)*(22+(i%2)*14);
-      q+=bnc(641,75,769,209,7,col,56,150+(i%3)*30,120+(i%2)*40,g[0],g[1]);}
+      var lvx=42+(i%4)*8,lvy=30+(i%3)*8,gv1x=100+(i%3)*18,gv1y=80+(i%2)*20,
+          lx=bpos(641,769,7,lvx,l[0],tl-34),ly=bpos(140,209,7,lvy,l[1],tl-34),
+          g1x=bpos(641,769,7,gv1x,lx,56-tl),g1y=bpos(75,209,7,gv1y,ly,56-tl);
+      q+=ko(tl,bnc(641,140,769,209,7,col,34,lvx,lvy,l[0],l[1]));
+      q+=ko(56,bnc(641,75,769,209,7,col,tl,gv1x,gv1y,lx,ly));
+      q+=bnc(641,75,769,209,7,col,56,gv1x*1.8,gv1y*1.8,g1x,g1y);}
     var lb=function(t0,t1,t){var z=tt(705,236,t,t0,13,"cl");return t1?G(t0,ko(t1,z)):G(t0,z);};
     q+=lb(.8,8,"固体:小さく振動")+lb(8,19,"振動が激しくなる")+lb(19,34,"引力がゆるみ、動きだす")+lb(34,43,"液体:すべるように動く")+lb(43,56,"飛び出して、気体になる")+lb(56,64,"気体:激しく飛びまわる");
     o+=ko(64,q);
