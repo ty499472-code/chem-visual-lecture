@@ -1503,19 +1503,29 @@ var L4S=[
   o+=G(26.6,'<path d="M556 236 L470 198" style="stroke:#1E9E5A;stroke-width:2.2;fill:none"/>')+tt(562,240,"すき間",26.8,20,"hv","start")+tt(562,262,"→ そのぶん体積が大きい",28,14,"cl","start");
   return o;}},
 /* 3 融解 */
-{d:42,caps:[[0,"氷がとけて水になると、この六角形のならびがこわれます。"],[10,"水分子は、すき間に入りこみます。同じ数の水分子が、より小さな体積の中に、入るようになります。"],[26,"その結果、水の体積は、氷より約9%小さくなります。"]],
+{d:42,caps:[[0,"氷がとけて水になると、水素結合が切れて、この六角形のならびがこわれます。"],[10,"水分子は、まん中のすき間に入りこみます。"],[18,"同じ数の水分子が、より小さな体積の中に入るようになり、水面が下がります。"],[26,"その結果、水の体積は、氷より約9%小さくなります。"]],
  svg:function(){
-  var o="",H=hexV(180,175,56),rr=lcg(4),W=[];
-  o+=G(.4,'<rect x="60" y="76" width="240" height="190" rx="6" style="fill:none;stroke:var(--ink);stroke-width:3"/>')+tt(180,66,"氷",.5,20,"hv");
+  var o="",H=hexV(230,176,56),F=hexV(230,176,44),rr=lcg(4),i,sp=[[34,40,196,150],[40,36,230,142],[36,44,264,150],[44,38,264,202],[38,42,230,210],[42,36,196,202]];
+  o+=bkr(130,86,200,180,.4);
+  o+=ko(18,G(.4,'<rect x="131" y="86" width="198" height="179" style="fill:#EEF6FB"/>'))+G(18,'<rect x="131" y="101" width="198" height="164" style="fill:#CFE6F5"/>');
+  o+=ko(18,tt(230,70,"氷",.5,20,"hv"))+tt(230,70,"水",18.4,20,"hv");
   H.forEach(function(p,i){var q=H[(i+1)%6],dx=q[0]-p[0],dy=q[1]-p[1],L=Math.sqrt(dx*dx+dy*dy);
-    o+=G(1.5,'<line x1="'+(p[0]+dx/L*17).toFixed(1)+'" y1="'+(p[1]+dy/L*17).toFixed(1)+'" x2="'+(q[0]-dx/L*17).toFixed(1)+'" y2="'+(q[1]-dy/L*17).toFixed(1)+'" style="stroke:#3F7FD0;stroke-width:2.8;stroke-dasharray:5 4"/>');
-    o+='<g class="vib" style="--ax:1.5px;--ay:1.5px;--dur:.25s;--d:.8s">'+mol("H2O",p[0].toFixed(1),p[1].toFixed(1),.8,.8+i*.2,Math.round((rr()-.5)*40))+'</g>';});
-  o+=G(1.5,'<circle cx="180" cy="175" r="30" style="fill:rgba(30,158,90,.14);stroke:#1E9E5A;stroke-width:2.5;stroke-dasharray:6 4"/>')+tt(180,180,"すき間",2,15,"hv");
-  o+=arr1(310,175,430,10)+tt(370,160,"融解",10.2,18,"hv");
-  o+=G(10.5,'<rect x="440" y="96" width="240" height="170" rx="6" style="fill:#EAF3F9;stroke:var(--ink);stroke-width:3"/>')+tt(560,66,"水",10.6,20,"hv");
-  for(var i=0;i<6;i++)o+=bncG(441,97,679,265,16,11+i*.2,40+i*9,34+(i%3)*8,470+(i%3)*80,130+Math.floor(i/3)*70,mol("H2O",0,0,.8,11+i*.2,Math.round((rr()-.5)*70)));
-  o+=tt(180,296,"氷の体積:109",12,17,"nm")+tt(560,296,"水の体積:100",12.4,17,"nm");
-  o+=G(26,'<path d="M690 96 L704 96 L704 266 L690 266" style="fill:none;stroke:#C8203F;stroke-width:3"/>')+tt(712,186,"約9%",26.4,17,"hv","start")+tt(712,208,"小さい",26.8,17,"hv","start");
+    o+=ko(7,G(1.5,'<line x1="'+(p[0]+dx/L*17).toFixed(1)+'" y1="'+(p[1]+dy/L*17).toFixed(1)+'" x2="'+(q[0]-dx/L*17).toFixed(1)+'" y2="'+(q[1]-dy/L*17).toFixed(1)+'" style="stroke:#3F7FD0;stroke-width:2.8;stroke-dasharray:5 4"/>'));});
+  o+=ko(7,tt(405,150,"水素結合が",4,15,"hv","start")+tt(405,172,"切れる",4.2,15,"hv","start")+G(4,'<path d="M402 160 L378 176" style="stroke:#3F7FD0;stroke-width:2;fill:none"/>'));
+  o+=ko(12,G(1.5,'<circle cx="230" cy="176" r="30" style="fill:rgba(30,158,90,.14);stroke:#1E9E5A;stroke-width:2.5;stroke-dasharray:6 4"/>')+tt(230,181,"すき間",2,15,"hv"));
+  H.forEach(function(p,i){
+    var q=F[i],rot=Math.round((rr()-.5)*40);
+    o+=ko(7.5,'<g class="vib" style="--ax:1.5px;--ay:1.5px;--dur:.25s;--d:.8s">'+mol("H2O",p[0].toFixed(1),p[1].toFixed(1),.8,.8+i*.2,rot)+'</g>');
+    o+=ko(17.5,G(7.4,'<g class="trv" style="--d:7.5s;--dur:9.5s;--mx:'+(q[0]-p[0]).toFixed(1)+'px;--my:'+(q[1]-p[1]).toFixed(1)+'px">'+mol("H2O",p[0].toFixed(1),p[1].toFixed(1),.8,7.5,rot)+'</g>'));
+    o+=bncG(150,116,310,236,15,17.5,22+i*3,20+(i%3)*4,q[0],q[1],mol("H2O",0,0,.8,17.5,rot));});
+  /* 水位 */
+  o+=G(18,'<line x1="130" y1="86" x2="352" y2="86" style="stroke:#C8203F;stroke-width:1.8;stroke-dasharray:5 4"/>')+tt(358,90,"氷の水面",18.4,13,"cl","start");
+  o+=G(19,'<line x1="130" y1="101" x2="352" y2="101" style="stroke:#1F6FB5;stroke-width:2.2"/>')+tt(358,114,"水の水面",19.4,13,"cl","start");
+  o+=G(20,'<path d="M342 87 L342 100" style="stroke:#C8203F;stroke-width:3;fill:none"/>');
+  /* 右: 体積の比較 */
+  o+=G(26,'<line x1="480" y1="266" x2="760" y2="266" style="stroke:var(--ink);stroke-width:2.5"/><rect x="520" y="92" width="80" height="174" rx="3" style="fill:#EEF6FB;stroke:var(--ink);stroke-width:2.5"/><rect x="650" y="106" width="80" height="160" rx="3" style="fill:#CFE6F5;stroke:var(--ink);stroke-width:2.5"/>');
+  o+=tt(560,84,"109",26.4,18,"hv")+tt(690,98,"100",26.8,18,"hv")+tt(560,288,"氷の体積",27,15,"nm")+tt(690,288,"水の体積",27.2,15,"nm");
+  o+=G(30,'<path d="M744 107 L758 107 L758 266 L744 266" style="fill:none;stroke:#C8203F;stroke-width:0"/>')+tt(625,56,"水のほうが、約9%小さい",31,19,"hv");
   return o;}},
 /* 4 水の体積と温度 */
 {d:48,caps:[[0,"次は、水の温度による、体積の変化です。同じ質量の水の体積を、0℃から温度を上げながら、見ていきます。"],[10,"0℃から温度を上げると、水の体積は、いったん小さくなります。"],[20,"4℃で、水の体積は、最小になります。体積が最小のとき、密度は最大です。"],[30,"4℃をこえて温度を上げると、体積は、ふたたび大きくなっていきます。"]],
