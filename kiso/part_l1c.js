@@ -51,13 +51,26 @@ L1.splice(10,0,
  svg:function(){
   var C=4,R=3,X0=116,Y0=106,DX=74,DY=56,r,c,k,o="";
   var cluster=function(t0,tb,spread,seed,jd){
-    var rr=rnd(seed),lines="",mols="",n=0;
+    var rr=rnd(seed),lines="",mols="",n=0,boil=tb>40,LR=[86,76,368,248],GR=[62,54,398,276],i=0;
     for(r=0;r<R;r++)for(c=0;c<C;c++){
-      var x=X0+c*DX,y=Y0+r*DY;
-      if(c<C-1){lines+=ko(tb+(n++)*.65,'<line x1="'+(x+20)+'" y1="'+y+'" x2="'+(x+DX-20)+'" y2="'+y+'" style="stroke:#3F7FD0;stroke-width:2.6;stroke-dasharray:5 4"/>');}
-      if(r<R-1){lines+=ko(tb+(n++)*.65,'<line x1="'+x+'" y1="'+(y+16)+'" x2="'+x+'" y2="'+(y+DY-16)+'" style="stroke:#3F7FD0;stroke-width:2.6;stroke-dasharray:5 4"/>');}
-      var ox=((rr()-.5)*2*spread).toFixed(0),oy=((rr()-.5)*2*spread*.6).toFixed(0);
-      mols+='<g class="trv" style="--d:'+(tb+4)+'s;--dur:'+(tb>40?5:6)+'s;--mx:'+ox+'px;--my:'+oy+'px"><g class="jit" style="--d:'+(tb+8)+'s;--dur:'+jd+'s">'+mol("H2O",x,y,1,t0,rr()*60-30)+'</g></g>';}
+      var x=X0+c*DX,y=Y0+r*DY,rot=Math.round(rr()*60-30),ox=((rr()-.5)*2*spread),oy=((rr()-.5)*2*spread*.6);
+      if(!boil){
+        if(c<C-1){lines+=ko(tb+(n++)*.65,'<line x1="'+(x+20)+'" y1="'+y+'" x2="'+(x+DX-20)+'" y2="'+y+'" style="stroke:#3F7FD0;stroke-width:2.6;stroke-dasharray:5 4"/>');}
+        if(r<R-1){lines+=ko(tb+(n++)*.65,'<line x1="'+x+'" y1="'+(y+16)+'" x2="'+x+'" y2="'+(y+DY-16)+'" style="stroke:#3F7FD0;stroke-width:2.6;stroke-dasharray:5 4"/>');}
+        /* 氷: 引力で固定 → 引力が切れて動きだし、水の中を跳ね返りながら動く(32秒から、温度が上がって速く) */
+        var tx=x+ox,ty=y+oy,te=tb+4+6,v=40+(i%4)*8,w=26+(i%3)*7,
+            ax=bpos(LR[0],LR[2],18,v,tx,32-te),ay=bpos(LR[1],LR[3],18,w,ty,32-te);
+        mols+=ko(te,G(t0,'<g class="trv" style="--d:'+(tb+4)+'s;--dur:6s;--mx:'+ox.toFixed(1)+'px;--my:'+oy.toFixed(1)+'px">'+mol("H2O",x,y,1,t0,rot)+'</g>'));
+        mols+=ko(32,bncG(LR[0],LR[1],LR[2],LR[3],18,te,v,w,tx,ty,mol("H2O",0,0,1,te,rot)));
+        mols+=bncG(LR[0],LR[1],LR[2],LR[3],18,32,v*2,w*2,ax,ay,mol("H2O",0,0,1,32,rot));
+      }else{
+        /* 沸騰: 水の中を動いていた分子が、1個ずつ飛び出して、容器いっぱいに跳ね返る */
+        var ts=48+i*.65,v1=40+(i%4)*10,w1=30+(i%3)*8,v2=150+(i%4)*20,w2=120+(i%3)*25,
+            bx=bpos(LR[0],LR[2],18,v1,x,ts-t0),by=bpos(LR[1],LR[3],18,w1,y,ts-t0);
+        mols+=ko(ts,bncG(LR[0],LR[1],LR[2],LR[3],18,t0,v1,w1,x,y,mol("H2O",0,0,1,t0,rot)));
+        mols+=bncG(GR[0],GR[1],GR[2],GR[3],18,ts,v2,w2,bx,by,mol("H2O",0,0,1,ts,rot));
+      }
+      i++;}
     return G(t0,lines)+mols;};
   /* 左: 氷→水(0〜42秒)、右ではなく同じ枠で沸騰(44秒〜) */
   o+='<g class="fadein" style="--d:.3s"><rect class="glass" x="60" y="52" width="340" height="226" rx="14"/></g>';
