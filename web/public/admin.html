@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>管理ページ</title>
+<style>
+body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#F1F3EE;color:#16262B;margin:0;padding:24px}
+.box{max-width:680px;margin:0 auto 18px;background:#fff;border:1px solid #CBD6D0;border-radius:16px;padding:22px 24px}
+h1{font-size:20px;margin:0 0 14px}h2{font-size:16px;margin:0 0 12px}
+button{padding:10px 16px;border:0;border-radius:10px;background:#1F7A66;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+button.sub{background:#fff;color:#1F7A66;border:1.5px solid #1F7A66}
+input[type=email]{padding:10px;font-size:15px;border:1.5px solid #9FB3AC;border-radius:10px;width:min(320px,100%);box-sizing:border-box}
+table{border-collapse:collapse;width:100%;margin-top:12px}td{border-top:1px solid #E1E7E3;padding:8px 4px;font-size:14px}
+.msg{margin-top:10px;font-size:14px;min-height:20px}.ok{color:#1F7A66}.ng{color:#B3412F}.off{color:#8A9A95}
+</style></head><body>
+<div class="box"><h1>管理ページ</h1><div id="main">確認中…</div></div>
+<div id="adm" style="display:none">
+ <div class="box"><h2>① 教材の中身を登録(更新)</h2>
+  <p style="font-size:14px;color:#52625E;margin:0 0 10px"><code>web/content/kiso.js</code> を選んで「登録」を押します。内容を直すたびに、もう一度登録します。</p>
+  <input type="file" id="f" accept=".js"> <button id="up">登録</button><div class="msg" id="m1"></div></div>
+ <div class="box"><h2>② 購入者の管理</h2>
+  <input type="email" id="em" placeholder="購入者のメールアドレス"> <button id="add">追加</button><div class="msg" id="m2"></div>
+  <table id="tb"></table></div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+(function(){
+var ADMIN="ty499472@gmail.com";
+var $=function(i){return document.getElementById(i)};
+var fb=window.firebase;if(!fb||!window.FIREBASE_CONFIG){$("main").textContent="接続の設定が見つかりません。";return;}
+fb.initializeApp(window.FIREBASE_CONFIG);var auth=fb.auth(),db=fb.firestore();
+function say(id,t,ok){var e=$(id);e.textContent=t;e.className="msg "+(ok?"ok":"ng");}
+function login(){
+  var m=$("main");m.innerHTML="";
+  var p=document.createElement("p");p.textContent="管理者のメールアドレスにログイン用のリンクを送ります。";m.appendChild(p);
+  var i=document.createElement("input");i.type="email";i.placeholder="メールアドレス";m.appendChild(i);m.appendChild(document.createTextNode(" "));
+  var b=document.createElement("button");b.textContent="リンクを送る";m.appendChild(b);
+  var g=document.createElement("div");g.className="msg";m.appendChild(g);
+  b.onclick=function(){var v=i.value.trim().toLowerCase();if(!v)return;
+    auth.sendSignInLinkToEmail(v,{url:location.origin+location.pathname,handleCodeInApp:true}).then(function(){
+      try{localStorage.setItem("gateEmail",v);}catch(e){}g.className="msg ok";g.textContent="メールを送りました。届いたリンクを、この端末で開いてください。";
+    }).catch(function(){g.className="msg ng";g.textContent="送信できませんでした。";});};
+}
+function loadMembers(){
+  db.collection("members").get().then(function(s){
+    var tb=$("tb");tb.innerHTML="";
+    var rows=[];s.forEach(function(d){rows.push(d);});rows.sort(function(a,b){return a.id<b.id?-1:1;});
+    rows.forEach(function(d){
+      var tr=document.createElement("tr"),a=document.createElement("td"),c=document.createElement("td"),e=document.createElement("td");
+      a.textContent=d.id;var on=d.data().active!==false;c.textContent=on?"利用中":"停止中";c.className=on?"ok":"off";
+      var bt=document.createElement("button");bt.className="sub";bt.textContent=on?"停止":"再開";
+      bt.onclick=function(){db.doc("members/"+d.id).set({active:!on},{merge:true}).then(loadMembers);};
+      e.appendChild(bt);tr.appendChild(a);tr.appendChild(c);tr.appendChild(e);tb.appendChild(tr);});
+    if(!rows.length){var tr=document.createElement("tr"),td=document.createElement("td");td.textContent="まだ購入者がいません。";tr.appendChild(td);tb.appendChild(tr);}
+  }).catch(function(){say("m2","一覧を読み込めませんでした。",false);});
+}
+function adminUI(){
+  $("main").textContent="管理者としてログイン中: "+ADMIN;$("adm").style.display="block";
+  $("up").onclick=function(){var f=$("f").files[0];if(!f){say("m1","ファイルを選んでください。",false);return;}
+    var r=new FileReader();r.onload=function(){var code=String(r.result);
+      if(code.length<1000||code.indexOf("L1")<0){say("m1","中身のファイルではないようです(kiso.js を選んでください)。",false);return;}
+      db.doc("content/kiso").set({code:code,updated:new Date().toISOString()}).then(function(){say("m1","登録しました("+code.length+"文字)。",true);}).catch(function(){say("m1","登録できませんでした。",false);});};
+    r.readAsText(f,"utf-8");};
+  $("add").onclick=function(){var v=$("em").value.trim().toLowerCase();
+    if(!/^[^@\s\/]+@[^@\s\/]+\.[^@\s\/]+$/.test(v)){say("m2","メールアドレスを確認してください。",false);return;}
+    db.doc("members/"+v).set({active:true,added:new Date().toISOString()}).then(function(){say("m2",v+" を追加しました。",true);$("em").value="";loadMembers();}).catch(function(){say("m2","追加できませんでした。",false);});};
+  loadMembers();
+}
+function go(){auth.onAuthStateChanged(function(u){
+  if(!u){login();return;}
+  if((u.email||"").toLowerCase()!==ADMIN){$("main").textContent="このアカウント("+u.email+")には、管理の権限がありません。";var b=document.createElement("button");b.textContent="ログアウト";b.onclick=function(){auth.signOut();};$("main").appendChild(document.createElement("br"));$("main").appendChild(b);return;}
+  adminUI();});}
+if(auth.isSignInWithEmailLink(location.href)){
+  var em=null;try{em=localStorage.getItem("gateEmail");}catch(e){}
+  if(!em)em=(prompt("ログイン用メールを送ったアドレスを入力してください")||"").trim().toLowerCase();
+  auth.signInWithEmailLink(em,location.href).then(function(){history.replaceState(null,"",location.pathname);go();}).catch(function(){history.replaceState(null,"",location.pathname);go();});
+}else go();
+})();
+</script></body></html>
