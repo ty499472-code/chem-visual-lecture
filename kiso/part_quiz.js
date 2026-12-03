@@ -68,14 +68,14 @@ setPlaying=function(v){
   _sp(v);
 };
 var _op=openPage;
-function isSup(p){return typeof p.tag==="string"&&p.tag.charAt(0)==="補";}
+function isSup(p){return typeof p.tag==="string"&&/^[補ド基発]/.test(p.tag);}
 function supUI(){
   if(S.view!=="player")return;
   var p=PAGES[S.pi],pt=document.querySelector(".ptitle"),k,x,b="";
-  document.querySelectorAll(".plist .pi").forEach(function(e){var n=e.querySelector(".no");if(n&&n.textContent.charAt(0)==="補")e.remove();});
+  document.querySelectorAll(".plist .pi").forEach(function(e){var n=e.querySelector(".no");if(n&&/^[補ド基発]/.test(n.textContent))e.remove();});
   if(!pt)return;
   if(isSup(p)){for(k=0;k<PAGES.length;k++){x=PAGES[k];if(String(x.tag)===p.tag.slice(1)&&x.ch===p.ch)b='<button class="supbtn back" data-open="'+x.i+'">← 本編にもどる</button>';}}
-  else{for(k=0;k<PAGES.length;k++){x=PAGES[k];if(x.tag==="補"+p.tag&&VIDEOS[x.tag])b='<button class="supbtn" data-open="'+x.i+'">補足(発展)を見る ▶</button>';}}
+  else{[["補","補足(発展)"],["ド","ドリル"],["基","基礎問"],["発","発展問"]].forEach(function(m){for(k=0;k<PAGES.length;k++){x=PAGES[k];if(x.tag===m[0]+p.tag&&VIDEOS[x.tag])b+='<button class="supbtn" data-open="'+x.i+'">'+m[1]+(m[0]==="補"?"を見る ▶":" ▶")+'</button> ';}});}
   if(b&&!pt.querySelector(".supbtn"))pt.insertAdjacentHTML("afterbegin",'<div class="supbar">'+b+'</div>');
 }
 openPage=function(i,auto){

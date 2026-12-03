@@ -50,7 +50,7 @@ kws=''.join(open(f).read() for f in sorted(glob.glob(d+'part_kw*.js'))).replace(
 books='''
 var CHAPTERS=CH_O,PAGES=[],KWS=KW_O,VIDEOS=VID_O,BK=null;
 var BOOKS=[
- {id:"kiso",name:"化学基礎",ch:CH_K,kw:KW_K,vid:{1:L1,2:L2,"補2":L2S,3:L3,"補3":L3S,4:L4,5:L5,"補5":L5S,6:L6,7:L7},lead:"動く図で、原子の構造から酸化還元まで。章を開くと、各回の動画が順に再生されます。"},
+ {id:"kiso",name:"化学基礎",ch:CH_K,kw:KW_K,vid:{1:L1,2:L2,"補2":L2S,3:L3,"補3":L3S,4:L4,"ド4":L4D,"基4":L4B,"発4":L4A,5:L5,"補5":L5S,6:L6,7:L7},lead:"動く図で、原子の構造から酸化還元まで。章を開くと、各回の動画が順に再生されます。"},
  {id:"riron",name:"理論化学",soon:1},
  {id:"muki",name:"無機化学",soon:1},
  {id:"yuki",name:"有機化学",ch:CH_O,kw:KW_O,vid:VID_O,lead:"動く図で、炭素の手の数から反応の見通しまで。章を開くと、各回の動画が順に再生されます。"}
@@ -87,7 +87,7 @@ qeng,qdat=q[:qi],q[qi:]
 dbgline='window.__dbg=function(){return {S:S,CLR:CLR};};'
 qdat=qdat.replace(dbgline,'')
 gl_eng=open(d+'part_gloss.js').read()+qeng+dbgline+'\n'
-books_w=books.replace('vid:{1:L1,2:L2,"補2":L2S,3:L3,"補3":L3S,4:L4,5:L5,"補5":L5S,6:L6,7:L7}','vid:{}')
+books_w=books.replace('vid:{1:L1,2:L2,"補2":L2S,3:L3,"補3":L3S,4:L4,"ド4":L4D,"基4":L4B,"発4":L4A,5:L5,"補5":L5S,6:L6,7:L7}','vid:{}')
 assert books_w!=books
 gate=open(d+'part_gate.js').read()
 tail_w=tail.replace('var sv=null;try{sv=localStorage.getItem("chem-book");}catch(er){}\napplyEd();setBook(sv||"kiso");','applyEd();GATE.start();')
