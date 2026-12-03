@@ -2195,8 +2195,8 @@ function nuc(cx,cy,np,nn,d,r){
   return out;
 }
 
-function pt(x,y,k,d,fx,fy,r){r=r||10;var s='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+(k?'var(--flame)':CK)+';stroke:var(--ink);stroke-width:1.3"/>';if(k)s+='<text class="atxb" x="'+x+'" y="'+(y+r*.38)+'" text-anchor="middle" style="font-size:'+(r*1.3)+'px;fill:#fff">+</text>';return '<g class="fly" style="--d:'+d+'s;--fx:'+fx+'px;--fy:'+fy+'px">'+s+'</g>';}
-function ptS(x,y,k,d,r){r=r||10;var s='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+(k?'var(--flame)':CK)+';stroke:var(--ink);stroke-width:1.3"/>';if(k)s+='<text class="atxb" x="'+x+'" y="'+(y+r*.38)+'" text-anchor="middle" style="font-size:'+(r*1.3)+'px;fill:#fff">+</text>';return G(d,s);}
+function pt(x,y,k,d,fx,fy,r){r=r||10;var s='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+(k?'var(--flame)':CK)+';stroke:var(--ink);stroke-width:1.3"/>';if(k)s+='<text class="atxb" x="'+x+'" y="'+(+y+r*.38)+'" text-anchor="middle" style="font-size:'+(r*1.3)+'px;fill:#fff">+</text>';return '<g class="fly" style="--d:'+d+'s;--fx:'+fx+'px;--fy:'+fy+'px">'+s+'</g>';}
+function ptS(x,y,k,d,r){r=r||10;var s='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+(k?'var(--flame)':CK)+';stroke:var(--ink);stroke-width:1.3"/>';if(k)s+='<text class="atxb" x="'+x+'" y="'+(+y+r*.38)+'" text-anchor="middle" style="font-size:'+(r*1.3)+'px;fill:#fff">+</text>';return G(d,s);}
 function ringO(cx,cy,R,d){return '<g class="fadein" style="--d:'+d+'s"><circle class="shell" cx="'+cx+'" cy="'+cy+'" r="'+R+'"/></g>';}
 function orbE(cx,cy,R,d,per,ph,r){var x=(R*Math.cos(ph)).toFixed(1),y=(R*Math.sin(ph)).toFixed(1);return '<g class="fadein" style="--d:'+d+'s"><g transform="translate('+cx+' '+cy+')"><g class="orb" style="--dur:'+per+'s;--d:'+d+'s"><circle cx="'+x+'" cy="'+y+'" r="'+(r||6.5)+'" style="fill:var(--accent);stroke:var(--ink);stroke-width:1"/></g></g></g>';}
 function hlR(x,y,w,h,d){return G(d,'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" style="fill:none;stroke:var(--flame);stroke-width:3"/>');}
@@ -2327,7 +2327,7 @@ var L5S=[
   o+=G(19,'<circle cx="'+cx+'" cy="'+cy+'" r="95" style="fill:none;stroke:var(--flame);stroke-width:3"/>');
   /* β線の電子 */
   o+='<g class="fadein" style="--d:19.2s"><g class="trv" style="--d:19.2s;--dur:2.6s;--mx:260px;--my:-80px"><circle cx="'+(cx+40)+'" cy="'+(cy-30)+'" r="7" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.2"/></g></g>';
-  o+=tt(cx+260,cy-110,"電子(β線)",21.5,20,"hv");
+  o+=tt(cx+318,cy-96,"電子(β線)",21.5,20,"hv","start");
   o+=ko(28,tt(cx,48,"炭素14  ¹⁴C",.6,26,"hv"))+tt(cx,48,"窒素14  ¹⁴N",28.4,26,"hv");
   o+=cardR(470,196,300,110,.4)+ko(28,tt(620,232,"陽子 6 ・ 中性子 8",.8,20,"nm"))+tt(620,232,"陽子 7 ・ 中性子 7",28.4,20,"nm")+tt(620,264,"質量数 14(そのまま)",29,18,"mut")+tt(620,290,"原子番号 6 → 7",29.4,18,"hv");
   o+=tt(620,100,"α線 ・ β線 ・ γ線 など",36.4,22,"hv")+tt(620,132,"放射線を出す性質 = 放射能",38,18,"mut");
@@ -2348,44 +2348,43 @@ var L5S=[
   o+=ko(12,tt(194,286,"残り 64個",.8,20,"nm"))+ko(21,tt(194,286,"残り 32個 (1/2)",12.4,20,"hv"))+ko(30,tt(194,286,"残り 16個 (1/4)",21.4,20,"hv"))+tt(194,286,"残り 8個 (1/8)",30.4,20,"hv");
   /* グラフ */
   var ox=430,oy=262,W=330,H=190,T=96;
-  o+=G(3,'<path d="M'+ox+' '+(oy-H-16)+' L'+ox+' '+oy+' L'+(ox+W)+' '+oy+'" style="fill:none;stroke:var(--ink);stroke-width:2.2"/>')+tt(ox+8,oy-H-22,"残りの割合",3.2,15,"mut","start")+tt(ox+W-30,oy+30,"経過時間",3.2,15,"mut");
+  o+=G(3,'<path d="M'+ox+' '+(oy-H-16)+' L'+ox+' '+oy+' L'+(ox+W)+' '+oy+'" style="fill:none;stroke:var(--ink);stroke-width:2.2"/>')+tt(ox+8,oy-H-22,"残りの割合",3.2,15,"mut","start")+tt(ox+W-30,oy+44,"経過時間",3.2,15,"mut");
   [[1,"1"],[.5,"1/2"],[.25,"1/4"],[.125,"1/8"]].forEach(function(r){var y=oy-H*r[0];o+=G(3.2,'<line x1="'+ox+'" y1="'+y+'" x2="'+(ox+W)+'" y2="'+y+'" style="stroke:var(--muted);stroke-width:.8;stroke-dasharray:3 4"/>')+tt(ox-8,y+5,r[1],3.2,14,"mut","end");});
   [1,2,3].forEach(function(k){o+=tt(ox+k*T,oy+20,k+"回",3.2+k*.2,14,"mut");});
   var pts=[];for(i=0;i<=60;i++){var xx=i*T*3/60;pts.push((ox+xx).toFixed(1)+' '+(oy-H*Math.pow(.5,xx/T)).toFixed(1));}
   o+='<path class="draw" pathLength="1" d="M'+pts.join(' L')+'" style="--d:3s;--dur:27s;stroke:var(--accent);stroke-width:3;fill:none"/>';
   [[1,12],[2,21],[3,30]].forEach(function(p,j){var y=oy-H*Math.pow(.5,p[0]);o+=G(p[1],'<line x1="'+(ox+p[0]*T)+'" y1="'+oy+'" x2="'+(ox+p[0]*T)+'" y2="'+y+'" style="stroke:var(--flame);stroke-width:1.6;stroke-dasharray:4 3"/><circle cx="'+(ox+p[0]*T)+'" cy="'+y+'" r="6" style="fill:var(--flame);stroke:var(--ink);stroke-width:1.2"/>');});
   o+=G(5,'<circle cx="'+ox+'" cy="'+(oy-H)+'" r="5" style="fill:var(--flame)"/>');
-  o+=tt(ox+190,oy-H+4,"半減期 = 1回",5.4,18,"hv")+tt(560,320,"n回後: (1/2)ⁿ",36.4,24,"hv");
+  o+=tt(ox+190,oy-H+4,"半減期 = 1回",5.4,18,"hv")+tt(560,330,"n回後: (1/2)ⁿ",36.4,24,"hv");
   return o;}},
 /* 3 半減期の長さ */
 {d:30,caps:[[0,"半減期は、放射性同位体の種類ごとに決まっていて、温度や圧力では変わりません。"],[8,"ヨウ素131は、約8日。医療に使われます。"],[15,"炭素14は、5730年。年代測定に使われます。"],[22,"ウラン238は、約45億年と、とても長い半減期です。"]],
  svg:function(){
-  var o="",C=[[8,"ヨウ素131","¹³¹I","約8日","医療",.12],[15,"炭素14","¹⁴C","5730年","年代測定",.5],[22,"ウラン238","²³⁸U","約45億年","地球の年齢の推定",1]];
+  var o="",C=[[8,"ヨウ素131","¹³¹I","約8日","医療",.12],[15,"炭素14","¹⁴C","5730年","年代測定",.5],[22,"ウラン238","²³⁸U","約45億年","岩石の年代測定",1]];
   C.forEach(function(c,i){var x=40+i*250,te=c[0];
     o+=cardR(x,50,220,230,te)+tt(x+110,96,c[2],te+.2,38,"fx")+tt(x+110,124,c[1],te+.3,18,"nm");
     /* 半減期の長さ(時計ではなく棒) */
     o+=G(te+.6,'<rect x="'+(x+20)+'" y="146" width="180" height="16" rx="8" style="fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.2"/>')+'<g class="grow" style="--d:'+(te+.8)+'s"><rect x="'+(x+20)+'" y="146" width="'+Math.max(6,Math.round(180*c[5]))+'" height="16" rx="8" style="fill:var(--flame)"/></g>';
     o+=tt(x+110,196,"半減期",te+1,15,"mut")+tt(x+110,230,c[3],te+1.2,28,"hv")+tt(x+110,264,c[4],te+1.6,17,"cl");});
-  o+=tt(400,318,"半減期の長さは、放射性同位体ごとにちがう",.8,20,"hv");
+  o+=tt(400,318,"半減期の長さは、種類ごとにちがう(棒は長さの目安)",.8,20,"hv");
   return o;}},
 /* 4 年代測定のしくみ */
 {d:38,caps:[[0,"宇宙線のはたらきで、大気中には、放射性同位体の炭素14が、つねに少しずつできています。"],[8,"植物は、二酸化炭素を取りこむので、生きている間、体内の炭素14の割合は、大気と同じで、一定です。"],[19,"枯れると、取りこみが止まり、体内の炭素14は、半減期5730年ごとに、半分になっていきます。"],[30,"残っている割合を測れば、枯れてからの年代がわかります。"]],
  svg:function(){
-  var o="",tx=170,A=[[250,48,177,196],[300,86,185,214],[230,110,177,232],[330,70,185,246]];
+  var o="",tx=170,A=[[250,48,163,196],[300,86,177,214],[230,110,163,232],[330,70,177,246]];
   o+='<path d="M20 268 L420 268" style="stroke:var(--ink);stroke-width:3"/>';
-  o+=G(.4,'<rect x="'+(tx-11)+'" y="170" width="22" height="98" style="fill:#9A6B43;stroke:var(--ink);stroke-width:1.6"/>');
+  o+=G(.4,'<rect x="'+(tx-15)+'" y="170" width="30" height="98" style="fill:#9A6B43;stroke:var(--ink);stroke-width:1.6"/>');
   o+=ko(19,G(.4,'<circle cx="'+tx+'" cy="130" r="46" style="fill:#7FC386;stroke:var(--ink);stroke-width:1.6"/><circle cx="'+(tx-38)+'" cy="154" r="32" style="fill:#6FB877;stroke:var(--ink);stroke-width:1.6"/><circle cx="'+(tx+38)+'" cy="154" r="32" style="fill:#6FB877;stroke:var(--ink);stroke-width:1.6"/><circle cx="'+tx+'" cy="130" r="46" style="fill:#7FC386"/>'));
   o+=tt(300,28,"大気中の ¹⁴C",.8,17,"mut");
   A.forEach(function(a,i){var x=a[0],y=a[1],tx2=a[2],ty=a[3],te=8.6+i*1.8,dxx=tx2-x,dyy=ty-y;
-    o+=G(.6+i*.2,'<circle cx="'+x+'" cy="'+y+'" r="7" style="fill:var(--flame);stroke:var(--ink);stroke-width:1.2"/>');});
+    o+=ko(te,G(.6+i*.2,'<circle cx="'+x+'" cy="'+y+'" r="7" style="fill:var(--flame);stroke:var(--ink);stroke-width:1.2"/>'));});
   /* 取りこみ: 同じ位置から幹へ移動する別の点を重ねる */
   A.forEach(function(a,i){var te=8.6+i*1.8,dxx=a[2]-a[0],dyy=a[3]-a[1];
     o+='<g class="trv" style="--d:'+te+'s;--dur:1.6s;--mx:'+dxx+'px;--my:'+dyy+'px"><g class="fadein" style="--d:'+te+'s"><circle cx="'+a[0]+'" cy="'+a[1]+'" r="7" style="fill:var(--flame);stroke:var(--ink);stroke-width:1.2"/></g></g>';});
-  o+=tt(tx,296,"生きている木",8.4,18,"nm");
-  o+=G(19,'<rect x="40" y="276" width="260" height="1" style="fill:none"/>');
+    o+=G(19,'<rect x="40" y="276" width="260" height="1" style="fill:none"/>');
   /* 枯れた後: 半分が別の原子(灰色)に */
-  o+=G(24,'<circle cx="177" cy="196" r="8" style="fill:'+CK+';stroke:var(--ink);stroke-width:1.2"/><circle cx="177" cy="232" r="8" style="fill:'+CK+';stroke:var(--ink);stroke-width:1.2"/>');
-  o+=G(30,'<circle cx="185" cy="246" r="8" style="fill:'+CK+';stroke:var(--ink);stroke-width:1.2"/>');
+  o+=G(24,'<circle cx="163" cy="196" r="7" style="fill:'+CK+';stroke:var(--ink);stroke-width:1.2"/><circle cx="163" cy="232" r="7" style="fill:'+CK+';stroke:var(--ink);stroke-width:1.2"/>');
+  o+=G(30,'<circle cx="177" cy="246" r="7" style="fill:'+CK+';stroke:var(--ink);stroke-width:1.2"/>');
   o+=ko(19,tt(tx,296,"生きている木",8.4,18,"nm"));
   o+=tt(tx,296,"枯れた木",19.4,18,"nm");
   /* グラフ */
@@ -2394,7 +2393,7 @@ var L5S=[
   o+='<path class="draw" pathLength="1" d="M'+ox+' '+(oy-H)+' L'+(ox+120)+' '+(oy-H)+'" style="--d:8s;--dur:11s;stroke:var(--accent);stroke-width:3;fill:none"/>';
   var pts=[];for(var i=0;i<=40;i++){var xx=i*170/40;pts.push((ox+120+xx).toFixed(1)+' '+(oy-H*Math.pow(.5,xx/60)).toFixed(1));}
   o+='<path class="draw" pathLength="1" d="M'+pts.join(' L')+'" style="--d:19s;--dur:11s;stroke:var(--flame);stroke-width:3;fill:none"/>';
-  o+=tt(ox+60,oy-H-6,"一定",12,17,"hv")+G(19,'<line x1="'+(ox+120)+'" y1="'+(oy-H-12)+'" x2="'+(ox+120)+'" y2="'+oy+'" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4"/>')+tt(ox+120,oy+20,"枯れる",19.4,14,"mut");
+  o+=tt(ox+60,oy-H+26,"一定",12,17,"hv")+G(19,'<line x1="'+(ox+120)+'" y1="'+(oy-H-12)+'" x2="'+(ox+120)+'" y2="'+oy+'" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4"/>')+tt(ox+120,oy+20,"枯れる",19.4,14,"mut");
   o+=tt(ox+215,oy-H+40,"半分ずつ減る",22,17,"hv");
   return o;}},
 /* 5 年代測定の計算 */
@@ -2585,19 +2584,34 @@ var L7=[
   var K=[[12,"アルカリ金属","価電子1 → 1価の陽イオン"],[24,"アルカリ土類金属","価電子2 → 2価の陽イオン"],[38,"ハロゲン","価電子7 → 1価の陰イオン"],[48,"貴ガス","価電子0 → 安定"]];
   K.forEach(function(k,i){var x=60+i*178;o+=G(k[0],'<rect x="'+x+'" y="294" width="170" height="40" rx="8" style="fill:var(--surface);stroke:var(--line,#c9d3d0);stroke-width:1.4"/>')+tt(x+85,311,k[1],k[0]+.2,15,"nm")+tt(x+85,328,k[2],k[0]+.4,12,"cl");});
   return o;}},
-/* 5 原子半径 */
-{d:50,caps:[[0,"原子の大きさを表すのに、原子半径を使います。第2周期と第3周期の原子半径を、グラフにしてみましょう。貴ガスは、比べにくいので入れていません。"],[16,"同じ周期では、原子番号が大きくなるほど、原子半径は小さくなります。原子核の正の電荷が増えて、電子が強く引きつけられるからです。"],[32,"同じ族では、周期が大きくなるほど、原子半径は大きくなります。電子殻の数が増えるからです。"]],
+/* 5 原子半径(図で理解) */
+{d:58,caps:[[0,"原子の大きさは、原子半径で表します。"],[10,"第2周期を、左から右へ並べます。電子殻の数は同じなのに、原子核の+は、3から9へ増えていきます。"],[21,"核の+が増えるほど、電子が強く引きつけられて、原子は小さくなります。"],[31,"同じ族では、下へいくほど電子殻が増えるので、原子は大きくなります。"]],
  svg:function(){
-  var o="",X0=66,Y0=282,B=[["Li",152],["Be",112],["B",85],["C",77],["N",75],["O",73],["F",72],["Na",186],["Mg",160],["Al",143],["Si",118],["P",110],["S",104],["Cl",99]],i;
-  o+='<g class="fadein" style="--d:.3s"><line x1="'+X0+'" y1="62" x2="'+X0+'" y2="'+Y0+'" style="stroke:var(--ink);stroke-width:2.2"/><line x1="'+X0+'" y1="'+Y0+'" x2="500" y2="'+Y0+'" style="stroke:var(--ink);stroke-width:2.2"/></g>';
-  o+=tt(X0+8,56,"原子半径[pm]",.4,14,"mut","start");
-  [0,100,200].forEach(function(v){o+=tt(X0-8,Y0-v*1.1+5,v,.5,12,"mut","end");});
-  B.forEach(function(b,i){var x=X0+12+i*30+(i>=7?14:0),h=b[1]*1.1,col=i<7?"#E8A03C":"#3FA88F";
-    o+=lvl('<rect x="'+x+'" y="'+(Y0-h)+'" width="22" height="'+h+'" rx="3" style="fill:'+col+'"/>',1.5+i*.5,1.2,0,1)+tt(x+11,Y0+16,b[0],1.5+i*.5,13,"nm")+tt(x+11,Y0-h-6,b[1],5+i*.4,11,"mut");});
-  o+=tt(X0+12+3*30+11,Y0+36,"第2周期",3,14,"hv")+tt(X0+12+10*30+25,Y0+36,"第3周期",3.5,14,"hv");
-  o+=G(16,'<path d="M110 92 L226 164" style="stroke:var(--flame);stroke-width:3;fill:none"/><path d="M216 152 L230 168 L212 168 Z" style="fill:var(--flame)"/>')+tt(126,84,"小さくなる",16.5,15,"hv","start");
-  o+=G(16.5,'<path d="M336 66 L488 146" style="stroke:var(--flame);stroke-width:3;fill:none"/><path d="M478 134 L492 148 L474 148 Z" style="fill:var(--flame)"/>');
-  o+=cardR(530,52,250,236,16)+tt(655,86,"原子半径の傾向",16.3,18,"nm")+tt(655,122,"同じ周期",17,15,"mut")+tt(655,148,"右ほど小さい",17.4,19,"hv")+tt(655,182,"(核の電荷が増える)",18,13,"cl")+tt(655,224,"同じ族",32,15,"mut")+tt(655,250,"下ほど大きい",32.4,19,"hv")+tt(655,276,"(電子殻が増える)",33,13,"cl");
+  var o="",SOFT="#F6E3B4";
+  /* A: 原子半径とは */
+  var A=G(.4,'<circle cx="400" cy="165" r="104" style="fill:'+SOFT+';stroke:var(--ink);stroke-width:2.4"/><circle cx="400" cy="165" r="8" style="fill:var(--flame);stroke:var(--ink);stroke-width:1.4"/>')+line1(408,165,504,165,1.6,"var(--flame)",4)+G(1.6,'<path d="M504 165 L490 157 L490 173Z" style="fill:var(--flame)"/>')+tt(456,150,"原子半径",2,22,"hv");
+  A+=orbE(400,165,70,1.2,5,.4,7);
+  o+=ko(9.6,A);
+  /* B: 第2周期 */
+  var B=[["Li",152,3],["Be",112,4],["B",85,5],["C",77,6],["N",75,7],["O",73,8],["F",72,9]],k=.33,cy=140,i;
+  var Bo="";
+  B.forEach(function(b,i){var cx=70+i*110,rf=b[1]*k,te=10.2+i*.35;
+    var arr="";[0,90,180,270].forEach(function(a){arr+='<g transform="rotate('+a+')"><line x1="'+(rf*.86)+'" y1="0" x2="'+(rf*.42)+'" y2="0" style="stroke:var(--flame);stroke-width:'+(1.2+(b[2]-3)*.55).toFixed(2)+';stroke-linecap:round"/><path d="M'+(rf*.34)+' 0 L'+(rf*.5)+' -5 L'+(rf*.5)+' 5Z" style="fill:var(--flame)"/></g>';});
+    Bo+=G(te,'<g transform="translate('+cx+' '+cy+')"><g class="sz" style="--d:21s;--dur:4s;--s0:'+(50/rf).toFixed(3)+';--s1:1"><circle r="'+rf.toFixed(1)+'" style="fill:'+SOFT+';stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke"/></g><circle r="7" style="fill:var(--flame);stroke:var(--ink);stroke-width:1.2"/></g>')
+       +G(21.4,'<g transform="translate('+cx+' '+cy+')">'+arr+'</g>')
+       +tt(cx,244,b[0],te+.2,22,"nm")+tt(cx,270,"+"+b[2],te+.3,20,"hv")+tt(cx,296,b[1]+" pm",24.5+i*.15,13,"mut");
+  });
+  Bo+=G(10.4,'<path d="M60 316 L740 316" style="stroke:var(--muted);stroke-width:1.2"/>')+tt(60,332,"原子核の+",10.4,12,"mut","start")+G(25,'<path d="M300 322 L560 322" style="stroke:var(--flame);stroke-width:3.5;stroke-linecap:round"/><path d="M572 322 L554 313 L554 331Z" style="fill:var(--flame)"/>')+tt(430,340,"小さくなる",25.4,13,"hv");
+  o+=ko(30.6,Bo);
+  /* C: 同じ族 */
+  var C=[["Li",152,2,"第2周期"],["Na",186,3,"第3周期"],["K",227,4,"第4周期"]],k2=.4,cy2=160;
+  C.forEach(function(c,i){var cx=170+i*230,R=c.length&&c[1]*k2,te=31.6+i*5.6,n=c[2],rg="";
+    for(var j=1;j<=n;j++){var rr=R*j/n;
+      rg+=(j===n?'<circle r="'+rr.toFixed(1)+'" style="fill:'+SOFT+';stroke:var(--ink);stroke-width:2.2"/>':'<circle r="'+rr.toFixed(1)+'" class="shell"/>');}
+    o+=G(te,'<g transform="translate('+cx+' '+cy2+')"><g class="sz" style="--d:'+te+'s;--dur:1.4s;--s0:.55;--s1:1">'+rg+'</g><circle r="7" style="fill:var(--flame);stroke:var(--ink);stroke-width:1.2"/></g>')
+      +orbE(cx,cy2,R*(n-1)/n,te+1,3+i,i,6.5)
+      +tt(cx,cy2+R+34,c[0],te+.4,24,"nm")+tt(cx,cy2+R+58,c[3]+"・電子殻 "+n+"つ",te+.6,14,"mut")+tt(cx,cy2+R+78,c[1]+" pm",te+1,13,"mut");});
+  o+=G(48,'<path d="M170 332 L610 332" style="stroke:var(--flame);stroke-width:3.5;stroke-linecap:round"/><path d="M624 332 L606 323 L606 341Z" style="fill:var(--flame)"/>')+tt(400,326,"1族(アルカリ金属) 下へいくほど 大きくなる",48.4,14,"hv");
   return o;}},
 /* 6 イオン化エネルギー */
 {d:62,caps:[[0,"原子から電子を1個とりさって、1価の陽イオンにするのに必要なエネルギーを、第一イオン化エネルギーといいます。たとえば、ナトリウムでは、1モルあたり496キロジュールです。"],[16,"原子番号1から20までのグラフです。貴ガスで最も大きく、アルカリ金属で最も小さくなっています。"],[34,"イオン化エネルギーが小さい原子ほど、電子を放出しやすく、陽イオンになりやすい原子です。"],[46,"同じ周期では、右へいくほど、おおむね大きくなります。同じ族では、下へいくほど小さくなります。"]],
@@ -2649,7 +2663,7 @@ addHd2(L7,1,[[0,14,"周期律"],[14,28,"価電子のくり返し"],[28,40,"周�
 addHd2(L7,2,[[0,14,"周期表"],[14,28,"周期"],[28,44,"族"],[44,56,"f-ブロック"]]);
 addHd2(L7,3,[[0,14,"典型元素"],[14,28,"遷移元素"],[28,42,"金属・非金属"],[42,52,"金属元素"],[52,60,"非金属元素"]]);
 addHd2(L7,4,[[0,12,"同族元素"],[12,24,"アルカリ金属"],[24,38,"アルカリ土類"],[38,48,"ハロゲン"],[48,60,"貴ガス"]]);
-addHd2(L7,5,[[0,16,"原子半径"],[16,32,"同じ周期"],[32,50,"同じ族"]]);
+addHd2(L7,5,[[0,10,"原子半径"],[10,31,"同じ周期"],[31,58,"同じ族"]]);
 addHd2(L7,6,[[0,16,"イオン化エネルギー"],[16,34,"グラフ"],[34,46,"陽イオン"],[46,62,"周期的変化"]]);
 addHd2(L7,7,[[0,30,"電子親和力"],[30,66,"電気陰性度"]]);
 addHd2(L7,8,[[0,56,"確認問題"]]);
