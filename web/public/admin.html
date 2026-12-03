@@ -14,8 +14,8 @@ table{border-collapse:collapse;width:100%;margin-top:12px}td{border-top:1px soli
 <div class="box"><h1>管理ページ</h1><div id="main">確認中…</div></div>
 <div id="adm" style="display:none">
  <div class="box"><h2>① 教材の中身を登録(更新)</h2>
-  <p style="font-size:14px;color:#52625E;margin:0 0 10px"><code>web/content/kiso.js</code> を選んで「登録」を押します。内容を直すたびに、もう一度登録します。</p>
-  <input type="file" id="f" accept=".js"> <button id="up">登録</button><div class="msg" id="m1"></div></div>
+  <p style="font-size:14px;color:#52625E;margin:0 0 10px"><code>web/content/kiso.pack</code> を選んで「登録」を押します。内容を直すたびに、もう一度登録します。</p>
+  <input type="file" id="f" accept=".pack"> <button id="up">登録</button><div class="msg" id="m1"></div></div>
  <div class="box"><h2>② 購入者の管理</h2>
   <input type="email" id="em" placeholder="購入者のメールアドレス"> <button id="add">追加</button><div class="msg" id="m2"></div>
   <table id="tb"></table></div>
@@ -59,8 +59,8 @@ function adminUI(){
   $("main").textContent="管理者としてログイン中: "+ADMIN;$("adm").style.display="block";
   $("up").onclick=function(){var f=$("f").files[0];if(!f){say("m1","ファイルを選んでください。",false);return;}
     var r=new FileReader();r.onload=function(){var code=String(r.result);
-      if(code.length<1000||code.indexOf("L1")<0){say("m1","中身のファイルではないようです(kiso.js を選んでください)。",false);return;}
-      db.doc("content/kiso").set({code:code,updated:new Date().toISOString()}).then(function(){say("m1","登録しました("+code.length+"文字)。",true);}).catch(function(){say("m1","登録できませんでした。",false);});};
+      code=code.trim();if(code.length<1000||!/^[A-Za-z0-9+\/=]+$/.test(code)){say("m1","中身のファイルではないようです(kiso.pack を選んでください)。",false);return;}
+      db.doc("content/kiso").set({pack:code,updated:new Date().toISOString()}).then(function(){say("m1","登録しました("+code.length+"文字)。",true);}).catch(function(){say("m1","登録できませんでした。",false);});};
     r.readAsText(f,"utf-8");};
   $("add").onclick=function(){var v=$("em").value.trim().toLowerCase();
     if(!/^[^@\s\/]+@[^@\s\/]+\.[^@\s\/]+$/.test(v)){say("m2","メールアドレスを確認してください。",false);return;}

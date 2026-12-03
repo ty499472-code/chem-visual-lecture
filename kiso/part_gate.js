@@ -2,6 +2,8 @@
    ・授業の中身(lessons/kw/問題)は、ログイン済みの購入者にだけ Firestore から配信される
    ・ログインはメールリンク。購入者は members/{メール} に登録されている人 */
 function evalContent(code){eval(code);}
+function unpack(b64){var bin=atob(b64),u=new Uint8Array(bin.length),i;for(i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}
 var GATE=(function(){
   var fb=null,auth=null,db=null,box=null;
   function el(h){var d=document.createElement("div");d.innerHTML=h;return d.firstChild;}
@@ -41,10 +43,12 @@ var GATE=(function(){
       return db.doc("content/kiso").get();
     }).then(function(c){
       if(c===null||c===undefined)return;
-      if(!c.exists){show(H+'<p style="color:#B3412F">教材を取得できませんでした。</p>');return;}
-      evalContent(c.data().code);
-      var sv=null;try{sv=localStorage.getItem("chem-book");}catch(e){}
-      setBook(sv||"kiso");hide();addOut(email);
+      if(!c.exists||!c.data().pack){show(H+'<p style="color:#B3412F">教材を取得できませんでした。</p>');return;}
+      return unpack(c.data().pack).then(function(code){
+        evalContent(code);
+        var sv=null;try{sv=localStorage.getItem("chem-book");}catch(e){}
+        setBook(sv||"kiso");hide();addOut(email);
+      });
     }).catch(function(e){
       try{console.error("gate:",e&&e.message);}catch(x){}
       if(e&&e.code==="permission-denied")denied(email);
