@@ -3333,7 +3333,7 @@ var L12=[
 {d:68,caps:[[0,"原子や分子は、数が多すぎて、1個ずつは、数えられません。そこで、粒子の数を、まとめて数える、新しい単位を使います。"],[10,"たとえば、鉛筆は、12本を、1ダースと数えますね。"],[20,"同じように、粒子6.0×10²³個の集団を、1 mol(モル)として表した量を、物質量といいます。"],[32,"1 molあたりの粒子の数、6.0×10²³/molを、アボガドロ定数といいます。"],[44,"6.0×10²³は、6000垓。6のあとに、0が23個もつく、ものすごく大きな数です。"],[56,"だから、モルは、粒子を、手で扱える量に、まとめた単位です。個数は、物質量×アボガドロ定数で求まります。"]],
  svg:function(){var o="",A="",B="",C="",D="",E="",F="",r=rnd(7),i,j;
   A+=tt(400,46,"原子や分子は 小さすぎて 1個ずつ 数えられない",.5,17,"hv");
-  for(i=0;i<70;i++){A+=G(.8+i*.03,'<g class="jit" style="--d:1s;--dur:'+(.3+r()*.4).toFixed(2)+'s;--mx:'+Math.round(r()*16-8)+'px;--my:'+Math.round(r()*16-8)+'px"><circle cx="'+Math.round(60+r()*680)+'" cy="'+Math.round(80+r()*200)+'" r="4.5" style="fill:'+(r()<.5?O12:H12)+';stroke:var(--ink);stroke-width:1"/></g>');}
+  for(i=0;i<70;i++){A+=G(.8+i*.03,'<g class="jit" style="--d:1s;--dur:'+(.3+r()*.4).toFixed(2)+'s;--mx:'+Math.round(r()*16-8)+'px;--my:'+Math.round(r()*16-8)+'px"><circle cx="'+Math.round(60+r()*680)+'" cy="'+Math.round(80+r()*200)+'" r="4.5" style="fill:'+(r(),"#7FB6E0")+';stroke:var(--ink);stroke-width:1"/></g>');}
   A+=G(5,'<rect x="280" y="140" width="240" height="56" rx="28" style="fill:var(--bg,#fff);stroke:var(--accent);stroke-width:2.4"/>')+tt(400,177,"数えきれない!",5.3,26,"hv");
   o+=ko(9.8,A);
   B+=tt(400,46,"まとめて数える単位",10.2,17,"hv")+G(11,'<rect x="250" y="90" width="300" height="130" rx="14" style="fill:none;stroke:var(--accent);stroke-width:2.6;stroke-dasharray:6 5"/>');
@@ -3341,7 +3341,7 @@ var L12=[
   B+=G(15,tt(400,258,"12本 = 1 ダース",15,24,"hv"));
   o+=ko(19.8,B);
   C+=tt(400,46,"粒子を まとめて数える",20.2,17,"hv")+G(21,'<ellipse cx="230" cy="170" rx="170" ry="118" style="fill:none;stroke:var(--accent);stroke-width:2.6;stroke-dasharray:6 5"/>');
-  for(i=0;i<110;i++){var an=r()*6.283,rd=Math.sqrt(r())*150;C+=G(21.2+i*.04,'<circle cx="'+(230+Math.cos(an)*rd*1.05).toFixed(0)+'" cy="'+(170+Math.sin(an)*rd*.72).toFixed(0)+'" r="4.5" style="fill:'+(r()<.5?O12:H12)+';stroke:var(--ink);stroke-width:1"/>');}
+  for(i=0;i<110;i++){var an=r()*6.283,rd=Math.sqrt(r())*150;C+=G(21.2+i*.04,'<circle cx="'+(230+Math.cos(an)*rd*1.05).toFixed(0)+'" cy="'+(170+Math.sin(an)*rd*.72).toFixed(0)+'" r="4.5" style="fill:'+(r(),"#7FB6E0")+';stroke:var(--ink);stroke-width:1"/>');}
   C+=G(25,tt(530,140,"6.0 × 10²³ 個 の集まり",25,24,"hv","start"))+G(27.5,tt(530,190,"= 1 mol",27.5,40,"hv","start"))+G(29.5,tt(530,232,"物質量(単位 mol)",29.5,18,"cl","start"));
   o+=ko(31.8,C);
   D+=tt(400,46,"アボガドロ定数",32.2,17,"hv")+G(33,'<rect x="120" y="96" width="560" height="110" rx="16" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>')+tt(400,162,na12(" = 6.0 × 10²³ /mol",38),34.5,38,"hv")+tt(400,246,"1 mol あたりの 粒子の数",37,20,"nm");
