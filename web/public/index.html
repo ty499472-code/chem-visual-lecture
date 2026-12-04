@@ -1405,6 +1405,7 @@ var st=document.createElement("style");st.textContent=
 "body[data-v=home] .homebtn{display:none}body[data-v=home] #tabs{display:none}body[data-v=kyozai] #tabs{display:none}"+
 ".kzrow{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:0 0 8px}"+
 ".kzrow .no{min-width:30px;font-weight:700;color:var(--accent);font-size:18px}.kzrow .tl{flex:1;font-weight:700}.kzrow .tl small{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:2px}"+
+".kzbts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.kzrow{flex-wrap:wrap}"+
 ".kzbtn{font:inherit;font-weight:700;font-size:14px;padding:8px 16px;border-radius:99px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer;white-space:nowrap}.kzbtn:disabled{opacity:.6;cursor:default}"+
 ".kzsoon{color:var(--muted);font-size:13px}.kzmsg{color:#B3412F;font-size:13px;margin:8px 0}";
 document.head.appendChild(st);
@@ -1422,12 +1423,15 @@ function showHome(){
 }
 function showKyozai(){
   cancelAnimationFrame(S.raf);S.playing=false;S.view="kyozai";document.body.setAttribute("data-v","kyozai");
-  var kz=(BOOKS[0].kz)||{},h='<main class="wrap"><header class="mast"><div><p class="eyebrow-h">大学受験 化学 ・ 化学基礎</p><h1>教材</h1><p class="lead">各回の「解説・確認問題・演習問題・解答」をまとめたPDFです。動画の図をそのままのせています。</p></div></header><div id="kzmsg" class="kzmsg"></div>';
+  var kz=(BOOKS[0].kz)||{},h='<main class="wrap"><header class="mast"><div><p class="eyebrow-h">大学受験 化学 ・ 化学基礎</p><h1>教材</h1><p class="lead">各回のPDF教材です。「ワーク」は、表が穴埋めプリント、裏が類題の、A4 表裏1枚です。「解答」は別のPDFになっています。</p></div></header><div id="kzmsg" class="kzmsg"></div>';
   CH_K.forEach(function(c){
     var rows=c.pages.filter(function(p){return typeof p[0]==="number";});
     h+='<section class="chap" style="display:block"><div class="roman">第'+c.roman+'章</div><h2 style="margin:2px 0 12px">'+esc(c.title)+'</h2>'+rows.map(function(p){
-      var m=kz[p[0]];
-      return '<div class="kzrow"><span class="no">'+p[0]+'</span><span class="tl">'+esc(p[1])+(m?'<small>解説・確認問題・演習問題・解答 ／ '+m.p+'ページ</small>':'')+'</span>'+(m?'<button class="kzbtn" data-kz="'+p[0]+'">PDFをダウンロード</button>':'<span class="kzsoon">準備中</span>')+'</div>';}).join("")+'</section>';
+      var m=kz[p[0]],w=kz["w"+p[0]],an=kz["a"+p[0]],bt="";
+      if(m)bt+='<button class="kzbtn" data-kz="'+p[0]+'">解説PDF</button>';
+      if(w)bt+='<button class="kzbtn" data-kz="w'+p[0]+'">ワーク(表裏1枚)</button>';
+      if(an)bt+='<button class="kzbtn" data-kz="a'+p[0]+'">解答</button>';
+      return '<div class="kzrow"><span class="no">'+p[0]+'</span><span class="tl">'+esc(p[1])+((m||w)?'<small>'+(m?'解説('+m.p+'ページ)':'')+(m&&w?' ／ ':'')+(w?'ワーク(A4 表裏1枚 表:穴埋め 裏:類題)・解答は別紙':'')+'</small>':'')+'</span><span class="kzbts">'+(bt||'<span class="kzsoon">準備中</span>')+'</span></div>';}).join("")+'</section>';
   });
   $("#app").innerHTML=h+'<p class="foot">ダウンロードしたPDFには、ご購入者のメールアドレスが透かしで入ります。無断での転載・再配布はご遠慮ください。</p></main>';
   window.scrollTo(0,0);
@@ -1459,7 +1463,7 @@ function kzDownload(n,btn){
   btn.disabled=true;btn.textContent="準備中…";msg.textContent="";
   Promise.all([kzFetch(n),kzLib()]).then(function(r){return kzStamp(r[1],kzB64(r[0]),kzEmail());}).then(function(out){
     var url=URL.createObjectURL(new Blob([out],{type:"application/pdf"})),a=document.createElement("a");
-    a.href=url;a.download="化学基礎_第"+n+"回_"+m.t+".pdf";document.body.appendChild(a);a.click();a.remove();
+    a.href=url;a.download=m.f||("化学基礎_第"+n+"回_"+m.t+".pdf");document.body.appendChild(a);a.click();a.remove();
     setTimeout(function(){URL.revokeObjectURL(url);},60000);
     btn.disabled=false;btn.textContent=old;
   }).catch(function(e){btn.disabled=false;btn.textContent=old;msg.textContent="ダウンロードできませんでした。通信を確認して、もう一度お試しください。";try{console.error("kz:",e&&e.message);}catch(x){}});
@@ -1471,7 +1475,7 @@ document.addEventListener("click",function(e){
     else if(g==="kyozai")showKyozai();
     else if(g==="video"){var sv=null;try{sv=localStorage.getItem("chem-book");}catch(x){}setBook(sv||"kiso");}
     return;}
-  if(t.hasAttribute("data-kz"))kzDownload(+t.getAttribute("data-kz"),t);
+  if(t.hasAttribute("data-kz"))kzDownload(t.getAttribute("data-kz"),t);
 });
 
 /* ---- タグ・キーワード検索 ---- */
