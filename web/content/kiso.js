@@ -3784,10 +3784,10 @@ function row13(items,cx,y,s,t){var ws=items.map(function(it){return it.length===
 function cnt13(t,vals,y){var o="";vals.forEach(function(v,i){var cx=190+i*210,ok=v[1]===v[2],col=ok?TL13:RD13;o+=cardR(cx-95,y,190,64,t).replace('class="card"','class="card" style="stroke:'+col+';stroke-width:2.4"')+tt(cx-62,y+42,v[0],t+.2,26,"hv")+tc12(cx+14,y+40,"左 "+v[1]+(ok?" = ":" ≠ ")+"右 "+v[2],t+.4,17,col)+tc12(cx+78,y+42,ok?"✓":"✗",t+.6,24,col);});return o;}
 function pill13(x,y,w,txt,t,sz,col){return G(t,'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="28" rx="14" style="fill:'+(col||"var(--accent)")+';opacity:.16"/>')+tt(x+w/2,y+20,txt,t+.3,sz||15,"hv");}
 /* 比の表: o={eq,cols,coef,given,unit,mult,ans,tc,tg,tm,ta} */
-function tab13(o){return function(){var cx=[290,470,650],s="",i;
-  s+=eq13(o.eq,22,400,66,10);
-  o.cols.forEach(function(c,i){s+=tt(cx[i],112,c,o.tc,20,"hv");});
-  s+=tt(104,150,"反応式の係数",o.tc+.2,15,"hv")+tt(104,236,o.lab||"実際の量",o.tg,15,"hv");
+function eqAt13(ex,terms,seps,y,sz,t){var o="";terms.forEach(function(p,i){o+=eq13(T13(p[0],p[1],t),sz,ex[i],y,3);if(i<terms.length-1)o+=tc12(((ex[i]+ex[i+1])/2).toFixed(1),y,seps[i],t,sz,"var(--muted)");});return o;}
+function tab13(o){return function(){var cx=o.cx||[290,470,650],s="",i;
+  s+=eqAt13(o.ex||cx,o.terms,o.seps,112,22,.5);
+  s+=tt(24,155,"反応式の係数",o.tc+.2,15,"hv","start")+tt(24,241,o.lab||"実際の量",o.tg,15,"hv","start");
   o.coef.forEach(function(c,i){s+=cardR(cx[i]-65,124,130,46,o.tc+.3+i*.2)+tt(cx[i],155,c+(o.cunit===undefined?" "+o.unit:o.cunit),o.tc+.5+i*.2,20,"nm");});
   o.given.forEach(function(g,i){var known=g!=="x"&&g!=="y";s+=cardR(cx[i]-65,210,130,46,o.tg+i*.3)+(known?tt(cx[i],241,g+" "+o.unit,o.tg+.3+i*.3,20,"nm"):ko(o.ta,tt(cx[i],241,g,o.tg+.3+i*.3,22,"hv"))+G(o.ta,tt(cx[i],241,o.ans[i]+" "+o.unit,o.ta,20,"hv")));});
   cx.forEach(function(x,i){s+=a10(x,174,x,206,o.tm+i*.4,OR13,3.4)+tc12(x+14,196,"× "+o.mult,o.tm+.3+i*.4,18,OR13,"start");});
@@ -3816,6 +3816,9 @@ var L13=[
   return o;}},
 ];
 function fet13(x,cy,lead,n,d,tail,t,sz,col){var wl=wl12(lead,sz)+6,W=Math.max(wl12(n,sz),wl12(d,sz))+8;return fe12(x,cy,lead,n,d,t,sz,col)+tc12(x+wl+W+8,cy+sz*.35,tail,t+.3,sz,col,"start");}
+
+var KM13={"CH₄":"CH4","O₂":"O2","CO₂":"CO2","H₂O":"H2O","H₂":"H2"};
+function under13(toks,sz,cx,y,s,t){var xs=lay13(toks,sz,cx,10),o="";toks.forEach(function(k,i){var kind=KM13[k[0]];if(!kind)return;var n=1,c=xs[i],pk=toks[i-1];if(pk&&pk[1]===OR13){n=+pk[0];c=(xs[i-1]+xs[i])/2;}o+=mols13(kind,n,c,y,s,t,MW13[kind]*s+6);});return o;}
 /* 第13回 つづき */
 L13.splice(L13.length,0,
 /* 3 未定係数法 */
@@ -3842,7 +3845,7 @@ L13.splice(L13.length,0,
   return o;}},
 /* 5 量的関係 例1 */
 {d:50,caps:[[0,"では、反応式を使って量を計算してみましょう。水素 H₂ 4.0 molが完全に燃えるとき、必要な酸素 O₂ と、生じる水 H₂O は、それぞれ何 molでしょうか。"],[14,"まず、反応式の係数を表にします。2H₂ + O₂ → 2H₂O ですから、物質量の比は 2 : 1 : 2 です。"],[22,"水素は2 molから4.0 molへ、2倍になっています。係数の比がそのまま物質量の比ですから、ほかの物質も同じ2倍にします。"],[36,"酸素は1 molの2倍で2.0 mol、水は2 molの2倍で4.0 molです。"]],
- svg:tab13({eq:rx13([["2","H₂"],["","O₂"]],[["2","H₂O"]],.5),cols:["H₂","O₂","H₂O"],coef:["2","1","2"],given:["4.0","x","y"],unit:"mol",mult:"2",ans:["","2.0","4.0"],ansText:"O₂ 2.0 mol  ・  H₂O 4.0 mol",tc:14.5,tg:19,tm:24,ta:36.5})},
+ svg:tab13({terms:[["2","H₂"],["","O₂"],["2","H₂O"]],seps:["+","→"],cols:["H₂","O₂","H₂O"],coef:["2","1","2"],given:["4.0","x","y"],unit:"mol",mult:"2",ans:["","2.0","4.0"],ansText:"O₂ 2.0 mol  ・  H₂O 4.0 mol",tc:14.5,tg:19,tm:24,ta:36.5})},
 /* 6 量的関係 例2 質量・体積 */
 {d:66,caps:[[0,"質量や体積が与えられたときは、物質量を経由して考えます。メタン CH₄ 8.0 gが完全に燃えるとき、生じる CO₂ の質量と、標準状態での体積を求めましょう。"],[14,"反応式は CH₄ + 2O₂ → CO₂ + 2H₂O です。まず CH₄ の質量を物質量に直します。モル質量は16 g/molなので、n = "+FR("8.0 g","16 g/mol")+" = 0.50 mol です。"],[30,"次に係数の比を使います。CH₄ と CO₂ の係数はどちらも1なので、CO₂ も0.50 mol できます。"],[42,"最後に物質量を質量と体積に直します。CO₂ のモル質量は44 g/molなので、0.50 × 44 で22 g。標準状態の体積は、0.50 × 22.4 で11.2 L です。"],[56,"質量、物質量、係数の比、物質量、質量や体積。この順に進めばよいのです。"]],
  svg:function(){var o="",nd=function(x,y,w,a,b,t,col){return cardR(x,y,w,56,t).replace('class="card"','class="card" style="stroke:'+col+';stroke-width:2.4"')+tt(x+w/2,y+22,a,t+.2,14,"cl")+tt(x+w/2,y+46,b,t+.4,19,"hv");};
@@ -3855,7 +3858,7 @@ L13.splice(L13.length,0,
   return o;}},
 /* 7 量的関係 例3 体積 */
 {d:56,caps:[[0,"気体の反応では、体積で計算することもできます。同じ温度と圧力のもとで、気体の体積の比は物質量の比に等しいからです。"],[13,"プロパン C₃H₈ 2.0 Lが完全に燃えるとき、必要な酸素と、生じる二酸化炭素は何 Lでしょうか。体積はすべて、同じ温度と圧力で測ったものとします。"],[28,"係数の比は C₃H₈ : O₂ : CO₂ = 1 : 5 : 3 です。プロパンは1から2.0へ、2倍になっています。"],[42,"だから酸素は5の2倍で10 L、二酸化炭素は3の2倍で6.0 Lです。体積のまま計算できるので、22.4 L/mol を使う必要はありません。"]],
- svg:tab13({eq:rx13([["","C₃H₈"],["5","O₂"]],[["3","CO₂"],["4","H₂O"]],.5),cols:["C₃H₈","O₂","CO₂"],coef:["1","5","3"],cunit:"",lab:"実際の体積",given:["2.0","x","y"],unit:"L",mult:"2",ans:["","10","6.0"],ansText:"O₂ 10 L  ・  CO₂ 6.0 L",tc:28.5,tg:32,tm:36,ta:42.5})},
+ svg:tab13({cx:[210,380,550],ex:[210,380,550,720],terms:[["","C₃H₈"],["5","O₂"],["3","CO₂"],["4","H₂O"]],seps:["+","→","+"],cols:["C₃H₈","O₂","CO₂"],coef:["1","5","3"],cunit:"",lab:"実際の体積",given:["2.0","x","y"],unit:"L",mult:"2",ans:["","10","6.0"],ansText:"O₂ 10 L  ・  CO₂ 6.0 L",tc:28.5,tg:32,tm:36,ta:42.5})},
 /* 8 過不足とは */
 {d:58,caps:[[0,"ここまでは、反応する物質がちょうどの量のときでした。実際には、片方が多すぎたり少なすぎたりすることがあります。"],[10,"たとえば、水素分子4個と酸素分子1個を反応させます。2H₂ + O₂ → 2H₂O なので、酸素1個と反応できる水素は2個だけです。"],[26,"酸素分子がなくなると、反応は止まります。生じる水分子は2個で、反応しなかった水素分子2個が余ります。"],[40,"このように、先になくなる物質が、生成物の量を決めます。"],[48,"反応のあとに、何が何 mol 残るのかを調べるのが、過不足のある反応の計算です。"]],
  svg:function(){var o="",B=function(x,y,t){return cardR(x,y,260,140,t);};
@@ -3871,11 +3874,10 @@ L13.splice(L13.length,0,
  svg:function(){var o="",cx=[250,400,550,700],ys=[182,220,258],H=["CH₄","O₂","CO₂","H₂O"],V=[["反応前",22,["0.10","0.15","0","0"]],["変化",46,["−0.075","−0.15","+0.075","+0.15"]],["反応後",54,["0.025","0","0.075","0.15"]]];
   o+=ko(16,tt(400,58,"CH₄ 1.6 g と O₂ 4.8 g を反応させる",.5,20,"nm")+tt(400,92,"生じる CO₂ の質量と 反応後に残る物質は?",1.5,20,"hv"));
   o+=fet13(24,70,"CH₄  n =","1.6 g","16 g/mol","= 0.10 mol",16.5,16,BL13)+fet13(420,70,"O₂  n =","4.8 g","32 g/mol","= 0.15 mol",20.5,16,BL13);
-  o+=eq13(rx13([["","CH₄"],["2","O₂"]],[["","CO₂"],["2","H₂O"]],20),18,400,118,8);
-  H.forEach(function(h,i){o+=tt(cx[i],150,h,20.4,18,"hv");});
+  o+=eqAt13(cx,[["","CH₄"],["2","O₂"],["","CO₂"],["2","H₂O"]],["+","→","+"],118,18,20);
   o+=tt(28,150,"[mol]",20.4,14,"cl","start");
   V.forEach(function(v,i){o+=tt(28,ys[i]+6,v[0],v[1],17,"hv","start")+G(v[1],'<line x1="20" y1="'+(ys[i]-18)+'" x2="780" y2="'+(ys[i]-18)+'" style="stroke:var(--muted);stroke-width:.7;opacity:.45"/>');v[2].forEach(function(x,k){o+=tt(cx[k],ys[i]+6,x,v[1]+.4+k*.2,20,"nm");});});
-  o+=G(54.6,'<ellipse cx="400" cy="258" rx="40" ry="17" style="fill:none;stroke:'+RD13+';stroke-width:2.2"/><ellipse cx="250" cy="258" rx="46" ry="17" style="fill:none;stroke:'+BL13+';stroke-width:2.2"/>')+G(32,'<rect x="352" y="136" width="96" height="34" rx="8" style="fill:none;stroke:'+RD13+';stroke-width:2.2"/>')+tc12(400,172,"",32,1,RD13);
+  o+=G(54.6,'<ellipse cx="400" cy="258" rx="40" ry="17" style="fill:none;stroke:'+RD13+';stroke-width:2.2"/><ellipse cx="250" cy="258" rx="46" ry="17" style="fill:none;stroke:'+BL13+';stroke-width:2.2"/>')+G(32,'<rect x="352" y="98" width="96" height="34" rx="8" style="fill:none;stroke:'+RD13+';stroke-width:2.2"/>');
   o+=ko(46,pill13(120,282,560,"CH₄ 0.10 mol に必要な O₂ は 0.20 mol > 0.15 mol → O₂ が不足",31,15,RD13))+ko(62,pill13(180,282,440,"不足の O₂ 0.15 mol をすべて使う → 係数の比で計算",47,15))+pill13(200,282,400,"CO₂  0.075 mol × 44 g/mol = 3.3 g",62.4,17);
   return o;}},
 /* 10 まとめ */
@@ -3898,8 +3900,7 @@ askAdd(L13,ask({ans:"水 3.0 mol ・ 余り 0.50 mol",q:"水素 H₂ 3.0 mol と
  ac:"答えは、水が3.0 molで、酸素が0.50 mol余ります。水素3.0 molと反応する酸素は1.5 molです。酸素は2.0 molあるので、水素が先になくなります。水は水素と同じ3.0 molできて、酸素は 2.0 − 1.5 = 0.50 mol 余ります。",
  figQ:function(r){var o="";o+=eq13(rx13([["2","H₂"],["","O₂"]],[["2","H₂O"]],.6),22,230,150,8);[[125,"H₂","3.0 mol"],[335,"O₂","2.0 mol"]].forEach(function(p,k){var t=1+k*.6;o+=cardR(p[0]-80,176,160,60,t)+tt(p[0],214,p[1]+"  "+p[2],t+.3,22,"hv");});return ko(r,o);},
  figA:function(r){var o="",cx=[150,250,350],H=["H₂","O₂","H₂O"],V=[["反応前",["3.0","2.0","0"]],["変化",["−3.0","−1.5","+3.0"]],["反応後",["0","0.50","3.0"]]],i;
-  o+=eq13(rx13([["2","H₂"],["","O₂"]],[["2","H₂O"]],r),15,230,130,6);
-  H.forEach(function(h,i){o+=tt(cx[i],166,h,r+.3,17,"hv");});
+  o+=eqAt13(cx,[["2","H₂"],["","O₂"],["2","H₂O"]],["+","→"],130,15,r);
   V.forEach(function(v,i){var y=202+i*38;o+=tt(24,y+6,v[0],r+.5+i*.5,14,"hv","start");v[1].forEach(function(x,k){o+=tt(cx[k],y+6,x,r+.6+i*.5,18,"nm");});});
   o+=tt(458,196,"H₂ 3.0 mol に必要な O₂ は 1.5 mol",r+4,15,"nm","start")+tt(458,226,"1.5 mol < 2.0 mol なので",r+4.6,15,"nm","start")+tc12(458,258,"H₂ が不足 → O₂ が余る",r+5.2,17,RD13,"start");
   return o;}}),9);
@@ -3945,15 +3946,14 @@ var L13S=[
   return o;}},
 /* 3 ちょうど反応 */
 {d:56,caps:[[0,"折れ曲がる点は、亜鉛と塩酸がちょうど反応した点です。まず亜鉛1.30 gの物質量を求めます。原子量は65なので、n = "+FR("1.30 g","65 g/mol")+" = 0.020 mol です。"],[16,"反応式は Zn + 2HCl → ZnCl₂ + H₂ です。係数を表にします。亜鉛は1 molから0.020 molへ、0.020倍になっています。"],[30,"そこで塩酸は2 molの0.020倍で0.040 mol、水素は1 molの0.020倍で0.020 molです。"],[42,"亜鉛1.30 gとちょうど反応する塩酸は0.040 mol。このとき発生する水素は0.020 molです。"]],
- svg:function(){var o="",g=gp13(56,320),cx=[525,615,705];
+ svg:function(){var o="",g=gp13(56,320),cx=[490,570,650,730],H=["Zn","HCl","ZnCl₂","H₂"],A=["0.020","0.040","0.020","0.020"];
   o+=ax13(56,320,.3)+ln13(g,.5,[[0,0],[40,448],[80,448]],BL13)+G(42,'<circle cx="'+g.x(40)+'" cy="'+g.y(448)+'" r="14" style="fill:none;stroke:'+RD13+';stroke-width:2.6"/>')+tc12(g.x(40)+30,g.y(448)-22,"ここ",42.4,16,RD13);
-  o+=eq13(rx13([["","Zn"],["2","HCl"]],[["","ZnCl₂"],["","H₂"]],.8),18,605,62,8);
-  o+=fet13(430,108,"Zn  n =","1.30 g","65 g/mol","= 0.020 mol",3,16,BL13);
-  ["Zn","HCl","H₂"].forEach(function(h,i){o+=tt(cx[i],150,h,16.2,17,"hv");});
-  o+=tt(448,190,"係数",16.4,14,"hv")+tt(448,258,"実際",21,14,"hv");
-  ["1 mol","2 mol","1 mol"].forEach(function(c,i){o+=cardR(cx[i]-40,164,80,38,16.4+i*.2)+tt(cx[i],190,c,16.6+i*.2,16,"nm");});
-  ["0.020 mol","x","y"].forEach(function(c,i){o+=cardR(cx[i]-40,232,80,38,21+i*.2)+(i?ko(30.5,tt(cx[i],258,c,21.2,18,"hv"))+G(30.5,tt(cx[i],258,["","0.040 mol","0.020 mol"][i],30.5,15,"hv")):tt(cx[i],258,c,21.2,15,"nm"));});
-  cx.forEach(function(x,i){o+=a10(x,206,x,230,26+i*.4,OR13,3)+tc12(x+12,224,"× 0.020",26.2+i*.4,13,OR13,"start");});
+  o+=eqAt13(cx,[["","Zn"],["2","HCl"],["","ZnCl₂"],["","H₂"]],["+","→","+"],150,16,.8);
+  o+=fet13(420,108,"Zn  n =","1.30 g","65 g/mol","= 0.020 mol",3,16,BL13);
+  o+=tt(400,190,"係数",16.4,13,"hv","start")+tt(400,258,"実際",21,13,"hv","start");
+  ["1","2","1","1"].forEach(function(c,i){o+=cardR(cx[i]-34,164,68,38,16.4+i*.2)+tt(cx[i],189,c+" mol",16.6+i*.2,14,"nm");});
+  ["0.020","x","y","z"].forEach(function(c,i){o+=cardR(cx[i]-34,232,68,38,21+i*.2)+(i?ko(30.5,tt(cx[i],258,c,21.2,17,"hv"))+G(30.5,tt(cx[i],258,A[i]+" mol",30.5,13,"hv")):tt(cx[i],258,c+" mol",21.2,13,"nm"));});
+  cx.forEach(function(x,i){o+=a10(x,206,x,230,26+i*.4,OR13,3)+tc12(x+8,224,"×0.020",26.2+i*.4,11,OR13,"start");});
   o+=pill13(440,282,340,"HCl 0.040 mol  ・  H₂ 0.020 mol",42,15);
   return o;}},
 /* 4 座標 */
