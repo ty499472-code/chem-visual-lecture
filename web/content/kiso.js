@@ -1751,7 +1751,7 @@ var L5S=[
   /* β線の電子 */
   o+='<g class="fadein" style="--d:19.2s"><g class="trv" style="--d:19.2s;--dur:2.6s;--mx:260px;--my:-80px"><circle cx="'+(cx+40)+'" cy="'+(cy-30)+'" r="7" style="fill:var(--accent);stroke:var(--ink);stroke-width:1.2"/></g></g>';
   o+=tt(cx+318,cy-96,"電子(β線)",21.5,20,"hv","start");
-  o+=ko(28,tt(cx,48,"炭素14  ¹⁴C",.6,26,"hv"))+tt(cx,48,"窒素14  ¹⁴N",28.4,26,"hv");
+  o+=ko(28,tt(cx,48,"炭素14  <tspan dy='-.55em' font-size='70%'>14</tspan><tspan dy='.55em'>C</tspan>",.6,26,"hv"))+tt(cx,48,"窒素14  <tspan dy='-.55em' font-size='70%'>14</tspan><tspan dy='.55em'>N</tspan>",28.4,26,"hv");
   o+=cardR(470,196,300,110,.4)+ko(28,tt(620,232,"陽子 6 ・ 中性子 8",.8,20,"nm"))+tt(620,232,"陽子 7 ・ 中性子 7",28.4,20,"nm")+tt(620,264,"質量数 14(そのまま)",29,18,"mut")+tt(620,290,"原子番号 6 → 7",29.4,18,"hv");
   o+=tt(620,100,"α線 ・ β線 ・ γ線 など",36.4,22,"hv")+tt(620,132,"放射線を出す性質 = 放射能",38,18,"mut");
   return o;}},
@@ -1783,7 +1783,7 @@ var L5S=[
   o+=G(48,'<rect x="150" y="280" width="500" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(400,301,"質量数が 4 減るのは α崩壊だけ",48.4,16,"hv");
   return o;}},
 /* 3 半減期 */
-{d:46,caps:[[0,"放射性同位体の原子は、時間がたつと、決まった割合で別の原子に変わっていきます。"],[5,"はじめにある原子の半分が変わるまでの時間を、半減期といいます。"],[10,"たとえば、はじめに64個あるとします。半減期が1回たつと、残りは 1/2 の32個です。"],[19,"さらに1回たつと、1/2 の 1/2 で、はじめの 1/4、16個です。"],[28,"もう1回たつと、1/8、8個。"],[36,"半減期の回数が n のとき、残りは、はじめの (1/2)ⁿ です。"]],
+{d:46,caps:[[0,"放射性同位体の原子は、時間が経過すると、決まった割合で別の原子に変わっていきます。"],[5,"はじめにある原子の半分が変わるまでの時間を、半減期といいます。"],[10,"たとえば、はじめに64個あるとします。半減期が1回すぎると、残りは 1/2 の32個です。"],[19,"さらに1回すぎると、1/2 の 1/2 で、はじめの 1/4、16個です。"],[28,"もう1回すぎると、1/8、8個。"],[36,"半減期の回数が n のとき、残りは、はじめの (1/2)ⁿ です。"]],
  svg:function(){
   var o="",i,gx=40,gy=58,sp=23,E=[[12,32,"32個 (1/2)"],[21,48,"16個 (1/4)"],[30,56,"8個 (1/8)"]];
   o+=cardR(24,36,340,262,.2);
@@ -1810,7 +1810,7 @@ var L5S=[
 /* 3 半減期の長さ */
 {d:30,caps:[[0,"半減期は、放射性同位体の種類ごとに決まっていて、温度や圧力では変わりません。"],[8,"ヨウ素131は、約8日。医療に使われます。"],[15,"炭素14は、5730年。年代測定に使われます。"],[22,"ウラン238は、約45億年と、とても長い半減期です。"]],
  svg:function(){
-  var o="",C=[[8,"ヨウ素131","¹³¹I","約8日","医療",.12],[15,"炭素14","¹⁴C","5730年","年代測定",.5],[22,"ウラン238","²³⁸U","約45億年","岩石の年代測定",1]];
+  var o="",C=[[8,"ヨウ素131","<tspan dy='-.55em' font-size='70%'>131</tspan><tspan dy='.55em'>I</tspan>","約8日","医療",.12],[15,"炭素14","<tspan dy='-.55em' font-size='70%'>14</tspan><tspan dy='.55em'>C</tspan>","5730年","年代測定",.5],[22,"ウラン238","<tspan dy='-.55em' font-size='70%'>238</tspan><tspan dy='.55em'>U</tspan>","約45億年","岩石の年代測定",1]];
   C.forEach(function(c,i){var x=40+i*250,te=c[0];
     o+=cardR(x,50,220,230,te)+tt(x+110,96,c[2],te+.2,38,"fx")+tt(x+110,124,c[1],te+.3,18,"nm");
     /* 半減期の長さ(時計ではなく棒) */
@@ -1819,15 +1819,18 @@ var L5S=[
   o+=tt(400,318,"半減期の長さは、種類ごとにちがう(棒は長さの目安)",.8,20,"hv");
   return o;}},
 /* 4 年代測定のしくみ */
-{d:38,caps:[[0,"宇宙線のはたらきで、大気中には、放射性同位体の炭素14が、つねに少しずつできています。"],[8,"植物は、二酸化炭素を取りこむので、生きている間、体内の炭素14の割合は、大気と同じで、一定です。"],[19,"枯れると、取りこみが止まり、体内の炭素14は、半減期5730年ごとに、半分になっていきます。"],[30,"残っている割合を測れば、枯れてからの年代がわかります。"]],
+{d:38,caps:[[0,"宇宙線のはたらきで、大気中には、放射性同位体の炭素14が、つねに少しずつできています。"],[8,"植物は、光合成で二酸化炭素を取りこみ、呼吸で放出しています。つねに出し入れしているので、生きている間、体内の炭素14の割合は、大気と同じで、一定です。"],[19,"枯れると、取りこみが止まり、体内の炭素14は、半減期5730年ごとに、半分になっていきます。"],[30,"残っている割合を測れば、枯れてからの年代がわかります。"]],
  svg:function(){
   var o="",tx=170,A=[[250,48,163,196],[300,86,177,214],[230,110,163,232],[330,70,177,246]];
   o+='<path d="M20 268 L420 268" style="stroke:var(--ink);stroke-width:3"/>';
   o+=G(.4,'<rect x="'+(tx-15)+'" y="170" width="30" height="98" style="fill:#9A6B43;stroke:var(--ink);stroke-width:1.6"/>');
   o+=ko(19,G(.4,'<circle cx="'+tx+'" cy="130" r="46" style="fill:#7FC386;stroke:var(--ink);stroke-width:1.6"/><circle cx="'+(tx-38)+'" cy="154" r="32" style="fill:#6FB877;stroke:var(--ink);stroke-width:1.6"/><circle cx="'+(tx+38)+'" cy="154" r="32" style="fill:#6FB877;stroke:var(--ink);stroke-width:1.6"/><circle cx="'+tx+'" cy="130" r="46" style="fill:#7FC386"/>'));
-  o+=tt(300,28,"大気中の ¹⁴C",.8,17,"mut");
+  o+=tt(300,28,"大気中の <tspan dy='-.55em' font-size='70%'>14</tspan><tspan dy='.55em'>C</tspan>",.8,17,"mut");
   A.forEach(function(a,i){var x=a[0],y=a[1],tx2=a[2],ty=a[3],te=8.6+i*1.8,dxx=tx2-x,dyy=ty-y;
     o+=ko(te,G(.6+i*.2,'<circle cx="'+x+'" cy="'+y+'" r="7" style="fill:var(--flame);stroke:var(--ink);stroke-width:1.2"/>'));});
+  /* 呼吸で放出: 葉から大気へ */
+  o+=ko(19,[[196,150,318,110],[190,140,326,134],[184,160,318,158]].map(function(a,i){var te=9.6+i*1.8;return '<g class="trv" style="--d:'+te+'s;--dur:1.6s;--mx:'+(a[2]-a[0])+'px;--my:'+(a[3]-a[1])+'px"><g class="fadein" style="--d:'+te+'s"><circle cx="'+a[0]+'" cy="'+a[1]+'" r="7" style="fill:var(--flame);stroke:var(--ink);stroke-width:1.2"/></g></g>';}).join(''));
+  o+=ko(19,tt(342,126,"呼吸で放出",9,15,"hv","start")+tt(342,202,"光合成で取りこむ",8.6,15,"hv","start"));
   /* 取りこみ: 同じ位置から幹へ移動する別の点を重ねる */
   A.forEach(function(a,i){var te=8.6+i*1.8,dxx=a[2]-a[0],dyy=a[3]-a[1];
     o+='<g class="trv" style="--d:'+te+'s;--dur:1.6s;--mx:'+dxx+'px;--my:'+dyy+'px"><g class="fadein" style="--d:'+te+'s"><circle cx="'+a[0]+'" cy="'+a[1]+'" r="7" style="fill:var(--flame);stroke:var(--ink);stroke-width:1.2"/></g></g>';});
@@ -1839,7 +1842,7 @@ var L5S=[
   o+=tt(tx,296,"枯れた木",19.4,18,"nm");
   /* グラフ */
   var ox=470,oy=250,W=290,H=150;
-  o+=G(.6,'<path d="M'+ox+' '+(oy-H-18)+' L'+ox+' '+oy+' L'+(ox+W)+' '+oy+'" style="fill:none;stroke:var(--ink);stroke-width:2.2"/>')+tt(ox+8,oy-H-24,"体内の ¹⁴C の割合",.8,15,"mut","start")+tt(ox+W-24,oy+28,"時間",.8,15,"mut");
+  o+=G(.6,'<path d="M'+ox+' '+(oy-H-18)+' L'+ox+' '+oy+' L'+(ox+W)+' '+oy+'" style="fill:none;stroke:var(--ink);stroke-width:2.2"/>')+tt(ox+8,oy-H-24,"体内の <tspan dy='-.55em' font-size='70%'>14</tspan><tspan dy='.55em'>C</tspan> の割合",.8,15,"mut","start")+tt(ox+W-24,oy+28,"時間",.8,15,"mut");
   o+='<path class="draw" pathLength="1" d="M'+ox+' '+(oy-H)+' L'+(ox+120)+' '+(oy-H)+'" style="--d:8s;--dur:11s;stroke:var(--accent);stroke-width:3;fill:none"/>';
   var pts=[];for(var i=0;i<=40;i++){var xx=i*170/40;pts.push((ox+120+xx).toFixed(1)+' '+(oy-H*Math.pow(.5,xx/60)).toFixed(1));}
   o+='<path class="draw" pathLength="1" d="M'+pts.join(' L')+'" style="--d:19s;--dur:11s;stroke:var(--flame);stroke-width:3;fill:none"/>';
@@ -1866,7 +1869,7 @@ var L5S=[
   var o="";
   o+=cardR(60,40,680,70,.3)+tt(400,84,"放射性同位体 = 放射線(α線・β線・γ線)を出して別の原子に変わる同位体",.6,19,"hv");
   o+=cardR(60,126,680,70,5)+tt(400,170,"半減期 = 原子の数が半分になるまでの時間",5.4,22,"hv");
-  o+=cardR(60,212,680,70,11)+tt(400,256,"n回後の残り = はじめの (1/2)ⁿ   例: ¹⁴C は 5730年",11.4,22,"hv");
+  o+=cardR(60,212,680,70,11)+tt(400,256,"n回後の残り = はじめの (1/2)ⁿ   例: <tspan dy='-.55em' font-size='70%'>14</tspan><tspan dy='.55em'>C</tspan> は 5730年",11.4,22,"hv");
   return o;}}
 ];
 addHd2(L5S,1,[[0,10,"放射性同位体"],[10,28,"炭素14の変化"],[28,42,"放射線"]]);
