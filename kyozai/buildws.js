@@ -9,7 +9,7 @@ body{font-family:'Noto Sans CJK JP','Noto Sans JP',sans-serif;color:#16262B;font
 .pg:last-child{page-break-after:auto}
 .hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5px solid #0D7A69;padding-bottom:5pt;margin-bottom:8pt}
 .hd .e{color:#0D7A69;font-weight:700;font-size:9pt;letter-spacing:.05em}
-.hd h1{font-size:17pt;margin:0;line-height:1.35}.hd h1 small{font-size:10.5pt;font-weight:700;color:#0D7A69;margin-left:8pt}
+.hd h1{font-size:17pt;margin:0;line-height:1.35;white-space:nowrap}.hd h1 small{font-size:10.5pt;font-weight:700;color:#0D7A69;margin-left:8pt}
 .nm{font-size:9.5pt;color:#586A6F;white-space:nowrap}.nm{font-size:10pt;padding-bottom:2pt}.nm span{display:inline-block;border-bottom:1px solid #586A6F;margin:0 4pt 0 4pt}.nm .s1{width:11mm}.nm .s2{width:46mm}
 .sec{font-size:11.5pt;border-left:6px solid #0D7A69;background:#F1F6F3;padding:1pt 9pt;margin:9pt 0 5pt;font-weight:700}
 ol{margin:0;padding:0;list-style:none}
@@ -35,7 +35,7 @@ for(const n of Object.keys(W).map(Number)){
   const D=Object.assign({},W[n]);D.p=X.PICK[n].map(i=>W[n].p[i]);D.dr=X.DR[n];let k=0;const ans=[];const secAns=[];
   const fill=s=>s.replace(/\{\{(.+?)\}\}/g,(m,a)=>{const i=k++;ans.push(a);const w=Math.max(5.4,strip(a).length*1.5+1.8);return '<span class="bl" style="width:'+w.toFixed(1)+'em"><i>'+cn(i)+'</i></span>';});
   const front=D.sec.map(s=>'<div class="sec">'+s.h+'</div><ol>'+s.items.map(t=>'<li class="it">'+fill(t)+'</li>').join('')+'</ol>').join('');
-  const hd=(sub)=>'<div class="hd"><div><div class="e">大学受験 化学基礎 ・ 化学 ビジュアル講義 ワークシート</div><h1>第'+n+'回 '+D.title+'<small>'+sub+'</small></h1></div><div class="nm">組<span class="s1"></span>番<span class="s1"></span>名前<span class="s2"></span></div></div>';
+  const hd=(sub)=>'<div class="hd"><div><div class="e">大学受験 化学基礎 ・ 化学 ビジュアル講義 ワークシート</div><h1'+(D.title.length>9?' style="font-size:14.5pt"':'')+'>第'+n+'回 '+D.title+'<small>'+sub+'</small></h1></div><div class="nm">組<span class="s1"></span>番<span class="s1"></span>名前<span class="s2"></span></div></div>';
   const ft=(s)=>'<div class="ft">化学基礎 第'+n+'回「'+D.title+'」 ― '+s+'</div>';
   const drill='<div class="dh">ドリル(反復練習) <span>短い答えを、すばやく書こう</span></div><div class="dg">'+D.dr.map((d,j)=>'<div class="dc"><div class="dq"><b>'+(j+1)+'</b>'+d[0]+'</div><div class="dl"></div></div>').join('')+'</div>';
   const back='<div class="top">'+drill+'</div><div class="bot"><div class="dh">文章題・計算問題</div>'+D.p.map((q,j)=>'<div class="pb"><div class="q"><span class="no">問'+(j+1)+'</span>'+q.q+'</div><div class="sp"></div></div>').join('')+'</div>';
