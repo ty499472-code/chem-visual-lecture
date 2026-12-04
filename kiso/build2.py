@@ -63,8 +63,11 @@ var BOOKS=[
 ];
 function renderTabs(){
   var t=document.getElementById("tabs");if(!t)return;
-  t.innerHTML=BOOKS.map(function(b){return '<button data-book="'+b.id+'" role="tab" aria-selected="'+(BK&&BK.id===b.id?'true':'false')+'"'+(b.soon?' disabled':'')+'>'+b.name+(b.soon?'<small>準備中</small>':'')+'</button>';}).join("");
+  t.innerHTML=BOOKS.map(function(b){return '<button data-book="'+b.id+'" role="tab" aria-selected="'+(BK&&BK.id===b.id?'true':'false')+'"'+'>'+b.name+(b.soon?'<small>準備中</small>':'')+'</button>';}).join("");
 }
+function showSoon(b){cancelAnimationFrame(S.raf);S.playing=false;document.documentElement.setAttribute("data-book",b.id);document.body.setAttribute("data-v","video");
+  Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(x){x.setAttribute("aria-selected",x.getAttribute("data-book")===b.id?"true":"false");});
+  document.getElementById("app").innerHTML='<main class="wrap"><header class="mast"><div><p class="eyebrow-h">大学受験 化学</p><h1>'+b.name+'</h1><p class="lead">準備中です。公開までしばらくお待ちください。</p></div></header></main>';window.scrollTo(0,0);}
 function setBook(id){
   var b=BOOKS.filter(function(x){return x.id===id&&!x.soon})[0]||BOOKS[0];
   cancelAnimationFrame(S.raf);S.playing=false;
@@ -78,7 +81,7 @@ tail=L(1010,len(org))
 tail=tail.replace('<h1>有機化学</h1>',"<h1>'+BK.name+'</h1>").replace('動く図で、炭素の手の数から反応の見通しまで。章を開くと、各回の動画が順に再生されます。',"'+BK.lead+'")
 tail=tail.replace("全5章 ・ '","全'+CHAPTERS.length+'章 ・ '").replace('制作中の試作版です。','制作中です。').replace('organic-ed','chem-ed')
 tail=tail.replace("cap.innerHTML=sc[si].caps[ci][1];","cap.innerHTML=\"<span>\"+sc[si].caps[ci][1]+\"</span>\";")
-tail=tail.replace('var t=e.target.closest("button");if(!t)return;','var t=e.target.closest("button");if(!t)return;\n  if(t.hasAttribute("data-book")){setBook(t.getAttribute("data-book"));return;}',1)
+tail=tail.replace('var t=e.target.closest("button");if(!t)return;','var t=e.target.closest("button");if(!t)return;\n  if(t.hasAttribute("data-book")){var bb=BOOKS.filter(function(x){return x.id===t.getAttribute("data-book");})[0];if(bb&&bb.soon)showSoon(bb);else setBook(t.getAttribute("data-book"));return;}',1)
 tail=tail.replace('applyEd();showCover();','var sv=null;try{sv=localStorage.getItem("chem-book");}catch(er){}\napplyEd();setBook(sv||"kiso");')
 assert 'setBook(sv' in tail and 'BK.name' in tail and 'data-book' in tail
 SPDJS='var SPD=1.3;try{var _spq=parseFloat(localStorage.getItem("chem-spd"));if(_spq>0)SPD=_spq;}catch(e){}\nfunction applyRate(){var a=document.getElementById("art");if(a&&a.getAnimations)a.getAnimations({subtree:true}).forEach(function(x){x.playbackRate=SPD;});}\n'
