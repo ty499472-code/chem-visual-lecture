@@ -3,6 +3,7 @@ d='/home/claude/kiso/'
 org=open('/home/claude/organic-general.html').read().split('\n')
 L=lambda a,b:'\n'.join(org[a-1:b])
 head=L(1,189).replace('有機化学 ビジュアル講義','化学 ビジュアル講義').replace('<span class="brand">大学受験 化学 ・ 有機</span>','<span class="brand">大学受験 化学</span><nav class="tabs" id="tabs" aria-label="分野"></nav>')
+head=head.replace('</style>',open('/home/claude/kiso/part_theme.css').read()+'</style>',1)
 head=head.replace('</style>','''.mv{animation:mv var(--dur,2s) linear infinite both;animation-delay:calc(var(--d,0s) - var(--t,0s))}
 @keyframes mv{0%{transform:translate(0,0);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translate(var(--mx,0px),var(--my,0px));opacity:0}}
 .lvl{transform-box:fill-box;transform-origin:50% 100%;animation:lvl var(--dur,10s) linear both;animation-delay:calc(var(--d,0s) - var(--t,0s))}
@@ -17,6 +18,9 @@ head=head.replace('</style>','''.mv{animation:mv var(--dur,2s) linear infinite b
 @keyframes trv{from{transform:translate(0,0)}to{transform:translate(var(--mx,0px),var(--my,0px))}}
 .shk{animation:shk .3s ease-in-out var(--n,10) alternate both;animation-delay:calc(var(--d,0s) - var(--t,0s))}
 @keyframes tilt{from{transform:rotate(0)}to{transform:rotate(var(--a,50deg))}}
+.rot3{transform-box:view-box;transform-origin:0 0;animation:rot3 var(--dur,3s) ease-in-out both;animation-delay:calc(var(--d,0s) - var(--t,0s))}
+@keyframes rot3{from{transform:none}to{transform:var(--tf)}}
+.stage.paused .rot3{animation-play-state:paused}
 .tilt{animation:tilt var(--dur,2s) ease-in-out both;animation-delay:calc(var(--d,0s) - var(--t,0s))}
 text.atxb{font-family:var(--sans)}
 @keyframes sz{from{transform:scale(var(--s0,1))}to{transform:scale(var(--s1,1))}}
@@ -52,7 +56,7 @@ kws=''.join(open(f).read() for f in sorted(glob.glob(d+'part_kw*.js'))).replace(
 books='''
 var CHAPTERS=CH_O,PAGES=[],KWS=KW_O,VIDEOS=VID_O,BK=null;
 var BOOKS=[
- {id:"kiso",name:"化学基礎",ch:CH_K,kw:KW_K,vid:{1:L1,2:L2,"補2":L2S,3:L3,"補3":L3S,4:L4,"補4":L4S,"ド4":L4D,"基4":L4B,"発4":L4A,5:L5,"補5":L5S,6:L6,7:L7},lead:"動く図で、原子の構造から酸化還元まで。章を開くと、各回の動画が順に再生されます。"},
+ {id:"kiso",name:"化学基礎",ch:CH_K,kw:KW_K,vid:{1:L1,2:L2,"補2":L2S,3:L3,"補3":L3S,4:L4,"補4":L4S,"ド4":L4D,"基4":L4B,"発4":L4A,5:L5,"補5":L5S,6:L6,"ド6":L6D,"基6":L6B,"発6":L6A,7:L7,"補7":L7S,8:L8,"補8":L8S,"補8-2":L8S2,9:L9,"補9":L9S,10:L10,"補10":L10S,"補10-2":L10S2,11:L11,"補11":L11S,12:L12,"補12":L12S,"補12-2":L12S2,13:L13,"補13":L13S},lead:"動く図で、原子の構造から酸化還元まで。章を開くと、各回の動画が順に再生されます。"},
  {id:"riron",name:"理論化学",soon:1},
  {id:"muki",name:"無機化学",soon:1},
  {id:"yuki",name:"有機化学",ch:CH_O,kw:KW_O,vid:VID_O,lead:"動く図で、炭素の手の数から反応の見通しまで。章を開くと、各回の動画が順に再生されます。"}
@@ -64,7 +68,7 @@ function renderTabs(){
 function setBook(id){
   var b=BOOKS.filter(function(x){return x.id===id&&!x.soon})[0]||BOOKS[0];
   cancelAnimationFrame(S.raf);S.playing=false;
-  BK=b;CHAPTERS=b.ch;KWS=b.kw;VIDEOS=b.vid;PAGES.length=0;
+  BK=b;document.documentElement.setAttribute("data-book",b.id);CHAPTERS=b.ch;KWS=b.kw;VIDEOS=b.vid;PAGES.length=0;
   CHAPTERS.forEach(function(c,ci){c.pages.forEach(function(p){PAGES.push({i:PAGES.length,ch:ci,tag:p[0],title:p[1],ref:p[2]});});});
   try{localStorage.setItem("chem-book",b.id);}catch(er){}
   renderTabs();showCover();
@@ -73,11 +77,46 @@ function setBook(id){
 tail=L(1010,len(org))
 tail=tail.replace('<h1>有機化学</h1>',"<h1>'+BK.name+'</h1>").replace('動く図で、炭素の手の数から反応の見通しまで。章を開くと、各回の動画が順に再生されます。',"'+BK.lead+'")
 tail=tail.replace("全5章 ・ '","全'+CHAPTERS.length+'章 ・ '").replace('制作中の試作版です。','制作中です。').replace('organic-ed','chem-ed')
+tail=tail.replace("cap.innerHTML=sc[si].caps[ci][1];","cap.innerHTML=\"<span>\"+sc[si].caps[ci][1]+\"</span>\";")
 tail=tail.replace('var t=e.target.closest("button");if(!t)return;','var t=e.target.closest("button");if(!t)return;\n  if(t.hasAttribute("data-book")){setBook(t.getAttribute("data-book"));return;}',1)
 tail=tail.replace('applyEd();showCover();','var sv=null;try{sv=localStorage.getItem("chem-book");}catch(er){}\napplyEd();setBook(sv||"kiso");')
 assert 'setBook(sv' in tail and 'BK.name' in tail and 'data-book' in tail
-gl=open(d+'part_gloss.js').read()+open(d+'part_quiz.js').read()
-open('/home/claude/chem-all.html','w').write(head+'\n'+front+'\n'+o+'\n'+k+lessons+kws+books+gl+tail)
+SPDJS='var SPD=1.3;try{var _spq=parseFloat(localStorage.getItem("chem-spd"));if(_spq>0)SPD=_spq;}catch(e){}\nfunction applyRate(){var a=document.getElementById("art");if(a&&a.getAnimations)a.getAnimations({subtree:true}).forEach(function(x){x.playbackRate=SPD;});}\n'
+def rp(a,b):
+    global tail
+    assert a in tail, a
+    tail=tail.replace(a,b,1)
+rp('var S={ed:"general"',SPDJS+'var S={ed:"general"')
+rp('S.t+(ts-S.last)/1000)','S.t+(ts-S.last)/1000*SPD)')
+rp('    S.si=si;S.ci=-1;\n','    S.si=si;S.ci=-1;applyRate();\n')
+rp('$("#time").textContent=fmt(S.t)+" / "+fmt(S.total);','$("#time").textContent=fmt(S.t/SPD)+" / "+fmt(S.total/SPD);')
+rp("'<input type=\"range\" id=\"seek\"","'<button class=\"ib spd\" id=\"spd\" data-spd aria-label=\"再生速度\">×'+SPD+'</button><input type=\"range\" id=\"seek\"")
+rp("0:00 / '+fmt(S.total)+'</span>","0:00 / '+fmt(S.total/SPD)+'</span>")
+rp('  if(t.hasAttribute("data-play")){','  if(t.hasAttribute("data-spd")){SPD=SPD<1.2?1.3:SPD<1.4?1.6:1;try{localStorage.setItem("chem-spd",SPD);}catch(e){}t.textContent="×"+SPD;applyRate();update(false);return;}\n  if(t.hasAttribute("data-play")){')
+rp('S.last=performance.now();S.raf=requestAnimationFrame(tick);','S.last=performance.now();applyRate();S.raf=requestAnimationFrame(tick);')
+gl=open(d+'part_gloss.js').read()+open(d+'part_quiz.js').read()+open(d+'part_home.js').read()
+import os,json
+
+# ===== 教材PDF(kyozai/out の meta.json と lessonN.pdf) =====
+import base64,math
+KZD='/home/claude/kyozai/out/'
+kzmeta=json.load(open(KZD+'meta.json')) if os.path.exists(KZD+'meta.json') else {}
+if os.path.exists(KZD+'wsmeta.json'):kzmeta.update(json.load(open(KZD+'wsmeta.json')))
+kzpack={};kzlocal={};kzitems=[]
+def _kzkey(x):
+    k=x[0];return (int(k) if k.isdigit() else int(k[1:]), 0 if k.isdigit() else (1 if k[0]=='w' else 2))
+for n,m in sorted(kzmeta.items(),key=_kzkey):
+    fn=('lesson%s.pdf'%n) if n.isdigit() else (('ws%s.pdf'%n[1:]) if n[0]=='w' else ('ans%s.pdf'%n[1:]))
+    pdf=base64.b64encode(open(KZD+fn,'rb').read()).decode()
+    ch=[pdf[i:i+500000] for i in range(0,len(pdf),500000)]
+    for i,c in enumerate(ch):kzpack['kz%s_%d'%(n,i)]={'d':c}
+    if n.isdigit():kzlocal[n]=pdf
+    kzitems.append('%s:{t:%s,p:%d,c:%d,k:%s,f:%s}'%(json.dumps(n),json.dumps(m['t'],ensure_ascii=False),m['pages'],len(ch),json.dumps(m.get('k',''),ensure_ascii=False),json.dumps(m.get('f',''),ensure_ascii=False)))
+kzjs='\nBOOKS[0].kz={'+','.join(kzitems)+'};\n'
+tail2=tail.replace('applyEd();setBook(sv||"kiso");','applyEd();setBook(sv||"kiso");showHome();')
+assert 'showHome();' in tail2
+kzlocaljs='\nvar KZ_LOCAL='+json.dumps(kzlocal)+';\n'
+open('/home/claude/chem-all.html','w').write(head+'\n'+front+'\n'+o+'\n'+k+lessons+kws+books+kzjs+kzlocaljs+gl+tail2)
 
 # ===== WEB BUILD: 購入者ゲート版(中身は別配信) =====
 import os,json
@@ -88,15 +127,16 @@ qi=q.index('/* ---- 問題データ ---- */')
 qeng,qdat=q[:qi],q[qi:]
 dbgline='window.__dbg=function(){return {S:S,CLR:CLR};};'
 qdat=qdat.replace(dbgline,'')
-gl_eng=open(d+'part_gloss.js').read()+qeng+dbgline+'\n'
-books_w=books.replace('vid:{1:L1,2:L2,"補2":L2S,3:L3,"補3":L3S,4:L4,"補4":L4S,"ド4":L4D,"基4":L4B,"発4":L4A,5:L5,"補5":L5S,6:L6,7:L7}','vid:{}')
+gl_eng=open(d+'part_gloss.js').read()+qeng+dbgline+'\n'+open(d+'part_home.js').read()
+books_w=books.replace('vid:{1:L1,2:L2,"補2":L2S,3:L3,"補3":L3S,4:L4,"補4":L4S,"ド4":L4D,"基4":L4B,"発4":L4A,5:L5,"補5":L5S,6:L6,"ド6":L6D,"基6":L6B,"発6":L6A,7:L7,"補7":L7S,8:L8,"補8":L8S,"補8-2":L8S2,9:L9,"補9":L9S,10:L10,"補10":L10S,"補10-2":L10S2,11:L11,"補11":L11S,12:L12,"補12":L12S,"補12-2":L12S2,13:L13,"補13":L13S}','vid:{}')
 assert books_w!=books
 gate=open(d+'part_gate.js').read()
 tail_w=tail.replace('var sv=null;try{sv=localStorage.getItem("chem-book");}catch(er){}\napplyEd();setBook(sv||"kiso");','applyEd();GATE.start();')
 assert 'GATE.start' in tail_w
-content=lessons+kws+qdat+'\nBOOKS[0].vid={1:L1,2:L2,"補2":L2S,3:L3,"補3":L3S,4:L4,5:L5,"補5":L5S,6:L6,7:L7};\n'
+content=lessons+kws+qdat+kzjs+'\nBOOKS[0].vid={1:L1,2:L2,"補2":L2S,3:L3,"補3":L3S,4:L4,5:L5,"補5":L5S,6:L6,"ド6":L6D,"基6":L6B,"発6":L6A,7:L7,"補7":L7S,8:L8,"補8":L8S,"補8-2":L8S2,9:L9,"補9":L9S,10:L10,"補10":L10S,"補10-2":L10S2,11:L11,"補11":L11S,12:L12,"補12":L12S,"補12-2":L12S2,13:L13,"補13":L13S};\n'
 cdn='<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script src="config.js"></script>\n'
 open(W+'public/index.html','w').write(head+'\n'+cdn+front+'\n'+o+'\n'+k+books_w+gl_eng+gate+tail_w)
 os.makedirs(W+'content',exist_ok=True)
 open(W+'content/kiso.js','w').write(content)
+json.dump(kzpack,open(W+'content/kyozai.pack','w'))
 print('WEB',len(content),os.path.getsize(W+'public/index.html'))
