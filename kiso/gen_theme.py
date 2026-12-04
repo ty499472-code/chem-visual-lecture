@@ -60,7 +60,7 @@ body[data-v=video] .mast::before{content:"";display:block;grid-column:1/-1;heigh
 :root:not([data-theme="light"])[data-book="yuki"]{--accent:#F08A7C;--accent-ink:#2A0C08;--accent-soft:#43211C}}
 :root[data-theme="dark"][data-book="kiso"]{--accent:#8FB0F5;--accent-ink:#0B1630;--accent-soft:#1B2A4A}
 :root[data-theme="dark"][data-book="yuki"]{--accent:#F08A7C;--accent-ink:#2A0C08;--accent-soft:#43211C}
-/* ホーム:金の縁と真珠色の円 */\nh1.logo{margin:6px auto 0;width:min(100%%,500px);aspect-ratio:1000/480;background:%(lg)s center/contain no-repeat;font-size:0;color:transparent}\n.mast:has(h1.logo){grid-template-columns:1fr;text-align:center}.mast:has(h1.logo) .lead{margin-inline:auto}
+/* ホーム:金の縁と真珠色の円 */\nh1.logo{margin:6px auto 0;width:min(100%%,500px);aspect-ratio:1000/410;background:%(lg)s center/contain no-repeat;font-size:0;color:transparent}\n.mast:has(h1.logo){grid-template-columns:1fr;text-align:center}.mast:has(h1.logo) .lead{margin-inline:auto}
 .pearls{display:flex;gap:44px;justify-content:center;flex-wrap:wrap;margin:44px 0 30px}
 .pearl{width:230px;height:230px;border-radius:50%%;border:9px solid transparent;cursor:pointer;font:inherit;color:#4A3A1E;display:flex;align-items:center;justify-content:center;
  background:radial-gradient(circle at 34%% 28%%,#FFFFFF 0%%,#FBF7F1 38%%,#EFE8DD 72%%,#DDD3C4 100%%) padding-box,linear-gradient(135deg,#F7E39A 0%%,#C9A02F 32%%,#F3DC8B 55%%,#A87F1C 80%%,#E9CF76 100%%) border-box;
