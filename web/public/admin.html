@@ -7,6 +7,7 @@ body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;backgro
 h1{font-size:20px;margin:0 0 14px}h2{font-size:16px;margin:0 0 12px}
 button{padding:10px 16px;border:0;border-radius:10px;background:#1F7A66;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
 button.sub{background:#fff;color:#1F7A66;border:1.5px solid #1F7A66}
+textarea{width:100%;box-sizing:border-box;padding:10px;font-size:14px;border:1.5px solid #9FB3AC;border-radius:10px;font-family:inherit}
 input[type=email]{padding:10px;font-size:15px;border:1.5px solid #9FB3AC;border-radius:10px;width:min(320px,100%);box-sizing:border-box}
 table{border-collapse:collapse;width:100%;margin-top:12px}td{border-top:1px solid #E1E7E3;padding:8px 4px;font-size:14px}
 .msg{margin-top:10px;font-size:14px;min-height:20px}.ok{color:#1F7A66}.ng{color:#B3412F}.off{color:#8A9A95}
@@ -19,8 +20,14 @@ table{border-collapse:collapse;width:100%;margin-top:12px}td{border-top:1px soli
  <div class="box"><h2>①-2 教材PDFを登録(更新)</h2>
   <p style="font-size:14px;color:#52625E;margin:0 0 10px"><code>web/content/kyozai.pack</code> を選んで「PDFを登録」を押します。PDFを作り直したら、もう一度登録します。</p>
   <input type="file" id="fk" accept=".pack,.json"> <button id="upk">PDFを登録</button><div class="msg" id="m1k"></div></div>
- <div class="box"><h2>② 購入者の管理</h2>
-  <input type="email" id="em" placeholder="購入者のメールアドレス"> <button id="add">追加</button><div class="msg" id="m2"></div>
+ <div class="box"><h2>② 購入者をまとめて登録(認証を通す)</h2>
+  <p style="font-size:14px;color:#52625E;margin:0 0 10px">申し込みメールや注文一覧、表計算の列などから、メールアドレスを<b>そのまま貼り付け</b>てください。改行・カンマ・空白で区切られていても、<code>名前 &lt;mail@example.com&gt;</code> の形でも、アドレスだけを自動で拾います(重複と大文字小文字はそろえます)。</p>
+  <textarea id="bulk" rows="7" placeholder="ここに貼り付け(何件でも)"></textarea>
+  <div class="msg" id="mp"></div>
+  <label style="font-size:13px;display:block;margin:6px 0"><input type="checkbox" id="rev"> 停止中の人も、利用中に戻す</label>
+  <button id="addAll">この人たちを一括で登録する</button> <button class="sub" id="stopAll">この人たちを一括で停止する</button><div class="msg" id="m2"></div></div>
+ <div class="box"><h2>③ 購入者の一覧 <span id="cnt" style="font-weight:400;font-size:13px;color:#52625E"></span></h2>
+  <input type="email" id="em" placeholder="1人だけ追加するとき"> <button id="add">追加</button> <button class="sub" id="cp">一覧をコピー</button>
   <table id="tb"></table></div>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -30,7 +37,7 @@ table{border-collapse:collapse;width:100%;margin-top:12px}td{border-top:1px soli
 <script>
 (function(){
 var ADMIN="ty499472@gmail.com";
-var $=function(i){return document.getElementById(i)};
+var $=function(i){return document.getElementById(i)};var EX={};
 var fb=window.firebase;if(!fb||!window.FIREBASE_CONFIG){$("main").textContent="接続の設定が見つかりません。";return;}
 fb.initializeApp(window.FIREBASE_CONFIG);var auth=fb.auth(),db=fb.firestore();
 function say(id,t,ok){var e=$(id);e.textContent=t;e.className="msg "+(ok?"ok":"ng");}
@@ -47,7 +54,7 @@ function login(){
 }
 function loadMembers(){
   db.collection("members").get().then(function(s){
-    var tb=$("tb");tb.innerHTML="";
+    var tb=$("tb");tb.innerHTML="";EX={};s.forEach(function(d){EX[d.id]=d.data().active!==false;});$("cnt").textContent="("+s.size+"人)";
     var rows=[];s.forEach(function(d){rows.push(d);});rows.sort(function(a,b){return a.id<b.id?-1:1;});
     rows.forEach(function(d){
       var tr=document.createElement("tr"),a=document.createElement("td"),c=document.createElement("td"),e=document.createElement("td");
@@ -76,6 +83,26 @@ function adminUI(){
   $("add").onclick=function(){var v=$("em").value.trim().toLowerCase();
     if(!/^[^@\s\/]+@[^@\s\/]+\.[^@\s\/]+$/.test(v)){say("m2","メールアドレスを確認してください。",false);return;}
     db.doc("members/"+v).set({active:true,added:new Date().toISOString()}).then(function(){say("m2",v+" を追加しました。",true);$("em").value="";loadMembers();}).catch(function(){say("m2","追加できませんでした。",false);});};
+
+  function pick(){var t=String($("bulk").value||"").toLowerCase(),m=t.match(/[a-z0-9._%+\-]+@[a-z0-9\-]+(?:\.[a-z0-9\-]+)*\.[a-z]{2,}/g)||[],seen={},out=[];
+    m.forEach(function(x){if(!seen[x]){seen[x]=1;out.push(x);}});return {all:m.length,list:out};}
+  $("bulk").oninput=function(){var r=pick();$("mp").className="msg";$("mp").textContent=r.all?(r.list.length+"件のメールアドレスを見つけました"+(r.all>r.list.length?"(重複 "+(r.all-r.list.length)+" 件は1つにまとめました)":"")+"。"):"";};
+  function commit(list,mode){
+    if(!list.length){say("m2","メールアドレスが見つかりません。",false);return;}
+    var rev=$("rev").checked,ops=[],now=new Date().toISOString(),nNew=0,nRev=0,nSkip=0,nStop=0,nMiss=0;
+    list.forEach(function(e){var has=Object.prototype.hasOwnProperty.call(EX,e);
+      if(mode==="add"){if(!has){ops.push([e,{active:true,added:now}]);nNew++;}else if(EX[e]===false&&rev){ops.push([e,{active:true}]);nRev++;}else nSkip++;}
+      else{if(has&&EX[e]!==false){ops.push([e,{active:false}]);nStop++;}else if(!has)nMiss++;else nSkip++;}});
+    if(!ops.length){say("m2","変更はありません(登録済み "+nSkip+" 件"+(nMiss?"、未登録 "+nMiss+" 件":"")+")。",true);return;}
+    say("m2","処理中…",true);var i=0;
+    (function next(){if(i>=ops.length){
+        say("m2",mode==="add"?("登録しました: 新規 "+nNew+" 件"+(nRev?"、再開 "+nRev+" 件":"")+(nSkip?"、すでに利用中 "+nSkip+" 件":"")+"。"):("停止しました: "+nStop+" 件"+(nMiss?"(未登録 "+nMiss+" 件)":"")+"。"),true);
+        $("bulk").value="";$("mp").textContent="";loadMembers();return;}
+      var b=db.batch(),k=0;for(;i<ops.length&&k<400;i++,k++)b.set(db.doc("members/"+ops[i][0]),ops[i][1],{merge:true});
+      b.commit().then(next).catch(function(){say("m2","途中で失敗しました。もう一度、同じ内容を貼り付けて実行してください(登録済みの分は飛ばされます)。",false);loadMembers();});})();}
+  $("addAll").onclick=function(){commit(pick().list,"add");};
+  $("stopAll").onclick=function(){if(confirm("貼り付けた人を、まとめて停止します。よろしいですか?"))commit(pick().list,"stop");};
+  $("cp").onclick=function(){var t=Object.keys(EX).sort().join("\n");(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){say("m2","利用中・停止中をふくむ "+Object.keys(EX).length+" 件をコピーしました。",true);}).catch(function(){$("bulk").value=t;say("m2","貼り付け欄に一覧を出しました。",true);});};
   loadMembers();
 }
 function go(){auth.onAuthStateChanged(function(u){
