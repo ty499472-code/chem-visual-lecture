@@ -24,7 +24,17 @@ R="#C23A2E";W="#FBF7F0";IN="#2F55A4";BK="#14161B";SV="#C3CAD6"
 def band(top,bot,body):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMid slice"><rect width="1200" height="150" fill="{top}"/><rect y="52" width="1200" height="98" fill="{bot}"/>{body}</svg>'
 yb=band(W,R,trio(200,92,34,W,R)+trio(640,62,30,W,R)+trio(1010,98,36,W,R)+trio(1150,40,18,W,R))
-kb=band("#EEF2FA",IN,"".join(fan(x,y,r,rot,c) for x,y,r,rot,c in [(120,125,46,-12,W),(300,100,40,8,W),(480,128,50,-6,W),(680,96,42,12,W),(860,126,48,-10,W),(1040,100,44,6,W),(1160,130,36,-8,W),(60,70,22,-10,IN),(560,40,24,6,IN),(960,36,22,-6,IN)]))
+def spiral(cx,cy,R,turns,rot,col,sw):
+    pts=[];n=int(turns*40)
+    for i in range(n+1):
+        t=i/n;a=math.radians(rot)+t*turns*2*math.pi;r=R*(0.08+0.92*t)
+        pts.append((cx+r*math.cos(a),cy+r*math.sin(a)))
+    d="M"+" L".join(f"{x:.1f} {y:.1f}" for x,y in pts)
+    return f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round"/>'
+def swirl(cx,cy,R,rot,c1,c2):
+    return spiral(cx,cy,R,2.4,rot,c1,R*.17)+spiral(cx,cy,R*.62,1.6,rot+40,c2,R*.1)
+SKY="#CFE4F3";B1="#7FB0D6";B2="#3F7DB4"
+kb=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMid slice"><rect width="1200" height="150" fill="{SKY}"/>'+"".join(swirl(x,y,r,rot,B1,B2) for x,y,r,rot in [(150,78,62,0),(430,70,54,120),(700,82,66,240),(980,66,58,60),(1170,100,40,180)])+'</svg>'
 def teeth(n,x0,y0,dx,dy,col,ang):
     o=""
     for i in range(n):
@@ -44,13 +54,13 @@ mb=(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" preserveAsp
  f'<path d="M564 76 L812 84" stroke="#fff" stroke-width="4" opacity=".9"/>{fan_}{prism(840,78,1.15)}</svg>')
 # tiles
 yt=f'<svg xmlns="http://www.w3.org/2000/svg" width="170" height="150" viewBox="0 0 170 150">{trio(85,78,20,R,"none")}</svg>'
-kt=f'<svg xmlns="http://www.w3.org/2000/svg" width="150" height="110" viewBox="0 0 150 110">{fan(40,50,26,-10,IN)}{fan(115,95,26,-10,IN)}</svg>'
+kt=f'<svg xmlns="http://www.w3.org/2000/svg" width="340" height="260" viewBox="0 0 340 260">{swirl(95,85,70,0,B2,B2)}{swirl(250,185,58,150,B2,B2)}</svg>'
 mt=f'<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110" viewBox="0 0 110 110"><g fill="{SV}">'+"".join(f'<rect x="{18 if i%2==0 else 24}" y="{8+i*11}" width="8" height="6" rx="2"/>' for i in range(9))+f'</g><path d="M74 28 L96 66 L52 66Z" fill="none" stroke="{SV}" stroke-width="1.6" stroke-linejoin="round"/><path d="M96 66 L110 62 M96 70 L110 72" stroke="{SV}" stroke-width="1.4" opacity=".6"/></svg>'
 css='''
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-repeat:repeat}
 body[data-v=video] .mast::before{content:"";display:block;grid-column:1/-1;height:128px;border-radius:16px;background:var(--banner) center/cover no-repeat;border:1px solid var(--line)}
-:root[data-book="kiso"]{--accent:#2F55A4;--accent-ink:#fff;--accent-soft:#DDE6F6;--banner:%(kb)s}
-:root[data-book="kiso"] body::after{background-image:%(kt)s;background-size:150px 110px;opacity:.10}
+:root[data-book="kiso"]{--accent:#2C6AA6;--accent-ink:#fff;--accent-soft:#DCEBF6;--banner:%(kb)s}
+:root[data-book="kiso"] body::after{background-image:%(kt)s;background-size:340px 260px;opacity:.13}
 :root[data-book="yuki"]{--accent:#B8372C;--accent-ink:#fff;--accent-soft:#F6DDD8;--banner:%(yb)s}
 :root[data-book="yuki"] body::after{background-image:%(yt)s;background-size:170px 150px;opacity:.12}
 :root[data-book="muki"]{--bg:#121419;--surface:#1A1D24;--ink:#E7E9ED;--muted:#9AA1AC;--line:#2E333C;--grid:#1F232A;--accent:#C3CAD6;--accent-ink:#101217;--accent-soft:#262B34;color-scheme:dark;--banner:%(mb)s}
