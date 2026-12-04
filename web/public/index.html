@@ -1453,7 +1453,7 @@ function kzStamp(P,bytes,email){
   var asc=email.replace(/[^\x20-\x7e]/g,"?");
   return P.PDFDocument.load(bytes).then(function(doc){return doc.embedFont(P.StandardFonts.Helvetica).then(function(f){
     doc.getPages().forEach(function(pg){var w=pg.getWidth(),h=pg.getHeight(),x,y,r=0;
-      for(y=-60;y<h+260;y+=130){r++;for(x=-120+(r%2?0:140);x<w+120;x+=280){pg.drawText(asc,{x:x,y:y,size:20,font:f,color:P.rgb(.45,.45,.45),opacity:.11,rotate:P.degrees(32)});}}
+      for(y=-40;y<h+260;y+=250){r++;for(x=-100+(r%2?0:200);x<w+120;x+=420){pg.drawText(asc,{x:x,y:y,size:16,font:f,color:P.rgb(.5,.5,.5),opacity:.055,rotate:P.degrees(32)});}}
       pg.drawText("Licensed to "+asc+"  -  do not copy or distribute",{x:28,y:10,size:7,font:f,color:P.rgb(.3,.3,.3),opacity:.85});});
     doc.setSubject("Licensed to "+asc);doc.setKeywords([asc]);doc.setProducer("chem-visual-lecture");
     return doc.save();});});

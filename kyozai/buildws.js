@@ -21,9 +21,9 @@ sup,sub{font-size:.68em;line-height:0}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2pt;line-height:1.35}
 .fr>span:first-child{border-bottom:1.3px solid #16262B;padding:0 3pt}.fr>span:last-child{padding:0 3pt}
 .nuc{display:inline-flex;align-items:center}.nuc>span{display:inline-flex;flex-direction:column;line-height:.95;margin-right:1pt;font-size:.85em;text-align:right}.nuc sup,.nuc sub{font-size:.9em;line-height:1}
-.pb{flex:1;border:1.4px solid #B7C9C2;border-radius:8px;padding:6pt 10pt;margin:0 0 7pt;display:flex;flex-direction:column;min-height:0}
+.pb{flex:1;border:1.4px solid #B7C9C2;border-radius:8px;padding:6pt 10pt;margin:0 0 8pt;display:flex;flex-direction:column;min-height:0}
 .pb .q{line-height:1.75}.pb .no{display:inline-block;background:#0D7A69;color:#fff;border-radius:99px;padding:0 9pt;margin-right:6pt;font-weight:700;font-size:9.5pt}
-.pb .sp{flex:1}.pb .ans{font-size:9pt;color:#586A6F;border-top:1px dashed #B7C9C2;padding-top:2pt;text-align:right}
+.pb .sp{flex:1;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 8.4mm,#E3EBE7 8.4mm,#E3EBE7 8.7mm);margin-top:3pt}.pb .ans{font-size:9pt;color:#586A6F;border-top:1px dashed #B7C9C2;padding-top:2pt;text-align:right}
 .ft{margin-top:auto;font-size:8pt;color:#586A6F;text-align:center;padding-top:3pt}
 .an{margin:0 0 5pt;line-height:1.65}.an .no{font-weight:700;color:#0D7A69;margin-right:5pt}.an .ex{display:block;font-size:9pt;color:#33474D}
 .ab{display:grid;grid-template-columns:1fr;gap:0}.ab p{margin:0 0 3pt}.ab b{color:#0D7A69}
@@ -32,7 +32,7 @@ sup,sub{font-size:.68em;line-height:0}
 const b=await chromium.launch();const meta=fs.existsSync('out/wsmeta.json')?JSON.parse(fs.readFileSync('out/wsmeta.json')):{};
 for(const n of Object.keys(W).map(Number)){
   if(only.length&&!only.includes(n))continue;
-  const D=W[n];let k=0;const ans=[];const secAns=[];
+  const D=Object.assign({},W[n]);const DROP={1:4,2:2,3:4,4:4,5:2,6:4,7:4,8:2,9:2,10:3,11:3,12:4};D.p=D.p.filter((_,j)=>j!==DROP[n]);let k=0;const ans=[];const secAns=[];
   const fill=s=>s.replace(/\{\{(.+?)\}\}/g,(m,a)=>{const i=k++;ans.push(a);const w=Math.max(3.4,strip(a).length*.95+1.3);return '<span class="bl" style="width:'+w.toFixed(1)+'em"><i>'+cn(i)+'</i></span>';});
   const front=D.sec.map(s=>'<div class="sec">'+s.h+'</div><ol>'+s.items.map(t=>'<li class="it">'+fill(t)+'</li>').join('')+'</ol>').join('');
   const hd=(sub)=>'<div class="hd"><div><div class="e">大学受験 化学基礎 ・ 化学 ビジュアル講義 ワークシート</div><h1>第'+n+'回 '+D.title+'<small>'+sub+'</small></h1></div><div class="nm">組 番 名前<span></span></div></div>';
