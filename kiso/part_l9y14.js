@@ -1,6 +1,12 @@
 /* ========== 第14回 酸と塩基の性質 ========== */
 var HP14="#F29C8F",OH14="#8FB6F2",CL14="#8FD18C",NA14="#D9A3EE";
 function wat14(x,y,w,h,t){return G(t,'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" style="fill:#DCEBF6;opacity:.7;stroke:var(--line);stroke-width:1.4"/>');}
+function c14(x,y,r,lab,col,sz){return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(1)+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.5"/>'+(lab?'<text x="'+x.toFixed(1)+'" y="'+(y+sz*.36).toFixed(1)+'" text-anchor="middle" style="font:700 '+sz+'px var(--sans);fill:var(--ink)">'+lab+'</text>':'');}
+/* くっついた分子(split=false)と電離した状態(split=true)。nH=2 は2価 */
+function pair14(x,y,s,xl,xc,split,nH){var xr=(nH===2?11.5:10)*s,hr=6*s,xx=x+(split?(nH===2?13:11):6)*s,hl=split?"H⁺":"H",hc=split?HP14:"#F4F4F0",hz=Math.max(6.5,Math.round((split?6.2:6.8)*s*10)/10),o=c14(xx,y,xr,xl,xc,Math.round((nH===2?6.4:8.4)*s));
+  if(nH===2){o+=c14(x+(split?-17:-6)*s,y-(split?9:6)*s,hr,hl,hc,hz)+c14(x+(split?-17:-6)*s,y+(split?9:6)*s,hr,hl,hc,hz);}
+  else o+=c14(x+(split?-17:-6)*s,y,hr,hl,hc,hz);
+  return o;}
 var L14=[
 {d:6,caps:[[0,"第14回は酸と塩基の性質です。酸性と塩基性の強さを、pH で表せるようになりましょう。"]],svg:title1("酸と塩基の定義・電離度・pH")},
 /* 1 酸と塩基(アレニウス) */
@@ -34,19 +40,19 @@ var L14=[
   o+=pill13(50,290,320,"酢酸の H⁺ になれる H は COOH の1個だけ",42,14);
   return o;}},
 /* 4 電離度・強弱 */
-{d:64,caps:[[0,"酸や塩基が水に溶けたとき、どれだけ電離するかは物質によってちがいます。電離している割合を電離度といい、記号 α で表します。"],[14,"電離度 α は、電離した物質量を、溶かした物質量で割った値です。α が1に近いほど、よく電離しています。"],[26,"塩酸のように、ほとんどすべてが電離する酸を強酸といいます。10個のうち10個が電離するので、α = "+FR("10","10")+" = 1 です。"],[38,"酢酸のように、一部しか電離しない酸を弱酸といいます。図では10個のうち1個だけが電離していて、α = "+FR("1","10")+" = 0.1 です。"],[52,"塩基にも強弱があり、NaOH や KOH は強塩基、アンモニア NH₃ は弱塩基です。"]],
- svg:function(){var o="",i,r,t,x,y;
-  o+=ko(52,fet13(250,70,"α =","電離した物質量","溶かした物質量","",14,18,INK13));
-  o+=G(52,'<rect x="40" y="52" width="720" height="44" rx="12" style="fill:var(--accent-soft)"/>')+tt(400,82,"強酸: HCl ・ H₂SO₄ ・ HNO₃   強塩基: NaOH ・ KOH ・ Ca(OH)₂   弱酸: CH₃COOH   弱塩基: NH₃",52.4,14,"nm");
+{d:72,caps:[[0,"酸や塩基が水に溶けたとき、どれだけ電離するかは物質によってちがいます。電離している割合を電離度といい、記号 α で表します。"],[14,"電離度 α は、電離した物質量を、溶かした物質量で割った値です。α が1に近いほど、よく電離しています。"],[26,"塩酸 HCl は、水に溶けると H⁺ と Cl⁻ に離れます。ほとんどすべてが電離する酸を強酸といい、10個のうち10個が電離するので、α = "+FR("10","10")+" = 1 です。"],[38,"酢酸のように、一部しか電離しない酸を弱酸といいます。電離した H⁺ と A⁻ は、またくっついて HA にもどります。"],[48,"このように、くっついたり離れたりを一定の割合でくり返し、いつも10個のうち1個が電離しています。α = "+FR("1","10")+" = 0.1 です。"],[60,"塩基にも強弱があり、NaOH や KOH は強塩基、アンモニア NH₃ は弱塩基です。"]],
+ svg:function(){var o="",i,r,k,x,y,SEQ=[3,8,1,6,0,9,4,7],T0=38.4,W={};
+  o+=ko(60,fet13(250,70,"α =","電離した物質量","溶かした物質量","",14,18,INK13));
+  o+=G(60,'<rect x="40" y="52" width="720" height="44" rx="12" style="fill:var(--accent-soft)"/>')+tt(400,82,"強酸: HCl ・ H₂SO₄ ・ HNO₃   強塩基: NaOH ・ KOH ・ Ca(OH)₂   弱酸: CH₃COOH   弱塩基: NH₃",60.4,14,"nm");
   o+=wat14(30,118,350,150,.5)+wat14(420,118,350,150,.5);
-  o+=tt(205,110,"塩酸(強酸)",26,16,"hv")+tt(595,110,"酢酸(弱酸)",38,16,"hv");
-  for(r=0;r<2;r++)for(i=0;i<5;i++){t=26.5+(r*5+i)*.15;o+=ion(52+i*66,158+r*46,11,"H⁺",HP14,t,10)+ion(84+i*66,158+r*46,14,"Cl⁻",CL14,t,10);}
-  function ha(x,y,t){return G(t,'<rect x="'+(x-18)+'" y="'+(y-14)+'" width="36" height="28" rx="6" style="fill:#E6E8EA;stroke:var(--ink);stroke-width:1.2"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" style="font:700 11px sans-serif;fill:var(--ink)">HA</text>');}
-  for(i=0;i<5;i++)o+=ha(455+i*62,158,38.5);
-  for(i=0;i<4;i++)o+=ha(455+i*62,204,38.5);
-  o+=ion(690,204,11,"H⁺",HP14,41,10)+ion(724,204,14,"A⁻",CL14,41,10);
-  o+=tc12(205,250,"HCl → H⁺ + Cl⁻  (すべて電離)",27,13,RD13)+tc12(595,250,"HA ⇌ H⁺ + A⁻  (一部だけ電離)",42,13,BL13);
-  o+=fe12(70,292,"α =","10","10",28,15,RD13)+tc12(160,298,"= 1",28.4,17,RD13,"start");
-  o+=fe12(460,292,"α =","1","10",43.5,15,BL13)+tc12(550,298,"= 0.1",44,17,BL13,"start");
+  o+=tt(205,110,"塩酸(強酸)",16,16,"hv")+tt(595,110,"酢酸(弱酸)",38,16,"hv");
+  for(k=0;k<10;k++){x=62+(k%5)*66;y=158+Math.floor(k/5)*46;o+=G(16+k*.1,ko(28+k*.1,pair14(x,y,1.2,"Cl",CL14,false,1)))+G(28+k*.1,pair14(x,y,1.2,"Cl",CL14,true,1));}
+  SEQ.forEach(function(sl,j){W[sl]=[41+j*2.4,j<SEQ.length-1?43+j*2.4:null];});
+  for(k=0;k<10;k++){x=470+(k%5)*62;y=158+Math.floor(k/5)*46;
+    if(W[k]){o+=G(T0,ko(W[k][0],pair14(x,y,1.2,"A",CL14,false,1)));o+=W[k][1]===null?G(W[k][0],pair14(x,y,1.2,"A",CL14,true,1)):G(W[k][0],ko(W[k][1],pair14(x,y,1.2,"A",CL14,true,1)))+G(W[k][1],pair14(x,y,1.2,"A",CL14,false,1));}
+    else o+=G(T0,pair14(x,y,1.2,"A",CL14,false,1));}
+  o+=tc12(205,250,"HCl → H⁺ + Cl⁻  (すべて電離)",29,13,RD13)+tc12(595,250,"HA ⇌ H⁺ + A⁻  (くり返し・いつも1個)",42,13,BL13);
+  o+=fe12(70,292,"α =","10","10",30,15,RD13)+tc12(160,298,"= 1",30.4,17,RD13,"start");
+  o+=fe12(460,292,"α =","1","10",49,15,BL13)+tc12(550,298,"= 0.1",49.4,17,BL13,"start");
   return o;}}
 ];
