@@ -20,21 +20,30 @@ var L18=[
    o+=G(10.5+k*.5,'<rect x="80" y="'+y+'" width="220" height="44" rx="10" class="card"/>')+tc12(190,y+28,r[3],10.8+k*.5,15,INK13)+G(32.5+k*.5,'<rect x="330" y="'+y+'" width="220" height="44" rx="10" class="card"/>')+tc12(440,y+28,r[4],32.8+k*.5,15,INK13)+G(42.5+k*.5,'<rect x="560" y="'+y+'" width="220" height="44" rx="10" class="card"/>')+tc12(670,y+28,r[5],42.8+k*.5,15,INK13);});
   return o;}},
 /* 2 鉄の製錬① 溶鉱炉 */
-{d:72,caps:[[0,"鉄は、鉄鉱石から、溶鉱炉という大きな炉で、つくります。"],[8,"鉄鉱石は、おもに、酸化鉄(Ⅲ) Fe₂O₃ をふくむ岩石です。"],[16,"炉の上から、鉄鉱石、コークス、石灰石を入れます。コークスは、石炭を蒸し焼きにした、ほぼ炭素 C だけの燃料です。"],[30,"炉の下からは、約1200℃の熱風、つまり、熱した空気を吹き込みます。"],[40,"コークスが燃えると、一酸化炭素 CO ができ、炉の中を上へ昇ります。"],[52,"この CO が、下りてくる鉄鉱石から酸素をうばい、鉄に変えます。"],[62,"とけた鉄は、炉の底にたまります。これを銑鉄といい、炭素を約4%ふくみます。"]],
- svg:function(){var o="",k,P='195,262 175,190 205,78 295,78 325,190 305,262';
-  o+=G(16,tc12(250,46,"鉄鉱石 Fe₂O₃ ・ コークス C ・ 石灰石 CaCO₃",16.2,14,INK13))+a10(250,54,250,76,16.4,OR13,3);
-  o+=G(.5,'<polygon points="'+P+'" style="fill:#EDE8DF"/>')+G(36,'<rect x="190" y="236" width="120" height="26" style="fill:'+MT18+'"/>')+G(36,'<rect x="190" y="220" width="120" height="16" style="fill:'+SL18+'"/>')+G(.5,'<polygon points="'+P+'" style="fill:none;stroke:var(--ink);stroke-width:3"/>');
-  /* 原料(落ちてくる) */
-  [[232,ORE18,3],[262,ORE18,5.5],[247,ORE18,8],[272,ORE18,1.5],[222,CK18,4.5],[256,CK18,7],[240,CK18,2],[268,"#fff",6.5],[228,"#fff",9.5]].forEach(function(p,i){o+=dot18(p[0],92,5.5,p[1],16+p[2],(i%3-1)*8,128,5.4,"",0);});
+{d:78,caps:[[0,"鉄は、鉄鉱石から、溶鉱炉という大きな炉で、つくります。"],[8,"鉄鉱石は、おもに、酸化鉄(Ⅲ) Fe₂O₃ をふくむ岩石です。"],[16,"炉の上から、鉄鉱石と、コークス、石灰石を、層にして入れます。コークスは、石炭を蒸し焼きにした、ほぼ炭素 C だけの燃料です。"],[30,"炉の下の、羽口という穴からは、約1200℃の熱風、つまり、熱した空気を吹き込みます。"],[40,"羽口の近くで、コークスが燃えて、一酸化炭素 CO ができ、炉の中を上へ昇ります。"],[52,"この CO が、下りてくる鉄鉱石から酸素をうばい、鉄に変えます。炉の上のほうは低温、下のほうは高温です。"],[64,"とけた鉄は、炉の底にたまります。これを銑鉄といい、炭素を約4%ふくみます。軽いスラグは、その上にうきます。"]],
+ svg:function(){var o="",k,P='198,72 282,72 330,180 330,200 302,246 302,298 178,298 178,246 150,200 150,180',Ly="";
+  for(k=0;k<9;k++)Ly+='<rect x="140" y="'+(74+k*14)+'" width="200" height="14" style="fill:'+(k%2?CK18:ORE18)+';opacity:.88"/>';
+  o+=G(.2,'<defs><clipPath id="bf18"><polygon points="'+P+'"/></clipPath><linearGradient id="tg18" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FB3E8"/><stop offset=".5" stop-color="#F2C94C"/><stop offset="1" stop-color="#E5533D"/></linearGradient></defs>');
+  o+=G(.5,'<polygon points="'+P+'" style="fill:#EDE8DF"/>')+G(14,'<g clip-path="url(#bf18)">'+Ly+'<rect x="140" y="200" width="200" height="46" style="fill:'+CK18+';opacity:.85"/><rect x="140" y="246" width="200" height="6" style="fill:'+CK18+';opacity:.85"/></g>');
+  o+=G(58,'<rect x="170" y="252" width="140" height="20" style="fill:'+SL18+'"/><rect x="170" y="272" width="140" height="26" style="fill:'+MT18+'"/>');
+  o+=G(.5,'<polygon points="'+P+'" style="fill:none;stroke:#8A5A44;stroke-width:9;stroke-linejoin:round"/><polygon points="'+P+'" style="fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/>');
+  /* 炉頂 */
+  o+=G(14,'<polygon points="206,46 274,46 262,72 218,72" style="fill:#B7BDC4;stroke:var(--ink);stroke-width:2"/><path d="M232 72 L240 60 L248 72" style="fill:#7B828A;stroke:var(--ink);stroke-width:1.5"/>')+G(16,a10(240,22,240,44,16,OR13,3)+tc12(196,56,"原料を層にして",16.2,12.5,INK13,"end")+tc12(196,72,"上から投入",16.3,12.5,INK13,"end"));
+  o+=G(40,'<path d="M274 54 H350 V30" style="fill:none;stroke:#9AA7B5;stroke-width:8"/>')+G(40.3,tc12(356,40,"炉頂ガス",40.3,12.5,INK13,"start")+tc12(356,56,"(CO・CO₂)",40.4,12,"var(--muted)","start"));
+  /* 熱風管と羽口 */
+  o+=G(30,'<path d="M78 190 V238 H172 M424 190 V238 H308" style="fill:none;stroke:#9AA7B5;stroke-width:12;stroke-linejoin:round"/><path d="M78 190 V238 H172 M424 190 V238 H308" style="fill:none;stroke:'+OR13+';stroke-width:4;stroke-linejoin:round"/><rect x="164" y="231" width="14" height="14" style="fill:#D6D9DD;stroke:var(--ink);stroke-width:1.4"/><rect x="302" y="231" width="14" height="14" style="fill:#D6D9DD;stroke:var(--ink);stroke-width:1.4"/>')+G(30.5,tc12(112,262,"熱風 約1200℃",30.5,13,OR13)+tc12(352,222,"羽口",30.6,12.5,INK13,"start"));
+  o+=G(34,'<circle cx="196" cy="238" r="15" style="fill:#FF9B3D;opacity:.75"/><circle cx="286" cy="238" r="15" style="fill:#FF9B3D;opacity:.75"/>');
+  [0,1.4,2.8].forEach(function(d,i){o+=dot18(86,196,3.2,OR13,31+d,0,40,2.4,"",0)+dot18(176,238,3.2,OR13,32+d,0,0,1,"",0).replace('<g class="mv"','<g class="mv"');});
   /* CO(昇る) */
-  [[230,0],[255,2],[275,4],[243,6],[262,3]].forEach(function(p,i){o+=dot18(p[0],212,9,"#CFE8F7",40+p[1],(i%2?6:-6),-120,4.6,"CO",8);});
-  /* 熱風 */
-  o+=G(30,a10(58,236,184,236,30,OR13,4)+tc12(116,258,"熱風 約1200℃",30.3,13,OR13));
+  [[222,0],[246,2],[262,4],[234,6],[252,3]].forEach(function(p,i){o+=dot18(p[0],206,8.5,"#CFE8F7",42+p[1],(i%2?5:-5),-112,4.4,"CO",7.5);});
   /* 出口 */
-  o+=G(62,a10(312,249,400,249,62,OR13,3)+tt(406,254,"銑鉄(C 約4%)",62.3,14,"hv","start")+a10(316,228,400,228,64,"#8A6A45",3)+tt(406,206,"スラグ(カス)",64.3,13,"hv","start"));
-  /* 凡例と手順 */
-  [[470,ORE18,"鉄鉱石",16.5],[570,CK18,"コークス",17],[690,"#fff","石灰石",17.5]].forEach(function(l){o+=G(l[3],'<circle cx="'+l[0]+'" cy="64" r="7" style="fill:'+l[1]+';stroke:var(--ink);stroke-width:1.4"/>')+tt(l[0]+12,69,l[2],l[3],13,"hv","start");});
-  o+=pill13(440,92,340,"① コークスが燃えて、CO(一酸化炭素)ができる",40,13,OR13)+pill13(440,130,340,"② CO が鉄鉱石の酸素をうばう(還元)",52,13,BL13)+pill13(440,168,340,"③ とけた鉄が炉の底にたまる(銑鉄)",62,13,CB17);
+  o+=G(64,a10(306,285,364,285,64,OR13,3)+tt(370,290,"出銑口 → 銑鉄",64.3,13,"hv","start")+a10(306,262,364,262,66,"#8A6A45",3)+tt(370,266,"出滓口 → スラグ",66.3,13,"hv","start"));
+  /* 温度計 */
+  o+=G(52,'<rect x="40" y="84" width="14" height="96" rx="7" style="fill:url(#tg18);stroke:var(--ink);stroke-width:1.4"/>')+G(52.3,tc12(62,96,"約200℃",52.3,12,"#3F7FD0","start")+tc12(62,176,"約2000℃",52.5,12,RD13,"start"));
+  /* 番号と手順カード */
+  var Z=[[3,"羽口付近 約2000℃","2C + O₂ → 2CO(コークスが燃える)",36,240,"#E8793B"],[2,"中部 約1000℃","FeO + CO → Fe + CO₂ ・ CaCO₃ → CaO + CO₂",52.6,160,"#C9A227"],[1,"上部 約200〜700℃","CO が鉄鉱石を還元(Fe₂O₃ → Fe₃O₄ → FeO)",52,120,"#3F7FD0"],[4,"炉底","銑鉄とスラグがたまる",64,282,"#8A6FD0"]];
+  Z.forEach(function(z){o+=G(z[3],'<circle cx="240" cy="'+z[4]+'" r="10" style="fill:#fff;stroke:'+z[5]+';stroke-width:2.2"/>')+tc12(240,z[4]+5,String(z[0]),z[3]+.2,13,z[5]);});
+  var CY=[60,112,164,216];[[1,52],[2,52.6],[3,36],[4,64]].forEach(function(z,i){var y=60+i*54,zz=Z.filter(function(q){return q[0]==z[0]})[0];o+=G(zz[3],'<rect x="478" y="'+y+'" width="302" height="48" rx="10" class="card" style="stroke:'+zz[5]+';stroke-width:1.8"/><circle cx="498" cy="'+(y+24)+'" r="11" style="fill:#fff;stroke:'+zz[5]+';stroke-width:2.2"/>')+tc12(498,y+29,String(z[0]),zz[3]+.2,13,zz[5])+tt(516,y+20,zz[1],zz[3]+.3,13,"nm","start")+tt(516,y+38,zz[2],zz[3]+.5,11.5,"cl","start");});
   return o;}},
 /* 3 鉄の製錬② 反応 */
 {d:64,caps:[[0,"溶鉱炉の中の反応を、式で見ましょう。"],[6,"まず、コークスの炭素が、熱風の酸素と反応して、一酸化炭素 CO ができます。"],[18,"この CO が、Fe₂O₃ から酸素をうばい、鉄 Fe になります。CO 自身は、二酸化炭素 CO₂ になります。"],[32,"酸化数を見ると、Fe は +3 から 0 に減るので、還元されています。C は +2 から +4 に増えるので、酸化されています。つまり、CO は還元剤です。"],[48,"石灰石は、熱で分解して酸化カルシウム CaO になり、鉱石にまじる二酸化ケイ素 SiO₂ と反応して、スラグになります。こうして、不純物をのぞきます。"]],
@@ -47,11 +56,13 @@ var L18=[
   return o;}},
 /* 4 銑鉄と鋼 */
 {d:56,caps:[[0,"溶鉱炉から出る銑鉄は、炭素を約4%ふくみます。硬いのですが、もろく、衝撃に弱い鉄です。"],[14,"そこで、銑鉄を転炉という容器に移し、酸素を吹き込みます。"],[24,"すると、銑鉄にふくまれる炭素が、酸素と反応して CO₂ になり、出ていきます。"],[36,"こうして、炭素の量を、0.02〜2%に減らした鉄が、鋼です。"],[46,"鋼は、強くて粘りがあるので、建物や自動車、鉄道など、さまざまな用途に使われます。"]],
- svg:function(){var o="";
-  o+=G(14,'<path d="M140 170 H320 L296 288 H164 Z" style="fill:'+MT18+';fill-opacity:.85;stroke:var(--ink);stroke-width:3"/><rect x="196" y="112" width="28" height="108" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>')+tc12(230,100,"O₂",14.2,18,BL13)+tc12(230,316,"転炉",14.3,14,INK13);
-  [[180,0],[205,2],[240,1],[270,3],[225,4]].forEach(function(p,i){o+=dot18(p[0],198,6,CK18,24+p[1],(i%2?-8:8),-60,4,"",0);});
-  [[190,1],[250,3],[215,5]].forEach(function(p){o+=dot18(p[0],168,10,"#CFE8F7",28+p[1],4,-70,4.2,"CO₂",8);});
-  o+=G(24,tc12(230,236,"C + O₂ → CO₂",24.2,15,RD13));
+ svg:function(){var o="",V='M196 110 L196 156 C128 176 116 262 150 292 L310 292 C344 262 332 176 264 156 L264 110 Z';
+  o+=G(.2,'<defs><clipPath id="cv18"><path d="'+V+'"/></clipPath></defs>');
+  o+=G(14,'<path d="'+V+'" style="fill:#fff;stroke:none"/><g clip-path="url(#cv18)"><rect x="100" y="206" width="260" height="90" style="fill:'+MT18+'"/><rect x="100" y="196" width="260" height="12" style="fill:'+SL18+'"/></g><path d="'+V+'" style="fill:none;stroke:#8A5A44;stroke-width:9;stroke-linejoin:round"/><path d="'+V+'" style="fill:none;stroke:var(--ink);stroke-width:1.6"/><circle cx="130" cy="236" r="9" style="fill:#fff;stroke:var(--ink);stroke-width:2"/><circle cx="330" cy="236" r="9" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>');
+  o+=G(14,'<rect x="222" y="40" width="16" height="164" rx="3" style="fill:#fff;stroke:var(--ink);stroke-width:2"/><path d="M226 204 L230 222 L234 204" style="fill:'+OR13+';opacity:.85"/>')+G(14.4,tc12(262,58,"酸素 O₂",14.4,14,BL13,"start")+tc12(262,76,"を吹き込む",14.5,12.5,BL13,"start")+tc12(230,316,"転炉(溶けた銑鉄)",14.6,13,INK13));
+  [[200,0],[222,1.2],[246,2.4],[262,3.6],[212,4.8],[238,6]].forEach(function(p,i){o+=dot18(p[0],262-(i%3)*18,5,CK18,24+p[1]*.3,(i%2?-6:6),-46,3.6,"",0);});
+  [[214,1],[236,2.5],[250,4],[224,5.5]].forEach(function(p,i){o+=dot18(p[0],180,9,"#CFE8F7",28+p[1],(i%2?4:-4),-86,3.8,"CO₂",7.5);});
+  o+=G(24,tc12(230,262,"C + O₂ → CO₂",24.2,14,INK13));
   o+=G(34,'<rect x="420" y="70" width="350" height="104" rx="12" class="card"/>')+tc12(445,98,"銑鉄",34.2,17,INK13,"start")+G(34.5,'<rect x="520" y="82" width="220" height="22" rx="4" style="fill:'+FE18+';opacity:.3"/><rect x="520" y="82" width="200" height="22" rx="4" style="fill:'+CK18+'"/>')+tc12(530,98,"C 約4%",35,13,"#fff","start")+tt(445,138,"硬いが、もろい",36,14,"hv","start")+tt(445,160,"(鋳物 など)",36.5,13,"hv","start");
   o+=G(38,'<rect x="420" y="190" width="350" height="116" rx="12" class="card"/>')+tc12(445,218,"鋼",38.2,17,INK13,"start")+G(38.5,'<rect x="520" y="202" width="220" height="22" rx="4" style="fill:'+FE18+';opacity:.3"/><rect x="520" y="202" width="100" height="22" rx="4" style="fill:'+CK18+'"/>')+tc12(530,218,"C 0.02〜2%",39,13,"#fff","start")+tt(445,258,"強くて、粘りがある",46,14,"hv","start")+tt(445,282,"(建築・自動車・鉄道)",47,13,"hv","start");
   return o;}},
@@ -79,15 +90,18 @@ var L18=[
 {d:70,caps:[[0,"粗銅は、電気分解を利用して、純銅にします。これを、銅の電解精錬といいます。"],[10,"硫酸銅(Ⅱ)に硫酸を加えた水溶液を用意し、粗銅の板を陽極、純銅の板を陰極にします。"],[22,"そこへ、低い電圧をかけて、電気分解します。"],[30,"陽極では、粗銅の Cu が、電子を放して Cu²⁺ になり、水溶液に溶けだします。"],[42,"陰極では、水溶液中の Cu²⁺ が、電子を受け取って Cu になり、純銅の板の表面に析出します。"],[54,"水溶液中の Cu²⁺ の量は、ほとんど変わりません。"],[62,"こうして、純度99.99%以上の、純銅が得られます。"]],
  svg:function(){var o="",k;
   o+=wire18(10,170,630,70,30,44);
-  o+=beaker17(110,150,580,140,10,"#BFD9F2");
-  o+=G(12,'<rect x="150" y="140" width="40" height="124" rx="3" style="fill:#B08A62;stroke:var(--ink);stroke-width:1.8"/><circle cx="160" cy="170" r="3" style="fill:#7B5B3A"/><circle cx="178" cy="206" r="3.5" style="fill:#7B5B3A"/><circle cx="162" cy="238" r="3" style="fill:#7B5B3A"/><rect x="620" y="140" width="20" height="124" style="fill:#E3B58D;stroke:var(--ink);stroke-width:1.8"/>');
-  o+=G(44,'<rect x="636" y="140" width="10" height="124" rx="2" style="fill:'+CU16+';stroke:var(--ink);stroke-width:1.4"/><rect x="614" y="140" width="6" height="124" rx="2" style="fill:'+CU16+';stroke:var(--ink);stroke-width:1.4"/>');
-  o+=G(11,tc12(170,308,"粗銅(陽極)",11,14,RD13)+tc12(630,308,"純銅(陰極)",11.5,14,BL13)+tc12(400,308,"CuSO₄ + H₂SO₄ の水溶液",11.8,13,"var(--muted)"));
+  o+=G(10,'<rect x="100" y="146" width="600" height="152" rx="6" style="fill:#7B828A;stroke:var(--ink);stroke-width:2.4"/>')+beaker17(110,154,580,134,10,"#BFD9F2");
+  o+=G(12,'<rect x="150" y="138" width="40" height="126" rx="3" style="fill:#B08A62;stroke:var(--ink);stroke-width:1.8"/><circle cx="160" cy="170" r="3" style="fill:#7B5B3A"/><circle cx="178" cy="206" r="3.5" style="fill:#7B5B3A"/><circle cx="162" cy="238" r="3" style="fill:#7B5B3A"/><rect x="620" y="138" width="20" height="126" style="fill:#E3B58D;stroke:var(--ink);stroke-width:1.8"/>');
+  o+=G(36,'<rect x="170" y="156" width="20" height="108" style="fill:#BFD9F2;stroke:none"/><rect x="170" y="156" width="20" height="108" style="fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3"/>')+G(36.4,tc12(146,136,"溶けて細くなる",36.4,11.5,RD13,"end"));
+  o+=G(44,'<rect x="640" y="138" width="10" height="126" rx="2" style="fill:'+CU16+';stroke:var(--ink);stroke-width:1.4"/><rect x="610" y="138" width="10" height="126" rx="2" style="fill:'+CU16+';stroke:var(--ink);stroke-width:1.4"/>')+G(44.4,tc12(658,134,"Cu が析出",44.4,11.5,BL13,"start"));
+  o+=G(11,tc12(170,314,"粗銅(陽極)",11,14,RD13)+tc12(630,314,"純銅(陰極)",11.5,14,BL13)+tc12(400,314,"CuSO₄ + H₂SO₄ の水溶液",11.8,13,"var(--muted)"));
   o+=G(30,tc12(262,122,"Cu → Cu²⁺ + 2e⁻",30.2,15,RD13))+G(42,tc12(540,122,"Cu²⁺ + 2e⁻ → Cu",42.2,15,BL13));
-  [[196,3],[196,6],[196,9]].forEach(function(p,i){o+=dot18(200,185+i*34,11,CUI17,30+i*2,400,0,6.8,"Cu²⁺",8);});
-  [[0],[1],[2]].forEach(function(p,i){o+=dot18(250,200+i*28,11,CUI17,34+i*2,340,0,6,"Cu²⁺",8);});
-  [[160,1],[176,3],[168,5]].forEach(function(p,i){o+=dot18(p[0]+4,262,3.5,i==1?"#E2C044":"#D8D8D8",32+p[1],(i-1)*10,22,3,"",0);});
-  o+=G(36,'<ellipse cx="170" cy="284" rx="30" ry="6" style="fill:#6B6F75"/><circle cx="160" cy="282" r="3" style="fill:#E2C044"/><circle cx="178" cy="283" r="3" style="fill:#D8D8D8"/>')+G(50,tt(214,286,"陽極泥",50,13,"hv","start"));
+  [0,1,2].forEach(function(i){o+=dot18(200,190+i*30,11,CUI17,30+i*2,400,0,6.8,"Cu²⁺",8);});
+  [0,1,2].forEach(function(i){o+=dot18(250,205+i*26,11,CUI17,34+i*2,340,0,6,"Cu²⁺",8);});
+  [[340,270,"Zn²⁺","#BDD0E9",24],[430,270,"Fe²⁺","#CFE6C8",26],[520,270,"Ni²⁺","#E4D5F0",28]].forEach(function(p){o+=G(p[4],'<g class="jit">'+ci17(p[0],p[1],11,p[2],p[3],0)+'</g>');});
+  o+=G(28.5,tt(430,254,"Zn²⁺ Fe²⁺ Ni²⁺ は溶液に残る",28.5,11.5,"hv"));
+  [[160,1],[176,3],[168,5]].forEach(function(p,i){o+=dot18(p[0]+4,264,3.5,i==1?"#E2C044":"#D8D8D8",32+p[1],(i-1)*10,22,3,"",0);});
+  o+=G(36,'<path d="M138 292 Q170 270 202 292 Z" style="fill:#6B6F75"/><circle cx="160" cy="288" r="3" style="fill:#E2C044"/><circle cx="178" cy="289" r="3" style="fill:#D8D8D8"/>')+G(50,tt(214,282,"陽極泥(Ag・Au など)",50,11.5,"hv","start"));
   return o;}},
 /* 8 不純物のゆくえ */
 {d:54,caps:[[0,"粗銅には、亜鉛、鉄、ニッケル、銀、金などの不純物が、ふくまれています。"],[10,"Cu よりイオン化傾向が大きい、Zn、Fe、Ni は、陽極で、Cu といっしょに、イオンになって溶けます。"],[24,"しかし、これらは、Cu よりイオンのままで居やすいので、低い電圧では、陰極に析出せず、水溶液中に残ります。"],[38,"一方、Cu よりイオン化傾向が小さい、Ag や Au は、陽極で溶けません。そのまま、陽極の下に、沈みます。これを、陽極泥といいます。"]],
@@ -113,12 +127,15 @@ var L18=[
 /* 10 アルミニウムの製錬② 溶融塩電解 */
 {d:78,caps:[[0,"溶融塩電解の装置です。鉄の容器の内側に炭素を張り、融かした氷晶石に、アルミナを溶かしてあります。"],[14,"炭素の電極を、上から差し込みます。"],[20,"アルミナは、Al³⁺ と O²⁻ に分かれています。"],[28,"陰極では、Al³⁺ が電子を受け取って、アルミニウム Al になります。Al は重いので、底にたまります。"],[42,"陽極では、O²⁻ が炭素 C と反応して、一酸化炭素 CO や、二酸化炭素 CO₂ になります。"],[56,"このため、陽極の炭素は、少しずつ減っていくので、取り替えます。"],[66,"アルミニウムの製錬には、大量の電力が必要なので、アルミニウムは、電気の缶詰とよばれます。"]],
  svg:function(){var o="";
-  o+=G(.6,'<rect x="120" y="96" width="560" height="160" rx="8" style="fill:#5A5F66;stroke:var(--ink);stroke-width:3"/>')+G(2,'<rect x="136" y="112" width="528" height="130" rx="4" style="fill:#F6C48A"/>')+G(28,'<rect x="136" y="216" width="528" height="26" rx="4" style="fill:'+AL18+';stroke:#8E9AA6;stroke-width:1.2"/>')+G(14,'<rect x="240" y="48" width="44" height="140" style="fill:'+CK18+';stroke:var(--ink);stroke-width:2"/><rect x="516" y="48" width="44" height="140" style="fill:'+CK18+';stroke:var(--ink);stroke-width:2"/>');
-  o+=G(14.5,tc12(262,40,"陽極(炭素)",14.5,14,RD13)+tc12(538,40,"陽極(炭素)",14.7,14,RD13))+G(3,tc12(400,150,"氷晶石 + Al₂O₃",3.2,14,INK13)+tc12(400,170,"の融液(約1000℃)",3.4,13,INK13))+G(28.5,tc12(400,234,"Al(融解)",28.6,14,INK13))+G(2.5,tc12(150,270,"炭素の内張り = 陰極",2.7,13,BL13,"start"));
-  [[300,128],[314,150],[490,132],[502,152],[420,196]].forEach(function(p,i){o+=dot18(p[0],p[1],10,"#9FB4D0",20+i*.6,(i<2?-1:1)*0,80-(p[1]-120),5,"Al³⁺",8);});
-  [[300,126],[306,170],[500,142]].forEach(function(p,i){o+=dot18(p[0],p[1],10,"#E27D6B",21+i,(p[0]<400?-34:34),-20,3.4,"O²⁻",8);});
-  [[262,182],[538,180],[262,176]].forEach(function(p,i){o+=dot18(p[0]+(i==2?10:-4),p[1],9,"#CFE8F7",44+i*3,(i==2?4:-2),-80,4.2,i==1?"CO":"CO₂",7.5);});
-  o+=G(28,tc12(210,298,"陰極: Al³⁺ + 3e⁻ → Al",28.2,15,BL13))+G(42,tc12(560,290,"陽極: C + O²⁻ → CO + 2e⁻",42.2,14,RD13)+tc12(560,310,"C + 2O²⁻ → CO₂ + 4e⁻",43,14,RD13));
+  o+=G(.6,'<rect x="110" y="104" width="580" height="170" rx="8" style="fill:#6B7078;stroke:var(--ink);stroke-width:3"/><rect x="124" y="118" width="552" height="142" rx="4" style="fill:#3D3F44"/>')+G(2,'<rect x="136" y="132" width="528" height="116" rx="3" style="fill:#F6C48A"/><rect x="136" y="132" width="528" height="12" rx="3" style="fill:#EFE9DC"/>')+G(28,'<rect x="136" y="214" width="528" height="34" rx="3" style="fill:'+AL18+';stroke:#8E9AA6;stroke-width:1.2"/>');
+  o+=G(14,'<rect x="236" y="60" width="16" height="48" style="fill:#B7BDC4;stroke:var(--ink);stroke-width:1.6"/><rect x="548" y="60" width="16" height="48" style="fill:#B7BDC4;stroke:var(--ink);stroke-width:1.6"/><rect x="226" y="108" width="70" height="78" rx="3" style="fill:'+CK18+';stroke:var(--ink);stroke-width:2"/><rect x="504" y="108" width="70" height="78" rx="3" style="fill:'+CK18+';stroke:var(--ink);stroke-width:2"/><path d="M244 60 V46 H556 V60" style="fill:none;stroke:'+RD13+';stroke-width:5"/>')+G(14.5,tc12(400,38,"電源の + 極へ",14.5,13,RD13)+tc12(261,152,"陽極",14.6,14,"#fff")+tc12(261,170,"(炭素)",14.7,12,"#fff")+tc12(539,152,"陽極",14.8,14,"#fff")+tc12(539,170,"(炭素)",14.9,12,"#fff"));
+  o+=G(14.5,'<path d="M110 236 H56 V180" style="fill:none;stroke:'+BL13+';stroke-width:5"/>')+G(14.8,tc12(56,170,"電源の − 極へ",14.8,13,BL13)+tc12(140,258,"炭素の内張り = 陰極",15,11.5,"#fff","start"));
+  o+=G(3,tc12(400,164,"氷晶石 + Al₂O₃ の融液",3.2,13,INK13)+tc12(400,182,"(約1000℃)",3.4,12,INK13))+G(28.5,tc12(400,236,"Al(融解)",28.6,14,INK13))+G(3.6,tc12(400,141,"固まった氷晶石",3.7,10.5,"var(--muted)"));
+  o+=G(58,'<path d="M690 232 H730 V120" style="fill:none;stroke:#9AA7B5;stroke-width:8"/>')+G(58.3,tc12(740,110,"Al を",58.3,12.5,INK13,"middle")+tc12(740,126,"取り出す",58.4,12.5,INK13,"middle"));
+  [[312,134],[322,166],[480,138],[488,170],[400,200]].forEach(function(p,i){o+=dot18(p[0],p[1]+10,10,"#9FB4D0",20+i*.6,0,70-(p[1]-120),5,"Al³⁺",8);});
+  [[314,128],[318,176],[490,152]].forEach(function(p,i){o+=dot18(p[0],p[1],10,"#E27D6B",21+i,(p[0]<400?-26:26),-12,3.4,"O²⁻",8);});
+  [[222,190],[578,190],[304,190]].forEach(function(p,i){o+=dot18(p[0],p[1],9,"#CFE8F7",44+i*3,(i==2?4:-2),-60,3.8,i==1?"CO":"CO₂",7.5);});
+  o+=G(28,tc12(230,300,"陰極: Al³⁺ + 3e⁻ → Al",28.2,15,BL13))+G(42,tc12(580,294,"陽極: C + O²⁻ → CO + 2e⁻",42.2,14,RD13)+tc12(580,312,"C + 2O²⁻ → CO₂ + 4e⁻",43,14,RD13));
   return o;}},
 /* 11 製錬法とイオン化傾向 */
 {d:46,caps:[[0,"どの金属を、どう製錬するかは、イオン化傾向で、決まります。"],[8,"イオン化傾向が大きい Li から Al までは、酸素と強く結びついていて、炭素では還元できないので、溶融塩電解で、電気の力を使って取り出します。"],[24,"Zn、Fe、Cu など、中くらいの金属は、炭素や一酸化炭素などで還元して、取り出します。"],[36,"イオン化傾向が小さい Ag、Pt、Au は、単体で産出することもあります。"]],
@@ -132,7 +149,7 @@ var L18=[
   o+=pill13(150,292,500,"鉄 → 炭素で還元 ・ 銅 → 硫化物を熱する ・ Al → 溶融塩電解",40,13,OR13);
   return o;}}
 ];
-addHd2(L18,1,[[0,56,"鉱石から金属へ"]]);addHd2(L18,2,[[0,72,"鉄の製錬(溶鉱炉)"]]);addHd2(L18,3,[[0,64,"鉄の製錬(反応)"]]);addHd2(L18,4,[[0,56,"銑鉄と鋼"]]);addHd2(L18,5,[[0,54,"銅の製錬"]]);addHd2(L18,6,[[0,44,"電気分解"]]);addHd2(L18,7,[[0,70,"銅の電解精錬"]]);addHd2(L18,8,[[0,54,"不純物のゆくえ"]]);addHd2(L18,9,[[0,70,"アルミニウムの製錬"]]);addHd2(L18,10,[[0,78,"溶融塩電解"]]);addHd2(L18,11,[[0,46,"製錬法とイオン化傾向"]]);
+addHd2(L18,1,[[0,56,"鉱石から金属へ"]]);addHd2(L18,2,[[0,78,"鉄の製錬(溶鉱炉)"]]);addHd2(L18,3,[[0,64,"鉄の製錬(反応)"]]);addHd2(L18,4,[[0,56,"銑鉄と鋼"]]);addHd2(L18,5,[[0,54,"銅の製錬"]]);addHd2(L18,6,[[0,44,"電気分解"]]);addHd2(L18,7,[[0,70,"銅の電解精錬"]]);addHd2(L18,8,[[0,54,"不純物のゆくえ"]]);addHd2(L18,9,[[0,70,"アルミニウムの製錬"]]);addHd2(L18,10,[[0,78,"溶融塩電解"]]);addHd2(L18,11,[[0,46,"製錬法とイオン化傾向"]]);
 /* 問いかけ: 銅の電解精錬のあと(アルミニウムの前)に入れる */
 askAdd(L18,ask({ans:"取り出せない",q:"酸化アルミニウム(アルミナ) Al₂O₃ を、鉄鉱石と同じように、コークス(炭素 C)と加熱して、|アルミニウムの単体を取り出せるでしょうか。イオン化列を手がかりに、考えましょう。",cap:"酸化アルミニウム、アルミナを、鉄鉱石と同じように、コークス、つまり炭素と加熱して、アルミニウムの単体を取り出せるでしょうか。イオン化列を手がかりに、考えてみましょう。",
  ac:"答えは、取り出せない、です。アルミニウムは、鉄よりイオン化傾向が大きく、酸素と強く結びついているので、炭素では、酸素をうばえません。そこで、電気の力で還元する方法が、必要になります。",
