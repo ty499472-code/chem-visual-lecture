@@ -4466,7 +4466,7 @@ function mskl15(x,y,k,f0,f1,t,dur,liq){var c='<clipPath id="'+k+'"><rect x="'+(x
   else r='<rect x="'+(x-46)+'" y="'+(y+144-f1*144)+'" width="92" height="'+(f1*144)+'" style="fill:url(#'+liq+');opacity:.92"/>';
   return G(t,c+'<g clip-path="url(#'+k+')">'+r+'</g>');}
 /* 溶質粒子(🟠)の点 pts=[[x,y],…] */
-function sdots15(pts,t,r){return G(t,pts.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(r||3.2)+'" style="fill:'+OR13+';stroke:#fff;stroke-width:.7"/>';}).join(''));}
+function sdots15(pts,t,r){return G(t,pts.map(function(p,i){return '<g class="jit" style="--d:0s;--mx:'+((i%2?1:-1)*(2+i%3))+'px;--my:'+((i%3?1:-1)*(2+(i+1)%3))+'px;--dur:'+(.45+((i*37)%5)/10)+'s"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(r||3.2)+'" style="fill:'+OR13+';stroke:#fff;stroke-width:.7"/></g>';}).join(''));}
 /* スポイト(こまごめピペット) x:中心, y:先端の下端 → 上に伸びる */
 function dropper15(x,y,t){var o='';
   o+='<path d="M'+(x-1.4)+' '+y+' L'+(x-3.4)+' '+(y-26)+' V'+(y-64)+' H'+(x+3.4)+' V'+(y-26)+' L'+(x+1.4)+' '+y+' Z" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.3"/>';
@@ -4742,13 +4742,13 @@ var L15S2=[
  svg:function(){var o="",H=[[222,128],[222,160],[222,192]],C=[[290,128],[290,160],[290,192]],i;
   o+=eq13([["CH₃COONa",INK13,38.4],["+","var(--muted)",38.6],["HCl",INK13,38.8],["→","var(--muted)",39.2],["CH₃COOH",INK13,39.6],["+","var(--muted)",39.8],["NaCl",INK13,40]],20,400,56,12);
   o+=tt(110,76,"酢酸ナトリウム",2,12,"cl")+tt(256,76,"塩酸(H⁺ がたくさん)",10,12,"cl");
-  o+=ko(24,ion(95,160,30,"CH₃COO⁻",AC15,2,11))+ko(24,ion(80,208,17,"Na⁺",NA14,2.4,12));
+  o+=ko(24,ion(80,150,30,"CH₃COO⁻",AC15,2,11))+ion(160,214,15,"Na⁺",NA14,2.4,12);
   for(i=0;i<3;i++){o+=(i===1?ko(22,ion(H[i][0],H[i][1],13,"H⁺",HP14,10+i*.4,11)):ion(H[i][0],H[i][1],13,"H⁺",HP14,10+i*.4,11))+ion(C[i][0],C[i][1],13,"Cl⁻",CL14,10.8+i*.4,11);}
-  o+=G(22,ko(24,'<path d="M208 160 H132" style="stroke:'+RD13+';stroke-width:2.6;stroke-dasharray:6 4;marker-end:url(#ar)"/>'));
-  o+=hmv15(222,160,-92,0,22,24.5);
+  o+=G(22,ko(24,'<path d="M208 154 L116 150" style="stroke:'+RD13+';stroke-width:2.6;stroke-dasharray:6 4;marker-end:url(#ar)"/>'));
+  o+=hmv15(222,160,-100,-8,22,24.5);
   o+=a10(352,160,420,160,24,OR13,3.4);
-  o+=ion(470,160,30,"CH₃COOH",AC15,24.5,10.5)+ion(470,208,17,"Na⁺",NA14,24.5,12)+ion(560,128,13,"H⁺",HP14,24.5,11)+ion(560,192,13,"H⁺",HP14,24.5,11)+ion(630,128,13,"Cl⁻",CL14,24.5,11)+ion(630,160,13,"Cl⁻",CL14,24.5,11)+ion(630,192,13,"Cl⁻",CL14,24.5,11);
-  o+=tc12(470,238,"弱酸にもどった",25,12,"#7A55B0");
+  o+=ion(460,160,30,"CH₃COOH",AC15,24.5,10.5)+ion(580,214,15,"Na⁺",NA14,24.5,11)+ion(540,120,13,"H⁺",HP14,24.5,11)+ion(560,176,13,"H⁺",HP14,24.5,11)+ion(640,132,13,"Cl⁻",CL14,24.5,11)+ion(690,176,13,"Cl⁻",CL14,24.5,11)+ion(620,194,13,"Cl⁻",CL14,24.5,11);
+  o+=tc12(460,206,"弱酸にもどった",25,12,"#7A55B0");
   o+=pill13(150,254,500,"弱酸の塩 + 強酸 → 弱酸 + 強酸の塩",40,15,OR13);
   o+=tc12(400,300,"NaHCO₃ + HCl → NaCl + H₂O + CO₂↑",48.5,15,INK13)+tc12(400,322,"FeS + H₂SO₄ → FeSO₄ + H₂S↑",50,15,INK13);
   return o;}},
@@ -4770,7 +4770,7 @@ var L15S2=[
  svg:function(){var o="",i,cnt=[1,4,6,4,1],bx=function(i){return 70+i*65},Hh="";
   /* 煙の箱 */
   o+=G(.4,'<rect x="410" y="76" width="360" height="160" rx="6" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>')+tt(590,64,"煙の粒子の箱",.5,13,"hv");
-  o+=G(.5,ko(46,sdots15(SM0,0,4)))+G(46,ko(52,sdots15(SM2,0,4)))+G(52,sdots15(SM1,0,4));
+  o+=G(.5,SM0.map(function(p,i){var q=SM1[i];return '<g class="tr1" style="--d:46s;--dur:'+(8+(i%4))+'s;--mx:'+(q[0]-p[0])+'px;--my:'+(q[1]-p[1])+'px"><g class="jit" style="--d:0s;--mx:'+((i%2?1:-1)*(3+i%4))+'px;--my:'+((i%3?1:-1)*(3+(i+2)%4))+'px;--dur:'+(.35+((i*29)%6)/10)+'s"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" style="fill:'+OR13+';stroke:#fff;stroke-width:.7"/></g></g>';}).join(''));
   /* ヒストグラム(4個) */
   Hh+=tt(40,66,"粒子 4 個の並び方(全部で 16 通り)",10,13,"hv","start");
   Hh+='<path d="M40 232 H390" style="stroke:var(--ink);stroke-width:2"/>';
