@@ -4866,6 +4866,71 @@ SHIRYO["化学結合"]=[
   ["分子結晶","分子","分子間力","低い(昇華しやすいものも)","×","H₂O(氷), CO₂(ドライアイス), I₂"],
   ["金属結晶","金属原子 と 自由電子","金属結合","高いものが多い(Hg は液体)","○","Fe, Cu, Na"]])}
 ];
+/* ---- 資料に入れる図(SVG) ---- */
+function SF(w,h,b){return '<svg class="shfig" viewBox="0 0 '+w+' '+h+'" role="img" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:'+w+'px;height:auto;display:block;margin:6px auto 14px" font-family="inherit"><defs><marker id="shar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>'+b+'</svg>';}
+function cc(x,y,r,f,t){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="#0004"/>'+(t?'<text x="'+x+'" y="'+(y+5)+'" font-size="'+(r>11?15:12)+'" text-anchor="middle" fill="#fff" font-weight="700">'+t+'</text>':'');}
+function tx(x,y,s,z,a,f,w){return '<text x="'+x+'" y="'+y+'" font-size="'+(z||14)+'" text-anchor="'+(a||'middle')+'" fill="'+(f||'currentColor')+'"'+(w?' font-weight="700"':'')+'>'+s+'</text>';}
+function rc(x,y,w,h,f,s,r){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r==null?8:r)+'" fill="'+f+'" stroke="'+(s||'#0005')+'"/>';}
+var RDc="#D9534F",GRc="#3FA57A",ORc="#E08A3C",BLc="#3D6FD1";
+function pill(x,y,w,t,f,z){return rc(x,y,w,24,f||"#E7E4DC","#0004",12)+tx(x+w/2,y+17,t,z||12);}
+function ionGrid(cx,cy,n,sp,r){var s="";for(var j=0;j<n;j++)for(var i=0;i<n;i++){var p=(i+j)%2;s+=cc(cx+(i-(n-1)/2)*sp,cy+(j-(n-1)/2)*sp,r,p?GRc:ORc,p?"−":"+");}return s;}
+function covPair(x,y){return cc(x,y,9,"#8FA3B8")+cc(x+18,y,9,"#8FA3B8")+'<line x1="'+(x+4)+'" y1="'+y+'" x2="'+(x+14)+'" y2="'+y+'" stroke="#333" stroke-width="2"/>';}
+function metalFig(cx,cy,cols,rows,sp,r){var s="",k=0;for(var j=0;j<rows;j++)for(var i=0;i<cols;i++)s+=cc(cx+(i-(cols-1)/2)*sp,cy+(j-(rows-1)/2)*sp*1.3,r,ORc,"+");
+  for(j=0;j<rows+1;j++)for(i=0;i<cols;i++){k++;s+='<circle cx="'+(cx+(i-(cols-1)/2)*sp+((j%2)?sp/2.6:-sp/2.6)+(k%3-1)*3)+'" cy="'+(cy+(j-rows/2)*sp*1.3)+'" r="3.6" fill="'+BLc+'"/>';}return s;}
+/* A 強酸/弱酸の電離 */
+var FA=(function(){var s=tx(180,26,"強酸 HCl(ほぼ全部が電離)",15,0,0,1)+tx(540,26,"弱酸 CH₃COOH(ごく一部だけ電離)",15,0,0,1)+rc(20,40,320,165,"none")+rc(380,40,320,165,"none");
+ [[50,80],[130,105],[210,78],[270,125],[75,150],[170,158]].forEach(function(p){s+=cc(p[0],p[1],12,RDc,"H⁺")+cc(p[0]+36,p[1]+20,13,GRc,"Cl⁻");});
+ [[400,62],[500,78],[600,62],[420,116],[540,126],[620,112],[430,168]].forEach(function(p){s+=pill(p[0],p[1],68,"CH₃COOH");});
+ s+=pill(520,166,66,"CH₃COO⁻","#CDE9DC")+cc(626,178,12,RDc,"H⁺");
+ s+=cc(250,232,9,RDc)+tx(264,237,"H⁺(酸性のもと)",13,"start")+cc(420,232,9,GRc)+tx(434,237,"陰イオン",13,"start")+tx(580,237,"電離度 α = 電離した分子数 ÷ 溶けた分子数",13,"start");
+ return SF(720,248,s);})();
+/* B 指示薬の変色域 */
+var FB=(function(){var X=function(p){return 40+p*640/14;},s='<defs><linearGradient id="phg" x1="0" x2="1"><stop offset="0" stop-color="#E8564A"/><stop offset=".5" stop-color="#8CCB7E"/><stop offset="1" stop-color="#4A6FD1"/></linearGradient></defs>';
+ s+=tx(X(2),24,"酸性",15,0,0,1)+tx(X(7),24,"中性",15,0,0,1)+tx(X(12),24,"塩基性",15,0,0,1)+'<rect x="40" y="34" width="640" height="22" rx="6" fill="url(#phg)"/>';
+ for(var i=0;i<=14;i++)s+='<line x1="'+X(i)+'" y1="56" x2="'+X(i)+'" y2="62" stroke="currentColor"/>'+tx(X(i),78,i,13);
+ s+=tx(40,98,"pH",12,"start");
+ [["メチルオレンジ 赤→黄",3.1,4.4,"#E53935","#F2D12E"],["BTB 黄→青",6.0,7.6,"#F2D12E","#3D6FD1"],["フェノールフタレイン 無色→赤",8.0,9.8,"#FFFFFF","#D6336C"]].forEach(function(a,k){var y=108+k*34,m=(X(a[1])+X(a[2]))/2;
+  s+='<line x1="'+X(a[1])+'" y1="56" x2="'+X(a[1])+'" y2="'+(y+9)+'" stroke="#8885" stroke-dasharray="3 3"/><line x1="'+X(a[2])+'" y1="56" x2="'+X(a[2])+'" y2="'+(y+9)+'" stroke="#8885" stroke-dasharray="3 3"/>';
+  s+='<rect x="'+X(a[1])+'" y="'+y+'" width="'+(m-X(a[1]))+'" height="18" fill="'+a[3]+'" stroke="#0005"/><rect x="'+m+'" y="'+y+'" width="'+(X(a[2])-m)+'" height="18" fill="'+a[4]+'" stroke="#0005"/>';
+  s+=tx(a[2]>7?X(a[1])-8:X(a[2])+8,y+14,a[0]+"("+a[1]+"〜"+a[2]+")",13,a[2]>7?"end":"start");});
+ return SF(720,222,s);})();
+/* C 塩の液性 2×2 */
+var FC=(function(){var s=tx(285,24,"強酸からできた塩",14,0,0,1).replace('x="285"','x="285"')+tx(555,24,"弱酸からできた塩",14,0,0,1)+tx(285,42,"(HCl・H₂SO₄ など)",12)+tx(555,42,"(CH₃COOH・H₂CO₃ など)",12);
+ var cell=function(x,y,f,a,b){return rc(x,y,262,82,f)+tx(x+131,y+34,a,22,0,0,1)+tx(x+131,y+62,b,14);};
+ s+=rc(10,52,130,82,"#EEE")+tx(75,88,"強塩基と",14,0,0,1)+tx(75,108,"(NaOH など)",12)+rc(10,142,130,82,"#EEE")+tx(75,178,"弱塩基と",14,0,0,1)+tx(75,198,"(NH₃ など)",12);
+ s+=cell(150,52,"#DDF0DD","中性","NaCl")+cell(420,52,"#D6E4F7","塩基性","CH₃COONa")+cell(150,142,"#F9D9DC","酸性","NH₄Cl")+cell(420,142,"#ECECEC","ほぼ中性","CH₃COONH₄");
+ s+=tx(360,252,"強いほうのもとの酸・塩基の性質が、水溶液に現れる",14,0,0,1);
+ return SF(720,264,s);})();
+/* D 遊離のしくみ */
+var FD=(function(){var s=rc(20,70,170,52,"#E7E4DC")+tx(105,102,"弱酸の塩 CH₃COO⁻Na⁺",13)+tx(207,102,"+",20)+rc(225,70,140,52,"#F9D9DC")+tx(295,102,"強酸 H⁺Cl⁻",14)+'<line x1="378" y1="96" x2="430" y2="96" stroke="#555" stroke-width="2" marker-end="url(#shar)"/>'+rc(440,70,130,52,"#E7E4DC")+tx(505,102,"弱酸 CH₃COOH",13)+tx(585,102,"+",20)+rc(600,70,100,52,"#DDF0DD")+tx(650,102,"強酸の塩 NaCl",12);
+ s+='<path d="M285 66 Q190 14 100 66" fill="none" stroke="#B03060" stroke-width="2.4" marker-end="url(#shar)"/>'+tx(190,24,"H⁺ を渡す",14,0,"#B03060",1);
+ s+=tx(360,160,"強い酸は H⁺ を出しやすい → 弱酸のイオンは H⁺ を受け取って、もとの弱酸(分子)にもどる",14)+tx(360,184,"弱塩基の遊離も同じ(NH₄⁺ が H⁺ を強塩基の OH⁻ にわたし NH₃ になる)",14);
+ return SF(720,200,s);})();
+/* E 3つの結合 */
+var FE=(function(){var s=tx(120,24,"イオン結合",16,0,0,1)+tx(360,24,"共有結合",16,0,0,1)+tx(600,24,"金属結合",16,0,0,1);
+ s+=ionGrid(120,110,3,44,16)+tx(120,196,"陽イオン と 陰イオンが",13)+tx(120,214,"静電気力で引き合う",13);
+ s+=cc(334,100,32,"#8FA3B880")+cc(386,100,32,"#8FA3B880")+cc(360,90,6,RDc)+cc(360,110,6,RDc)+'<line x1="360" y1="116" x2="360" y2="150" stroke="#555" marker-end="url(#shar)"/>'+tx(360,166,"共有電子対",14,0,RDc,1)+tx(360,196,"非金属の原子どうしが",13)+tx(360,214,"電子を出し合って共有する",13);
+ s+=metalFig(600,88,4,2,40,15)+tx(600,150,"● 自由電子",13,0,BLc,1)+tx(600,196,"金属の陽イオンの間を",13)+tx(600,214,"自由電子が動きまわる",13);
+ return SF(720,232,s);})();
+var FE2=(function(){var s=tx(360,22,"結びつきの強さ(目安)",15,0,0,1),B=[["ファンデルワールス力",16,"#BFD3F2"],["双極子間の力",36,"#90B1E6"],["水素結合",62,"#5E8CD6"],["共有・イオン・金属結合",110,"#2B5AB5"]];
+ B.forEach(function(b,i){var x=40+i*170;s+=rc(x,140-b[1],110,b[1],b[2])+tx(x+55,160,b[0],i==3?12:13);});
+ s+=tx(40,186,"分子間力(分子どうしの引力)",12,"start")+tx(360,186,"",12)+tx(680,186,"化学結合(原子やイオンを結ぶ)",12,"end");
+ return SF(720,196,s);})();
+/* F 結晶 */
+var FF=(function(){var s=tx(90,22,"イオン結晶",15,0,0,1)+tx(270,22,"共有結合の結晶",15,0,0,1)+tx(450,22,"分子結晶",15,0,0,1)+tx(630,22,"金属結晶",15,0,0,1);
+ s+=ionGrid(90,90,3,34,13);
+ for(var j=0;j<3;j++)for(var i=0;i<3;i++){var x=240+i*30,y=60+j*30;if(i<2)s+='<line x1="'+x+'" y1="'+y+'" x2="'+(x+30)+'" y2="'+y+'" stroke="#333" stroke-width="2"/>';if(j<2)s+='<line x1="'+x+'" y1="'+y+'" x2="'+x+'" y2="'+(y+30)+'" stroke="#333" stroke-width="2"/>';}
+ for(j=0;j<3;j++)for(i=0;i<3;i++)s+=cc(240+i*30,60+j*30,9,"#8FA3B8");
+ [[415,60],[455,56],[420,90],[462,95],[418,122],[458,125]].forEach(function(p){s+=covPair(p[0],p[1]);});
+ s+=metalFig(630,92,3,2,36,13);
+ s+=tx(90,160,"イオン",13)+tx(270,160,"原子(網目状)",13)+tx(450,160,"分子(弱い分子間力)",13)+tx(630,160,"金属原子 + 自由電子",13);
+ return SF(720,174,s);})();
+SHIRYO["物質の変化"][0].html=FA+SHIRYO["物質の変化"][0].html;
+SHIRYO["物質の変化"][1].html=FB+SHIRYO["物質の変化"][1].html;
+SHIRYO["物質の変化"][2].html=FC+SHIRYO["物質の変化"][2].html;
+SHIRYO["物質の変化"][3].html=FD+SHIRYO["物質の変化"][3].html;
+SHIRYO["化学結合"][0].html=FE+SHIRYO["化学結合"][0].html.replace('<h4>分子どうしを引き合わせる力(分子間力)</h4>','<h4>分子どうしを引き合わせる力(分子間力)</h4>'+FE2);
+SHIRYO["化学結合"][1].html=FF+SHIRYO["化学結合"][1].html;
 /* ========== 補9 共有結合の結晶【発展・補足】(ダイヤモンド・黒鉛・二酸化ケイ素) ========== */
 var DT=[[-.8,-.6],[.8,-.6],[-.55,.8],[.55,.8]],DI=[[.8,.6],[-.8,.6],[.55,-.8],[-.55,-.8]];
 /* ダイヤモンド型の網目。level0=中心, 1=となり, 2=そのとなり。tm=[t1,t2] 各段階の出現時刻 */
