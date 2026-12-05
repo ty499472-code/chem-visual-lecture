@@ -44,7 +44,7 @@ text.atxb{font-family:var(--sans)}
 .tabs small{font-size:10px;margin-left:4px}
 </style>''',1)
 front=L(190,194)
-o=L(195,1009)
+o=L(195,1009).replace('動画あり','本編')
 o=o.replace('var CHAPTERS=[','var CH_O=[',1)
 o=re.sub(r'var PAGES=\[\];\nvar KWS=\{\};\nCHAPTERS\.forEach[^\n]*\n','var KW_O={};\n',o,count=1)
 o=o.replace('var VIDEOS={','var VID_O={',1).replace('KWS[','KW_O[')
@@ -99,7 +99,7 @@ rp("'<input type=\"range\" id=\"seek\"","'<button class=\"ib spd\" id=\"spd\" da
 rp("0:00 / '+fmt(S.total)+'</span>","0:00 / '+fmt(S.total/SPD)+'</span>")
 rp('  if(t.hasAttribute("data-play")){','  if(t.hasAttribute("data-spd")){SPD=SPD<1.2?1.3:SPD<1.4?1.6:1;try{localStorage.setItem("chem-spd",SPD);}catch(e){}t.textContent="×"+SPD;applyRate();update(false);return;}\n  if(t.hasAttribute("data-play")){')
 rp('S.last=performance.now();S.raf=requestAnimationFrame(tick);','S.last=performance.now();applyRate();S.raf=requestAnimationFrame(tick);')
-gl=open(d+'part_gloss.js').read()+open(d+'part_quiz.js').read()+open(d+'part_home.js').read()
+gl=open(d+'part_gloss.js').read()+open(d+'part_quiz.js').read()+open(d+'part_home.js').read()+open(d+'part_chal.js').read()
 import os,json
 
 # ===== 教材PDF(kyozai/out の meta.json と lessonN.pdf) =====
@@ -132,7 +132,7 @@ qi=q.index('/* ---- 問題データ ---- */')
 qeng,qdat=q[:qi],q[qi:]
 dbgline='window.__dbg=function(){return {S:S,CLR:CLR};};'
 qdat=qdat.replace(dbgline,'')
-gl_eng=open(d+'part_gloss.js').read()+qeng+dbgline+'\n'+open(d+'part_home.js').read()
+gl_eng=open(d+'part_gloss.js').read()+qeng+dbgline+'\n'+open(d+'part_home.js').read()+open(d+'part_chal.js').read()
 books_w=books.replace('vid:{1:L1,2:L2,"補2":L2S,3:L3,"補3":L3S,4:L4,"補4":L4S,"ド4":L4D,"基4":L4B,"発4":L4A,5:L5,"補5":L5S,6:L6,"ド6":L6D,"基6":L6B,"発6":L6A,7:L7,"補7":L7S,8:L8,"補8":L8S,"補8-2":L8S2,9:L9,"補9":L9S,10:L10,"補10":L10S,"補10-2":L10S2,11:L11,"補11":L11S,12:L12,"補12":L12S,"補12-2":L12S2,13:L13,"補13":L13S,14:L14,"補14":L14S,"補14-2":L14S2,15:L15,"補15":L15S,"補15-2":L15S2}','vid:{}')
 assert books_w!=books
 gate=open(d+'part_gate.js').read()

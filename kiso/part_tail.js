@@ -4,6 +4,8 @@ function getScenes(p){
 }
 
 /* ---- state ---- */
+var SPD=1.3;try{var _sp=parseFloat(localStorage.getItem("chem-spd"));if(_sp>0)SPD=_sp;}catch(e){}
+function applyRate(){var a=document.getElementById("art");if(a&&a.getAnimations)a.getAnimations({subtree:true}).forEach(function(x){x.playbackRate=SPD;});}
 var S={ed:"general",view:"cover",pi:0,playing:false,t:0,scenes:[],total:0,si:-1,ci:-1,raf:0,last:0};
 
 
@@ -27,14 +29,14 @@ function ornament(){
 }
 function rowHTML(p){
   var ready=!!VIDEOS[p.tag],txt=typeof p.tag==="string";
-  return '<button class="row" data-open="'+p.i+'"><span class="no'+(txt?' tg':'')+'">'+p.tag+'</span><span class="tt">'+esc(p.title)+'</span><span class="st'+(ready?' on':'')+'">'+(ready?'<i class="tri"></i>動画あり':'制作前')+'</span></button>';
+  return '<button class="row" data-open="'+p.i+'"><span class="no'+(txt?' tg':'')+'">'+p.tag+'</span><span class="tt">'+esc(p.title)+'</span><span class="st'+(ready?' on':'')+'">'+(ready?'<i class="tri"></i>本編':'制作前')+'</span></button>';
 }
 function coverHTML(){
   var total=PAGES.length,ready=PAGES.filter(function(p){return VIDEOS[p.tag]}).length;
   return '<main class="wrap"><header class="mast"><div>'+
     '<p class="eyebrow-h">大学受験 化学</p><h1>有機化学</h1>'+
     '<p class="lead">動く図で、炭素の手の数から反応の見通しまで。章を開くと、各回の動画が順に再生されます。</p>'+
-    '<p class="meta">全5章 ・ '+total+'回 ・ 動画あり '+ready+'回(試作)</p>'+
+    '<p class="meta">全5章 ・ '+total+'回 ・ 本編 '+ready+'回(試作)</p>'+
     '<p class="ednote" id="edNote">'+ED[S.ed].note+'</p></div>'+
     '<div class="orn" aria-hidden="true">'+ornament()+'</div></header>'+
     CHAPTERS.map(function(c,ci){
@@ -63,14 +65,14 @@ function playerHTML(){
   var p=PAGES[S.pi],c=CHAPTERS[p.ch];
   var list=PAGES.filter(function(x){return x.ch===p.ch}).map(function(x){
     var txt=typeof x.tag==="string";
-    return '<button class="pi" data-open="'+x.i+'"'+(x.i===S.pi?' aria-current="true"':'')+'><span class="no'+(txt?' tg':'')+'">'+x.tag+'</span><span>'+esc(x.title)+'<small>'+(VIDEOS[x.tag]?'動画あり':'制作前')+'</small></span></button>';
+    return '<button class="pi" data-open="'+x.i+'"'+(x.i===S.pi?' aria-current="true"':'')+'><span class="no'+(txt?' tg':'')+'">'+x.tag+'</span><span>'+esc(x.title)+'<small>'+(VIDEOS[x.tag]?'本編':'制作前')+'</small></span></button>';
   }).join("");
   return '<main class="wrap player"><div class="pbar"><button class="back" data-back>← 目次</button><span class="crumb">第'+c.roman+'章 '+esc(c.title)+'</span></div>'+
     '<div class="pgrid"><div class="pmain"><div class="stage paused" id="stage"><span class="badge" id="badge">'+ED[S.ed].name+'</span><div class="art"><svg id="art" viewBox="0 0 800 340" role="img" aria-label="'+esc(p.title)+'の解説アニメーション">'+PDEFS+'</svg></div><div class="cap" id="cap" aria-live="off"></div></div>'+
     '<div class="ctrl"><button class="ib" data-prev aria-label="前の回"'+(S.pi===0?' disabled':'')+'>'+IC.prev+'</button>'+
     '<button class="ib pl" id="play" data-play aria-label="再生">'+IC.play+'</button>'+
     '<button class="ib" data-next aria-label="次の回"'+(S.pi===PAGES.length-1?' disabled':'')+'>'+IC.next+'</button>'+
-    '<input type="range" id="seek" min="0" max="'+Math.round(S.total*10)+'" value="0" step="1" aria-label="再生位置"><span id="time">0:00 / '+fmt(S.total)+'</span></div>'+
+    '<button class="ib spd" id="spd" data-spd aria-label="再生速度">×'+SPD+'</button><input type="range" id="seek" min="0" max="'+Math.round(S.total*10)+'" value="0" step="1" aria-label="再生位置"><span id="time">0:00 / '+fmt(S.total/SPD)+'</span></div>'+
     '<div class="ptitle"><div class="tline"><h2>'+esc(p.title)+'</h2>'+kwChips(p)+'</div><p>第'+c.roman+'章 '+esc(c.title)+'</p>'+kwGloss(p)+'</div></div>'+
     '<nav class="plist" aria-label="この章の回"><h3>第'+c.roman+'章の回</h3>'+list+'</nav></div></main>';
 }
@@ -83,13 +85,13 @@ function update(force){
     art.style.setProperty("--t",local.toFixed(2)+"s");
     M3D=null;
     art.innerHTML=sc[si].svg(PAGES[S.pi],S.ed);
-    S.si=si;S.ci=-1;
+    S.si=si;S.ci=-1;applyRate();
   }
   if(M3D)spin3d(local);
   var ci=0;sc[si].caps.forEach(function(c,k){if(c[0]<=local)ci=k;});
-  if(ci!==S.ci){cap.innerHTML=sc[si].caps[ci][1];S.ci=ci;}
+  if(ci!==S.ci){cap.innerHTML="<span>"+sc[si].caps[ci][1]+"</span>";S.ci=ci;}
   var sk=$("#seek");if(sk&&document.activeElement!==sk)sk.value=Math.round(S.t*10);
-  $("#time").textContent=fmt(S.t)+" / "+fmt(S.total);
+  $("#time").textContent=fmt(S.t/SPD)+" / "+fmt(S.total/SPD);
 }
 function setPlaying(v){
   S.playing=v;cancelAnimationFrame(S.raf);
@@ -98,12 +100,12 @@ function setPlaying(v){
   if(pl){pl.innerHTML=v?IC.pause:IC.play;pl.setAttribute("aria-label",v?"一時停止":"再生");}
   if(v){
     if(S.t>=S.total){S.t=0;update(true);}
-    S.last=performance.now();S.raf=requestAnimationFrame(tick);
+    S.last=performance.now();applyRate();S.raf=requestAnimationFrame(tick);
   }
 }
 function tick(ts){
   if(!S.playing)return;
-  S.t=Math.min(S.total,S.t+(ts-S.last)/1000);S.last=ts;
+  S.t=Math.min(S.total,S.t+(ts-S.last)/1000*SPD);S.last=ts;
   update(false);
   if(S.t>=S.total)setPlaying(false);else S.raf=requestAnimationFrame(tick);
 }
@@ -136,6 +138,7 @@ document.addEventListener("click",function(e){
   }
   if(t.hasAttribute("data-open")){openPage(+t.getAttribute("data-open"));return;}
   if(t.hasAttribute("data-back")){showCover();return;}
+  if(t.hasAttribute("data-spd")){SPD=SPD<1.2?1.3:SPD<1.4?1.6:1;try{localStorage.setItem("chem-spd",SPD);}catch(e){}t.textContent="×"+SPD;applyRate();update(false);return;}
   if(t.hasAttribute("data-play")){setPlaying(!S.playing);return;}
   if(t.hasAttribute("data-prev")&&S.pi>0){openPage(S.pi-1);return;}
   if(t.hasAttribute("data-next")&&S.pi<PAGES.length-1){openPage(S.pi+1);return;}

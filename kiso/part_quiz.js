@@ -12,7 +12,7 @@ function setClr(p){CLR[clrKey(p)]=1;try{localStorage.setItem(CLR_KEY,JSON.string
 (function(){
   var st=document.createElement("style");
   st.textContent=[
-    ".supbar{margin:0 0 10px}.supbtn{font:inherit;font-weight:700;font-size:14px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent);cursor:pointer}.supbtn.back{background:none}",
+    ".ib.spd{width:auto;min-width:48px;padding:0 10px;border-radius:99px;font:inherit;font-weight:700;font-size:13px}.supbar{margin:0 0 10px}.supbtn{font:inherit;font-weight:700;font-size:14px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent);cursor:pointer}.supbtn.back{background:none}",
     ".qz{position:absolute;inset:0;z-index:5;background:var(--surface);display:flex;flex-direction:column;padding:clamp(10px,2.2cqw,22px) clamp(12px,3cqw,30px);overflow:auto}",
     ".qz .qh{display:flex;align-items:center;gap:10px;margin-bottom:8px}",
     ".qz .qtag{background:var(--accent-soft);color:var(--accent);border:1.5px solid var(--accent);border-radius:99px;padding:3px 12px;font-weight:700;font-size:clamp(12px,2cqw,15px)}",
@@ -74,13 +74,14 @@ setPlaying=function(v){
 };
 var _op=openPage;
 function isSup(p){return typeof p.tag==="string"&&/^[補ド基発]/.test(p.tag);}
+var PQ_ON=false; /* 問題ページ(ドリル/基礎問/発展問)のボタンを出すか。いまは動画づくり優先でオフ */
 function supUI(){
   if(S.view!=="player")return;
   var p=PAGES[S.pi],pt=document.querySelector(".ptitle"),k,x,b="";
   document.querySelectorAll(".plist .pi").forEach(function(e){var n=e.querySelector(".no");if(n&&/^[補ド基発]/.test(n.textContent))e.remove();});
   if(!pt)return;
-  if(isSup(p)){for(k=0;k<PAGES.length;k++){x=PAGES[k];if(String(x.tag)===p.tag.slice(1)&&x.ch===p.ch)b='<button class="supbtn back" data-open="'+x.i+'">← 本編にもどる</button>';}}
-  else{[["補","補足(発展)"],["ド","ドリル"],["基","基礎問"],["発","発展問"]].forEach(function(m){for(k=0;k<PAGES.length;k++){x=PAGES[k];if(x.tag===m[0]+p.tag&&VIDEOS[x.tag])b+='<button class="supbtn" data-open="'+x.i+'">'+m[1]+(m[0]==="補"?"を見る ▶":" ▶")+'</button> ';}});}
+  if(isSup(p)){for(k=0;k<PAGES.length;k++){x=PAGES[k];if(String(x.tag)===p.tag.slice(1).split("-")[0]&&x.ch===p.ch)b='<button class="supbtn back" data-open="'+x.i+'">← 本編にもどる</button>';}}
+  else{[["補","補足(発展)"],["ド","ドリル"],["基","基礎問"],["発","発展問"]].forEach(function(m){if(m[0]!=="補"&&!PQ_ON)return;for(k=0;k<PAGES.length;k++){x=PAGES[k];if((x.tag===m[0]+p.tag||String(x.tag).indexOf(m[0]+p.tag+"-")===0)&&VIDEOS[x.tag])b+='<button class="supbtn" data-open="'+x.i+'">'+m[1]+(x.tag===m[0]+p.tag?"":"②")+(m[0]==="補"?"を見る ▶":" ▶")+'</button> ';}});}
   if(b&&!pt.querySelector(".supbtn"))pt.insertAdjacentHTML("afterbegin",'<div class="supbar">'+b+'</div>');
 }
 openPage=function(i,auto){
@@ -94,7 +95,7 @@ openPage=function(i,auto){
 var _row2=rowHTML;
 rowHTML=function(p){return isSup(p)?"":_row2(p);};
 function fixCnt(){document.querySelectorAll(".chap").forEach(function(s){var n=s.querySelectorAll(".rows .row").length,c=s.querySelector(".cnt");if(c)c.textContent=n+"回";});
-  var m=document.querySelector(".meta");if(m){var a=PAGES.filter(function(x){return !isSup(x)}),r=a.filter(function(x){return VIDEOS[x.tag]}).length;m.textContent=m.textContent.replace(/(\d+)回 ・ 動画あり (\d+)回/,a.length+"回 ・ 動画あり "+r+"回");}}
+  var m=document.querySelector(".meta");if(m){var a=PAGES.filter(function(x){return !isSup(x)}),r=a.filter(function(x){return VIDEOS[x.tag]}).length;m.textContent=m.textContent.replace(/(\d+)回 ・ (?:動画あり|本編) (\d+)回/,a.length+"回 ・ 本編 "+r+"回");}}
 var _sc2=showCover;
 showCover=function(){_sc2();fixCnt();};
 document.addEventListener("click",function(e){
@@ -104,7 +105,7 @@ document.addEventListener("click",function(e){
   e.stopImmediatePropagation();e.preventDefault();
   if(j>=0&&j<PAGES.length)openPage(j);
 },true);
-function markClear(){
+function markClear(){return;
   if(S.view!=="player")return;
   var p=PAGES[S.pi],h=document.querySelector(".tline h2");
   if(h&&isClr(p)&&!h.querySelector(".clrm"))h.insertAdjacentHTML("beforeend",'<span class="clrm">✓ Clear</span>');
@@ -114,13 +115,6 @@ function markClear(){
     if(x&&sm&&isClr(x)&&sm.textContent.indexOf("Clear")<0)sm.textContent+=" ・ ✓ Clear";
   });
 }
-var _row=rowHTML;
-rowHTML=function(p){
-  var h=_row(p);
-  if(isClr(p))h=h.replace('<span class="st on"><i class="tri"></i>動画あり','<span class="st on clr"><i class="tri"></i>動画あり ・ ✓ Clear');
-  return h;
-};
-
 /* ---- 問題の表示 ---- */
 function qzShuffle(n){
   var a=[],i,j,t;for(i=0;i<n;i++)a.push(i);
