@@ -50,6 +50,33 @@ document.addEventListener("click",function(e){
 },true);
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeCh();
   if((e.key==="Enter"||e.key===" ")&&e.target.getAttribute&&e.target.getAttribute("data-chal")){e.preventDefault();openCh(+e.target.getAttribute("data-chal"));}});
+/* ---- 資料(章の一覧表) ---- */
+var st2=document.createElement("style");st2.textContent=
+".shiryo{margin-top:16px;border-top:1px dashed var(--line);padding-top:10px}.shiryo .shh{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.1em;margin-bottom:6px}"+
+".shbtn{display:block;width:100%;text-align:left;font:inherit;font-size:13px;line-height:1.5;padding:7px 10px;margin:0 0 6px;border:1.4px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer}"+
+".shbtn:hover{border-color:var(--accent);color:var(--accent)}.shbtn small{display:block;color:var(--muted);font-size:11px}"+
+"#chal .chp h4{margin:16px 0 6px;font-size:15px;color:var(--accent)}"+
+".shtb{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;margin:4px 0}.shtb th,.shtb td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}"+
+".shtb thead th{background:var(--surface);font-size:13px;white-space:nowrap}.shtb tbody th{background:var(--surface);white-space:nowrap}"+
+".shtb tr.s td:first-child,.shtb tr.s th:first-child{}.shtb tr.a td:nth-child(2){color:#B03060;font-weight:700}.shtb tr.b td:nth-child(2){color:#2E6FBF;font-weight:700}"+
+".shn{margin:10px 0 0;font-size:14px;line-height:1.9;color:var(--ink)}";
+document.head.appendChild(st2);
+function addShiryo(){
+  if(typeof SHIRYO==="undefined")return;
+  document.querySelectorAll(".chap").forEach(function(s){
+    var h=s.querySelector("h2"),a=h&&SHIRYO[h.textContent.trim()],box=s.querySelector(".openchap");
+    if(!a||!box||s.querySelector(".shiryo"))return;
+    box.parentNode.insertAdjacentHTML("beforeend",'<div class="shiryo"><div class="shh">資料</div>'+a.map(function(x,i){return '<button class="shbtn" data-sh="'+i+'">'+x.t+'<small>'+x.sub+'</small></button>';}).join("")+'</div>');
+  });
+}
+function openSh(btn){
+  var s=btn.closest(".chap"),h=s.querySelector("h2").textContent.trim(),x=SHIRYO[h][+btn.getAttribute("data-sh")];
+  closeCh();
+  var d=document.createElement("div");d.id="chal";d.innerHTML='<div class="chp" role="dialog" aria-label="資料"><div class="chh"><h2>資料 ― '+x.t+'</h2><button class="chx" data-chx>閉じる ✕</button></div><p class="chs">'+x.sub+'</p>'+x.html+'</div>';
+  document.body.appendChild(d);document.body.style.overflow="hidden";d.scrollTop=0;
+}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-sh]");if(t){e.stopImmediatePropagation();e.preventDefault();openSh(t);}},true);
+var _sc3=showCover;showCover=function(){_sc3();addShiryo();};
 var _op3=openPage;
 openPage=function(i,auto){_op3(i,auto);
   var b=document.querySelector(".pbar"),p=PAGES[S.pi];if(!b||!p||b.querySelector(".chbtn")||isSup(p))return;
