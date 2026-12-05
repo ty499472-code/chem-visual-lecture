@@ -1,6 +1,6 @@
-/* ========== 第18回 入試レベル 挑戦問題 ========== */
+/* ========== 第19回 入試レベル 挑戦問題 ========== */
 var CHAL=CHAL||{};
-CHAL[18]=[
+CHAL[19]=[
 {t:"挑戦1 黄鉄鉱から 98 % 硫酸をつくるときの酸素",
  q:"硫酸は、黄鉄鉱 FeS<sub>2</sub> を原料として、次の3つの反応でつくられる。<br>① 4FeS<sub>2</sub> + 11O<sub>2</sub> → 2Fe<sub>2</sub>O<sub>3</sub> + 8SO<sub>2</sub><br>② 2SO<sub>2</sub> + O<sub>2</sub> → 2SO<sub>3</sub><br>③ SO<sub>3</sub> + H<sub>2</sub>O → H<sub>2</sub>SO<sub>4</sub><br>この方法で、質量パーセント濃度 98 % の硫酸 1.0 × 10<sup>3</sup> kg をつくりたい。原子量は H = 1.0、O = 16、S = 32 とし、反応はすべて完全に進むものとする。",
  sub:["FeS<sub>2</sub> 4 mol から、H<sub>2</sub>SO<sub>4</sub> は何 mol できるか。","98 % 硫酸 1.0 × 10<sup>3</sup> kg にふくまれる H<sub>2</sub>SO<sub>4</sub> は何 mol か。","必要な O<sub>2</sub> は何 kg か。また、標準状態で何 m<sup>3</sup> か。有効数字2桁で答えよ。(標準状態で 22.4 L/mol)"],
