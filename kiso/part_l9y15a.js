@@ -51,7 +51,7 @@ function msk15(x,y,t,stp){var o='',cy=y+104;
   o+='<path d="M'+(x-6)+' '+y+' V'+(y+64.4)+' A44 40 0 1 0 '+(x+6)+' '+(y+64.4)+' V'+y+'" style="fill:none;stroke:'+GS15+';stroke-width:1.7"/>';
   o+='<ellipse cx="'+x+'" cy="'+y+'" rx="8" ry="2.2" style="fill:#fff;opacity:.6;stroke:'+GS15+';stroke-width:1.4"/>';
   o+='<ellipse cx="'+x+'" cy="'+(y+30)+'" rx="6.2" ry="1.7" style="fill:none;stroke:#C0392B;stroke-width:1.7"/>';
-  o+='<text x="'+x+'" y="'+(cy+4)+'" text-anchor="middle" style="font:700 10px var(--sans);fill:#55616A">100 mL</text><text x="'+x+'" y="'+(cy+17)+'" text-anchor="middle" style="font:600 8px var(--sans);fill:#7B8890">20 ℃</text>';
+  o+='<text x="'+x+'" y="'+(cy+4)+'" text-anchor="middle" style="font:700 10px var(--sans);fill:#55616A">100 mL</text>';
   o+='<path d="M'+(x-28)+' '+(cy-18)+' q-8 14 -3 32" style="fill:none;stroke:#fff;stroke-width:3.4;opacity:.75;stroke-linecap:round"/>';
   if(stp)o+='<path d="M'+(x-6)+' '+(y-1)+' L'+(x-9)+' '+(y-15)+' H'+(x+9)+' L'+(x+6)+' '+(y-1)+' Z" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.4"/><rect x="'+(x-11)+'" y="'+(y-21)+'" width="22" height="7" rx="3" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.4"/>';
   return G(t,o);}
