@@ -4384,7 +4384,7 @@ var L15=[
   o+=pill13(150,284,500,"固体・気体でも H⁺ と OH⁻ の物質量を等しくおく",56,14,OR13);
   return o;}},
 /* 7 中和滴定の操作 */
-{d:60,caps:[[0,"中和反応を使って、濃度のわからない酸や塩基の濃度を求める操作を、中和滴定といいます。"],[12,"まず、濃度を求めたい酸を、ホールピペットで正確にはかり取り、コニカルビーカーに入れます。"],[26,"そこに指示薬を加えます。"],[32,"次に、濃度のわかっている塩基の水溶液を、ビュレットから少しずつ滴下します。"],[44,"指示薬の色が変わったところが中和点です。ここで滴下をやめ、加えた体積を読み取ります。"]],
+{d:60,caps:[[0,"中和反応を使って、濃度のわからない酸や塩基の濃度を求める操作を、中和滴定といいます。"],[12,"まず、濃度を求めたい酸を、ホールピペットで正確にはかり取り、コニカルビーカーに入れます。"],[26,"そこに指示薬を加えます。"],[32,"次に、濃度のわかっている塩基の水溶液を、ビュレットから少しずつ滴下します。"],[44,"指示薬の色が変わったところが中和点です。ここで滴下をやめ、加えた体積を読み取ります。食酢を使った実際の実験は、補15の特番で、器具ごとにくわしく見ます。"]],
  svg:function(){var o=defs15();
   o+=stand15(120,380,296,350,238,104,.6)+burette15(238,58,112,40,.6)+ko(12,conical15(238,199,108,0,"lq15",.6))+G(12,ko(44,conical15(238,199,108,.34,"lr15",0)))+G(44,conical15(238,199,108,.36,"pk15",0));
   o+=pipette15(84,66,12);
@@ -4396,54 +4396,24 @@ var L15=[
   o+=G(33,'<circle cx="238" cy="222" r="3.4" style="fill:#9CC0EE;stroke:#6B93C9;stroke-width:.8"/>')+G(33.8,'<circle cx="238" cy="229" r="3" style="fill:#9CC0EE;stroke:#6B93C9;stroke-width:.8"/>');
   [["① ホールピペットで酸をはかり取る",12],["② 指示薬を加える",26],["③ ビュレットから塩基を滴下",32],["④ 色が変わった点が中和点",44]].forEach(function(s,i){var y=58+i*62;o+=cardR(430,y,340,50,s[1]-.4)+tt(448,y+31,s[0],s[1],15,"hv","start");});
   return o;}},
-/* 6 滴定曲線 */
-{d:68,caps:[[0,"塩基を加えていくときの pH の変化を表したグラフを、滴定曲線といいます。"],[11,"強酸に強塩基を加えると、中和点の付近で、pH が 3 から 11 ほどまで急に変化します。"],[24,"この急な変化の範囲に、指示薬の変色域が入っていれば、色の変化で中和点がわかります。"],[38,"弱酸に強塩基を加える場合は、中和点が塩基性側にあるので、変色域が塩基性側にあるフェノールフタレインを使います。"],[52,"強酸に弱塩基なら、中和点が酸性側なので、メチルオレンジを使います。"]],
- svg:function(){var o="",X=function(v){return 70+v*170},Y=function(p){return 290-p*17},pts=[],v,p;
-  for(v=0;v<=2.001;v+=.02){p=7+6.3*Math.tanh(7*(v-1));pts.push(X(v).toFixed(1)+","+Y(p).toFixed(1));}
-  o+=G(38,'<rect x="70" y="'+Y(9.8)+'" width="340" height="'+(Y(8)-Y(9.8))+'" style="fill:#F4A6B8;opacity:.55"/>')+G(52,'<rect x="70" y="'+Y(4.4)+'" width="340" height="'+(Y(3.1)-Y(4.4))+'" style="fill:#F6C26B;opacity:.6"/>');
-  o+=G(.4,'<path d="M70 52 V290 H410" style="fill:none;stroke:var(--ink);stroke-width:2.2"/>')+tt(52,300,"0",.5,12,"cl")+tt(52,Y(7)+4,"7",.5,12,"cl")+tt(48,Y(14)+4,"14",.5,12,"cl")+tt(70,44,"pH",.5,13,"hv")+tt(300,312,"加えた塩基の体積",.5,12,"cl");
-  o+=G(24,'<path d="M'+X(1)+' 52 V290" style="stroke:'+RD13+';stroke-width:2;stroke-dasharray:5 4"/>')+tc12(X(1)+4,64,"中和点",24.4,13,RD13,"start");
-  o+=G(11,'<polyline points="'+pts.join(" ")+'" style="fill:none;stroke:'+OR13+';stroke-width:3.4"/>');
-  o+=tc12(350,Y(8.9)+4,"フェノールフタレイン",38.4,11,"#B03060")+tc12(140,Y(3.75)+4,"メチルオレンジ",52.4,11,"#B26A00");
-  [["強酸 + 強塩基","どちらも使える",24.5,TL13],["弱酸 + 強塩基","フェノールフタレイン",38.5,"#B03060"],["強酸 + 弱塩基","メチルオレンジ",52.5,"#B26A00"]].forEach(function(r,i){var y=66+i*78;o+=cardR(450,y,320,64,r[2]-.4)+tt(468,y+26,r[0],r[2],14,"cl","start")+tc12(468,y+52,r[1],r[2]+.3,19,r[3],"start");});
-  return o;}},
-/* 9 例2 食酢 */
-{d:66,caps:[[0,"食酢にふくまれる酢酸の濃度を求めましょう。食酢 10 mL を水でうすめて、100 mL にします。"],[12,"このうすめた液から 10 mL を取り、0.10 mol/L の水酸化ナトリウム水溶液で滴定したところ、7.5 mL で中和しました。"],[26,"うすめた液の酢酸の濃度を c mol/L とします。酢酸は1価の酸なので、酸の側は、価数 1、濃度 c、体積 10 mL です。"],[38,"塩基の NaOH も1価で、濃度 0.10 mol/L、体積 7.5 mL です。濃度 c だけが空欄のままなので、これが求めるものです。"],[48,"H⁺ の物質量 = OH⁻ の物質量 より、1 × c × 10 = 1 × 0.10 × 7.5 です。c = 0.075 mol/L。食酢は10倍にうすめたので、もとの濃度は 0.75 mol/L です。"]],
- svg:function(){var o="",C=[["食酢","10 mL",.6],["うすめ液","100 mL",2.4],["取り出す","10 mL",4.2],["NaOH 0.10 mol/L","7.5 mL で中和",6]];
-  C.forEach(function(c,i){var x=30+i*195;o+=cardR(x,40,165,56,c[2])+tt(x+82,64,c[0],c[2]+.2,i===3?12:14,"hv")+tc12(x+82,86,c[1],c[2]+.4,i===3?12:15,i===3?BL13:OR13);if(i<3)o+=a10(x+168,68,x+192,68,c[2]+.3,OR13,3);});
-  o+=tpl15(168,24,[[27,0,29],[39,41,43]],[["1","","10"],["1","0.10","7.5"]]);
-  o+=G(38,'<rect x="'+(74+106)+'" y="168" width="84" height="46" rx="9" style="fill:#FFF3E6;stroke:'+OR13+';stroke-width:2.6;stroke-dasharray:6 4"/>')+tc12(180+42,198,"c",38.4,22,OR13);
-  o+=tc12(400,248,"1 × c × 10  =  1 × 0.10 × 7.5",48,22,INK13);
-  o+=fe12(150,292,"c =","0.10 × 7.5","10",54,18,INK13)+tc12(340,300,"= 0.075 mol/L",54.6,19,OR13,"start")+pill13(530,276,240,"食酢: 0.075 × 10 = 0.75 mol/L",58,13,RD13);
-  return o;}},
 /* 11 まとめ */
-{d:46,caps:[[0,"第15回のまとめです。"],[4,"中和は、酸の H⁺ と塩基の OH⁻ が打ち消し合って、水ができる反応です。"],[16,"完全に中和したとき、H⁺ の物質量と OH⁻ の物質量は等しくなります。水溶液なら、価数 × モル濃度 × 体積 で求めます。"],[32,"固体や気体のときも、物質量を求めて、H⁺ と OH⁻ の物質量を等しくおけば解けます。中和滴定では、中和点の pH に合った指示薬を選びます。"]],
- svg:function(){var R=[["中和","H⁺ + OH⁻ → H₂O  ・  酸 + 塩基 → 塩 + 水",4],["量的関係","H⁺ の物質量 = OH⁻ の物質量  (価数 × 濃度 × 体積)",16],["中和滴定","固体・気体は物質量で  ・  指示薬は中和点の pH で選ぶ",32]],o="";
-  R.forEach(function(r,i){var y=60+i*80;o+=cardR(30,y,740,66,r[2])+tt(50,y+40,r[0],r[2]+.2,19,"nm","start")+tt(210,y+40,r[1],r[2]+.5,14,"cl","start");});
+{d:56,caps:[[0,"第15回のまとめです。"],[4,"中和は、酸の H⁺ と塩基の OH⁻ が打ち消し合って、水ができる反応です。"],[14,"できる塩は、H や OH が残っているかで、酸性塩、正塩、塩基性塩に分けます。水溶液の性質は、酸と塩基の強さで決まります。"],[26,"完全に中和したとき、H⁺ の物質量と OH⁻ の物質量は等しくなります。水溶液なら、価数 × モル濃度 × 体積 で求めます。"],[40,"中和滴定では、指示薬の変色域が、滴定曲線の垂直な部分に重なっていることが条件です。食酢の滴定は、補15の特番で、器具の使い方から酸度の計算まで、くわしく見ます。"]],
+ svg:function(){var R=[["中和","H⁺ + OH⁻ → H₂O  ・  酸 + 塩基 → 塩 + 水",4],["塩","正塩・酸性塩・塩基性塩  ・  液性は酸と塩基の強さ",14],["量的関係","H⁺ の物質量 = OH⁻ の物質量  (価数 × 濃度 × 体積)",26],["中和滴定","変色域が、滴定曲線の垂直な部分に重なる指示薬を使う",40]],o="";
+  R.forEach(function(r,i){var y=48+i*60;o+=cardR(30,y,740,52,r[2])+tt(50,y+34,r[0],r[2]+.2,19,"nm","start")+tt(190,y+33,r[1],r[2]+.5,14,"cl","start");});
+  o+=pill13(150,292,500,"食酢の中和滴定 → 補15(特番)で くわしく",46,14,OR13);
   return o;}}
 ];
-addHd2(L15,1,[[0,999,"中和反応"]]);
-addHd2(L15,2,[[0,999,"H⁺ と OH⁻ の打ち消し合い"]]);
-addHd2(L15,3,[[0,999,"塩の水溶液の性質"]]);
-addHd2(L15,4,[[0,999,"中和の量的関係"]]);
-addHd2(L15,5,[[0,999,"中和の計算 例1"]]);
-addHd2(L15,6,[[0,999,"固体・気体との中和"]]);
-addHd2(L15,7,[[0,999,"中和滴定の操作"]]);
-addHd2(L15,8,[[0,999,"滴定曲線と指示薬"]]);
-addHd2(L15,9,[[0,999,"中和滴定の計算"]]);
-askAdd(L15,ask({ans:"pH 1",q:"0.20 mol/L の塩酸 20 mL に、0.10 mol/L の水酸化ナトリウム水溶液 10 mL を加えました。|混ぜた水溶液の pH はいくつでしょうか。",cap:"0.20 mol/L の塩酸 20 mL に、0.10 mol/L の水酸化ナトリウム水溶液 10 mL を加えました。混ぜた水溶液の pH はいくつでしょうか。どちらがどれだけ余るかを考えてみましょう。",
- ac:"答えは pH 1 です。H⁺ は 0.20 × 20 = 4.0 mmol、OH⁻ は 0.10 × 10 = 1.0 mmol なので、H⁺ が 3.0 mmol 余ります。全体の体積は 30 mL なので、[H⁺] = "+FR("3.0 mmol","30 mL")+" = 0.10 mol/L、pH は1です。",
- figQ:function(r){var o="";o+=cardR(30,126,220,60,.8)+tt(140,152,"塩酸 0.20 mol/L",1,14,"hv")+tc12(140,176,"20 mL",1.2,15,RD13)+tc12(270,164,"+",1.4,26,"var(--muted)")+cardR(290,126,220,60,1.6)+tt(400,152,"NaOH 0.10 mol/L",1.8,14,"hv")+tc12(400,176,"10 mL",2,15,BL13)+a10(400,194,400,222,2.4,OR13,3)+tt(400,256,"pH = ?",2.6,22,"hv");return ko(r,o);},
- figA:function(r){var o="";o+=tc12(40,150,"H⁺: 0.20 × 20 = 4.0 mmol ・ OH⁻: 0.10 × 10 = 1.0 mmol",r,16,INK13,"start")+tc12(40,190,"余る H⁺ = 4.0 − 1.0 = 3.0 mmol",r+3,16,RD13,"start")+fe12(40,240,"[H⁺] =","3.0","30",r+6,20,INK13)+tc12(190,248,"= 0.10 mol/L",r+6.4,18,OR13,"start")+tt(40,290,"→ pH = 1",r+9,20,"hv","start");return o;}}),10);
 /* ===== 実験器具(精巧版)共通パーツ: ビュレット・コニカルビーカー・ホールピペット・スタンド =====
    使い方: defs15() をSVG先頭に1回入れる。各関数は G(t,…) でフェードインする文字列を返す。 */
-function defs15(){return '<defs><linearGradient id="gl15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#DCE8F2" stop-opacity=".72"/><stop offset=".7" stop-color="#F1F6FB" stop-opacity=".62"/><stop offset="1" stop-color="#BFD0E0" stop-opacity=".85"/></linearGradient><linearGradient id="lq15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#D2E4F8"/><stop offset=".5" stop-color="#A5C6F0"/><stop offset="1" stop-color="#86AEE2"/></linearGradient><linearGradient id="lr15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F8DAD6"/><stop offset=".5" stop-color="#F0B3AE"/><stop offset="1" stop-color="#E69A94"/></linearGradient><linearGradient id="pk15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F9D2E0"/><stop offset=".5" stop-color="#F0A3BE"/><stop offset="1" stop-color="#E7819F"/></linearGradient><linearGradient id="mt15" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E9EEF1"/><stop offset="1" stop-color="#9AA7AF"/></linearGradient></defs>';}
+function defs15(){return '<defs><linearGradient id="gl15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#DCE8F2" stop-opacity=".72"/><stop offset=".7" stop-color="#F1F6FB" stop-opacity=".62"/><stop offset="1" stop-color="#BFD0E0" stop-opacity=".85"/></linearGradient><linearGradient id="lq15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#D2E4F8"/><stop offset=".5" stop-color="#A5C6F0"/><stop offset="1" stop-color="#86AEE2"/></linearGradient><linearGradient id="lr15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F8DAD6"/><stop offset=".5" stop-color="#F0B3AE"/><stop offset="1" stop-color="#E69A94"/></linearGradient><linearGradient id="pk15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F9D2E0"/><stop offset=".5" stop-color="#F0A3BE"/><stop offset="1" stop-color="#E7819F"/></linearGradient><linearGradient id="vg15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F6E2AE"/><stop offset=".5" stop-color="#EBC468"/><stop offset="1" stop-color="#DDAE4C"/></linearGradient><linearGradient id="va15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#FCF3D8"/><stop offset=".5" stop-color="#F6E5B0"/><stop offset="1" stop-color="#EDD58E"/></linearGradient><linearGradient id="mt15" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E9EEF1"/><stop offset="1" stop-color="#9AA7AF"/></linearGradient></defs>';}
 var GS15='#6F7F89';
 /* ビュレット x:中心, y0:上端, len:管の長さ, fill:液面までの深さ */
-function burette15(x,y0,len,fill,t){var o='',i,y;
+function burette15(x,y0,len,fill,t,an){var o='',i,y,lq;
   o+='<path d="M'+(x-24)+' '+(y0-16)+' L'+(x-11)+' '+y0+' L'+(x+11)+' '+y0+' L'+(x+24)+' '+(y0-16)+' Z" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.5"/>';
   o+='<rect x="'+(x-11)+'" y="'+y0+'" width="22" height="'+len+'" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.6"/>';
-  o+='<rect x="'+(x-9.4)+'" y="'+(y0+fill)+'" width="18.8" height="'+(len-fill)+'" style="fill:url(#lq15)"/><ellipse cx="'+x+'" cy="'+(y0+fill)+'" rx="9.4" ry="2.2" style="fill:#7FA7DC;stroke:#6B93C9;stroke-width:.8"/>';
+  lq='<rect x="'+(x-9.4)+'" y="'+(y0+fill)+'" width="18.8" height="'+(len-fill)+'" style="fill:url(#lq15)"/><ellipse cx="'+x+'" cy="'+(y0+fill)+'" rx="9.4" ry="2.2" style="fill:#7FA7DC;stroke:#6B93C9;stroke-width:.8"/>';
+  if(an)an.slice().reverse().forEach(function(a){lq=lvl(lq,a[0],a[1],1,a[2]);});/* an=[[開始s,長さs,倍率],…] 液面が下がる */
+  o+=lq;
   for(i=0;i<=Math.floor((len-20)/8);i++){y=y0+12+i*8;o+='<path d="M'+(x-11)+' '+y+' H'+(x-(i%5===0?3:7))+'" style="stroke:#4B575F;stroke-width:'+(i%5===0?1.3:.8)+'"/>';if(i%5===0)o+='<text x="'+(x-14)+'" y="'+(y+2.6)+'" text-anchor="end" style="font:600 7.5px var(--sans);fill:#4B575F">'+(i*2)+'</text>';}
   o+='<rect x="'+(x+6.2)+'" y="'+(y0+4)+'" width="2.4" height="'+(len-8)+'" rx="1.2" style="fill:#fff;opacity:.7"/>';
   y=y0+len;
@@ -4461,12 +4431,12 @@ function conical15(x,y,w,f,liq,t){var hb=Math.round(w*.62),yb=y+30+hb,hw=functio
   o+='<path d="M'+(x-hw(y+40))+' '+(y+38)+' L'+(x-w/2+12)+' '+(yb-14)+'" style="fill:none;stroke:#fff;stroke-width:3;opacity:.7;stroke-linecap:round"/>';
   return G(t,o);}
 /* ホールピペット x:中心, y:上端 (全長 約176) */
-function pipette15(x,y,t){var o='';
+function pipette15(x,y,t,liq){var o='';liq=liq||'lr15';
   o+='<rect x="'+(x-4.2)+'" y="'+y+'" width="8.4" height="58" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.4"/>';
   o+='<ellipse cx="'+x+'" cy="'+(y+84)+'" rx="16" ry="26" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.5"/>';
   o+='<rect x="'+(x-4.2)+'" y="'+(y+108)+'" width="8.4" height="46" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.4"/>';
   o+='<path d="M'+(x-4.2)+' '+(y+154)+' L'+(x-1.6)+' '+(y+176)+' L'+(x+1.6)+' '+(y+176)+' L'+(x+4.2)+' '+(y+154)+' Z" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.2"/>';
-  o+='<ellipse cx="'+x+'" cy="'+(y+88)+'" rx="14" ry="21" style="fill:url(#lr15);opacity:.95"/><rect x="'+(x-3)+'" y="'+(y+108)+'" width="6" height="48" style="fill:url(#lr15)"/><rect x="'+(x-3)+'" y="'+(y+38)+'" width="6" height="22" style="fill:url(#lr15)"/>';
+  o+='<ellipse cx="'+x+'" cy="'+(y+88)+'" rx="14" ry="21" style="fill:url(#'+liq+');opacity:.95"/><rect x="'+(x-3)+'" y="'+(y+108)+'" width="6" height="48" style="fill:url(#'+liq+')"/><rect x="'+(x-3)+'" y="'+(y+38)+'" width="6" height="22" style="fill:url(#'+liq+')"/>';
   o+='<path d="M'+(x-5.6)+' '+(y+38)+' H'+(x+5.6)+'" style="stroke:#2F3A41;stroke-width:1.8"/>';
   o+='<path d="M'+(x-9)+' '+(y+72)+' q-2 12 3 22" style="fill:none;stroke:#fff;stroke-width:3;opacity:.75;stroke-linecap:round"/>';
   return G(t,o);}
@@ -4478,6 +4448,359 @@ function stand15(x0,x1,y,xr,xb,yc,t){var o='';
   o+='<rect x="'+(xb-17)+'" y="'+(yc-9)+'" width="34" height="18" rx="5" style="fill:#5B6770;stroke:#3E4A52;stroke-width:1.2"/><rect x="'+(xb-12)+'" y="'+(yc-6)+'" width="24" height="12" rx="3" style="fill:#7B8890;opacity:.6"/>';
   o+='<rect x="'+(xr-8)+'" y="'+(yc-7)+'" width="16" height="14" rx="3" style="fill:#3E4A52"/><circle cx="'+(xr+13)+'" cy="'+yc+'" r="4" style="fill:#2F3A41"/>';
   return G(t,o);}
+
+/* ===== メスフラスコ(100 mL) x:中心, y:口の上端 (全高 約144) ===== 標線は y+30、球部は y+64〜y+144 */
+function msk15(x,y,t,stp){var o='',cy=y+104;
+  o+='<ellipse cx="'+x+'" cy="'+(y+147)+'" rx="50" ry="4.5" style="fill:#000;opacity:.10"/>';
+  o+='<path d="M'+(x-6)+' '+y+' V'+(y+64.4)+' A44 40 0 1 0 '+(x+6)+' '+(y+64.4)+' V'+y+' Z" style="fill:url(#gl15);stroke:none"/>';
+  o+='<path d="M'+(x-6)+' '+y+' V'+(y+64.4)+' A44 40 0 1 0 '+(x+6)+' '+(y+64.4)+' V'+y+'" style="fill:none;stroke:'+GS15+';stroke-width:1.7"/>';
+  o+='<ellipse cx="'+x+'" cy="'+y+'" rx="8" ry="2.2" style="fill:#fff;opacity:.6;stroke:'+GS15+';stroke-width:1.4"/>';
+  o+='<ellipse cx="'+x+'" cy="'+(y+30)+'" rx="6.2" ry="1.7" style="fill:none;stroke:#C0392B;stroke-width:1.7"/>';
+  o+='<text x="'+x+'" y="'+(cy+4)+'" text-anchor="middle" style="font:700 10px var(--sans);fill:#55616A">100 mL</text><text x="'+x+'" y="'+(cy+17)+'" text-anchor="middle" style="font:600 8px var(--sans);fill:#7B8890">20 ℃</text>';
+  o+='<path d="M'+(x-28)+' '+(cy-18)+' q-8 14 -3 32" style="fill:none;stroke:#fff;stroke-width:3.4;opacity:.75;stroke-linecap:round"/>';
+  if(stp)o+='<path d="M'+(x-6)+' '+(y-1)+' L'+(x-9)+' '+(y-15)+' H'+(x+9)+' L'+(x+6)+' '+(y-1)+' Z" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.4"/><rect x="'+(x-11)+'" y="'+(y-21)+'" width="22" height="7" rx="3" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.4"/>';
+  return G(t,o);}
+/* メスフラスコの中の液 k:クリップID(重ならない文字列), f0→f1:液面の高さ(0〜1, 1=口まで; 標線は0.806), dur>0 なら f0→f1 へ上昇 */
+function mskl15(x,y,k,f0,f1,t,dur,liq){var c='<clipPath id="'+k+'"><rect x="'+(x-6)+'" y="'+y+'" width="12" height="70"/><ellipse cx="'+x+'" cy="'+(y+104)+'" rx="44" ry="40"/></clipPath>',r;
+  if(dur&&f0!==f1)r=lvl('<rect x="'+(x-46)+'" y="'+y+'" width="92" height="144" style="fill:url(#'+liq+');opacity:.92"/>',t,dur,f0,f1);
+  else r='<rect x="'+(x-46)+'" y="'+(y+144-f1*144)+'" width="92" height="'+(f1*144)+'" style="fill:url(#'+liq+');opacity:.92"/>';
+  return G(t,c+'<g clip-path="url(#'+k+')">'+r+'</g>');}
+/* 溶質粒子(🟠)の点 pts=[[x,y],…] */
+function sdots15(pts,t,r){return G(t,pts.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(r||3.2)+'" style="fill:'+OR13+';stroke:#fff;stroke-width:.7"/>';}).join(''));}
+/* スポイト(こまごめピペット) x:中心, y:先端の下端 → 上に伸びる */
+function dropper15(x,y,t){var o='';
+  o+='<path d="M'+(x-1.4)+' '+y+' L'+(x-3.4)+' '+(y-26)+' V'+(y-64)+' H'+(x+3.4)+' V'+(y-26)+' L'+(x+1.4)+' '+y+' Z" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.3"/>';
+  o+='<path d="M'+(x-6)+' '+(y-64)+' H'+(x+6)+' V'+(y-70)+' Q'+(x+10)+' '+(y-92)+' '+x+' '+(y-100)+' Q'+(x-10)+' '+(y-92)+' '+(x-6)+' '+(y-70)+' Z" style="fill:#B5483C;stroke:#7E2E26;stroke-width:1.3"/>';
+  return G(t,o);}
+/* ビーカー x:左端, y:上端, w, h, f:液の深さ(0〜1), liq */
+function beaker15(x,y,w,h,f,liq,t){var yl=y+h*(1-f),o='';
+  o+='<ellipse cx="'+(x+w/2)+'" cy="'+(y+h+3)+'" rx="'+(w/2+6)+'" ry="4" style="fill:#000;opacity:.10"/>';
+  o+='<path d="M'+x+' '+yl+' H'+(x+w)+' V'+(y+h-5)+' Q'+(x+w)+' '+(y+h)+' '+(x+w-6)+' '+(y+h)+' H'+(x+6)+' Q'+x+' '+(y+h)+' '+x+' '+(y+h-5)+' Z" style="fill:url(#'+liq+');opacity:.92"/>';
+  o+='<path d="M'+(x-3)+' '+y+' H'+x+' V'+(y+h-5)+' Q'+x+' '+(y+h)+' '+(x+6)+' '+(y+h)+' H'+(x+w-6)+' Q'+(x+w)+' '+(y+h)+' '+(x+w)+' '+(y+h-5)+' V'+y+' H'+(x+w+3)+'" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.7"/>';
+  o+='<path d="M'+(x+7)+' '+(y+8)+' V'+(y+h-14)+'" style="stroke:#fff;stroke-width:3;opacity:.7;stroke-linecap:round"/>';
+  return G(t,o);}
+/* ========== 第15回 追加: 塩の分類 / 滴定曲線 / 指示薬 ========== */
+/* 滴定曲線の pH(電荷収支を二分法で解く) k: "sa"強酸+NaOH, "wa"酢酸+NaOH, "wb"NH3+HCl  (0.10 mol/L 20 mL を 0.10 mol/L で滴定) */
+function ph15(k,V){var V0=20,n=V0+V,Ca=.1*V0/n,Cn=.1*V/n,Ka=2.8e-5,Kb=5.6e-10,lo=-1,hi=15,m,h,oh,g,i;
+  for(i=0;i<70;i++){m=(lo+hi)/2;h=Math.pow(10,-m);oh=Math.pow(10,m-14);
+    if(k==="sa")g=Cn+h-oh-Ca;else if(k==="wa")g=Cn+h-oh-Ca*Ka/(Ka+h);else g=Ca*h/(h+Kb)+h-oh-Cn;
+    if(g>0)lo=m;else hi=m;}
+  return (lo+hi)/2;}
+function pth15(k,v0,v1,n,X,Y,mv){var a=[],i,v;for(i=0;i<=n;i++){v=v0+(v1-v0)*i/n;a.push(X(v).toFixed(1)+" "+Y(ph15(k,v)).toFixed(1));}return (mv===false?"L":"M")+a.join(" L");}
+function dr15(d,t,dur,col,w){return '<path class="draw" pathLength="1" d="'+d+'" style="--d:'+t+'s;--dur:'+dur+'s;fill:none;stroke:'+col+';stroke-width:'+(w||3.4)+';stroke-linecap:round;stroke-linejoin:round"/>';}
+var PP15="#B03060",MO15="#B26A00";
+/* 塩の分類(組成)と水溶液の性質 */
+L15.splice(3,0,
+{d:64,caps:[[0,"塩は、酸の H や、塩基の OH が残っているかどうかで、3つに分類されます。"],[10,"硫酸 H₂SO₄ に、水酸化ナトリウム NaOH を少しだけ加えると、H が1個残った NaHSO₄ ができます。このように、酸の H が残っている塩を、酸性塩といいます。"],[28,"さらに NaOH を加えると、H がすべてなくなった Na₂SO₄ ができます。酸の H も、塩基の OH も、残っていない塩を、正塩といいます。"],[42,"また、水酸化マグネシウム Mg(OH)₂ に、塩酸を少しだけ加えると、OH が残った MgCl(OH) ができます。塩基の OH が残っている塩を、塩基性塩といいます。"],[56,"塩の分類は、H や OH が残っているかどうかで決まります。"]],
+ svg:function(){var o="",R=[
+  [[["H₂SO₄",INK13,10.5],["+","var(--muted)",10.8],["NaOH",INK13,11.1],["→","var(--muted)",12],["Na",INK13,12.6,1],["H",RD13,12.6,1],["SO₄",INK13,12.6],["+","var(--muted)",13],["H₂O",INK13,13.4]],"酸性塩","酸の H が残る",RD13,10],
+  [[["NaHSO₄",INK13,28.5],["+","var(--muted)",28.8],["NaOH",INK13,29.1],["→","var(--muted)",30],["Na₂SO₄",INK13,30.6],["+","var(--muted)",31],["H₂O",INK13,31.4]],"正塩","H も OH も残らない",TL13,28],
+  [[["Mg(OH)₂",INK13,42.5],["+","var(--muted)",42.8],["HCl",INK13,43.1],["→","var(--muted)",44],["Mg",INK13,44.6,1],["Cl",INK13,44.6,1],["(OH)",BL13,44.6],["+","var(--muted)",45],["H₂O",INK13,45.4]],"塩基性塩","塩基の OH が残る",BL13,42]];
+  R.forEach(function(r,i){var y=88+i*76,t=r[4];
+    o+=cardR(20,y-34,760,62,t-.4)+eq13(r[0],20,290,y,12);
+    o+=G(t+1,'<rect x="566" y="'+(y-26)+'" width="196" height="46" rx="23" style="fill:'+r[3]+';opacity:.16"/>')+tc12(664,y-2,r[1],t+1.2,19,r[3])+tt(664,y+15,r[2],t+1.5,12,"cl");});
+  o+=pill13(150,296,500,"残っているもの(H・OH)で、塩の名前が決まる",56.5,15,OR13);
+  return o;}});
+L15.splice(5,0,
+{d:44,caps:[[0,"ここで注意が必要です。酸性塩、正塩、塩基性塩という分類は、化学式の形による分類で、水溶液が酸性か塩基性かとは、別のことです。"],[14,"たとえば、酸性塩の NaHSO₄ の水溶液は酸性ですが、同じ酸性塩の NaHCO₃ の水溶液は、弱い塩基性を示します。"],[28,"正塩でも、NH₄Cl の水溶液は酸性、CH₃COONa の水溶液は塩基性です。水溶液の性質は、さきほどの、酸と塩基の強さで決まります。"]],
+ svg:function(){var o="",R=[["NaHSO₄","酸性塩",RD13,"酸性",RD13,14.5],["NaHCO₃","酸性塩",RD13,"塩基性",BL13,21],["NH₄Cl","正塩",TL13,"酸性",RD13,28.5],["CH₃COONa","正塩",TL13,"塩基性",BL13,33.5],["NaCl","正塩",TL13,"中性",TL13,38]];
+  o+=tt(130,62,"塩",.5,14,"cl")+tt(330,62,"化学式による分類",.5,14,"cl")+tt(620,62,"水溶液の性質",.5,14,"cl")+G(2,'<path d="M440 70 V272" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 5"/>')+tt(440,292,"別のこと",2.4,13,"hv");
+  R.forEach(function(r,i){var y=72+i*44;o+=cardR(30,y,740,38,r[5]-.4)+tc12(130,y+27,r[0],r[5],19,INK13)+G(r[5]+.4,'<rect x="260" y="'+(y+5)+'" width="140" height="28" rx="14" style="fill:'+r[2]+'"/>')+tc12(330,y+25,r[1],r[5]+.5,15,"#fff")+G(r[5]+.8,'<rect x="540" y="'+(y+5)+'" width="160" height="28" rx="14" style="fill:'+r[4]+'"/>')+tc12(620,y+25,r[3],r[5]+1.2,15,"#fff");});
+  return o;}});
+
+/* 滴定曲線のでき方(右: 滴定装置 / 左: pH 曲線) */
+(function(){
+var X=function(v){return 70+v*11.33},Y=function(p){return 290-p*17},BX=565;
+L15.splice(10,0,
+{d:62,caps:[[0,"強酸の塩酸 20 mL に、同じ濃度の水酸化ナトリウム水溶液を加えていくとき、pH がどう変わるかを、グラフにかいていきます。"],[9,"ビュレットから塩基を加えるにつれて、グラフが右へのびます。はじめのうちは、H⁺ がたくさん残っているので、塩基を加えても、pH はあまり変わりません。"],[24,"中和点が近づくと、H⁺ が少なくなってきます。そして、中和点のすぐ手前で、わずか 0.1 mL、つまり2滴ほどで、pH が 4 から 10 ほどまで、ほぼ垂直に上がります。このとき、指示薬の色が変わります。"],[40,"中和点をこえると、OH⁻ が余るので、pH は 12 から 13 のあたりで、ほとんど変わらなくなります。"],[50,"この、ほぼ垂直な部分があるおかげで、中和点を、はっきり見つけることができるのです。"]],
+ svg:function(){var o=defs15(),i;
+  /* グラフ */
+  o+=G(.4,'<path d="M70 52 V290 H410" style="fill:none;stroke:var(--ink);stroke-width:2.2"/>')+tt(52,294,"0",.5,12,"cl")+tt(52,Y(7)+4,"7",.5,12,"cl")+tt(48,Y(14)+4,"14",.5,12,"cl")+tt(70,44,"pH",.5,13,"hv");
+  [0,10,20,30].forEach(function(v){o+=tt(X(v),306,v,.5,12,"cl");});
+  o+=tt(240,322,"加えた NaOH 水溶液の体積 (mL)",.5,12,"cl");
+  o+=G(36,'<rect x="'+(X(20)-6)+'" y="'+Y(10.1)+'" width="12" height="'+(Y(3.9)-Y(10.1))+'" style="fill:'+OR13+';opacity:.25"/>');
+  o+=G(40,'<path d="M'+X(20)+' 56 V290" style="stroke:'+RD13+';stroke-width:2;stroke-dasharray:5 4"/>')+tc12(X(20)-4,50,"中和点",40.4,13,RD13,"end");
+  o+=dr15(pth15("sa",0,19,40,X,Y),9,15,OR13)+dr15(pth15("sa",19,19.95,20,X,Y),24,4,OR13)+dr15(pth15("sa",19.95,20.05,8,X,Y),28,4,OR13)+dr15(pth15("sa",20.05,30,30,X,Y),32,8,OR13);
+  o+=G(.6,ko(40,""));
+  o+=tc12(96,242,"H⁺ が多く残る (pH 1〜2)",12,12,RD13,"start");
+  o+=tc12(316,148,"0.1 mL (約2滴) で",36,12,INK13,"start")+tc12(316,172,"pH 4 → 10",36.4,18,OR13,"start")+tt(316,194,"ほぼ垂直!",37,14,"hv","start");
+  o+=tc12(316,108,"OH⁻ が余る (pH 12〜13)",42,12,BL13,"start");
+  /* 装置 */
+  o+=stand15(450,775,296,742,BX,104,.6)+burette15(BX,58,112,40,.6,[[9,15,.6],[24,8,.985],[32,8,.75]]);
+  o+=ko(30.8,conical15(BX,199,108,.36,"lq15",.6))+G(30.8,conical15(BX,199,108,.36,"pk15",0));
+  o+=tt(612,70,"NaOH 水溶液",.8,13,"hv","start")+tc12(612,90,"0.10 mol/L",.8,12,BL13,"start");
+  o+=tt(628,232,"塩酸 20 mL",.8,12,"hv","start")+tc12(628,250,"0.10 mol/L",.8,12,RD13,"start")+tt(628,268,"+ 指示薬",.8,12,"cl","start");
+  o+=tc12(565,326,"うすい赤色に変わる!",31.5,13,"#B03060");
+  o+=G(9,ko(40,'<g class="mv" style="--mx:0px;--my:34px;--dur:.8s;--d:9s"><circle cx="'+BX+'" cy="222" r="3" style="fill:#7FA7DC;stroke:#6B93C9;stroke-width:.8"/></g><g class="mv" style="--mx:0px;--my:34px;--dur:.8s;--d:9.4s"><circle cx="'+BX+'" cy="222" r="3" style="fill:#7FA7DC;stroke:#6B93C9;stroke-width:.8"/></g>'));
+  return o;}},
+/* 指示薬と垂直な部分(強酸+強塩基) */
+{d:44,caps:[[0,"さきほどの滴定曲線で、ほぼ垂直な部分の pH の範囲に、色をつけてみました。およそ pH 4 から 10 です。"],[12,"指示薬には、色が変わる pH の範囲、変色域があります。フェノールフタレインの変色域は 8.0 から 9.8 で、垂直な部分に重なっています。"],[24,"メチルオレンジの変色域は 3.1 から 4.4 で、これも垂直な部分に重なっています。"],[34,"このように、変色域が垂直な部分に重なる指示薬なら、1滴加えるだけで色が変わるので、中和点をはっきり見つけられます。"]],
+ svg:function(){var o="";
+  o+=G(.4,'<path d="M70 52 V290 H410" style="fill:none;stroke:var(--ink);stroke-width:2.2"/>')+tt(52,294,"0",.5,12,"cl")+tt(52,Y(7)+4,"7",.5,12,"cl")+tt(48,Y(14)+4,"14",.5,12,"cl")+tt(70,44,"pH",.5,13,"hv");
+  [0,10,20,30].forEach(function(v){o+=tt(X(v),306,v,.5,12,"cl");});o+=tt(240,322,"加えた NaOH 水溶液の体積 (mL)",.5,12,"cl");
+  o+=G(3,'<rect x="70" y="'+Y(10.1)+'" width="340" height="'+(Y(3.9)-Y(10.1))+'" style="fill:#8A98A2;opacity:.16"/>')+tc12(78,Y(7)+4,"垂直な部分の pH の範囲",3.4,11,"var(--muted)","start");
+  o+=G(1,'<path d="'+pth15("sa",0,30,120,X,Y)+'" style="fill:none;stroke:'+OR13+';stroke-width:3.4;stroke-linecap:round"/>');
+  o+=G(12,'<rect x="70" y="'+Y(9.8)+'" width="340" height="'+(Y(8)-Y(9.8))+'" style="fill:#F4A6B8;opacity:.6"/>')+tc12(404,Y(8.9)+4,"フェノールフタレイン",12.4,11,PP15,"end");
+  o+=G(24,'<rect x="70" y="'+Y(4.4)+'" width="340" height="'+(Y(3.1)-Y(4.4))+'" style="fill:#F6C26B;opacity:.65"/>')+tc12(150,Y(3.75)+4,"メチルオレンジ",24.4,11,MO15,"start");
+  [["フェノールフタレイン","8.0 〜 9.8","垂直な部分と重なる",PP15,12.5,"○"],["メチルオレンジ","3.1 〜 4.4","垂直な部分と重なる",MO15,24.5,"○"]].forEach(function(r,i){var y=62+i*86;o+=cardR(444,y,330,74,r[4]-.4)+tt(462,y+26,r[0],r[4],15,"hv","start")+tc12(462,y+50,"変色域 "+r[1],r[4]+.3,13,r[3],"start")+tt(462,y+68,r[2],r[4]+.6,12,"cl","start")+tc12(742,y+52,r[5],r[4]+.8,36,TL13);});
+  o+=pill13(444,240,330,"変色域が垂直な部分に重なる指示薬を使う",34,13,OR13);
+  return o;}},
+/* 指示薬の使い分け(弱酸+強塩基 / 強酸+弱塩基) */
+{d:64,caps:[[0,"弱酸の酢酸に強塩基の水酸化ナトリウムを加えると、滴定曲線はこのようになります。中和点は塩基性側にあり、垂直な部分は、pH 7 から 10 のあたりです。"],[14,"フェノールフタレインの変色域 8.0 から 9.8 は、垂直な部分と重なるので、1滴で色が変わります。使えます。"],[26,"メチルオレンジの変色域 3.1 から 4.4 は、曲線のゆるやかな部分にあるので、色がじわじわ変わり、中和点がわかりません。使えません。"],[36,"次に、強酸の塩酸に、弱塩基のアンモニアを反対に加える場合です。中和点は酸性側にあり、垂直な部分は、pH 4 から 7 のあたりです。"],[46,"メチルオレンジの変色域は、垂直な部分に重なるので、使えます。"],[54,"フェノールフタレインは、ゆるやかな部分にあるので、使えません。"]],
+ svg:function(){var o="",P=[{x0:44,k:"wa",ti:"弱酸 + 強塩基",su:"CH₃COOH + NaOH",t0:1,tc:2,ts:8,tp:14,pp:"○",tm:26,mm:"×",ex:["メチルオレンジは、ゆるやかな部分で","色がじわじわ変わる → 中和点がわからない"],te:26.5,xl:"加えた NaOH 水溶液の体積"},
+   {x0:436,k:"wb",ti:"強酸 + 弱塩基",su:"HCl + NH₃",t0:36,tc:37,ts:40,tp:54,pp:"×",tm:46,mm:"○",ex:["フェノールフタレインは、ゆるやかな部分で","色がじわじわ変わる → 中和点がわからない"],te:54.5,xl:"加えた塩酸の体積"}];
+  P.forEach(function(p,j){var x0=p.x0,Xp=function(v){return x0+v*(320/30)},Yp=function(q){return 262-q*13.4},lo=ph15(p.k,19.95),hi=ph15(p.k,20.05),a=Math.min(lo,hi),b=Math.max(lo,hi);
+    o+=tt(x0+180,56,p.ti,p.t0,16,"hv")+tc12(x0+180,76,p.su,p.t0+.2,13,"var(--muted)");
+    o+=G(p.t0,'<path d="M'+x0+' 84 V262 H'+(x0+330)+'" style="fill:none;stroke:var(--ink);stroke-width:2"/>')+tt(x0-14,266,"0",p.t0,11,"cl")+tt(x0-14,Yp(7)+4,"7",p.t0,11,"cl")+tt(x0-16,Yp(14)+4,"14",p.t0,11,"cl")+tt(x0,80,"pH",p.t0,12,"hv","start")+tt(x0+165,278,p.xl+" (mL)",p.t0,11,"cl");
+    o+=G(p.ts,'<rect x="'+x0+'" y="'+Yp(b)+'" width="330" height="'+(Yp(a)-Yp(b))+'" style="fill:#8A98A2;opacity:.18"/>')+tc12(x0+6,Yp(b)+13,"垂直な部分",p.ts+.3,10.5,"var(--muted)","start");
+    o+=dr15(pth15(p.k,0,19,34,Xp,Yp)+" "+pth15(p.k,19,19.95,10,Xp,Yp)+" "+pth15(p.k,19.95,20.05,6,Xp,Yp)+" "+pth15(p.k,20.05,30,24,Xp,Yp),p.tc,5,OR13,3.2);
+    o+=G(p.tp,'<rect x="'+x0+'" y="'+Yp(9.8)+'" width="330" height="'+(Yp(8)-Yp(9.8))+'" style="fill:#F4A6B8;opacity:.6"/>')+tc12(x0+326,Yp(8.9)+4,"フェノールフタレイン "+p.pp+(p.pp==="○"?" 使える":" 使えない"),p.tp+.4,11,p.pp==="○"?TL13:RD13,"end");
+    o+=G(p.tm,'<rect x="'+x0+'" y="'+Yp(4.4)+'" width="330" height="'+(Yp(3.1)-Yp(4.4))+'" style="fill:#F6C26B;opacity:.65"/>')+tc12(x0+326,Yp(3.75)+4,"メチルオレンジ "+p.mm+(p.mm==="○"?" 使える":" 使えない"),p.tm+.4,11,p.mm==="○"?TL13:RD13,"end");
+    o+=tt(x0+165,298,p.ex[0],p.te,11.5,"cl")+tt(x0+165,314,p.ex[1],p.te+.3,11.5,"cl");});
+  return o;}});
+})();
+
+addHd2(L15,1,[[0,999,"中和反応"]]);
+addHd2(L15,2,[[0,999,"H⁺ と OH⁻ の打ち消し合い"]]);
+addHd2(L15,3,[[0,999,"塩の分類"]]);
+addHd2(L15,4,[[0,999,"塩の水溶液の性質"]]);
+addHd2(L15,5,[[0,999,"塩の分類と水溶液の性質"]]);
+addHd2(L15,6,[[0,999,"中和の量的関係"]]);
+addHd2(L15,7,[[0,999,"中和の計算 例1"]]);
+addHd2(L15,8,[[0,999,"固体・気体との中和"]]);
+addHd2(L15,9,[[0,999,"中和滴定の操作"]]);
+addHd2(L15,10,[[0,999,"滴定曲線"]]);
+addHd2(L15,11,[[0,999,"指示薬の条件"]]);
+addHd2(L15,12,[[0,999,"指示薬の使い分け"]]);
+askAdd(L15,ask({ans:"pH 1",q:"0.20 mol/L の塩酸 20 mL に、0.10 mol/L の水酸化ナトリウム水溶液 10 mL を加えました。|混ぜた水溶液の pH はいくつでしょうか。",cap:"0.20 mol/L の塩酸 20 mL に、0.10 mol/L の水酸化ナトリウム水溶液 10 mL を加えました。混ぜた水溶液の pH はいくつでしょうか。どちらがどれだけ余るかを考えてみましょう。",
+ ac:"答えは pH 1 です。H⁺ は 0.20 × 20 = 4.0 mmol、OH⁻ は 0.10 × 10 = 1.0 mmol なので、H⁺ が 3.0 mmol 余ります。全体の体積は 30 mL なので、[H⁺] = "+FR("3.0 mmol","30 mL")+" = 0.10 mol/L、pH は1です。",
+ figQ:function(r){var o="";o+=cardR(30,126,220,60,.8)+tt(140,152,"塩酸 0.20 mol/L",1,14,"hv")+tc12(140,176,"20 mL",1.2,15,RD13)+tc12(270,164,"+",1.4,26,"var(--muted)")+cardR(290,126,220,60,1.6)+tt(400,152,"NaOH 0.10 mol/L",1.8,14,"hv")+tc12(400,176,"10 mL",2,15,BL13)+a10(400,194,400,222,2.4,OR13,3)+tt(400,256,"pH = ?",2.6,22,"hv");return ko(r,o);},
+ figA:function(r){var o="";o+=tc12(40,150,"H⁺: 0.20 × 20 = 4.0 mmol ・ OH⁻: 0.10 × 10 = 1.0 mmol",r,16,INK13,"start")+tc12(40,190,"余る H⁺ = 4.0 − 1.0 = 3.0 mmol",r+3,16,RD13,"start")+fe12(40,240,"[H⁺] =","3.0","30",r+6,20,INK13)+tc12(190,248,"= 0.10 mol/L",r+6.4,18,OR13,"start")+tt(40,290,"→ pH = 1",r+9,20,"hv","start");return o;}}),13);
+/* ========== 補15 特番: 食酢の中和滴定 ― 器具の使い方から酸度(質量%)まで ========== */
+function scl15(x,y,s,inner){return '<g transform="translate('+x+' '+y+') scale('+s+')">'+inner+'</g>';}
+/* 溶質粒子の位置(メスフラスコの球部の中心からの相対位置) */
+var SP15=[[-22,-22],[8,-30],[-31,-2],[0,-10],[26,-14],[-12,14],[19,10],[-24,24],[4,28],[31,6]];
+function spread15(cx,cy){return SP15.map(function(p){return [cx+p[0],cy+p[1]];});}
+function bottom15(cx,y){var a=[],i;for(i=0;i<5;i++){a.push([cx-24+i*12,y-6]);a.push([cx-24+i*12,y-17]);}return a;}
+/* 内壁の水滴 */
+function drops15(pts,t){return G(t,pts.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.4" style="fill:#BBD6F2;stroke:#7FA7DC;stroke-width:.8"/>';}).join(''));}
+/* 液面(メニスカス)の拡大図 */
+function menis15(cx,cy,t){var o='';
+  o+='<rect x="'+(cx-20)+'" y="'+(cy-78)+'" width="40" height="156" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.8"/>';
+  o+='<path d="M'+(cx-19)+' '+(cy-9)+' Q'+cx+' '+(cy+9)+' '+(cx+19)+' '+(cy-9)+' V'+(cy+77)+' H'+(cx-19)+' Z" style="fill:url(#vg15);opacity:.95"/>';
+  o+='<path d="M'+(cx-34)+' '+cy+' H'+(cx+34)+'" style="stroke:#C0392B;stroke-width:2.2"/><text x="'+(cx+38)+'" y="'+(cy+4)+'" style="font:700 12px var(--sans);fill:#C0392B">標線</text>';
+  o+='<ellipse cx="'+(cx-80)+'" cy="'+cy+'" rx="14" ry="8" style="fill:#fff;stroke:var(--ink);stroke-width:1.6"/><circle cx="'+(cx-76)+'" cy="'+cy+'" r="4" style="fill:var(--ink)"/>';
+  o+='<path d="M'+(cx-64)+' '+cy+' H'+(cx-22)+'" style="stroke:'+OR13+';stroke-width:1.8;stroke-dasharray:4 3"/>';
+  return G(t,o)+tt(cx-80,cy+28,"目の高さ",t+.3,11.5,"cl")+G(t+.4,'<path d="M'+(cx+60)+' '+(cy-34)+' L'+(cx+6)+' '+(cy-2)+'" style="stroke:'+RD13+';stroke-width:1.8;marker-end:url(#ar)"/>')+tt(cx+64,cy-38,"液面の下端",t+.5,12,"hv","start");}
+var L15S=[
+{d:6,caps:[[0,"食酢にふくまれる酢酸の割合を求める中和滴定は、入試でも頻出です。器具の使い方から、酸度の計算まで、特番として見ていきます。"]],svg:title1("食酢の中和滴定 ― 器具から酸度まで")},
+/* 1 全体の流れ */
+{d:44,caps:[[0,"食酢にふくまれる酢酸の質量パーセントを、酸度といいます。酸度を、中和滴定で求める実験は、入試でもよく出題されます。"],[12,"食酢 10.0 mL を、ホールピペットではかり取り、メスフラスコで 100 mL にして、10倍にうすめます。"],[22,"うすめた液を 10.0 mL はかり取り、コニカルビーカーに入れて、0.100 mol/L の水酸化ナトリウム水溶液を、ビュレットから滴下します。"],[34,"中和に必要な体積から、うすめ液の濃度、食酢の濃度を求めて、最後に質量パーセントにします。"]],
+ svg:function(){var o="",C=[["① うすめる","食酢 10.0 mL","→ 100 mL (10倍)",12.5],["② 取り出す","うすめ液","10.0 mL",22.5],["③ 滴定","NaOH 0.100 mol/L","7.50 mL で中和",23.5],["④ 計算","濃度 → 質量%","酸度 = ? %",34.5]];
+  C.forEach(function(c,i){var x=26+i*190;o+=cardR(x,70,166,110,c[3]-.4)+tt(x+83,100,c[0],c[3],17,"hv")+tc12(x+83,134,c[1],c[3]+.3,14,INK13)+tc12(x+83,160,c[2],c[3]+.6,15,i===3?RD13:OR13);if(i<3)o+=a10(x+168,125,x+188,125,c[3]+.5,OR13,3);});
+  o+=tt(400,38,"食酢(酢酸の水溶液)の酸度を求める",.5,16,"hv");
+  o+=pill13(150,226,500,"酸度 = 食酢中の酢酸の質量パーセント",8,15,OR13)+pill13(150,262,500,"食酢の密度 1.00 g/mL ・ CH₃COOH = 60",8.5,14,"var(--muted)");
+  return o;}},
+/* 2 4つの器具 */
+{d:48,caps:[[0,"この実験で使う器具は、4つです。それぞれの役割を確認しましょう。"],[8,"ホールピペットは、一定の体積の液体を、正確にはかり取る器具です。標線まで液を入れると、決まった体積になります。"],[18,"メスフラスコは、一定の体積の溶液をつくる器具です。標線まで水を入れると、正確な体積になります。"],[28,"ビュレットは、滴下した液体の体積を、目盛りで読み取る器具です。コックで、少しずつ滴下できます。"],[38,"コニカルビーカーは、中和滴定を行う容器です。ふり混ぜやすい形をしています。"]],
+ svg:function(){var o=defs15(),X=[105,290,470,665],N=[["ホールピペット","一定体積を正確にはかり取る",8],["メスフラスコ","一定体積の溶液をつくる",18],["ビュレット","滴下した体積を目盛りで読む",28],["コニカルビーカー","滴定を行う容器",38]];
+  o+=pipette15(X[0],70,8,"vg15")+G(8.5,'<path d="M'+(X[0]+8)+' 108 H'+(X[0]+30)+'" style="stroke:#2F3A41;stroke-width:1.2"/>')+tt(X[0]+34,112,"標線",8.8,11.5,"cl","start");
+  o+=msk15(X[1],100,18)+G(18.5,'<path d="M'+(X[1]+10)+' 130 H'+(X[1]+34)+'" style="stroke:#C0392B;stroke-width:1.2"/>')+tt(X[1]+38,134,"標線",18.8,11.5,"cl","start");
+  o+=burette15(X[2],76,112,50,28)+tt(X[2]+50,194,"コック",28.8,11.5,"cl","start");
+  o+=conical15(X[3],150,108,.34,"lq15",38);
+  N.forEach(function(n,i){o+=tt(X[i],276,n[0],n[2]+.4,15,"hv")+tt(X[i],296,n[1],n[2]+.8,11.5,"cl");});
+  return o;}},
+/* 3 ホールピペットではかり取る */
+{d:48,caps:[[0,"では、10倍にうすめる操作から見ていきます。まず、ホールピペットで、食酢 10.0 mL を、正確にはかり取ります。"],[8,"ホールピペットの先を食酢に入れ、安全ピペッターで、標線より少し上まで吸い上げます。口で吸ってはいけません。"],[20,"次に、ピペッターをはずして、液面を標線に合わせます。目の高さで見て、液面の下端が、標線に重なるようにします。"],[34,"最後に、ピペットの先を、メスフラスコの内壁につけて、液を自然に流し出します。先に残った少しの液は、ふき出さずに、そのままにします。"]],
+ svg:function(){var o=defs15();
+  o+=beaker15(60,190,140,82,.72,"vg15",8)+G(8,scl15(130,109,.8,pipette15(0,0,0,"vg15")))+tt(90,266,"食酢",8.4,12,"hv")+tc12(130,296,"① 吸い上げる",8.4,15,INK13)+tt(130,314,"口では吸わない(ピペッターを使う)",8.6,11.5,"cl");
+  o+=cardR(296,82,208,176,20)+menis15(400,170,20.2)+tc12(400,296,"② 標線に合わせる",20.4,15,INK13)+tt(400,314,"目の高さで、液面の下端を標線に",20.6,11.5,"cl");
+  o+=msk15(655,108,34)+mskl15(655,108,"k3a",.12,.12,34.6,0,"vg15")+G(34,scl15(646,21,.55,pipette15(0,0,0,"vg15")))+tc12(655,296,"③ 流し出す",34.4,15,INK13)+tt(655,314,"先を内壁につけて自然に流す(ふき出さない)",34.6,11.5,"cl");
+  o+=G(34.8,'<g class="mv" style="--mx:0px;--my:30px;--dur:1s;--d:34.8s"><circle cx="646" cy="122" r="2.6" style="fill:#EBC468;stroke:#C99A2E;stroke-width:.8"/></g>');
+  o+=a10(210,200,288,190,20,OR13,3)+a10(512,190,590,200,34,OR13,3);
+  return o;}},
+/* 4 メスフラスコでうすめる */
+{d:52,caps:[[0,"メスフラスコは、一定の体積の溶液をつくる器具です。10 mL の食酢を 100 mL にして、10倍にうすめます。"],[12,"食酢を入れたメスフラスコに、純水を、標線の少し手前まで加えます。"],[24,"最後は、スポイトで、1滴ずつ水を加えて、液面の下端を、標線にぴったり合わせます。"],[34,"栓をして、上下を返しながら、よく振り混ぜます。🟠の粒子の数は変わらず、体積が10倍になったので、濃度は10分の1になります。"]],
+ svg:function(){var o=defs15(),X=[105,285,465,655],y=100,T=[2,12,24,34];
+  o+=pill13(150,44,500,"10 mL → 100 mL (体積 10倍 ・ 濃度 1/10)",34.5,14,OR13);
+  /* 1 */
+  o+=msk15(X[0],y,T[0])+mskl15(X[0],y,"k4a",.12,.12,T[0]+.2,0,"vg15")+sdots15(bottom15(X[0],y+144),T[0]+.6);
+  /* 2 */
+  o+=msk15(X[1],y,T[1])+mskl15(X[1],y,"k4b",.12,.76,T[1]+.2,8,"va15")+ko(T[1]+7,sdots15(bottom15(X[1],y+144),T[1]+.6))+sdots15(spread15(X[1],y+104),T[1]+7.5)+G(T[1]+.2,'<path d="M'+(X[1]+40)+' '+(y-14)+' L'+(X[1]+12)+' '+(y+10)+'" style="stroke:'+BL13+';stroke-width:2.4;marker-end:url(#ar)"/>')+tc12(X[1]+46,y-14,"純水",T[1]+.4,13,BL13,"start");
+  /* 3 */
+  o+=msk15(X[2],y,T[2])+mskl15(X[2],y,"k4c",.806,.806,T[2]+.2,0,"va15")+sdots15(spread15(X[2],y+104),T[2]+.6)+G(T[2]+.4,scl15(X[2],y-6,.7,dropper15(0,0,0)))+G(T[2]+1,'<g class="mv" style="--mx:0px;--my:22px;--dur:1.2s;--d:'+(T[2]+1)+'s"><circle cx="'+X[2]+'" cy="'+(y+2)+'" r="2.4" style="fill:#BBD6F2;stroke:#7FA7DC;stroke-width:.8"/></g>');
+  /* 4 */
+  o+=msk15(X[3],y,T[3],true)+mskl15(X[3],y,"k4d",.806,.806,T[3]+.2,0,"va15")+sdots15(spread15(X[3],y+104),T[3]+.6)+G(T[3]+.8,'<path d="M'+(X[3]+62)+' '+(y+70)+' Q'+(X[3]+84)+' '+(y+104)+' '+(X[3]+62)+' '+(y+138)+'" style="fill:none;stroke:'+OR13+';stroke-width:2.6;marker-end:url(#ar)"/><path d="M'+(X[3]-62)+' '+(y+138)+' Q'+(X[3]-84)+' '+(y+104)+' '+(X[3]-62)+' '+(y+70)+'" style="fill:none;stroke:'+OR13+';stroke-width:2.6;marker-end:url(#ar)"/>');
+  [["① 食酢 10 mL","ピペットで入れた状態"],["② 純水を加える","標線の少し手前まで"],["③ 標線に合わせる","スポイトで 1滴ずつ"],["④ 振り混ぜる","栓をして、上下を返す"]].forEach(function(n,i){o+=tt(X[i],276,n[0],T[i]+.4,15,"hv")+tt(X[i],296,n[1],T[i]+.6,11.5,"cl");});
+  o+=G(.5,'<circle cx="40" cy="316" r="3.6" style="fill:'+OR13+'"/>')+tt(50,320,"= 酢酸の粒子(溶質粒子)",.6,11.5,"cl","start");
+  return o;}},
+/* 5 共洗い */
+{d:52,caps:[[0,"ここからは、器具の洗い方を、器具ごとに見ていきます。まず、水でぬれたままのホールピペットで、食酢をはかり取ると、どうなるでしょうか。"],[12,"内壁に残っていた水が、食酢をうすめてしまいます。標線まで取っても、食酢にふくまれる酢酸の🟠の粒子の数が、少なくなってしまいます。"],[28,"そこで、はかり取る溶液で、内壁を2〜3回すすぎます。これを共洗いといいます。内壁が同じ溶液でぬれているので、濃度が変わりません。"],[42,"共洗いが必要なのは、ホールピペットと、ビュレットです。入れる溶液の濃度が、そのまま結果に関わる器具だからです。"]],
+ svg:function(){var o=defs15(),k,a,P=[{x:95,cx:260,t:2,col:"#9CC0EE",w:"水でぬれたまま",n:8,mk:"×",mc:RD13,tx:"はかり取れる粒子が 少ない",tt:12},{x:450,cx:610,t:28,col:"#E6C26B",w:"使う溶液で共洗い",n:10,mk:"○",mc:TL13,tx:"粒子の数は そのまま",tt:30}];
+  P.forEach(function(p){
+    o+=pipette15(p.x,66,p.t,"vg15");
+    a=[];for(k=0;k<8;k++){a.push([p.x+(k%2?-1:1)*(13+(k%3)),66+66+k*9]);}
+    o+=G(p.t+.5,a.map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="2" style="fill:'+p.col+';stroke:#7FA7DC;stroke-width:.6"/>';}).join(''));
+    o+=G(p.t+.8,'<path d="M'+(p.x+16)+' 128 L'+(p.cx-52)+' 112" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3"/><path d="M'+(p.x+16)+' 150 L'+(p.cx-52)+' 192" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3"/>');
+    o+=G(p.t+1,'<circle cx="'+p.cx+'" cy="152" r="62" style="fill:url(#vg15);stroke:var(--ink);stroke-width:2"/><circle cx="'+p.cx+'" cy="152" r="57" style="fill:none;stroke:'+p.col+';stroke-width:'+(p.n<10?9:7)+';opacity:'+(p.n<10?.85:.8)+'"/>');
+    o+=tc12(p.cx,83,p.n<10?"内壁の水":"同じ溶液",p.t+1.4,11,p.n<10?"#4F7FBF":"#A57A12");
+    o+=sdots15(spread15(p.cx,152).slice(0,p.n),p.t+2,3.4);
+    o+=tc12(p.cx,236,p.w,p.t+1.6,15,INK13)+tc12(p.cx,260,"粒子 "+p.n+" 個",p.t+2.2,16,p.mc)+tc12(p.cx+70,100,p.mk,p.t+2.4,34,p.mc)+tt(p.cx,282,p.tx,p.tt+2,12,"cl");});
+  o+=pill13(150,296,500,"共洗いする器具 → ホールピペット ・ ビュレット",42,14,OR13);
+  return o;}},
+/* 6 水洗いのままでよい */
+{d:58,caps:[[0,"では、水でぬれたままで、そのまま使える器具は、どれでしょうか。"],[8,"メスフラスコは、水洗いしただけで使えます。はかり取った食酢の中の🟠の粒子の数は、水がぬれていても、変わりません。"],[18,"最後に、標線まで水を加えて体積を決めるので、はじめに水が残っていても、濃度には影響しないからです。"],[30,"コニカルビーカーも、水洗いしただけで使えます。入れたうすめ液の🟠の粒子の数は、変わらないので、中和に必要な塩基の物質量も、変わりません。水が増えても、結果には影響しません。"],[48,"つまり、はかり取った溶質の物質量が変わらない器具は、水でぬれていても使えます。"]],
+ svg:function(){var o=defs15();
+  o+=tt(185,60,"メスフラスコ",.5,16,"hv")+tt(560,60,"コニカルビーカー",.5,16,"hv");
+  /* メスフラスコ: 水でぬれている → 食酢 10 mL + 水 → 標線 */
+  o+=msk15(100,84,1)+drops15([[67,172],[72,200],[132,185],[126,160],[96,222],[95,140],[105,110]],1.4);
+  o+=a10(150,170,192,170,8,OR13,3);
+  o+=msk15(250,84,8.4)+mskl15(250,84,"k6a",.806,.806,8.6,0,"va15")+sdots15(spread15(250,188),9);
+  o+=tc12(100,246,"水でぬれている",1.6,12,"#4F7FBF")+tc12(250,246,"食酢 10 mL + 水 → 標線",9,12,INK13);
+  /* コニカル */
+  o+=conical15(450,136,100,0,"lq15",30)+drops15([[420,190],[430,212],[470,208],[478,190],[452,226]],30.4);
+  o+=a10(512,190,560,190,34,OR13,3);
+  o+=conical15(640,136,100,.5,"va15",36)+sdots15([[618,212],[630,218],[642,212],[654,218],[666,212],[624,201],[640,205],[656,201],[648,222],[634,224]].slice(0,10),37);
+  o+=tc12(450,246,"水でぬれている",30.6,12,"#4F7FBF")+tc12(640,246,"うすめ液 10.0 mL + 水",36,12,INK13);
+  o+=tc12(175,272,"溶質粒子 10 個のまま",14.4,14,OR13)+tc12(550,272,"溶質粒子 10 個のまま",40,14,OR13);
+  o+=pill13(110,296,580,"溶質の物質量が変わらない器具 → 水洗いのままでOK",48,14,TL13);
+  return o;}},
+/* 7 器具ごとのまとめ */
+{d:60,caps:[[0,"器具ごとに、洗い方と、その理由をまとめます。"],[8,"ホールピペットは、はかり取る溶液で共洗いします。内壁の水で溶液がうすまり、はかり取れる溶質の量が減るからです。"],[18,"ビュレットも、入れる水酸化ナトリウム水溶液で共洗いします。内壁の水で、滴下する溶液がうすまり、濃度が変わってしまうからです。"],[30,"メスフラスコは、水洗いのままで使えます。溶質の物質量は変わらず、最後に標線まで水を加えて、体積を決めるからです。"],[40,"コニカルビーカーも、水洗いのままで使えます。水が増えても、入れた酸の物質量は変わらないので、必要な塩基の量も同じだからです。"],[52,"なお、ホールピペット、メスフラスコ、ビュレットは、加熱して乾かしてはいけません。ガラスが膨張して、体積がくるってしまうからです。"]],
+ svg:function(){var o="",R=[["ホールピペット","共洗いする",RD13,"内壁の水で溶液がうすまり、","はかり取れる溶質の量が減るから",8.5],["ビュレット","共洗いする",RD13,"内壁の水で NaOH 水溶液がうすまり、","濃度が変わってしまうから",18.5],["メスフラスコ","水洗いでOK",TL13,"溶質の物質量は変わらず、最後に","標線まで水を加えて体積を決めるから",30.5],["コニカルビーカー","水洗いでOK",TL13,"水が増えても、入れた酸の物質量は","変わらず、必要な塩基の量も同じだから",40.5]];
+  o+=tt(110,50,"器具",.5,13,"cl")+tt(290,50,"洗い方",.5,13,"cl")+tt(560,50,"理由",.5,13,"cl");
+  R.forEach(function(r,i){var y=58+i*58;o+=cardR(24,y,752,52,r[5]-.4)+tt(40,y+32,r[0],r[5],16,"hv","start")+G(r[5]+.4,'<rect x="226" y="'+(y+10)+'" width="128" height="32" rx="16" style="fill:'+r[2]+'"/>')+tc12(290,y+32,r[1],r[5]+.6,15,"#fff")+tt(376,y+22,r[3],r[5]+.8,12.5,"cl","start")+tt(376,y+40,r[4],r[5]+1,12.5,"cl","start");});
+  o+=pill13(30,292,740,"加熱乾燥はしない(ホールピペット・メスフラスコ・ビュレット): 体積がくるうため",52.5,13,OR13);
+  return o;}},
+/* 8 滴定の操作と読み取り */
+{d:58,caps:[[0,"食酢のうすめ液を、中和滴定します。まず、ビュレットを、水酸化ナトリウム水溶液で共洗いしてから、水溶液を入れます。ロートをはずして、先端の空気も追い出します。"],[14,"このときの液面を読みます。目盛りは、最小目盛りの10分の1まで、目分量で読みます。ここでは、0.20 mL とします。"],[24,"コニカルビーカーに、うすめた液を 10.0 mL はかり取り、指示薬を加えます。酢酸は弱酸なので、中和点は塩基性側にあり、フェノールフタレインを使います。"],[36,"ビュレットから、ふり混ぜながら滴下して、うすい赤色が消えなくなったところで、止めます。"],[48,"液面を読むと、7.70 mL でした。滴下した体積は、7.70 − 0.20 で、7.50 mL です。"]],
+ svg:function(){var o=defs15();
+  o+=stand15(120,380,296,350,238,104,.6)+burette15(238,58,112,40,.6,[[36,8,.78]]);
+  o+=ko(44,conical15(238,199,108,.34,"va15",.6))+G(44,conical15(238,199,108,.36,"pk15",0));
+  o+=tt(124,70,"NaOH",.8,12,"hv","start")+tc12(124,88,"0.100 mol/L",.8,12,BL13,"start")+tt(24,246,"うすめ液 10.0 mL",24,12,"hv","start")+tt(24,262,"+ フェノールフタレイン",24.4,11.5,"cl","start");
+  o+=G(36,ko(44,'<g class="mv" style="--mx:0px;--my:34px;--dur:.8s;--d:36s"><circle cx="238" cy="222" r="3" style="fill:#7FA7DC;stroke:#6B93C9;stroke-width:.8"/></g><g class="mv" style="--mx:0px;--my:34px;--dur:.8s;--d:36.4s"><circle cx="238" cy="222" r="3" style="fill:#7FA7DC;stroke:#6B93C9;stroke-width:.8"/></g>'));
+  [["① NaOH 水溶液を入れる","共洗い → ロートをはずす → 空気を追い出す ・ 液面 0.20 mL",.6],["② うすめ液 10.0 mL をはかり取る","ホールピペットで取り、指示薬を加える",24],["③ ふり混ぜながら滴下","うすい赤色が消えなくなったところで止める",36],["④ 液面を読む: 7.70 mL","滴下量 = 7.70 − 0.20 = 7.50 mL",48]].forEach(function(s,i){var y=52+i*62;o+=cardR(410,y,368,54,s[2]-.4)+tt(426,y+23,s[0],s[2],14,"hv","start")+tt(426,y+43,s[1],s[2]+.4,11,"cl","start");});
+  return o;}},
+/* 9 うすめ液の濃度 */
+{d:52,caps:[[0,"うすめた液の酢酸の濃度を、中和の関係から求めます。ここでも、H⁺ の物質量 = OH⁻ の物質量 を、両辺3マスの空欄で表します。"],[12,"酢酸は1価の酸で、体積は 10.0 mL、濃度 c が空欄のままです。水酸化ナトリウムは1価で、0.100 mol/L、7.50 mL です。"],[26,"1 × c × 10.0 = 1 × 0.100 × 7.50 より、c = 0.0750 mol/L です。"],[38,"これは10倍にうすめた液の濃度なので、もとの食酢の濃度は、0.0750 の10倍で、0.750 mol/L です。"]],
+ svg:function(){var o="",C=[["食酢","10.0 mL",.6],["うすめ液","100 mL",2.4],["取り出す","10.0 mL",4.2],["NaOH 0.100 mol/L","7.50 mL で中和",6]];
+  C.forEach(function(c,i){var x=30+i*195;o+=cardR(x,40,165,56,c[2])+tt(x+82,64,c[0],c[2]+.2,i===3?12:14,"hv")+tc12(x+82,86,c[1],c[2]+.4,i===3?12:15,i===3?BL13:OR13);if(i<3)o+=a10(x+168,68,x+192,68,c[2]+.3,OR13,3);});
+  o+=tpl15(168,12,[[13,0,15],[17,19,21]],[["1","","10.0"],["1","0.100","7.50"]]);
+  o+=G(14,'<rect x="180" y="168" width="84" height="46" rx="9" style="fill:#FFF3E6;stroke:'+OR13+';stroke-width:2.6;stroke-dasharray:6 4"/>')+tc12(222,198,"c",14.4,22,OR13);
+  o+=tc12(400,248,"1 × c × 10.0  =  1 × 0.100 × 7.50",26,22,INK13);
+  o+=fe12(110,292,"c =","0.100 × 7.50","10.0",29,18,INK13)+tc12(300,300,"= 0.0750 mol/L",32,19,OR13,"start")+pill13(500,276,270,"食酢: 0.0750 × 10 = 0.750 mol/L",38,13,RD13);
+  return o;}},
+/* 10 酸度(質量%) */
+{d:60,caps:[[0,"次に、もとの食酢にふくまれる酢酸の質量パーセント、つまり酸度を求めます。食酢 1 L で考えます。"],[10,"食酢の濃度は 0.750 mol/L です。酢酸 CH₃COOH のモル質量は 60 g/mol なので、食酢 1 L にふくまれる酢酸の質量は、0.750 × 60 = 45.0 g です。"],[26,"食酢 1 L、つまり 1000 mL の質量は、密度が 1.00 g/mL なので、1000 × 1.00 = 1000 g です。"],[40,"質量パーセントは、酢酸の質量 ÷ 食酢の質量 × 100 なので、45.0 ÷ 1000 × 100 = 4.50 %。酸度は 4.50 % です。"]],
+ svg:function(){var o="";
+  o+=cardR(30,44,740,52,10)+tt(48,66,"食酢 1 L にふくまれる酢酸",10.4,13,"cl","start")+tc12(48,88,"0.750 mol/L × 60 g/mol  =  45.0 g",11,19,INK13,"start");
+  o+=cardR(30,106,740,52,26)+tt(48,128,"食酢 1 L の質量",26.4,13,"cl","start")+tc12(48,150,"1000 mL × 1.00 g/mL  =  1000 g",27,19,INK13,"start");
+  o+=cardR(30,168,740,56,40)+fe12(48,196,"質量パーセント =","45.0","1000",41,19,INK13)+tc12(330,204,"× 100  =  4.50 %",42.4,22,RD13,"start");
+  o+=G(30,'<rect x="100" y="250" width="600" height="26" rx="4" style="fill:#F6E5B0;stroke:var(--ink);stroke-width:1.6"/><rect x="100" y="250" width="27" height="26" rx="2" style="fill:'+OR13+'"/>')+tt(400,244,"食酢 1000 g",30.4,13,"hv")+G(31,'<path d="M114 280 V292" style="stroke:'+OR13+';stroke-width:2"/>')+tc12(114,308,"酢酸 45.0 g",31.4,13,OR13,"start")+tc12(250,308,"(全体の 4.50 %)",44,13,RD13,"start");
+  return o;}},
+/* 11 まとめ */
+{d:42,caps:[[0,"食酢の中和滴定のまとめです。"],[4,"食酢は、ホールピペットとメスフラスコで、10倍にうすめます。"],[14,"ホールピペットとビュレットは共洗い、メスフラスコとコニカルビーカーは、水洗いのままで使えます。"],[28,"滴定値から、うすめ液の濃度を求め、10倍して、食酢の濃度にします。それに 60 g/mol をかけて、食酢の質量で割ると、酸度が求まります。"]],
+ svg:function(){var R=[["うすめる","ホールピペット + メスフラスコ で 10倍",4],["洗い方","共洗い: ホールピペット・ビュレット / 水洗いOK: メスフラスコ・コニカル",14],["計算","c → ×10 → ×60 g/mol → ÷ 食酢の質量 × 100 = 酸度",28]],o="";
+  R.forEach(function(r,i){var y=60+i*80;o+=cardR(24,y,752,66,r[2])+tt(44,y+40,r[0],r[2]+.2,19,"nm","start")+tt(170,y+39,r[1],r[2]+.5,13.5,"cl","start");});
+  return o;}}
+];
+[[1,"実験の流れ"],[2,"4つの器具"],[3,"ホールピペットの使い方"],[4,"メスフラスコでうすめる"],[5,"共洗いが必要な器具"],[6,"水洗いのままでよい器具"],[7,"器具ごとのまとめ"],[8,"滴定の操作と読み取り"],[9,"うすめ液の濃度"],[10,"酸度(質量%)を求める"],[11,"まとめ"]].forEach(function(h){addHd2(L15S,h[0],[[0,999,h[1]]]);});
+/* ========== 補15-2 塩の加水分解 / 弱酸・弱塩基の遊離 / 揮発性の酸の遊離 / エントロピー ========== */
+var AC15="#E3D6F3",NH15="#CFE6CB";
+/* 動くH⁺(開始 t0 〜 終了 t1 まで繰り返し) */
+function hmv15(x,y,dx,dy,t0,t1,lab,col){var c='<g class="mv" style="--mx:'+dx+'px;--my:'+dy+'px;--dur:2.2s;--d:'+t0+'s"><circle cx="'+x+'" cy="'+y+'" r="11" style="fill:'+(col||HP14)+';stroke:var(--ink);stroke-width:1.4"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" style="font:700 11px var(--sans);fill:var(--ink)">'+(lab||"H⁺")+'</text></g>';return G(t0,ko(t1,c));}
+function arc15(d,t,col){return G(t,'<path d="'+d+'" style="fill:none;stroke:'+(col||RD13)+';stroke-width:2.6;stroke-dasharray:6 4;marker-end:url(#ar)"/>');}
+function chip15(x,y,w,txt,col,t,sz){return G(t,'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="42" rx="21" style="fill:'+col+'"/>')+tc12(x+w/2,y+28,txt,t+.3,sz||19,"#fff");}
+/* 煙(粒子)の位置 */
+var SM0=[],SM1=[],SM2=[];(function(){var i;for(i=0;i<24;i++){SM0.push([424+(i%6)*10,198+Math.floor(i/6)*10]);SM1.push([422+((i*149)%330),86+((i*83)%142)]);}
+  for(i=0;i<24;i++)SM2.push([(SM0[i][0]*.4+SM1[i][0]*.6)|0,(SM0[i][1]*.4+SM1[i][1]*.6)|0]);})();
+var L15S2=[
+{d:6,caps:[[0,"塩の加水分解と、弱酸・弱塩基の遊離、揮発性の酸の遊離を見ていきます。これらは、すべて、エントロピーという考え方につながります。"]],svg:title1("塩の加水分解・遊離反応・エントロピー")},
+/* 1 加水分解① */
+{d:56,caps:[[0,"塩を水にとかすと、水溶液が、酸性や塩基性になることがあります。これは、塩が電離してできたイオンが、水と反応するためで、塩の加水分解といいます。"],[14,"酢酸ナトリウム CH₃COONa は、水にとけて、CH₃COO⁻ と Na⁺ に、完全に電離します。"],[24,"弱酸の陰イオン CH₃COO⁻ は、もとの CH₃COOH にもどりやすい性質があります。そのため、水 H₂O から H⁺ を受け取って、CH₃COOH になります。"],[38,"水は H⁺ を失って OH⁻ になり、OH⁻ が残るので、水溶液は塩基性になります。ただし、この反応は、ほんの一部しか進みません。"]],
+ svg:function(){var o="";
+  o+=eq13([["CH₃COONa",INK13,14.4],["→","var(--muted)",14.8],["CH₃COO⁻",INK13,15.2],["+","var(--muted)",15.6],["Na⁺",INK13,16]],22,400,62,14);
+  o+=ion(110,170,34,"CH₃COO⁻",AC15,24,12)+tc12(182,178,"+",24.2,26,"var(--muted)")+ballM("H2O",255,166,1.3,24.4)+tc12(255,214,"水",24.6,13,INK13);
+  o+=arc15("M262 142 Q190 84 132 142",26)+tc12(200,98,"H⁺ を受け取る",26.4,13,RD13);
+  o+=tc12(345,180,"⇌",36,32,"var(--muted)")+ion(430,170,34,"CH₃COOH",AC15,36,11)+tc12(494,178,"+",36.2,26,"var(--muted)")+ion(556,170,22,"OH⁻",OH14,36.4,14);
+  o+=tc12(430,222,"もとの酢酸にもどる",36.8,12,INK13)+tc12(556,208,"OH⁻ が残る",37,12,BL13);
+  o+=tc12(400,248,"ほんの一部だけ進む反応(⇌)",40.5,12,"var(--muted)")+pill13(120,266,560,"CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻  →  塩基性",42,15,BL13);
+  return o;}},
+/* 2 加水分解② */
+{d:50,caps:[[0,"塩化アンモニウム NH₄Cl では、弱塩基の陽イオン NH₄⁺ が、もとの NH₃ にもどりやすい性質をもちます。"],[12,"NH₄⁺ は、水 H₂O に H⁺ をわたして NH₃ になり、H₃O⁺ ができます。H⁺ が増えるので、水溶液は酸性になります。"],[28,"一方、NaCl の Na⁺ と Cl⁻ は、強塩基と強酸のイオンで、もとにもどる性質がほとんどないので、水とは反応せず、水溶液は中性です。"],[40,"つまり、弱い酸や塩基にもどりやすいイオンだけが、水と反応して、水溶液の性質を決めます。"]],
+ svg:function(){var o="";
+  o+=cardR(24,52,752,92,2)+tt(40,74,"弱塩基の塩  NH₄Cl",2.2,12.5,"cl","start")+eq13([["NH₄⁺",INK13,2.6],["+","var(--muted)",2.8],["H₂O",INK13,3],["⇌","var(--muted)",12],["NH₃",INK13,12.4],["+","var(--muted)",12.8],["H₃O⁺",RD13,13.2]],24,280,114,14)+chip15(560,82,190,"酸性",RD13,14,21);
+  o+=cardR(24,160,752,92,28)+tt(40,182,"強酸 + 強塩基の塩  NaCl",28.2,12.5,"cl","start")+eq13([["Na⁺ ・ Cl⁻",INK13,28.6],["+","var(--muted)",28.8],["H₂O",INK13,29],["→","var(--muted)",30],["変化なし","var(--muted)",30.4]],24,280,222,14)+chip15(560,190,190,"中性",TL13,31,21);
+  o+=pill13(120,268,560,"弱酸・弱塩基にもどりやすいイオンだけが、水と反応する",40,15,OR13);
+  return o;}},
+/* 3 弱酸の遊離 */
+{d:60,caps:[[0,"では、酢酸ナトリウム CH₃COONa に、塩酸 HCl を加えると、どうなるでしょうか。"],[10,"塩酸は強酸なので、水溶液中で、ほぼすべてが H⁺ と Cl⁻ に電離していて、H⁺ がたくさんあります。"],[22,"CH₃COO⁻ は、H⁺ と結びついて、もとの CH₃COOH にもどりやすいので、H⁺ を受け取って、CH₃COOH ができます。これを、弱酸の遊離といいます。"],[38,"反応式は、CH₃COONa + HCl → CH₃COOH + NaCl です。弱酸の塩に強酸を加えると、弱酸が遊離して、強酸の塩ができます。"],[48,"同じように、炭酸水素ナトリウムに塩酸を加えると、弱酸の炭酸が遊離して、二酸化炭素が発生します。硫化鉄(Ⅱ)に硫酸を加えると、硫化水素が発生します。"]],
+ svg:function(){var o="",H=[[222,128],[222,160],[222,192]],C=[[290,128],[290,160],[290,192]],i;
+  o+=eq13([["CH₃COONa",INK13,38.4],["+","var(--muted)",38.6],["HCl",INK13,38.8],["→","var(--muted)",39.2],["CH₃COOH",INK13,39.6],["+","var(--muted)",39.8],["NaCl",INK13,40]],20,400,56,12);
+  o+=tt(110,76,"酢酸ナトリウム",2,12,"cl")+tt(256,76,"塩酸(H⁺ がたくさん)",10,12,"cl");
+  o+=ko(24,ion(95,160,30,"CH₃COO⁻",AC15,2,11))+ko(24,ion(80,208,17,"Na⁺",NA14,2.4,12));
+  for(i=0;i<3;i++){o+=(i===1?ko(22,ion(H[i][0],H[i][1],13,"H⁺",HP14,10+i*.4,11)):ion(H[i][0],H[i][1],13,"H⁺",HP14,10+i*.4,11))+ion(C[i][0],C[i][1],13,"Cl⁻",CL14,10.8+i*.4,11);}
+  o+=G(22,ko(24,'<path d="M208 160 H132" style="stroke:'+RD13+';stroke-width:2.6;stroke-dasharray:6 4;marker-end:url(#ar)"/>'));
+  o+=hmv15(222,160,-92,0,22,24.5);
+  o+=a10(352,160,420,160,24,OR13,3.4);
+  o+=ion(470,160,30,"CH₃COOH",AC15,24.5,10.5)+ion(470,208,17,"Na⁺",NA14,24.5,12)+ion(560,128,13,"H⁺",HP14,24.5,11)+ion(560,192,13,"H⁺",HP14,24.5,11)+ion(630,128,13,"Cl⁻",CL14,24.5,11)+ion(630,160,13,"Cl⁻",CL14,24.5,11)+ion(630,192,13,"Cl⁻",CL14,24.5,11);
+  o+=tc12(470,238,"弱酸にもどった",25,12,"#7A55B0");
+  o+=pill13(150,254,500,"弱酸の塩 + 強酸 → 弱酸 + 強酸の塩",40,15,OR13);
+  o+=tc12(400,300,"NaHCO₃ + HCl → NaCl + H₂O + CO₂↑",48.5,15,INK13)+tc12(400,322,"FeS + H₂SO₄ → FeSO₄ + H₂S↑",50,15,INK13);
+  return o;}},
+/* 4 弱塩基の遊離 */
+{d:52,caps:[[0,"今度は、塩化アンモニウム NH₄Cl に、水酸化ナトリウム NaOH を加えると、どうなるでしょうか。"],[10,"NaOH は強塩基で、OH⁻ がたくさんあります。NH₄⁺ は、OH⁻ に H⁺ をわたして、もとの NH₃ にもどり、水ができます。"],[24,"これを、弱塩基の遊離といいます。反応式は、NH₄Cl + NaOH → NH₃ + H₂O + NaCl です。"],[36,"弱塩基の塩に強塩基を加えると、弱塩基が遊離して、強塩基の塩ができます。アンモニアの発生実験は、塩化アンモニウムと水酸化カルシウムを混ぜて、加熱して行います。"]],
+ svg:function(){var o="",OHp=[[236,112],[236,150],[236,188]],NAp=[[296,112],[296,150],[296,188]],i;
+  o+=eq13([["NH₄Cl",INK13,24.4],["+","var(--muted)",24.6],["NaOH",INK13,24.8],["→","var(--muted)",25.2],["NH₃",INK13,25.6],["+","var(--muted)",25.8],["H₂O",INK13,26],["+","var(--muted)",26.2],["NaCl",INK13,26.4]],20,400,56,12);
+  o+=tt(100,76,"塩化アンモニウム",2,12,"cl")+tt(266,76,"NaOH(OH⁻ がたくさん)",10,12,"cl");
+  o+=ko(26,ion(100,150,30,"NH₄⁺",NH15,2,13));
+  for(i=0;i<3;i++)o+=ion(OHp[i][0],OHp[i][1],15,"OH⁻",OH14,10+i*.4,11)+ion(NAp[i][0],NAp[i][1],15,"Na⁺",NA14,10.8+i*.4,11);
+  o+=arc15("M118 122 Q176 80 226 126",12)+tc12(176,92,"H⁺ をわたす",12.4,13,RD13);
+  o+=a10(352,150,420,150,24,OR13,3.4);
+  o+=ion(470,150,28,"NH₃",NH15,24.5,14)+tc12(470,196,"NH₃ にもどった",25,12,"#4F8F4A")+ballM("H2O",552,148,1.1,24.5)+tc12(552,190,"水",25,12,INK13)+ion(630,120,15,"OH⁻",OH14,24.5,11)+ion(630,170,15,"OH⁻",OH14,24.5,11)+ion(700,112,15,"Na⁺",NA14,24.5,11)+ion(700,150,15,"Na⁺",NA14,24.5,11)+ion(700,188,15,"Na⁺",NA14,24.5,11);
+  o+=pill13(150,222,500,"弱塩基の塩 + 強塩基 → 弱塩基 + 強塩基の塩",36,15,OR13);
+  o+=tc12(400,272,"2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2H₂O + 2NH₃↑ (加熱)",42,16,INK13);
+  return o;}},
+/* 5 煙が広がる理由 */
+{d:68,caps:[[0,"ところで、たばこの煙や、においは、なぜ、空気中に広がっていくのでしょうか。箱の左はしに、煙の粒子を入れたとします。"],[10,"粒子は、ぶつかりながら、でたらめに動きます。粒子が4個のとき、左と右のどちらにいるかの並び方は、2の4乗で、16通りです。"],[24,"そのうち、4個とも左にかたよるのは、1通りだけです。左右に2個ずつの場合は、6通りもあります。"],[34,"粒子が100個になると、全部が左にかたよる確率は、2の100乗分の1、およそ10の30乗分の1で、まず起こりません。"],[46,"このように、粒子が広がった状態のほうが、並び方の数が圧倒的に多いので、自然に起こりやすいのです。この、粒子の散らばり方の多さを表す量を、エントロピーといいます。"],[58,"自然に起こる変化は、エントロピーが増える向きに進みます。煙が広がるのは、そのためです。"]],
+ svg:function(){var o="",i,cnt=[1,4,6,4,1],bx=function(i){return 70+i*65},Hh="";
+  /* 煙の箱 */
+  o+=G(.4,'<rect x="410" y="76" width="360" height="160" rx="6" style="fill:#fff;stroke:var(--ink);stroke-width:2"/>')+tt(590,64,"煙の粒子の箱",.5,13,"hv");
+  o+=G(.5,ko(46,sdots15(SM0,0,4)))+G(46,ko(52,sdots15(SM2,0,4)))+G(52,sdots15(SM1,0,4));
+  /* ヒストグラム(4個) */
+  Hh+=tt(40,66,"粒子 4 個の並び方(全部で 16 通り)",10,13,"hv","start");
+  Hh+='<path d="M40 232 H390" style="stroke:var(--ink);stroke-width:2"/>';
+  for(i=0;i<5;i++)Hh+=G(12+i*.8,'<rect x="'+(bx(i)-20)+'" y="'+(232-cnt[i]*18)+'" width="40" height="'+(cnt[i]*18)+'" rx="3" style="fill:'+(i===4?RD13:i===2?TL13:"#B8C7D6")+'"/>')+tc12(bx(i),232-cnt[i]*18-6,cnt[i],12.4+i*.8,15,INK13)+tc12(bx(i),248,i,12+i*.8,13,"var(--muted)");
+  Hh+=tt(215,268,"左にいる粒子の数",13,12,"cl")+tc12(40,84,"並び方の数(通り)",13,11,"var(--muted)","start");
+  Hh+=G(24,'<path d="M'+bx(4)+' 192 V206" style="stroke:'+RD13+';stroke-width:2;marker-end:url(#ar)"/>')+tc12(bx(4)+8,186,"全部左: 1通り",24.4,12,RD13);
+  Hh+=tc12(bx(2),102,"2個ずつ: 6通り",26,12,TL13);
+  o+=ko(34,Hh);
+  /* 100個 */
+  o+=G(34,'<path d="M40 232 H390" style="stroke:var(--ink);stroke-width:2"/>')+tt(40,66,"粒子 100 個の場合",34.2,13,"hv","start")+tt(215,268,"左にいる粒子の数 (0 〜 100)",34.4,12,"cl");
+  var P=[];for(i=0;i<=100;i++){P.push((40+i*3.5).toFixed(1)+" "+(232-150*Math.exp(-Math.pow((i-50)/9,2))).toFixed(1));}
+  o+=G(35,'<path d="M'+P.join(" L")+'" style="fill:#B8C7D6;stroke:#6F7F89;stroke-width:2"/>')+G(36,'<circle cx="390" cy="231" r="5" style="fill:'+RD13+'"/>');
+  o+=tc12(325,118,"全部が左にかたよる確率",36.4,12,RD13)+tc12(325,140,"2¹⁰⁰ 分の 1 ≈ 10³⁰ 分の 1",36.8,14,RD13)+G(37,'<path d="M345 150 L386 222" style="stroke:'+RD13+';stroke-width:2;marker-end:url(#ar)"/>');
+  o+=tt(590,258,"散らばり方の多さ = エントロピー",46.4,13,"hv");
+  o+=ko(58,pill13(150,284,500,"広がった状態 = 並び方が圧倒的に多い = エントロピーが大きい",46,14,OR13))+pill13(150,284,500,"自然に起こる変化 → エントロピーが増える向き",58.4,14,RD13);
+  return o;}},
+/* 6 揮発性の酸の遊離 */
+{d:68,caps:[[0,"弱酸の遊離のほかに、揮発性の酸の遊離という反応があります。揮発性とは、蒸発しやすく、気体になりやすい性質のことです。"],[10,"塩化ナトリウム NaCl に、濃硫酸 H₂SO₄ を加えて加熱すると、塩化水素 HCl の気体が発生します。反応式は、NaCl + H₂SO₄ → NaHSO₄ + HCl です。"],[26,"塩酸も硫酸も強酸です。それなのに反応が進むのは、HCl が気体になって、反応する液体から出ていくからです。"],[38,"気体の粒子は、さきほどの煙のように、まわりの空間いっぱいに広がります。広がるほど、エントロピーが大きく増えるので、HCl が気体になって出ていく向きに、反応が進むのです。"],[52,"不揮発性の濃硫酸を、揮発性の酸の塩に加えて加熱すると、揮発性の酸が遊離します。硝酸ナトリウムから硝酸、フッ化カルシウムからフッ化水素も、同じ反応です。"]],
+ svg:function(){var o=defs15(),i,E=[["NaCl + H₂SO₄ → NaHSO₄ + HCl↑",10.5],["NaNO₃ + H₂SO₄ → NaHSO₄ + HNO₃↑",52.5],["CaF₂ + H₂SO₄ → CaSO₄ + 2HF↑",54.5]],D=[[-70,-92,0],[0,-112,.5],[74,-92,1],[126,-46,1.5],[-126,-46,2],[40,-130,2.5]];
+  o+=conical15(160,150,108,.36,"lq15",1)+G(1.4,'<path d="M160 280 C144 266 150 254 160 244 C170 254 176 266 160 280Z" style="fill:#F4A93B"/><path d="M160 280 C152 270 155 262 160 256 C165 262 168 270 160 280Z" style="fill:#FFE08A"/>');
+  o+=tc12(160,300,"NaCl + 濃硫酸 を加熱",1.6,12,INK13);
+  D.forEach(function(d){var t0=22+d[2];o+=G(t0,ko(66,'<g class="mv" style="--mx:'+d[0]+'px;--my:'+d[1]+'px;--dur:3.2s;--d:'+t0+'s"><circle cx="160" cy="138" r="11" style="fill:#CFE8D6;stroke:var(--ink);stroke-width:1.3"/><text x="160" y="141.5" text-anchor="middle" style="font:700 8.5px var(--sans);fill:var(--ink)">HCl</text></g>'));});
+  o+=tc12(160,322,"HCl は気体になって出ていく",22.5,13,"#2E7D4F");
+  E.forEach(function(e,i){var y=52+i*58;o+=cardR(330,y,450,50,e[1]-.4)+tc12(555,y+32,e[0],e[1],16,INK13);});
+  o+=cardR(330,226,450,48,38)+tt(555,247,"気体の粒子は空間いっぱいに広がる",38.4,13,"hv")+tt(555,265,"→ エントロピーが大きく増える → 反応が進む",39,12.5,"cl");
+  o+=pill13(330,284,450,"揮発性の酸の塩 + 不揮発性の酸 → 揮発性の酸↑",56,12.5,OR13);
+  return o;}},
+/* 7 まとめ */
+{d:48,caps:[[0,"まとめです。"],[4,"塩の加水分解は、弱酸や弱塩基にもどりやすいイオンが、水と反応して、水溶液が塩基性や酸性になることです。"],[16,"弱酸の塩に強酸を加えると弱酸が、弱塩基の塩に強塩基を加えると弱塩基が、遊離します。"],[28,"揮発性の酸の塩に濃硫酸を加えて加熱すると、揮発性の酸が気体として出ていきます。"],[38,"気体が出ていく反応は、粒子が広がって、エントロピーが増えるので、進みやすいのです。"]],
+ svg:function(){var R=[["加水分解","弱酸・弱塩基にもどりやすいイオン + H₂O → 塩基性・酸性",4],["弱酸・弱塩基の遊離","弱酸の塩 + 強酸 → 弱酸 ・ 弱塩基の塩 + 強塩基 → 弱塩基",16],["揮発性の酸の遊離","揮発性の酸の塩 + 濃硫酸(加熱) → 揮発性の酸↑",28],["エントロピー","粒子が広がる(散らばり方が増える)向きに進む",38]],o="";
+  R.forEach(function(r,i){var y=44+i*64;o+=cardR(24,y,752,54,r[2])+tt(40,y+34,r[0],r[2]+.2,16,"nm","start")+tt(250,y+33,r[1],r[2]+.5,13,"cl","start");});
+  return o;}}
+];
+[[1,"塩の加水分解 ①"],[2,"塩の加水分解 ②"],[3,"弱酸の遊離"],[4,"弱塩基の遊離"],[5,"煙が広がる理由とエントロピー"],[6,"揮発性の酸の遊離"],[7,"まとめ"]].forEach(function(h){addHd2(L15S2,h[0],[[0,999,h[1]]]);});
 /* ========== 補9 共有結合の結晶【発展・補足】(ダイヤモンド・黒鉛・二酸化ケイ素) ========== */
 var DT=[[-.8,-.6],[.8,-.6],[-.55,.8],[.55,.8]],DI=[[.8,.6],[-.8,.6],[.55,-.8],[-.55,-.8]];
 /* ダイヤモンド型の網目。level0=中心, 1=となり, 2=そのとなり。tm=[t1,t2] 各段階の出現時刻 */
@@ -4905,14 +5228,17 @@ KW_K[15]=[
  ["中和",1,"酸と塩基が反応して塩と水ができる反応。本質は H⁺ + OH⁻ → H₂O。"],
  ["塩",1,"酸の陰イオンと塩基の陽イオンからできる物質。NaCl など。"],
  ["H⁺ と OH⁻ の打ち消し合い",2,"H⁺ と OH⁻ が1個ずつ結びついて H₂O になる。同数なら中性、H⁺ が余れば酸性、OH⁻ が余れば塩基性。"],
- ["塩の水溶液の性質",3,"強酸+強塩基 → 中性、強酸+弱塩基 → 酸性、弱酸+強塩基 → 塩基性。強いほうの性質が現れる。"],
- ["中和の量的関係",4,"H⁺ の物質量 = OH⁻ の物質量。水溶液なら 価数 × モル濃度 × 体積。両辺3マスの空欄に数字を当てはめ、空欄のまま残る所を求める。"],
- ["中和の計算",5,"0.10 mol/L H₂SO₄ 10 mL: 2×0.10×10 = 1×0.10×V → V = 20 mL。"],
- ["固体・気体との中和",6,"NaOH 0.40 g → OH⁻ 0.010 mol → 0.10 mol/L HCl 100 mL。NH₃ 0.448 L → 0.020 mol → 0.050 mol/L H₂SO₄ 200 mL。"],
- ["中和滴定",7,"ホールピペットで酸をはかり、コニカルビーカーで指示薬を加え、ビュレットから塩基を滴下。色が変わる点が中和点。"],
- ["滴定曲線",8,"中和点付近で pH が急変。弱酸+強塩基はフェノールフタレイン、強酸+弱塩基はメチルオレンジ。"],
- ["食酢の滴定",9,"うすめ液 c = 0.075 mol/L → 食酢 0.75 mol/L。"],
- ["問いかけ",10,"0.20 mol/L HCl 20 mL + 0.10 mol/L NaOH 10 mL → pH 1。"]
+ ["塩の分類",3,"酸性塩(酸の H が残る: NaHSO₄, NaHCO₃)、正塩(H も OH も残らない: NaCl, Na₂SO₄)、塩基性塩(塩基の OH が残る: MgCl(OH))。"],
+ ["塩の水溶液の性質",4,"強酸+強塩基 → 中性、強酸+弱塩基 → 酸性、弱酸+強塩基 → 塩基性。強いほうの性質が現れる。"],
+ ["塩の分類と液性は別",5,"分類(酸性塩など)と水溶液の性質は別。NaHSO₄ は酸性、NaHCO₃ は塩基性、NH₄Cl は酸性、CH₃COONa は塩基性。"],
+ ["中和の量的関係",6,"H⁺ の物質量 = OH⁻ の物質量。水溶液なら 価数 × モル濃度 × 体積。両辺3マスの空欄に数字を当てはめ、空欄のまま残る所を求める。"],
+ ["中和の計算",7,"0.10 mol/L H₂SO₄ 10 mL: 2×0.10×10 = 1×0.10×V → V = 20 mL。"],
+ ["固体・気体との中和",8,"NaOH 0.40 g → OH⁻ 0.010 mol → 0.10 mol/L HCl 100 mL。NH₃ 0.448 L → 0.020 mol → 0.050 mol/L H₂SO₄ 200 mL。"],
+ ["中和滴定",9,"ホールピペットで酸をはかり、コニカルビーカーで指示薬を加え、ビュレットから塩基を滴下。色が変わる点が中和点。"],
+ ["滴定曲線",10,"中和点付近でほぼ垂直に pH が急変(約0.1 mL で pH 4→10)。"],
+ ["指示薬の条件",11,"変色域が滴定曲線の垂直な部分に重なる指示薬を使う。フェノールフタレイン 8.0〜9.8、メチルオレンジ 3.1〜4.4。"],
+ ["指示薬の使い分け",12,"弱酸+強塩基はフェノールフタレイン(メチルオレンジは×)、強酸+弱塩基はメチルオレンジ(フェノールフタレインは×)。強酸+強塩基はどちらも可。"],
+ ["問いかけ",13,"0.20 mol/L HCl 20 mL + 0.10 mol/L NaOH 10 mL → pH 1。"]
 ];
 
 KW_K["補14"]=[
@@ -4928,6 +5254,31 @@ KW_K["補14-2"]=[
  ["酸性になる理由",3,"=O が電子を引きつけ O−H の H が離れやすい。COO⁻ は負電荷が2つの O に広がり安定。エタノールは =O がなく中性。"],
  ["カルボン酸の反応",4,"CH₃COOH + NaOH → CH₃COONa + H₂O。NaHCO₃ とは CO₂ を発生。"],
  ["酸の強さ・弱酸の遊離",5,"HCl > カルボン酸 > H₂CO₃ > フェノール。CH₃COONa + HCl → CH₃COOH + NaCl。"]
+];
+
+KW_K["補15"]=[
+ ["酸度",1,"食酢にふくまれる酢酸の質量パーセント。中和滴定で求める。"],
+ ["ホールピペット",2,"一定体積を正確にはかり取る器具。標線まで液を入れる。"],
+ ["メスフラスコ",2,"一定体積の溶液をつくる器具。標線まで水を加える。"],
+ ["ビュレット",2,"滴下した体積を目盛りで読む器具。コックで少しずつ滴下。"],
+ ["コニカルビーカー",2,"中和滴定を行う容器。ふり混ぜやすい形。"],
+ ["ホールピペットの使い方",3,"ピペッターで標線より少し上まで吸い上げ、目の高さで液面の下端を標線に合わせ、先を内壁につけて自然に流し出す。先に残った液はふき出さない。"],
+ ["10倍にうすめる",4,"食酢 10 mL をメスフラスコに入れ、純水を標線の少し手前まで加え、スポイトで標線に合わせ、栓をして振り混ぜる。粒子の数は同じで体積が10倍、濃度は1/10。"],
+ ["共洗い",5,"使う溶液で内壁を2〜3回すすぐ操作。ホールピペットとビュレットで行う。内壁の水で溶液がうすまるのを防ぐ。"],
+ ["水洗いのまま使える器具",6,"メスフラスコとコニカルビーカー。溶質の物質量が変わらないので、水でぬれていてもよい。"],
+ ["加熱乾燥",7,"ホールピペット・メスフラスコ・ビュレットは加熱乾燥しない(体積がくるう)。"],
+ ["滴定の読み取り",8,"最小目盛りの1/10まで読む。0.20 mL → 7.70 mL、滴下量 7.50 mL。酢酸(弱酸)+NaOH はフェノールフタレイン。"],
+ ["うすめ液の濃度",9,"1×c×10.0 = 1×0.100×7.50 → c = 0.0750 mol/L → 食酢 0.750 mol/L。"],
+ ["酸度の計算",10,"0.750 mol/L × 60 g/mol = 45.0 g/L、食酢 1 L = 1000 g → 45.0/1000×100 = 4.50 %。"]
+];
+
+KW_K["補15-2"]=[
+ ["塩の加水分解",1,"塩が電離してできたイオンが水と反応し、水溶液が酸性・塩基性になる。CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻(塩基性)。"],
+ ["NH₄Cl の加水分解",2,"NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺ (酸性)。NaCl は水と反応せず中性。"],
+ ["弱酸の遊離",3,"弱酸の塩 + 強酸 → 弱酸 + 強酸の塩。CH₃COONa + HCl → CH₃COOH + NaCl、NaHCO₃ + HCl → NaCl + H₂O + CO₂、FeS + H₂SO₄ → FeSO₄ + H₂S。"],
+ ["弱塩基の遊離",4,"弱塩基の塩 + 強塩基 → 弱塩基 + 強塩基の塩。2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2H₂O + 2NH₃(加熱)。"],
+ ["エントロピー",5,"粒子の散らばり方の多さ。煙が広がるのは、広がった状態の並び方の数が圧倒的に多いから。自然に起こる変化はエントロピーが増える向き。"],
+ ["揮発性の酸の遊離",6,"揮発性の酸の塩 + 不揮発性の酸(濃硫酸、加熱) → 揮発性の酸(気体)。NaCl + H₂SO₄ → NaHSO₄ + HCl、NaNO₃ → HNO₃、CaF₂ → HF。気体が広がりエントロピーが増えるので進む。"]
 ];
 /* ---- 問題データ ---- */
 QZ[1]={
@@ -4970,4 +5321,4 @@ Object.keys(QZ).forEach(function(k){QZ[k].mid=[];QZ[k].fin.before=999;});
 
 BOOKS[0].kz={"1":{t:"物質の分類",p:10,c:4,k:"",f:""},"w1":{t:"物質の分類",p:2,c:1,k:"ワーク",f:"化学基礎_第1回_ワーク.pdf"},"a1":{t:"物質の分類",p:1,c:1,k:"解答",f:"化学基礎_第1回_解答.pdf"},"2":{t:"混合物の分離",p:10,c:4,k:"",f:""},"w2":{t:"混合物の分離",p:2,c:1,k:"ワーク",f:"化学基礎_第2回_ワーク.pdf"},"a2":{t:"混合物の分離",p:1,c:1,k:"解答",f:"化学基礎_第2回_解答.pdf"},"3":{t:"構成元素の確認",p:8,c:3,k:"",f:""},"w3":{t:"構成元素の確認",p:2,c:1,k:"ワーク",f:"化学基礎_第3回_ワーク.pdf"},"a3":{t:"構成元素の確認",p:1,c:1,k:"解答",f:"化学基礎_第3回_解答.pdf"},"w4":{t:"状態変化と熱運動",p:2,c:1,k:"ワーク",f:"化学基礎_第4回_ワーク.pdf"},"a4":{t:"状態変化と熱運動",p:1,c:1,k:"解答",f:"化学基礎_第4回_解答.pdf"},"w5":{t:"原子の構造",p:2,c:1,k:"ワーク",f:"化学基礎_第5回_ワーク.pdf"},"a5":{t:"原子の構造",p:1,c:1,k:"解答",f:"化学基礎_第5回_解答.pdf"},"w6":{t:"電子配置",p:2,c:1,k:"ワーク",f:"化学基礎_第6回_ワーク.pdf"},"a6":{t:"電子配置",p:1,c:1,k:"解答",f:"化学基礎_第6回_解答.pdf"},"w7":{t:"周期表と元素の性質",p:2,c:1,k:"ワーク",f:"化学基礎_第7回_ワーク.pdf"},"a7":{t:"周期表と元素の性質",p:1,c:1,k:"解答",f:"化学基礎_第7回_解答.pdf"},"w8":{t:"イオンとイオン結合",p:2,c:1,k:"ワーク",f:"化学基礎_第8回_ワーク.pdf"},"a8":{t:"イオンとイオン結合",p:1,c:1,k:"解答",f:"化学基礎_第8回_解答.pdf"},"w9":{t:"共有結合と分子",p:2,c:1,k:"ワーク",f:"化学基礎_第9回_ワーク.pdf"},"a9":{t:"共有結合と分子",p:1,c:1,k:"解答",f:"化学基礎_第9回_解答.pdf"},"w10":{t:"分子の極性と分子間力",p:2,c:1,k:"ワーク",f:"化学基礎_第10回_ワーク.pdf"},"a10":{t:"分子の極性と分子間力",p:1,c:1,k:"解答",f:"化学基礎_第10回_解答.pdf"},"w11":{t:"金属結合と結晶",p:2,c:1,k:"ワーク",f:"化学基礎_第11回_ワーク.pdf"},"a11":{t:"金属結合と結晶",p:1,c:1,k:"解答",f:"化学基礎_第11回_解答.pdf"},"w12":{t:"原子量と物質量",p:2,c:1,k:"ワーク",f:"化学基礎_第12回_ワーク.pdf"},"a12":{t:"原子量と物質量",p:1,c:1,k:"解答",f:"化学基礎_第12回_解答.pdf"},"w13":{t:"化学反応式と量的関係",p:2,c:1,k:"ワーク",f:"化学基礎_第13回_ワーク.pdf"},"a13":{t:"化学反応式と量的関係",p:1,c:1,k:"解答",f:"化学基礎_第13回_解答.pdf"},"w14":{t:"酸と塩基の性質",p:2,c:1,k:"ワーク",f:"化学基礎_第14回_ワーク.pdf"},"a14":{t:"酸と塩基の性質",p:1,c:1,k:"解答",f:"化学基礎_第14回_解答.pdf"},"w15":{t:"中和",p:2,c:1,k:"ワーク",f:"化学基礎_第15回_ワーク.pdf"},"a15":{t:"中和",p:1,c:1,k:"解答",f:"化学基礎_第15回_解答.pdf"}};
 
-BOOKS[0].vid={1:L1,2:L2,"補2":L2S,3:L3,"補3":L3S,4:L4,5:L5,"補5":L5S,6:L6,"ド6":L6D,"基6":L6B,"発6":L6A,7:L7,"補7":L7S,8:L8,"補8":L8S,"補8-2":L8S2,9:L9,"補9":L9S,10:L10,"補10":L10S,"補10-2":L10S2,11:L11,"補11":L11S,12:L12,"補12":L12S,"補12-2":L12S2,13:L13,"補13":L13S,14:L14,"補14":L14S,"補14-2":L14S2,15:L15};
+BOOKS[0].vid={1:L1,2:L2,"補2":L2S,3:L3,"補3":L3S,4:L4,5:L5,"補5":L5S,6:L6,"ド6":L6D,"基6":L6B,"発6":L6A,7:L7,"補7":L7S,8:L8,"補8":L8S,"補8-2":L8S2,9:L9,"補9":L9S,10:L10,"補10":L10S,"補10-2":L10S2,11:L11,"補11":L11S,12:L12,"補12":L12S,"補12-2":L12S2,13:L13,"補13":L13S,14:L14,"補14":L14S,"補14-2":L14S2,15:L15,"補15":L15S,"補15-2":L15S2};
