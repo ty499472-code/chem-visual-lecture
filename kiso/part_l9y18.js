@@ -1,5 +1,5 @@
 /* ========== 第18回 金属の製錬と精錬(鉄・銅・アルミニウム) ========== */
-var FE18="#8E9AA6",SL18="#B98A5E",MT18="#F0A33C",AL18="#C3CED8",ORE18="#B5533C",CK18="#4A4A4A",AN18="#8A6FD0";
+var CUS18="#8EC9F0",CUA18="#8E5B3B",CUK18="#EAA67C",CUD18="#C8683A",SLG18="#4A4A4F";var FE18="#8E9AA6",SL18="#B9895B",MT18="#FF8A1F",AL18="#C3CED8",ORE18="#9B3B2A",CK18="#4A4A4A",AN18="#8A6FD0";
 function box18(x,y,w,h,txt,t,col,sz){return chip17(x,y,w,h,txt,t,col,sz||16);}
 function e18(x,y,t,dx,dy,dur){return G(t,'<g class="mv" style="--mx:'+dx+'px;--my:'+dy+'px;--dur:'+dur+'s;--d:'+t+'s"><circle cx="'+x+'" cy="'+y+'" r="8" style="fill:'+EC16+';stroke:var(--ink);stroke-width:1.2"/><text x="'+x+'" y="'+(y+3.3)+'" text-anchor="middle" style="font:700 9px var(--sans);fill:var(--ink)">e⁻</text></g>');}
 function dot18(x,y,r,col,t,dx,dy,dur,lab,fs){return G(t,'<g class="mv" style="--mx:'+dx+'px;--my:'+dy+'px;--dur:'+dur+'s;--d:'+t+'s"><circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.2"/>'+(lab?'<text x="'+x+'" y="'+(y+(fs||9)*.36)+'" text-anchor="middle" style="font:700 '+(fs||9)+'px var(--sans);fill:var(--ink)">'+lab+'</text>':'')+'</g>');}
@@ -90,29 +90,29 @@ var L18=[
 {d:70,caps:[[0,"粗銅は、電気分解を利用して、純銅にします。これを、銅の電解精錬といいます。"],[10,"硫酸銅(Ⅱ)に硫酸を加えた水溶液を用意し、粗銅の板を陽極、純銅の板を陰極にします。"],[22,"そこへ、低い電圧をかけて、電気分解します。"],[30,"陽極では、粗銅の Cu が、電子を放して Cu²⁺ になり、水溶液に溶けだします。"],[42,"陰極では、水溶液中の Cu²⁺ が、電子を受け取って Cu になり、純銅の板の表面に析出します。"],[54,"水溶液中の Cu²⁺ の量は、ほとんど変わりません。"],[62,"こうして、純度99.99%以上の、純銅が得られます。"]],
  svg:function(){var o="",k;
   o+=wire18(10,170,630,70,30,44);
-  o+=G(10,'<rect x="100" y="146" width="600" height="152" rx="6" style="fill:#7B828A;stroke:var(--ink);stroke-width:2.4"/>')+beaker17(110,154,580,134,10,"#BFD9F2");
-  o+=G(12,'<rect x="150" y="138" width="40" height="126" rx="3" style="fill:#B08A62;stroke:var(--ink);stroke-width:1.8"/><circle cx="160" cy="170" r="3" style="fill:#7B5B3A"/><circle cx="178" cy="206" r="3.5" style="fill:#7B5B3A"/><circle cx="162" cy="238" r="3" style="fill:#7B5B3A"/><rect x="620" y="138" width="20" height="126" style="fill:#E3B58D;stroke:var(--ink);stroke-width:1.8"/>');
-  o+=G(36,'<rect x="170" y="156" width="20" height="108" style="fill:#BFD9F2;stroke:none"/><rect x="170" y="156" width="20" height="108" style="fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3"/>')+G(36.4,tc12(146,136,"溶けて細くなる",36.4,11.5,RD13,"end"));
-  o+=G(44,'<rect x="640" y="138" width="10" height="126" rx="2" style="fill:'+CU16+';stroke:var(--ink);stroke-width:1.4"/><rect x="610" y="138" width="10" height="126" rx="2" style="fill:'+CU16+';stroke:var(--ink);stroke-width:1.4"/>')+G(44.4,tc12(658,134,"Cu が析出",44.4,11.5,BL13,"start"));
-  o+=G(11,tc12(170,314,"粗銅(陽極)",11,14,RD13)+tc12(630,314,"純銅(陰極)",11.5,14,BL13)+tc12(400,314,"CuSO₄ + H₂SO₄ の水溶液",11.8,13,"var(--muted)"));
+  o+=G(10,'<rect x="100" y="146" width="600" height="152" rx="6" style="fill:#7B828A;stroke:var(--ink);stroke-width:2.4"/>')+beaker17(110,154,580,134,10,CUS18);
+  o+=G(12,'<rect x="150" y="138" width="40" height="126" rx="3" style="fill:#8E5B3B;stroke:var(--ink);stroke-width:1.8"/><circle cx="160" cy="170" r="3" style="fill:#5E3A22"/><circle cx="178" cy="206" r="3.5" style="fill:#5E3A22"/><circle cx="162" cy="238" r="3" style="fill:#5E3A22"/><rect x="620" y="138" width="20" height="126" style="fill:#EAA67C;stroke:var(--ink);stroke-width:1.8"/>');
+  o+=G(36,'<rect x="170" y="156" width="20" height="108" style="fill:'+CUS18+';stroke:none"/><rect x="170" y="156" width="20" height="108" style="fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3"/>')+G(36.4,tc12(146,136,"溶けて細くなる",36.4,11.5,RD13,"end"));
+  o+=G(44,'<rect x="640" y="138" width="10" height="126" rx="2" style="fill:'+CUD18+';stroke:var(--ink);stroke-width:1.4"/><rect x="610" y="138" width="10" height="126" rx="2" style="fill:'+CUD18+';stroke:var(--ink);stroke-width:1.4"/>')+G(44.4,tc12(658,134,"Cu が析出",44.4,11.5,BL13,"start"));
+  o+=G(11,tc12(170,314,"粗銅(陽極)",11,14,RD13)+tc12(630,314,"純銅(陰極)",11.5,14,BL13)+tc12(400,314,"CuSO₄ + H₂SO₄ の水溶液(Cu²⁺ で青色)",11.8,13,"var(--muted)"));
   o+=G(30,tc12(262,122,"Cu → Cu²⁺ + 2e⁻",30.2,15,RD13))+G(42,tc12(540,122,"Cu²⁺ + 2e⁻ → Cu",42.2,15,BL13));
-  [0,1,2].forEach(function(i){o+=dot18(200,190+i*30,11,CUI17,30+i*2,400,0,6.8,"Cu²⁺",8);});
-  [0,1,2].forEach(function(i){o+=dot18(250,205+i*26,11,CUI17,34+i*2,340,0,6,"Cu²⁺",8);});
-  [[340,270,"Zn²⁺","#BDD0E9",24],[430,270,"Fe²⁺","#CFE6C8",26],[520,270,"Ni²⁺","#E4D5F0",28]].forEach(function(p){o+=G(p[4],'<g class="jit">'+ci17(p[0],p[1],11,p[2],p[3],0)+'</g>');});
+  [0,1,2].forEach(function(i){o+=dot18(200,190+i*30,11,"#3C8DDB",30+i*2,400,0,6.8,"Cu²⁺",8);});
+  [0,1,2].forEach(function(i){o+=dot18(250,205+i*26,11,"#3C8DDB",34+i*2,340,0,6,"Cu²⁺",8);});
+  [[340,270,"Zn²⁺","#F2F6FA",24],[430,270,"Fe²⁺","#C9E8B8",26],[520,270,"Ni²⁺","#9ED8A0",28]].forEach(function(p){o+=G(p[4],'<g class="jit">'+ci17(p[0],p[1],11,p[2],p[3],0)+'</g>');});
   o+=G(28.5,tt(430,254,"Zn²⁺ Fe²⁺ Ni²⁺ は溶液に残る",28.5,11.5,"hv"));
   [[160,1],[176,3],[168,5]].forEach(function(p,i){o+=dot18(p[0]+4,264,3.5,i==1?"#E2C044":"#D8D8D8",32+p[1],(i-1)*10,22,3,"",0);});
-  o+=G(36,'<path d="M138 292 Q170 270 202 292 Z" style="fill:#6B6F75"/><circle cx="160" cy="288" r="3" style="fill:#E2C044"/><circle cx="178" cy="289" r="3" style="fill:#D8D8D8"/>')+G(50,tt(214,282,"陽極泥(Ag・Au など)",50,11.5,"hv","start"));
+  o+=G(36,'<path d="M138 292 Q170 270 202 292 Z" style="fill:#4A4A4F"/><circle cx="160" cy="288" r="3" style="fill:#E2C044"/><circle cx="178" cy="289" r="3" style="fill:#D8D8D8"/>')+G(50,tt(214,282,"陽極泥(Ag・Au など)",50,11.5,"hv","start"));
   return o;}},
 /* 8 不純物のゆくえ */
 {d:54,caps:[[0,"粗銅には、亜鉛、鉄、ニッケル、銀、金などの不純物が、ふくまれています。"],[10,"Cu よりイオン化傾向が大きい、Zn、Fe、Ni は、陽極で、Cu といっしょに、イオンになって溶けます。"],[24,"しかし、これらは、Cu よりイオンのままで居やすいので、低い電圧では、陰極に析出せず、水溶液中に残ります。"],[38,"一方、Cu よりイオン化傾向が小さい、Ag や Au は、陽極で溶けません。そのまま、陽極の下に、沈みます。これを、陽極泥といいます。"]],
  svg:function(){var o="",C=[["Zn",CB17],["Fe",CB17],["Ni",CB17],["Cu",CU16],["Ag",CC17],["Au",CC17]],i;
   C.forEach(function(c,i){o+=chip17(60+i*118,44,98,46,c[0],1+i*.5,c[1],18,false);});
   o+=G(10,'<path d="M60 100 h318" style="stroke:'+CB17+';stroke-width:4"/>')+tc12(219,122,"Cu より大きい",10.2,14,CB17)+G(38,'<path d="M533 100 h160" style="stroke:'+CC17+';stroke-width:4"/>')+tc12(613,122,"Cu より小さい",38.2,14,CC17);
-  o+=beaker17(40,136,720,160,12,"#BFD9F2");
-  [[100,180],[180,230],[250,190],[140,262],[300,250],[330,200]].forEach(function(p,i){var lab=["Zn²⁺","Fe²⁺","Ni²⁺","Zn²⁺","Fe²⁺","Ni²⁺"][i];o+=G(24+i*.6,'<g class="jit">'+ci17(p[0],p[1],14,lab,i%3==0?"#BDD0E9":i%3==1?"#CFE6C8":"#E4D5F0",0)+'</g>');});
+  o+=beaker17(40,136,720,160,12,CUS18);
+  [[100,180],[180,230],[250,190],[140,262],[300,250],[330,200]].forEach(function(p,i){var lab=["Zn²⁺","Fe²⁺","Ni²⁺","Zn²⁺","Fe²⁺","Ni²⁺"][i];o+=G(24+i*.6,'<g class="jit">'+ci17(p[0],p[1],14,lab,i%3==0?"#F2F6FA":i%3==1?"#C9E8B8":"#9ED8A0",0)+'</g>');});
   o+=G(26,tc12(210,162,"イオンのまま水溶液中に残る",26.2,14,INK13));
   [[540,0],[600,2],[660,1],[560,4],[640,5]].forEach(function(p,i){o+=dot18(p[0],162,5,i%2?"#E2C044":"#D8D8D8",38+p[1],0,108,4.5,"",0);});
-  o+=G(48,'<ellipse cx="610" cy="278" rx="80" ry="8" style="fill:#6B6F75"/><circle cx="580" cy="276" r="4" style="fill:#E2C044"/><circle cx="610" cy="278" r="4" style="fill:#D8D8D8"/><circle cx="640" cy="276" r="4" style="fill:#E2C044"/>')+G(46,tc12(400,284,"溶けずに沈む → 陽極泥",46.2,14,INK13));
+  o+=G(48,'<ellipse cx="610" cy="278" rx="80" ry="8" style="fill:#4A4A4F"/><circle cx="580" cy="276" r="4" style="fill:#E2C044"/><circle cx="610" cy="278" r="4" style="fill:#D8D8D8"/><circle cx="640" cy="276" r="4" style="fill:#E2C044"/>')+G(46,tc12(400,284,"溶けずに沈む → 陽極泥",46.2,14,INK13));
   return o;}},
 /* 9 アルミニウムの製錬① */
 {d:70,caps:[[0,"最後は、アルミニウムです。アルミニウムの鉱石は、ボーキサイトです。"],[9,"ボーキサイトから、純粋な酸化アルミニウム Al₂O₃ を取り出します。これを、アルミナといいます。"],[22,"アルミナの融点は、約2000℃と、非常に高く、そのままでは、融かすのが大変です。"],[33,"そこで、氷晶石 Na₃AlF₆ という物質を、融かしておき、そこへ、アルミナを溶かします。すると、約1000℃で、液体になります。"],[48,"このように、高温で融かして液体にしたものを、電気分解することを、溶融塩電解といいます。"],[60,"Al³⁺ の水溶液を電気分解しても、水が還元されて、水素が出るだけで、アルミニウムは得られません。"]],
@@ -127,8 +127,8 @@ var L18=[
 /* 10 アルミニウムの製錬② 溶融塩電解 */
 {d:78,caps:[[0,"溶融塩電解の装置です。鉄の容器の内側に炭素を張り、融かした氷晶石に、アルミナを溶かしてあります。"],[14,"炭素の電極を、上から差し込みます。"],[20,"アルミナは、Al³⁺ と O²⁻ に分かれています。"],[28,"陰極では、Al³⁺ が電子を受け取って、アルミニウム Al になります。Al は重いので、底にたまります。"],[42,"陽極では、O²⁻ が炭素 C と反応して、一酸化炭素 CO や、二酸化炭素 CO₂ になります。"],[56,"このため、陽極の炭素は、少しずつ減っていくので、取り替えます。"],[66,"アルミニウムの製錬には、大量の電力が必要なので、アルミニウムは、電気の缶詰とよばれます。"]],
  svg:function(){var o="";
-  o+=G(.6,'<rect x="110" y="104" width="580" height="170" rx="8" style="fill:#6B7078;stroke:var(--ink);stroke-width:3"/><rect x="124" y="118" width="552" height="142" rx="4" style="fill:#3D3F44"/>')+G(2,'<rect x="136" y="132" width="528" height="116" rx="3" style="fill:#F6C48A"/><rect x="136" y="132" width="528" height="12" rx="3" style="fill:#EFE9DC"/>')+G(28,'<rect x="136" y="214" width="528" height="34" rx="3" style="fill:'+AL18+';stroke:#8E9AA6;stroke-width:1.2"/>');
-  o+=G(14,'<rect x="236" y="60" width="16" height="48" style="fill:#B7BDC4;stroke:var(--ink);stroke-width:1.6"/><rect x="548" y="60" width="16" height="48" style="fill:#B7BDC4;stroke:var(--ink);stroke-width:1.6"/><rect x="226" y="108" width="70" height="78" rx="3" style="fill:'+CK18+';stroke:var(--ink);stroke-width:2"/><rect x="504" y="108" width="70" height="78" rx="3" style="fill:'+CK18+';stroke:var(--ink);stroke-width:2"/><path d="M244 60 V46 H556 V60" style="fill:none;stroke:'+RD13+';stroke-width:5"/>')+G(14.5,tc12(400,38,"電源の + 極へ",14.5,13,RD13)+tc12(261,152,"陽極",14.6,14,"#fff")+tc12(261,170,"(炭素)",14.7,12,"#fff")+tc12(539,152,"陽極",14.8,14,"#fff")+tc12(539,170,"(炭素)",14.9,12,"#fff"));
+  o+=G(.6,'<rect x="110" y="104" width="580" height="170" rx="8" style="fill:#6B7078;stroke:var(--ink);stroke-width:3"/><rect x="124" y="118" width="552" height="142" rx="4" style="fill:#2B2D31"/>')+G(2,'<rect x="136" y="132" width="528" height="116" rx="3" style="fill:#F7DDA8"/><rect x="136" y="132" width="528" height="12" rx="3" style="fill:#EFE9DC"/>')+G(28,'<rect x="136" y="214" width="528" height="34" rx="3" style="fill:'+AL18+';stroke:#8E9AA6;stroke-width:1.2"/>');
+  o+=G(14,'<rect x="236" y="60" width="16" height="48" style="fill:#B7BDC4;stroke:var(--ink);stroke-width:1.6"/><rect x="548" y="60" width="16" height="48" style="fill:#B7BDC4;stroke:var(--ink);stroke-width:1.6"/><rect x="226" y="108" width="70" height="78" rx="3" style="fill:'+"#2B2D31"+';stroke:var(--ink);stroke-width:2"/><rect x="504" y="108" width="70" height="78" rx="3" style="fill:'+"#2B2D31"+';stroke:var(--ink);stroke-width:2"/><path d="M244 60 V46 H556 V60" style="fill:none;stroke:'+RD13+';stroke-width:5"/>')+G(14.5,tc12(400,38,"電源の + 極へ",14.5,13,RD13)+tc12(261,152,"陽極",14.6,14,"#fff")+tc12(261,170,"(炭素)",14.7,12,"#fff")+tc12(539,152,"陽極",14.8,14,"#fff")+tc12(539,170,"(炭素)",14.9,12,"#fff"));
   o+=G(14.5,'<path d="M110 236 H56 V180" style="fill:none;stroke:'+BL13+';stroke-width:5"/>')+G(14.8,tc12(56,170,"電源の − 極へ",14.8,13,BL13)+tc12(140,258,"炭素の内張り = 陰極",15,11.5,"#fff","start"));
   o+=G(3,tc12(400,164,"氷晶石 + Al₂O₃ の融液",3.2,13,INK13)+tc12(400,182,"(約1000℃)",3.4,12,INK13))+G(28.5,tc12(400,236,"Al(融解)",28.6,14,INK13))+G(3.6,tc12(400,141,"固まった氷晶石",3.7,10.5,"var(--muted)"));
   o+=G(58,'<path d="M690 232 H730 V120" style="fill:none;stroke:#9AA7B5;stroke-width:8"/>')+G(58.3,tc12(740,110,"Al を",58.3,12.5,INK13,"middle")+tc12(740,126,"取り出す",58.4,12.5,INK13,"middle"));
