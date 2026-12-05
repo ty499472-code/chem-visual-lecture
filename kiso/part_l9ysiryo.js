@@ -49,7 +49,7 @@ function SF(w,h,b){return '<svg class="shfig" viewBox="0 0 '+w+' '+h+'" role="im
 function cc(x,y,r,f,t){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="#0004"/>'+(t?'<text x="'+x+'" y="'+(y+5)+'" font-size="'+(r>11?15:12)+'" text-anchor="middle" fill="#fff" font-weight="700">'+t+'</text>':'');}
 function tx(x,y,s,z,a,f,w){return '<text x="'+x+'" y="'+y+'" font-size="'+(z||14)+'" text-anchor="'+(a||'middle')+'" fill="'+(f||'currentColor')+'"'+(w?' font-weight="700"':'')+'>'+s+'</text>';}
 function rc(x,y,w,h,f,s,r){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r==null?8:r)+'" fill="'+f+'" stroke="'+(s||'#0005')+'"/>';}
-var RDc="#D9534F",GRc="#3FA57A",ORc="#E08A3C",BLc="#3D6FD1";
+var OR13c="#E8793B",RDc="#D9534F",GRc="#3FA57A",ORc="#E08A3C",BLc="#3D6FD1";
 function pill(x,y,w,t,f,z){return rc(x,y,w,24,f||"#E7E4DC","#0004",12)+tx(x+w/2,y+17,t,z||12);}
 function ionGrid(cx,cy,n,sp,r){var s="";for(var j=0;j<n;j++)for(var i=0;i<n;i++){var p=(i+j)%2;s+=cc(cx+(i-(n-1)/2)*sp,cy+(j-(n-1)/2)*sp,r,p?GRc:ORc,p?"−":"+");}return s;}
 function covPair(x,y){return cc(x,y,9,"#8FA3B8")+cc(x+18,y,9,"#8FA3B8")+'<line x1="'+(x+4)+'" y1="'+y+'" x2="'+(x+14)+'" y2="'+y+'" stroke="#333" stroke-width="2"/>';}
@@ -107,5 +107,13 @@ SHIRYO["物質の変化"][0].html=FA+SHIRYO["物質の変化"][0].html;
 SHIRYO["物質の変化"][1].html=FB+SHIRYO["物質の変化"][1].html;
 SHIRYO["物質の変化"][2].html=FC+SHIRYO["物質の変化"][2].html;
 SHIRYO["物質の変化"][3].html=FD+SHIRYO["物質の変化"][3].html;
+
+SHIRYO["物質の変化"].push({t:"酸化数の決め方と酸化数の増減",sub:"第16回で紹介",html:(function(){var X=[120,290,460,630],Y=[220,180,114,68],L=[["H₂S","−2"],["S","0"],["SO₂","+4"],["H₂SO₄","+6"]],s=tx(40,26,"硫黄 S の酸化数",14,"start","currentColor",1);
+ L.forEach(function(l,i){s+=rc(X[i]-62,Y[i]-22,124,44,"#fff")+tx(X[i],Y[i]+7,l[0],18,0,0,1)+tx(X[i],Y[i]+40,l[1],15,0,OR13c,1);if(i<3)s+='<line x1="'+(X[i]+62)+'" y1="'+(Y[i]-4)+'" x2="'+(X[i+1]-64)+'" y2="'+(Y[i+1]+6)+'" stroke="#D0453A" stroke-width="2.4" marker-end="url(#shar)"/>';});
+ s+=tx(360,276,"酸化数が増える = 酸化(電子を失う)  ・  減る = 還元(電子を受け取る)",14,0,0,1);
+ return SF(720,290,s)+SHT(["決まり","内容","例"],[["①","単体の原子 → 0","H₂, Cu, O₂ の原子"],["②","単原子イオン → イオンの電荷","Na⁺ は +1、Cl⁻ は −1、Mg²⁺ は +2"],["③","化合物では総和 = 0(多原子イオンでは総和 = 電荷)","H₂O: (+1)×2 + (−2) = 0 ／ SO₄²⁻: S + (−2)×4 = −2 → S = +6"],["④","H は +1、O は −2","例外: H₂O₂ の O は −1、NaH の H は −1"],["⑤","アルカリ金属 +1、アルカリ土類金属 +2","Na, K は +1 ／ Mg, Ca は +2"]]);})()},
+{t:"おもな酸化剤・還元剤と半反応式",sub:"第16回で紹介",html:'<h4>酸化剤(相手を酸化する・自分は還元される)</h4>'+SHT(["物質","半反応式","変化の色など"],[["過マンガン酸カリウム KMnO₄(硫酸酸性)","MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O","赤紫色 → ほぼ無色"],["二クロム酸カリウム K₂Cr₂O₇(硫酸酸性)","Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O","橙赤色 → 緑色"],["過酸化水素 H₂O₂","H₂O₂ + 2H⁺ + 2e⁻ → 2H₂O","(還元剤にもなる)"],["二酸化硫黄 SO₂(相手が H₂S など)","SO₂ + 4H⁺ + 4e⁻ → S + 2H₂O","(ふつうは還元剤)"],["塩素 Cl₂","Cl₂ + 2e⁻ → 2Cl⁻","黄緑色 → 無色"],["濃硝酸 HNO₃","HNO₃ + H⁺ + e⁻ → NO₂ + H₂O","赤褐色の気体 NO₂ が出る"]])+
+ '<h4>還元剤(相手を還元する・自分は酸化される)</h4>'+SHT(["物質","半反応式","e⁻ の数"],[["シュウ酸 (COOH)₂","(COOH)₂ → 2CO₂ + 2H⁺ + 2e⁻","2"],["過酸化水素 H₂O₂","H₂O₂ → O₂ + 2H⁺ + 2e⁻","2"],["二酸化硫黄 SO₂","SO₂ + 2H₂O → SO₄²⁻ + 4H⁺ + 2e⁻","2"],["硫化水素 H₂S","H₂S → S + 2H⁺ + 2e⁻","2"],["鉄(Ⅱ)イオン Fe²⁺","Fe²⁺ → Fe³⁺ + e⁻","1"],["ヨウ化物イオン I⁻","2I⁻ → I₂ + 2e⁻","2"],["亜鉛 Zn","Zn → Zn²⁺ + 2e⁻","2"]])+
+ '<p class="shn">半反応式のつくり方: ① 反応物と生成物を書く → ② O を H₂O で合わせる → ③ H を H⁺ で合わせる → ④ 電荷を e⁻ で合わせる。</p>'});
 SHIRYO["化学結合"][0].html=FE+SHIRYO["化学結合"][0].html.replace('<h4>分子どうしを引き合わせる力(分子間力)</h4>','<h4>分子どうしを引き合わせる力(分子間力)</h4>'+FE2);
 SHIRYO["化学結合"][1].html=FF+SHIRYO["化学結合"][1].html;
