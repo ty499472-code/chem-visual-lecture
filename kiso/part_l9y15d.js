@@ -1,4 +1,4 @@
-/* ========== 第15回 追加: 二段階中和 / 逆滴定 ========== */
+/* ========== 補15-3 二段階中和 / 逆滴定(部品) ========== */
 function fl15(cx,top,w,liq,t,liqTop){var hw=function(y){return 15+(w/2-15)*((y-(top+30))/80);},ly=liqTop||top+66,P='M'+(cx-15)+' '+top+' L'+(cx-15)+' '+(top+30)+' L'+(cx-w/2)+' '+(top+110)+' L'+(cx+w/2)+' '+(top+110)+' L'+(cx+15)+' '+(top+30)+' L'+(cx+15)+' '+top;
   return G(t,'<path d="'+P+' Z" style="fill:#fff"/><path d="M'+(cx-hw(ly))+' '+ly+' L'+(cx-w/2)+' '+(top+110)+' L'+(cx+w/2)+' '+(top+110)+' L'+(cx+hw(ly))+' '+ly+' Z" style="fill:'+liq+';opacity:.9"/><path d="'+P+'" style="fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/>');}
 var L15D=[
@@ -28,4 +28,3 @@ var L15D=[
   o+=G(54,'<rect x="440" y="170" width="340" height="96" rx="12" class="card"/>')+tc12(610,200,"0.10 × 50 = n + 0.10 × 20",54.2,16,INK13)+tc12(610,226,"5.0 = n + 2.0",54.6,16,INK13)+tc12(610,254,"n = 3.0 mmol(NH₃)",55,18,OR13);
   return o;}}
 ];
-(function(){var at=L15.length-1;L15.splice.apply(L15,[at,0].concat(L15D));addHd2(L15,at,[[0,68,"二段階中和"]]);addHd2(L15,at+1,[[0,62,"逆滴定"]]);})();
