@@ -5591,10 +5591,13 @@ var CN19={C:"#9AA0A6",O:"#F0875A",H:"#F4F4F0"};
 function at19(x,y,lab,t,r,col){r=r||10;col=col||CN19[lab]||"#fff";return G(t,'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.4"/><text x="'+x+'" y="'+(y+r*.38)+'" text-anchor="middle" style="font:700 '+Math.round(r*1.1)+'px var(--sans);fill:var(--ink)">'+lab+'</text>');}
 function bd19(x1,y1,x2,y2,t,dbl,col){var a=Math.atan2(y2-y1,x2-x1),nx=-Math.sin(a)*3,ny=Math.cos(a)*3,s='stroke:'+(col||"var(--ink)")+';stroke-width:2';return G(t,dbl?'<path d="M'+(x1+nx)+' '+(y1+ny)+' L'+(x2+nx)+' '+(y2+ny)+' M'+(x1-nx)+' '+(y1-ny)+' L'+(x2-nx)+' '+(y2-ny)+'" style="'+s+'"/>':'<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" style="'+s+'"/>');}
 function coin19(cx,cy,r,col,txt,t,hole){return G(t,'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:2.4"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(r-6)+'" style="fill:none;stroke:var(--ink);stroke-width:1;opacity:.35"/>'+(hole?'<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*.2)+'" style="fill:#fff;stroke:var(--ink);stroke-width:1.4"/>':''))+tc12(cx,cy+(hole?r*.62:7),txt,t+.2,hole?15:22,INK13);}
-/* ベンゼン環(各頂点に C) */
-function ring19(cx,cy,R,t){var o="",k,P=[];for(k=0;k<6;k++)P.push([cx+R*Math.cos(k*Math.PI/3),cy+R*Math.sin(k*Math.PI/3)]);
-  o+=G(t,'<polygon points="'+P.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(" ")+'" style="fill:#fff;fill-opacity:.5;stroke:var(--ink);stroke-width:2"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(R*.55).toFixed(1)+'" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>');
-  P.forEach(function(p){o+=at19(p[0].toFixed(1),p[1].toFixed(1),"C",t,7.5);});return o;}
+/* ベンゼン環(各頂点に C・環の H も省略しない / 左右が結合の手) */
+function ring19(cx,cy,R,t){var o="",k,P=[],st='stroke:var(--ink);stroke-width:2';for(k=0;k<6;k++)P.push([cx+R*Math.cos(k*Math.PI/3),cy+R*Math.sin(k*Math.PI/3)]);
+  for(k=0;k<6;k++){var p=P[k],q=P[(k+1)%6];o+=bd19(p[0],p[1],q[0],q[1],t);
+    if(k%2===0){var mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=cx-mx,dy=cy-my,dl=Math.sqrt(dx*dx+dy*dy),ox=dx/dl*5,oy=dy/dl*5,sx=(q[0]-p[0])*.14,sy=(q[1]-p[1])*.14;
+      o+=G(t,'<path d="M'+(p[0]+ox+sx).toFixed(1)+' '+(p[1]+oy+sy).toFixed(1)+' L'+(q[0]+ox-sx).toFixed(1)+' '+(q[1]+oy-sy).toFixed(1)+'" style="'+st+'"/>');}}
+  [1,2,4,5].forEach(function(k){var p=P[k],ux=Math.cos(k*Math.PI/3),uy=Math.sin(k*Math.PI/3);o+=bd19(p[0],p[1],p[0]+ux*26,p[1]+uy*26,t)+at19(Math.round((p[0]+ux*26)*10)/10,Math.round((p[1]+uy*26)*10)/10,"H",t,8);});
+  P.forEach(function(p){o+=at19(Math.round(p[0]*10)/10,Math.round(p[1]*10)/10,"C",t,9);});return o;}
 var L20=[
 {d:6,caps:[[0,"第20回は、身近な化学です。合金と、PET などの高分子を、見ていきましょう。"]],svg:title1("合金・高分子・PET")},
 /* 1 合金とは */
@@ -5648,31 +5651,30 @@ var L20=[
   R.forEach(function(r,i){var y=104+i*52,t=r[3];o+=cardR(30,y,740,44,t)+G(t,'<rect x="46" y="'+(y+6)+'" width="82" height="32" rx="16" style="fill:'+r[4]+'"/>')+tc12(87,y+28,"X = "+r[0],t+.2,14,"#fff")+tt(150,y+29,r[1],t+.4,17,"nm","start")+tt(480,y+28,r[2],t+.6,15,"cl","start");});
   return o;}},
 /* 7 PET: 縮合重合 */
-{d:76,caps:[[0,"PET は、ポリエチレンテレフタラートの略で、ペットボトルの材料です。"],[8,"原料は、2つあります。テレフタル酸は、ベンゼン環に、カルボキシ基 −COOH が2個、ついています。"],[20,"エチレングリコールは、2価のアルコールで、ヒドロキシ基 −OH が2個、ついています。"],[30,"カルボキシ基の OH と、アルコールの H がとれて、水 H₂O ができます。"],[42,"のこった部分が結びつき、−COO− の、エステル結合ができます。"],[54,"このように、水などの小さな分子がとれながら、つながる重合を、縮合重合といいます。"],[66,"両端に、−COOH と −OH が残るので、同じ反応が、くり返されます。"]],
+{d:76,caps:[[0,"PET は、ポリエチレンテレフタラートの略で、ペットボトルの材料です。"],[8,"原料は、2つあります。テレフタル酸は、両端に、カルボキシ基 −COOH が、1個ずつ、ついています。"],[20,"エチレングリコールは、2価のアルコールで、ヒドロキシ基 −OH が2個、ついています。"],[30,"カルボキシ基の OH と、アルコールの H がとれて、水 H₂O ができます。"],[42,"のこった部分どうしが、結びつきます。こうして、2つの分子が、つながりました。"],[54,"このように、水などの小さな分子がとれながら、つながる重合を、縮合重合といいます。"],[66,"両端に、−COOH と −OH が残るので、同じ反応が、くり返されます。"]],
  svg:function(){var o="",y=130;
   /* テレフタル酸(OH 以外) */
-  o+=bd19(68,y,104,y,8)+bd19(104,y,104,y-34,8,true)+bd19(104,y,166,y,8)+bd19(214,y,276,y,8)+bd19(276,y,276,y-34,8,true);
-  o+=ring19(190,y,24,8)+at19(40,y,"H",8,8)+bd19(48,y,58,y,8)+at19(68,y,"O",8)+at19(104,y,"C",8)+at19(104,y-34,"O",8)+at19(276,y,"C",8)+at19(276,y-34,"O",8);
-  o+=tc12(190,y+62,"テレフタル酸",10,14,INK13)+tc12(190,y+80,"(−COOH が2個)",10.2,12,"var(--muted)");
+  o+=bd19(68,y,104,y,8)+bd19(104,y,104,y-34,8,true)+bd19(104,y,156,y,8)+bd19(224,y,276,y,8)+bd19(276,y,276,y-34,8,true);
+  o+=ring19(190,y,34,8)+at19(40,y,"H",8,8)+bd19(48,y,58,y,8)+at19(68,y,"O",8)+at19(104,y,"C",8)+at19(104,y-34,"O",8)+at19(276,y,"C",8)+at19(276,y-34,"O",8);
+  o+=tc12(190,y+82,"テレフタル酸",10,14,INK13)+tc12(190,y+100,"(−COOH が2個)",10.2,12,"var(--muted)");
   /* 取れる部分: カルボキシ基の OH と、アルコールの H */
   o+=ko(34,bd19(276,y,312,y,8)+bd19(312,y,336,y,8)+at19(312,y,"O",8)+at19(336,y,"H",8,8)+bd19(372,y,400,y,20)+at19(372,y,"H",20,8));
   /* エチレングリコールの残り(取れたあと左へ寄る) */
-  o+=G(20,'<g class="tr1" style="--mx:-60px;--my:0px;--dur:2.5s;--d:36s">'+bd19(400,y,436,y,0)+bd19(436,y,472,y,0)+bd19(472,y,508,y,0)+bd19(508,y,534,y,0)+at19(400,y,"O",0)+at19(436,y,"C",0)+at19(472,y,"C",0)+at19(508,y,"O",0)+at19(534,y,"H",0,8)+'</g>');
-  o+=tc12(453,y+62,"エチレングリコール",22,14,INK13)+tc12(453,y+80,"(−OH が2個)",22.2,12,"var(--muted)");
+  o+=G(20,'<g class="tr1" style="--mx:-60px;--my:0px;--dur:2.5s;--d:36s">'+bd19(400,y,436,y,0)+bd19(436,y,472,y,0)+bd19(472,y,508,y,0)+bd19(508,y,534,y,0)+at19(400,y,"O",0)+at19(436,y,"C",0)+at19(472,y,"C",0)+at19(508,y,"O",0)+at19(534,y,"H",0,8)+[436,472].map(function(x){return bd19(x,y,x,y-28,0)+bd19(x,y,x,y+28,0)+at19(x,y-28,"H",0,7.5)+at19(x,y+28,"H",0,7.5);}).join("")+'</g>');
+  o+=tc12(453,y+82,"エチレングリコール",22,14,INK13)+tc12(453,y+100,"(−OH が2個)",22.2,12,"var(--muted)");
   /* 水がとれる */
   o+=G(30,ko(34,'<rect x="296" y="'+(y-22)+'" width="94" height="44" rx="22" style="fill:none;stroke:'+RD13+';stroke-width:2.4;stroke-dasharray:5 4"/>'));
-  o+=G(34,'<g class="tr1" style="--mx:50px;--my:-72px;--dur:3s;--d:34s"><circle cx="340" cy="'+y+'" r="16" style="fill:#CFE8F7;stroke:var(--ink);stroke-width:1.4"/><text x="340" y="'+(y+4)+'" text-anchor="middle" style="font:700 12px var(--sans)">H₂O</text></g>')+G(38,tc12(400,y-82,"H₂O がとれる",38,16,RD13,"start"));
-  /* エステル結合 */
-  o+=bd19(276,y,340,y,40)+G(42,'<rect x="256" y="'+(y-52)+'" width="104" height="72" rx="12" style="fill:'+OR13+';fill-opacity:.15;stroke:'+OR13+';stroke-width:2"/>')+tc12(308,y+38,"エステル結合",42.2,14,OR13);
+  o+=G(34,'<g class="tr1" style="--mx:50px;--my:-72px;--dur:3s;--d:34s"><circle cx="340" cy="'+y+'" r="16" style="fill:#CFE8F7;stroke:var(--ink);stroke-width:1.4"/><text x="340" y="'+(y+4)+'" text-anchor="middle" style="font:700 12px var(--sans)">H₂O</text></g>')+G(38,tc12(420,y-82,"H₂O がとれる",38,16,RD13,"start"));
+  o+=bd19(286,y,330,y,40);
   o+=G(54,'<rect x="60" y="248" width="680" height="52" rx="12" class="card"/>')+tc12(400,270,"縮合重合: 小さな分子(H₂O)がとれながら つながる",54.2,16,INK13)+tc12(400,292,"付加重合: 二重結合が開いて つながる(とれる分子なし)",56,14,"var(--muted)");
   return o;}},
 /* 8 PETの構造と用途 */
-{d:56,caps:[[0,"PET の繰り返し単位です。ベンゼン環、エステル結合、炭素2個が、並んでいます。"],[14,"繰り返し単位の式量は、192 です。分子量は、192 × n になります。"],[26,"PET は、透明で、軽くて、丈夫なので、ペットボトルに使われます。"],[38,"また、繊維にすると、ポリエステルとよばれ、衣類やフリースに使われます。"]],
+{d:56,caps:[[0,"PET の繰り返し単位です。この形が、n 個、くり返しつながって、PET の長い鎖になります。"],[14,"繰り返し単位の式量は、192 です。分子量は、192 × n になります。"],[26,"PET は、透明で、軽くて、丈夫なので、ペットボトルに使われます。"],[38,"また、繊維にすると、ポリエステルとよばれ、衣類やフリースに使われます。"]],
  svg:function(){var o="",y=100;
   o+=G(2,'<path d="M56 56 Q44 100 56 144" style="fill:none;stroke:var(--ink);stroke-width:3"/><path d="M552 56 Q564 100 552 144" style="fill:none;stroke:var(--ink);stroke-width:3"/>')+tc12(580,150,"n",2.2,18,OR13);
-  o+=bd19(30,y,76,y,2)+bd19(76,y,112,y,2)+bd19(112,y,112,y-34,2,true)+bd19(112,y,166,y,2)+bd19(214,y,270,y,2)+bd19(270,y,270,y-34,2,true)+bd19(270,y,306,y,2)+bd19(306,y,342,y,2)+bd19(342,y,378,y,2)+bd19(378,y,414,y,2)+bd19(414,y,456,y,2)+bd19(456,y,500,y,2)+bd19(500,y,536,y,2);
-  o+=ring19(190,y,24,2)+at19(76,y,"O",2)+at19(112,y,"C",2)+at19(112,y-34,"O",2)+at19(270,y,"C",2)+at19(270,y-34,"O",2)+at19(306,y,"O",2)+at19(342,y,"C",2)+at19(378,y,"C",2);
-  o+=at19(414,y,"O",2)+G(2,tc12(190,y+62,"ベンゼン環",2.4,13,"var(--muted)")+tc12(94,y+40,"エステル結合",2.4,12,OR13)+tc12(306,y+40,"エステル結合",2.4,12,OR13));
+  o+=bd19(30,y,76,y,2)+bd19(76,y,112,y,2)+bd19(112,y,112,y-34,2,true)+bd19(112,y,156,y,2)+bd19(224,y,270,y,2)+bd19(270,y,270,y-34,2,true)+bd19(270,y,306,y,2)+bd19(306,y,342,y,2)+bd19(342,y,378,y,2)+bd19(378,y,414,y,2)+bd19(414,y,456,y,2)+bd19(456,y,500,y,2)+bd19(500,y,536,y,2);
+  o+=ring19(190,y,34,2)+at19(76,y,"O",2)+at19(112,y,"C",2)+at19(112,y-34,"O",2)+at19(270,y,"C",2)+at19(270,y-34,"O",2)+at19(306,y,"O",2)+at19(342,y,"C",2)+at19(378,y,"C",2);
+  o+=at19(414,y,"O",2)+[342,378].map(function(x){return bd19(x,y,x,y-28,2)+bd19(x,y,x,y+28,2)+at19(x,y-28,"H",2,7.5)+at19(x,y+28,"H",2,7.5);}).join("");
   o+=G(14,'<rect x="140" y="188" width="320" height="34" rx="17" style="fill:'+OR13+';fill-opacity:.15;stroke:'+OR13+';stroke-width:1.6"/>')+tc12(300,211,"繰り返し単位 C₁₀H₈O₄ = 192",14.2,16,OR13)+G(15,tc12(300,248,"分子量 = 192n",15,18,INK13));
   o+=G(26,'<rect x="40" y="262" width="340" height="50" rx="12" class="card"/>')+tc12(210,284,"ペットボトル",26.2,16,INK13)+tc12(210,304,"透明・軽い・丈夫",26.4,12.5,"var(--muted)")+G(38,'<rect x="420" y="262" width="340" height="50" rx="12" class="card"/>')+tc12(590,284,"繊維(ポリエステル)",38.2,16,INK13)+tc12(590,304,"衣類・フリース",38.4,12.5,"var(--muted)");
   o+=G(26,'<rect x="640" y="62" width="54" height="130" rx="14" style="fill:#CFE8F7;fill-opacity:.7;stroke:var(--ink);stroke-width:2"/><rect x="654" y="48" width="26" height="16" rx="3" style="fill:#3F7FD0;stroke:var(--ink);stroke-width:1.6"/>')+tc12(667,212,"PET",26.2,13,INK13);
