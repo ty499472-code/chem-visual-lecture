@@ -1,15 +1,50 @@
 /* ========== 第21回 化学の基本法則 ========== */
 function scl21(x,y,w,txt,t,col){return G(t,'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="14" rx="4" style="fill:#B7BDC4;stroke:var(--ink);stroke-width:1.6"/><rect x="'+(x+w/2-30)+'" y="'+(y+14)+'" width="60" height="22" rx="4" style="fill:#2B2D31"/>')+tc12(x+w/2,y+31,txt,t+.2,13,"#7CFF9E");}
 function jar21(x,y,w,h,t,cap){return G(t,'<path d="M'+x+' '+y+' V'+(y+h)+' H'+(x+w)+' V'+y+'" style="fill:#EAF3FA;fill-opacity:.7;stroke:var(--ink);stroke-width:2"/>'+(cap?'<rect x="'+(x-4)+'" y="'+(y-10)+'" width="'+(w+8)+'" height="10" rx="3" style="fill:#8E9AA6;stroke:var(--ink);stroke-width:1.6"/>':''));}
+/* 電子天秤(皿・本体・表示窓)。a: はじめの表示,b: あとの表示(時刻 ta に切りかわる) */
+function bal21(cx,w,t,a,b,ta,col){var o=G(t,'<rect x="'+(cx-w*.38)+'" y="200" width="'+(w*.76)+'" height="7" rx="3" style="fill:#B7BDC4;stroke:var(--ink);stroke-width:1.6"/><rect x="'+(cx-6)+'" y="207" width="12" height="5" style="fill:#8E9AA6;stroke:var(--ink);stroke-width:1.2"/><rect x="'+(cx-w/2)+'" y="212" width="'+w+'" height="40" rx="9" style="fill:#D5DADF;stroke:var(--ink);stroke-width:2"/><rect x="'+(cx-w*.3)+'" y="219" width="'+(w*.6)+'" height="25" rx="4" style="fill:#1E2A2E;stroke:var(--ink);stroke-width:1.2"/><circle cx="'+(cx+w*.4)+'" cy="232" r="3.2" style="fill:#9AA3AB;stroke:var(--ink);stroke-width:1"/><circle cx="'+(cx-w*.4)+'" cy="232" r="3.2" style="fill:#9AA3AB;stroke:var(--ink);stroke-width:1"/><rect x="'+(cx-w/2+10)+'" y="252" width="18" height="4" rx="2" style="fill:#6C757D"/><rect x="'+(cx+w/2-28)+'" y="252" width="18" height="4" rx="2" style="fill:#6C757D"/>');
+  if(b){o+=ko(ta,tc12(cx,238,a,t+.3,16,"#7CFF9E"))+G(ta,tc12(cx,238,b,ta,16,col||"#7CFF9E"));}else o+=tc12(cx,238,a,t+.3,16,col||"#7CFF9E");return o;}
+/* 炎(外炎・中炎・内炎の3層)。基部 (x,y)、拡大率 s */
+function fl21(x,y,s,t){var P='M0 0 C-11 -3 -14 -17 -7 -30 C-4 -37 -2 -43 -1 -52 C5 -44 13 -31 13 -17 C13 -6 8 -1 0 0Z';
+  return G(t,'<g transform="translate('+x+' '+y+') scale('+s+')"><g class="flame"><path d="'+P+'" style="fill:#F28C28;stroke:var(--ink);stroke-width:'+(1.4/s).toFixed(2)+'"/><path d="'+P+'" transform="translate(1.6 -1) scale(.66 .72)" style="fill:#FFC23D"/><path d="'+P+'" transform="translate(2.6 -1) scale(.34 .44)" style="fill:#FFF4B8"/></g></g>');}
+/* スチールウール: ほそい鉄の繊維をからませた かたまり */
+function wool21(cx,cy,w,h,seed,col,sw,n){var r=lcg(seed),d="",i,k=0;
+  while(k<(n||40)){var x0=cx+(r()-.5)*w,y0=cy+(r()-.5)*h,e=((x0-cx)/(w/2))*((x0-cx)/(w/2))+((y0-cy)/(h/2))*((y0-cy)/(h/2));if(e>1)continue;k++;
+    var an=r()*Math.PI,l=14+r()*18,x1=x0+Math.cos(an)*l,y1=Math.min(198,y0+Math.sin(an)*l*.55),qx=x0+(r()-.5)*34,qy=Math.min(198,y0+(r()-.5)*22);
+    d+='M'+x0.toFixed(1)+' '+y0.toFixed(1)+' Q'+qx.toFixed(1)+' '+qy.toFixed(1)+' '+x1.toFixed(1)+' '+y1.toFixed(1)+' ';}
+  return '<path d="'+d+'" style="fill:none;stroke:'+col+';stroke-width:'+sw+';stroke-linecap:round"/>';}
+/* 酸素分子 O₂(2つの原子)が飛んでくる */
+function o221(x,y,t,dx,dy,dur){return G(t,'<g class="mv" style="--mx:'+dx+'px;--my:'+dy+'px;--dur:'+dur+'s;--d:'+t+'s"><circle cx="'+(x-4)+'" cy="'+y+'" r="5.5" style="fill:#7FB5E8;stroke:var(--ink);stroke-width:1.2"/><circle cx="'+(x+4)+'" cy="'+y+'" r="5.5" style="fill:#7FB5E8;stroke:var(--ink);stroke-width:1.2"/></g>');}
 var L21=[
 {d:6,caps:[[0,"第21回は、化学の基本法則です。物質の量について、昔の科学者たちが見つけた、5つの法則を、見ていきましょう。"]],svg:title1("質量保存・定比例・倍数比例・気体反応・アボガドロ")},
 /* 1 質量保存(実験) */
-{d:62,caps:[[0,"物質が化学変化しても、変化の前後で、物質全体の質量は変わりません。これを、質量保存の法則といいます。1774年、ラボアジエが、見つけました。"],[16,"スチールウールを、燃やします。燃やした後は、重くなります。鉄に、空気中の酸素が、結びついたからです。"],[30,"ろうそくを燃やすと、軽くなります。炭素や水素が、二酸化炭素や水蒸気になって、空気中へ、逃げたからです。"],[44,"どちらも、容器にふたをして、中のものが外に出ないようにして、はかると、質量は変わりません。出入りした物質も、含めて、考えればよいのです。"]],
- svg:function(){var o="";
+{d:62,caps:[[0,"物質が化学変化しても、変化の前後で、物質全体の質量は変わりません。これを、質量保存の法則といいます。1774年、ラボアジエが、見つけました。"],[16,"スチールウールを、大気中で燃やします。燃やした後は、重くなります。鉄に、空気中の酸素が、結びついたからです。"],[30,"ろうそくを、大気中で燃やすと、軽くなります。炭素や水素が、二酸化炭素や水蒸気になって、空気中へ、逃げたからです。"],[44,"どちらも、容器にふたをして、中のものが外に出ないようにして、はかると、質量は変わりません。出入りした物質も、含めて、考えればよいのです。"]],
+ svg:function(){var o="",i;
   o+=G(.6,'<rect x="20" y="46" width="250" height="262" rx="12" class="card"/><rect x="285" y="46" width="250" height="262" rx="12" class="card"/><rect x="550" y="46" width="230" height="262" rx="12" class="card"/>');
-  o+=tc12(145,72,"スチールウール(ふたなし)",16,15,INK13)+scl21(55,214,180,"増える",18,RD13)+G(18,'<path d="M110 198 q10 -14 20 0 t20 0 t20 0" style="fill:none;stroke:#8E9AA6;stroke-width:5;stroke-linecap:round"/>')+G(20,tc12(145,272,"Fe + O₂ → 鉄の酸化物",20,13,INK13)+'<path d="M135 186 C145 170 131 160 143 146 C151 162 161 172 153 186 Z" style="fill:'+OR13+';stroke:var(--ink);stroke-width:1.2"/>')+G(24,tc12(145,294,"酸素が結びつく → 重い",24,14.5,RD13));
-  o+=tc12(410,72,"ろうそく(ふたなし)",30,15,INK13)+scl21(325,214,170,"減る",32,BL13)+G(32,'<rect x="395" y="150" width="24" height="60" rx="3" style="fill:#F7F0DC;stroke:var(--ink);stroke-width:1.6"/><path d="M407 150 C396 136 404 124 407 114 C412 126 420 138 407 150 Z" style="fill:'+OR13+';stroke:var(--ink);stroke-width:1.2"/>')+G(34,dot18(440,130,9,"#D8D8D8",0,0,-40,3,"CO₂",8)+dot18(460,150,9,"#CFE8F7",1,0,-40,3,"H₂O",8))+G(36,tc12(410,294,"CO₂・H₂O が逃げる → 軽い",36,14.5,BL13));
-  o+=tc12(665,72,"ふたをして はかる",42,15,INK13)+jar21(600,120,130,110,42,true)+scl21(595,238,140,"変わらない",44,"#2E8F5B")+G(46,'<path d="M640 190 q10 -14 20 0 t20 0" style="fill:none;stroke:#8E9AA6;stroke-width:5;stroke-linecap:round"/>')+G(48,tc12(665,302,"出入りがなければ 同じ",48,14,"#2E8F5B"));
+  /* ---- ① スチールウール(大気中) ---- */
+  var c1=145;
+  o+=tc12(c1,72,"スチールウール(大気中)",16,15,INK13)+bal21(c1,200,16.4,"5.0 g","7.2 g",25,RD13);
+  o+=G(16.6,wool21(c1,184,74,28,7,"#9AA3AB",1.3,44));
+  o+=G(19,'<ellipse cx="'+c1+'" cy="186" rx="44" ry="15" style="fill:#FF8A3D;fill-opacity:.35"/>')+fl21(c1-20,188,.5,19)+fl21(c1+4,184,.62,19.3)+fl21(c1+24,189,.46,19.6);
+  for(i=0;i<4;i++)o+=dot18(c1-30+i*20,178,1.8,"#FFB347",19.6+i*.5,(i-1.5)*6,-34,2,"",0);
+  o+=G(23,wool21(c1,184,74,28,7,"#7A3B2A",1.7,44));
+  [[48,128,0,48],[246,122,0,56],[70,150,-6,30],[226,150,6,30]].forEach(function(p,k){o+=o221(p[0],p[1],20+k*.6,c1-p[0]-(k<2?(p[0]<c1?-12:12):0)+p[2]*0,172-p[1],3.4);});
+  o+=G(16.8,tc12(60,100,"空気中の O₂",16.8,11.5,"#2F6EA8"));
+  o+=G(26,tc12(c1,276,"Fe + O₂ → 鉄の酸化物",26,13,INK13))+G(28,tc12(c1,298,"酸素が結びつく → 重い",28,14.5,RD13));
+  /* ---- ② ろうそく(大気中) ---- */
+  var c2=410;
+  o+=tc12(c2,72,"ろうそく(大気中)",30,15,INK13)+bal21(c2,200,30.4,"20.0 g","19.4 g",40,BL13);
+  var can=function(h){return '<rect x="'+(c2-26)+'" y="196" width="52" height="5" rx="2" style="fill:#C9A24A;stroke:var(--ink);stroke-width:1.2"/><rect x="'+(c2-13)+'" y="'+(197-h)+'" width="26" height="'+h+'" rx="2.5" style="fill:#F7F0DC;stroke:var(--ink);stroke-width:1.6"/><path d="M'+(c2-8)+' '+(199-h)+' V'+(190)+'" style="stroke:#FFFFFF;stroke-width:2.4;stroke-linecap:round;opacity:.7"/><path d="M'+c2+' '+(197-h)+' v-8" style="stroke:#3B2F2A;stroke-width:1.8;stroke-linecap:round"/>';};
+  o+=ko(40,G(30.6,can(58)+fl21(c2,139,.78,30.6)))+G(40,can(34)+fl21(c2,163,.78,40));
+  [["CO₂","#D8D8D8",-16,0],["H₂O","#CFE8F7",14,1.3],["CO₂","#D8D8D8",-4,2.6],["H₂O","#CFE8F7",8,3.9]].forEach(function(g,k){o+=dot18(c2+g[2],120-(k%2)*8,9.5,g[1],32+g[3],(k<2?-1:1)*(30+k*10),-40,4.2,g[0],8);});
+  o+=G(41,tc12(c2,276,"C・H + O₂ → CO₂ + H₂O",41,13,INK13))+G(42,tc12(c2,298,"CO₂・H₂O が逃げる → 軽い",42,14.5,BL13));
+  /* ---- ③ ふたをして はかる ---- */
+  var c3=665;
+  o+=tc12(c3,72,"ふたをして はかる",44,15,INK13)+bal21(c3,190,44.4,"100.0 g",null,0,"#7CFF9E");
+  o+=G(44.6,'<path d="M'+(c3-14)+' 100 V124 L'+(c3-60)+' 196 Q'+(c3-62)+' 200 '+(c3-56)+' 200 H'+(c3+56)+' Q'+(c3+62)+' 200 '+(c3+60)+' 196 L'+(c3+14)+' 124 V100 Z" style="fill:#EAF3FA;fill-opacity:.7;stroke:var(--ink);stroke-width:2"/><path d="M'+(c3-9)+' 112 V124 L'+(c3-48)+' 186" style="fill:none;stroke:#FFFFFF;stroke-width:2.4;stroke-linecap:round;opacity:.8"/><path d="M'+(c3-17)+' 100 L'+(c3-14)+' 84 H'+(c3+14)+' L'+(c3+17)+' 100 Z" style="fill:#B5651D;stroke:var(--ink);stroke-width:1.6"/>');
+  o+=G(44.8,'<rect x="'+(c3-9)+'" y="174" width="18" height="22" rx="2" style="fill:#F7F0DC;stroke:var(--ink);stroke-width:1.4"/><path d="M'+c3+' 174 v-6" style="stroke:#3B2F2A;stroke-width:1.6;stroke-linecap:round"/>')+fl21(c3,168,.42,44.8);
+  [["#D8D8D8",2,40],["#CFE8F7",3.2,-30],["#7FB5E8",1.1,70],["#D8D8D8",4,10],["#CFE8F7",2.6,90]].forEach(function(g,k){o+=bnc(c3-34,138+((k%3)*4),c3+34,196,5.5,g[0],46+k*.3,34+k*9,26+k*6,c3-30+g[2]*.6,150+k*8);});
+  o+=G(53,tc12(c3,276,"出入りがない",53,13,INK13))+G(54,tc12(c3,298,"→ 質量は同じ",54,14.5,"#2E8F5B"));
   return o;}},
 /* 2 質量保存(原子) */
 {d:62,caps:[[0,"なぜ、質量は、変わらないのでしょうか。化学変化は、原子の組みかえだからです。"],[10,"水素 H₂ 2個と、酸素 O₂ 1個から、水 H₂O 2個ができます。"],[24,"原子の種類も、数も、変わりません。組みかえているだけなので、質量の総和も、変わりません。"],[38,"質量で、確かめます。水素 2 個は、4.0 g。酸素 1 個ぶんは、32 g。合計 36 g です。"],[50,"水 2 個ぶんは、18 × 2 = 36 g。反応の前後で、同じです。"]],
