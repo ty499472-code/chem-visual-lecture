@@ -121,7 +121,7 @@ for n,m in sorted(kzmeta.items(),key=_kzkey):
     for i,c in enumerate(ch):kzpack['kz%s_%d'%(n,i)]={'d':c}
     if n.isdigit():kzlocal[n]=pdf
     kzitems.append('%s:{t:%s,p:%d,c:%d,k:%s,f:%s}'%(json.dumps(n),json.dumps(m['t'],ensure_ascii=False),m['pages'],len(ch),json.dumps(m.get('k',''),ensure_ascii=False),json.dumps(m.get('f',''),ensure_ascii=False)))
-kzjs='\nBOOKS[0].kz={'+','.join(kzitems)+'};\nBOOKS[1].vid={1:R1};\n'
+kzjs='\nBOOKS[0].kz={'+','.join(kzitems)+'};\nBOOKS[1].vid={1:R1,2:R2};\n'
 tail2=tail.replace('applyEd();setBook(sv||"kiso");','applyEd();setBook(sv||"kiso");showHome();')
 assert 'showHome();' in tail2
 kzlocaljs='\nvar KZ_LOCAL='+json.dumps(kzlocal)+';\n'
