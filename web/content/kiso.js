@@ -5591,13 +5591,37 @@ var CN19={C:"#9AA0A6",O:"#F0875A",H:"#F4F4F0"};
 function at19(x,y,lab,t,r,col){r=r||10;col=col||CN19[lab]||"#fff";return G(t,'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.4"/><text x="'+x+'" y="'+(y+r*.38)+'" text-anchor="middle" style="font:700 '+Math.round(r*1.1)+'px var(--sans);fill:var(--ink)">'+lab+'</text>');}
 function bd19(x1,y1,x2,y2,t,dbl,col){var a=Math.atan2(y2-y1,x2-x1),nx=-Math.sin(a)*3,ny=Math.cos(a)*3,s='stroke:'+(col||"var(--ink)")+';stroke-width:2';return G(t,dbl?'<path d="M'+(x1+nx)+' '+(y1+ny)+' L'+(x2+nx)+' '+(y2+ny)+' M'+(x1-nx)+' '+(y1-ny)+' L'+(x2-nx)+' '+(y2-ny)+'" style="'+s+'"/>':'<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" style="'+s+'"/>');}
 function coin19(cx,cy,r,col,txt,t,hole){return G(t,'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:2.4"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(r-6)+'" style="fill:none;stroke:var(--ink);stroke-width:1;opacity:.35"/>'+(hole?'<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*.2)+'" style="fill:#fff;stroke:var(--ink);stroke-width:1.4"/>':''))+tc12(cx,cy+(hole?r*.62:7),txt,t+.2,hole?15:22,INK13);}
-/* ベンゼン環(各頂点に C・環の H も省略しない / 左右が結合の手) */
-function ring19(cx,cy,R,t){var o="",k,P=[],st='stroke:var(--ink);stroke-width:2';for(k=0;k<6;k++)P.push([cx+R*Math.cos(k*Math.PI/3),cy+R*Math.sin(k*Math.PI/3)]);
-  for(k=0;k<6;k++){var p=P[k],q=P[(k+1)%6];o+=bd19(p[0],p[1],q[0],q[1],t);
-    if(k%2===0){var mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=cx-mx,dy=cy-my,dl=Math.sqrt(dx*dx+dy*dy),ox=dx/dl*5,oy=dy/dl*5,sx=(q[0]-p[0])*.14,sy=(q[1]-p[1])*.14;
-      o+=G(t,'<path d="M'+(p[0]+ox+sx).toFixed(1)+' '+(p[1]+oy+sy).toFixed(1)+' L'+(q[0]+ox-sx).toFixed(1)+' '+(q[1]+oy-sy).toFixed(1)+'" style="'+st+'"/>');}}
-  [1,2,4,5].forEach(function(k){var p=P[k],ux=Math.cos(k*Math.PI/3),uy=Math.sin(k*Math.PI/3);o+=bd19(p[0],p[1],p[0]+ux*26,p[1]+uy*26,t)+at19(Math.round((p[0]+ux*26)*10)/10,Math.round((p[1]+uy*26)*10)/10,"H",t,8);});
-  P.forEach(function(p){o+=at19(Math.round(p[0]*10)/10,Math.round(p[1]*10)/10,"C",t,9);});return o;}
+/* ===== 構造式の部品: 結合の長さはどれも 28(H−O と同じ)に統一。結合線は原子の下に敷き、C や O の文字に重ならない ===== */
+var RA19={C:10,O:10,H:8};
+function ln19(x1,y1,x2,y2,dbl,t1,t2){var dx=x2-x1,dy=y2-y1,l=Math.sqrt(dx*dx+dy*dy),ux=dx/l,uy=dy/l,px=-uy*3,py=ux*3;t1=t1||0;t2=t2||0;
+  function m(ox,oy){return 'M'+(x1+ux*t1+ox).toFixed(1)+' '+(y1+uy*t1+oy).toFixed(1)+' L'+(x2-ux*t2+ox).toFixed(1)+' '+(y2-uy*t2+oy).toFixed(1)+' ';}
+  return '<path d="'+(dbl?m(px,py)+m(-px,-py):m(0,0))+'" style="fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round"/>';}
+function A1_(x,y,lab,r){r=r||RA19[lab];var c=lab==="C"?"#9AA0A6":lab==="O"?"#F0875A":"#F4F4F0";
+  return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+c+';stroke:var(--ink);stroke-width:1.4"/><text x="'+x+'" y="'+(y+r*.38)+'" text-anchor="middle" style="font:700 '+Math.round(r*1.1)+'px var(--sans);fill:var(--ink)">'+lab+'</text>';}
+/* テレフタル酸の中心部(C_L=xc, C_R=xc+112, 環の中心=xc+56)。L,R: 両端の −OH をつけるか */
+function acid19(xc,L,R){var b="",a="",k,cx=xc+56,P=[];
+  for(k=0;k<6;k++)P.push([cx+28*Math.cos(k*Math.PI/3),28*Math.sin(k*Math.PI/3)]);
+  b+=ln19(xc,0,P[3][0],0)+ln19(P[0][0],0,xc+112,0)+ln19(xc,0,xc,-28,true)+ln19(xc+112,0,xc+112,-28,true);
+  for(k=0;k<6;k++){var p=P[k],q=P[(k+1)%6];b+=ln19(p[0],p[1],q[0],q[1]);
+    if(k%2===0){var mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=cx-mx,dy=0-my,dl=Math.sqrt(dx*dx+dy*dy),ox=dx/dl*5.5,oy=dy/dl*5.5;b+=ln19(p[0]+ox+(q[0]-p[0])*.2,p[1]+oy+(q[1]-p[1])*.2,q[0]+ox-(q[0]-p[0])*.2,q[1]+oy-(q[1]-p[1])*.2);}}
+  [1,2,4,5].forEach(function(k){var p=P[k],u=[Math.cos(k*Math.PI/3),Math.sin(k*Math.PI/3)];b+=ln19(p[0],p[1],p[0]+u[0]*28,p[1]+u[1]*28);a+=A1_(+(p[0]+u[0]*28).toFixed(1),+(p[1]+u[1]*28).toFixed(1),"H");});
+  P.forEach(function(p){a+=A1_(+p[0].toFixed(1),+p[1].toFixed(1),"C",9);});
+  a+=A1_(xc,0,"C")+A1_(xc,-28,"O")+A1_(xc+112,0,"C")+A1_(xc+112,-28,"O");
+  var o=b+a;if(L)o=ohL19(xc-28,xc)+o;if(R)o=o+ohR19(xc+140,xc+112);return o;}
+/* 右の −OH(O の位置 xo、つなぐ C は xc)/ 左の −OH */
+function ohR19(xo,xc){return ln19(xc,0,xo,0,false,10,0)+ln19(xo,0,xo+28,0)+A1_(xo,0,"O")+A1_(xo+28,0,"H");}
+function ohL19(xo,xc){return ln19(xc,0,xo,0,false,10,0)+ln19(xo,0,xo-28,0)+A1_(xo,0,"O")+A1_(xo-28,0,"H");}
+/* エチレングリコールの中心部(O_L=xo, C=xo+28,xo+56, O_R=xo+84)。hl: 左端の H,hr: 右端の H */
+function glyc19(xo,hl,hr){var b=ln19(xo,0,xo+28,0)+ln19(xo+28,0,xo+56,0)+ln19(xo+56,0,xo+84,0),a="";
+  [xo+28,xo+56].forEach(function(x){b+=ln19(x,0,x,-28)+ln19(x,0,x,28);a+=A1_(x,-28,"H")+A1_(x,28,"H");});
+  if(hl){b+=ln19(xo,0,xo-28,0);a+=A1_(xo-28,0,"H");}if(hr){b+=ln19(xo+84,0,xo+112,0);a+=A1_(xo+112,0,"H");}
+  a+=A1_(xo,0,"O")+A1_(xo+28,0,"C")+A1_(xo+56,0,"C")+A1_(xo+84,0,"O");return b+a;}
+/* 部品どうしのつなぎ目(原子の縁から縁まで) */
+function jn19(x1,x2){return ln19(x1,0,x2,0,false,10,10);}
+function zm19(ts,s0,s1,inner,dur){return '<g class="zm" style="--d:'+ts+'s;--s0:'+s0+';--s1:'+s1+';--dur:'+(dur||1.6)+'s">'+inner+'</g>';}
+function mv19(ts,dx,dur,inner){return '<g class="tr1" style="--mx:'+(-dx)+'px;--my:0px;--dur:'+dur+'s;--d:'+ts+'s">'+inner+'</g>';}
+function ov19(x1,x2,t,t2){return G(t,ko(t2,'<rect x="'+x1+'" y="-24" width="'+(x2-x1)+'" height="48" rx="24" style="fill:none;stroke:'+RD13+';stroke-width:2.4;stroke-dasharray:5 4"/>'));}
+function wat19(x,t,lab){return G(t,'<g class="tr1" style="--mx:34px;--my:-62px;--dur:3s;--d:'+t+'s">'+ko(t+4.5,'<circle cx="'+x+'" cy="0" r="15" style="fill:#CFE8F7;stroke:var(--ink);stroke-width:1.4"/><text x="'+x+'" y="4" text-anchor="middle" style="font:700 12px var(--sans)">H₂O</text>')+'</g>');}
 var L20=[
 {d:6,caps:[[0,"第20回は、身近な化学です。合金と、PET などの高分子を、見ていきましょう。"]],svg:title1("合金・高分子・PET")},
 /* 1 合金とは */
@@ -5645,36 +5669,39 @@ var L20=[
   o+=G(42,'<rect x="100" y="272" width="600" height="38" rx="19" style="fill:'+OR13+';fill-opacity:.15;stroke:'+OR13+';stroke-width:1.6"/>')+tc12(400,298,"n CH₂=CH₂ → (−CH₂−CH₂−)ₙ ・ 分子量 28n",42.2,17,OR13);
   return o;}},
 /* 6 付加重合の例 */
-{d:50,caps:[[0,"エチレンの H が、ほかの原子や原子団 X に置きかわった、CH₂=CHX も、同じように、付加重合します。"],[12,"X が H なら、ポリエチレン。レジ袋や容器に使われます。X が CH₃ なら、ポリプロピレンで、食品容器などに使われます。"],[28,"X が Cl なら、ポリ塩化ビニルで、水道管などに、X がベンゼン環なら、ポリスチレンで、発泡スチロールに使われます。"]],
+{d:50,caps:[[0,"エチレンの H が、ほかの原子や原子団 X に置きかわった、CH₂=CHX も、同じように、付加重合します。"],[12,"X が H なら、ポリエチレン。レジ袋や容器に使われます。X が CH₃ なら、ポリプロピレンで、食品容器などに使われます。"],[28,"X が Cl なら、ポリ塩化ビニルで、水道管などに、X が C₆H₅ なら、ポリスチレンで、発泡スチロールに使われます。"]],
  svg:function(){var R=[["H","ポリエチレン(PE)","袋・容器",12,"#3FA57A"],["CH₃","ポリプロピレン(PP)","食品容器",20,"#3F7FD0"],["Cl","ポリ塩化ビニル(PVC)","水道管",30,"#E8793B"],["C₆H₅","ポリスチレン(PS)","発泡スチロール",36,"#8A6FD0"]],o="";
   o+=G(.6,'<rect x="120" y="46" width="560" height="42" rx="21" style="fill:'+OR13+';fill-opacity:.15;stroke:'+OR13+';stroke-width:1.6"/>')+tc12(400,74,"n CH₂=CH–X → (−CH₂−CH(X)−)ₙ",.8,19,OR13);
   R.forEach(function(r,i){var y=104+i*52,t=r[3];o+=cardR(30,y,740,44,t)+G(t,'<rect x="46" y="'+(y+6)+'" width="82" height="32" rx="16" style="fill:'+r[4]+'"/>')+tc12(87,y+28,"X = "+r[0],t+.2,14,"#fff")+tt(150,y+29,r[1],t+.4,17,"nm","start")+tt(480,y+28,r[2],t+.6,15,"cl","start");});
   return o;}},
-/* 7 PET: 縮合重合 */
-{d:76,caps:[[0,"PET は、ポリエチレンテレフタラートの略で、ペットボトルの材料です。"],[8,"原料は、2つあります。テレフタル酸は、両端に、カルボキシ基 −COOH が、1個ずつ、ついています。"],[20,"エチレングリコールは、2価のアルコールで、ヒドロキシ基 −OH が2個、ついています。"],[30,"カルボキシ基の OH と、アルコールの H がとれて、水 H₂O ができます。"],[42,"のこった部分どうしが、結びつきます。こうして、2つの分子が、つながりました。"],[54,"このように、水などの小さな分子がとれながら、つながる重合を、縮合重合といいます。"],[66,"両端に、−COOH と −OH が残るので、同じ反応が、くり返されます。"]],
- svg:function(){var o="",y=130;
-  /* テレフタル酸(OH 以外) */
-  o+=bd19(68,y,104,y,8)+bd19(104,y,104,y-34,8,true)+bd19(104,y,156,y,8)+bd19(224,y,276,y,8)+bd19(276,y,276,y-34,8,true);
-  o+=ring19(190,y,34,8)+at19(40,y,"H",8,8)+bd19(48,y,58,y,8)+at19(68,y,"O",8)+at19(104,y,"C",8)+at19(104,y-34,"O",8)+at19(276,y,"C",8)+at19(276,y-34,"O",8);
-  o+=tc12(190,y+82,"テレフタル酸",10,14,INK13)+tc12(190,y+100,"(−COOH が2個)",10.2,12,"var(--muted)");
-  /* 取れる部分: カルボキシ基の OH と、アルコールの H */
-  o+=ko(34,bd19(276,y,312,y,8)+bd19(312,y,336,y,8)+at19(312,y,"O",8)+at19(336,y,"H",8,8)+bd19(372,y,400,y,20)+at19(372,y,"H",20,8));
-  /* エチレングリコールの残り(取れたあと左へ寄る) */
-  o+=G(20,'<g class="tr1" style="--mx:-60px;--my:0px;--dur:2.5s;--d:36s">'+bd19(400,y,436,y,0)+bd19(436,y,472,y,0)+bd19(472,y,508,y,0)+bd19(508,y,534,y,0)+at19(400,y,"O",0)+at19(436,y,"C",0)+at19(472,y,"C",0)+at19(508,y,"O",0)+at19(534,y,"H",0,8)+[436,472].map(function(x){return bd19(x,y,x,y-28,0)+bd19(x,y,x,y+28,0)+at19(x,y-28,"H",0,7.5)+at19(x,y+28,"H",0,7.5);}).join("")+'</g>');
-  o+=tc12(453,y+82,"エチレングリコール",22,14,INK13)+tc12(453,y+100,"(−OH が2個)",22.2,12,"var(--muted)");
-  /* 水がとれる */
-  o+=G(30,ko(34,'<rect x="296" y="'+(y-22)+'" width="94" height="44" rx="22" style="fill:none;stroke:'+RD13+';stroke-width:2.4;stroke-dasharray:5 4"/>'));
-  o+=G(34,'<g class="tr1" style="--mx:50px;--my:-72px;--dur:3s;--d:34s"><circle cx="340" cy="'+y+'" r="16" style="fill:#CFE8F7;stroke:var(--ink);stroke-width:1.4"/><text x="340" y="'+(y+4)+'" text-anchor="middle" style="font:700 12px var(--sans)">H₂O</text></g>')+G(38,tc12(420,y-82,"H₂O がとれる",38,16,RD13,"start"));
-  o+=bd19(286,y,330,y,40);
-  o+=G(54,'<rect x="60" y="248" width="680" height="52" rx="12" class="card"/>')+tc12(400,270,"縮合重合: 小さな分子(H₂O)がとれながら つながる",54.2,16,INK13)+tc12(400,292,"付加重合: 二重結合が開いて つながる(とれる分子なし)",56,14,"var(--muted)");
+/* 7 PET: 縮合重合(原料が1つずつ つながっていく) */
+{d:116,caps:[[0,"PET は、ポリエチレンテレフタラートの略で、ペットボトルの材料です。"],[8,"原料は、2つあります。テレフタル酸は、両端に、カルボキシ基 −COOH が、1個ずつ、ついています。"],[20,"エチレングリコールは、2価のアルコールで、ヒドロキシ基 −OH が2個、ついています。"],[30,"カルボキシ基の OH と、アルコールの H がとれて、水 H₂O ができます。"],[42,"のこった部分どうしが、結びつきます。こうして、2つの分子が、つながりました。"],[54,"このように、水などの小さな分子がとれながら、つながる重合を、縮合重合といいます。"],[66,"両端に、−COOH と −OH が残っているので、同じ反応が、くり返されます。つぎは、テレフタル酸です。"],[78,"つぎは、エチレングリコール。また、水がとれて、つながります。"],[90,"さらに、テレフタル酸が、つながります。"],[102,"こうして、2つの原料が、交互に、どんどんつながって、長い鎖になります。これが、PET です。"]],
+ svg:function(){var o="",DX=130,M="";
+  /* ---- はじめの2分子(ここまでは拡大率 1) ---- */
+  M+=G(8,acid19(56,true,false)+ko(34,ohR19(196,168)));
+  M+=G(20,mv19(36,DX,2.5,glyc19(196+DX,false,false)+ko(34,ln19(168+DX,0,196+DX,0,false,0,10)+A1_(168+DX,0,"H"))+ko(72,ln19(280+DX,0,308+DX,0,false,10,0)+A1_(308+DX,0,"H"))));
+  M+=ov19(180,316,30,35.5)+wat19(240,34)+G(38,ko(66,tc12(300,-62,"H₂O がとれる",38,16,RD13,"start")))+G(40,jn19(168,196));
+  /* ---- 2つめのテレフタル酸 ---- */
+  M+=G(67.5,mv19(74,DX,2.5,acid19(308+DX,false,false)+ko(84,ohR19(448+DX,420+DX))+ko(72,ohL19(280+DX,308+DX))));
+  M+=ov19(294,426,69,72.5)+wat19(340,72)+G(77.5,jn19(280,308));
+  /* ---- 2つめのエチレングリコール ---- */
+  M+=G(79.5,mv19(86,DX,2.5,glyc19(448+DX,false,false)+ko(84,ln19(420+DX,0,448+DX,0,false,0,10)+A1_(420+DX,0,"H"))+ko(96,ln19(532+DX,0,560+DX,0,false,10,0)+A1_(560+DX,0,"H"))));
+  M+=ov19(430,566,81,84.5)+wat19(500,84)+G(89.5,jn19(420,448));
+  /* ---- 3つめのテレフタル酸 ---- */
+  M+=G(91.5,mv19(98,DX,2.5,acid19(560+DX,false,true)+ko(96,ohL19(532+DX,560+DX))));
+  M+=ov19(546,690,93,96.5)+wat19(610,96)+G(101.5,jn19(532,560));
+  /* 拡大率: 1 → .9 → .78 → .66 → .56 */
+  M=zm19(102,1,.8485,zm19(90,1,.8462,zm19(78,1,.8667,zm19(66,1,.9,M))));
+  o+='<g transform="translate(30,128)">'+M+'</g>';
+  o+=ko(66,tc12(145,128+82,"テレフタル酸",10,14,INK13)+tc12(145,128+100,"(−COOH が2個)",10.2,12,"var(--muted)")+G(22,tc12(430,128+82,"エチレングリコール",22,14,INK13)+tc12(430,128+100,"(−OH が2個)",22.2,12,"var(--muted)")));
+  o+=G(54,ko(66,'<rect x="60" y="256" width="680" height="52" rx="12" class="card"/>'+tc12(400,278,"縮合重合: 小さな分子(H₂O)がとれながら つながる",54.2,16,INK13)+tc12(400,300,"付加重合: 二重結合が開いて つながる(とれる分子なし)",56,14,"var(--muted)")));
+  o+=G(103,'<rect x="150" y="262" width="500" height="44" rx="12" class="card"/>')+tc12(400,290,"テレフタル酸 と エチレングリコール が 交互につながる",103.4,16,INK13);
   return o;}},
 /* 8 PETの構造と用途 */
 {d:56,caps:[[0,"PET の繰り返し単位です。この形が、n 個、くり返しつながって、PET の長い鎖になります。"],[14,"繰り返し単位の式量は、192 です。分子量は、192 × n になります。"],[26,"PET は、透明で、軽くて、丈夫なので、ペットボトルに使われます。"],[38,"また、繊維にすると、ポリエステルとよばれ、衣類やフリースに使われます。"]],
- svg:function(){var o="",y=100;
-  o+=G(2,'<path d="M56 56 Q44 100 56 144" style="fill:none;stroke:var(--ink);stroke-width:3"/><path d="M552 56 Q564 100 552 144" style="fill:none;stroke:var(--ink);stroke-width:3"/>')+tc12(580,150,"n",2.2,18,OR13);
-  o+=bd19(30,y,76,y,2)+bd19(76,y,112,y,2)+bd19(112,y,112,y-34,2,true)+bd19(112,y,156,y,2)+bd19(224,y,270,y,2)+bd19(270,y,270,y-34,2,true)+bd19(270,y,306,y,2)+bd19(306,y,342,y,2)+bd19(342,y,378,y,2)+bd19(378,y,414,y,2)+bd19(414,y,456,y,2)+bd19(456,y,500,y,2)+bd19(500,y,536,y,2);
-  o+=ring19(190,y,34,2)+at19(76,y,"O",2)+at19(112,y,"C",2)+at19(112,y-34,"O",2)+at19(270,y,"C",2)+at19(270,y-34,"O",2)+at19(306,y,"O",2)+at19(342,y,"C",2)+at19(378,y,"C",2);
-  o+=at19(414,y,"O",2)+[342,378].map(function(x){return bd19(x,y,x,y-28,2)+bd19(x,y,x,y+28,2)+at19(x,y-28,"H",2,7.5)+at19(x,y+28,"H",2,7.5);}).join("");
+ svg:function(){var o="",y=118;
+  var u=ln19(0,0,28,0)+ln19(140,0,168,0)+ln19(252,0,280,0)+acid19(28,false,false)+glyc19(168,false,false);
+  o+=G(2,'<g transform="translate(260,'+y+')"><path d="M14 -64 Q2 0 14 64" style="fill:none;stroke:var(--ink);stroke-width:3"/><path d="M266 -64 Q278 0 266 64" style="fill:none;stroke:var(--ink);stroke-width:3"/>'+u+'<text x="290" y="72" style="font:700 18px var(--sans);fill:'+OR13+'">n</text></g>');
   o+=G(14,'<rect x="140" y="188" width="320" height="34" rx="17" style="fill:'+OR13+';fill-opacity:.15;stroke:'+OR13+';stroke-width:1.6"/>')+tc12(300,211,"繰り返し単位 C₁₀H₈O₄ = 192",14.2,16,OR13)+G(15,tc12(300,248,"分子量 = 192n",15,18,INK13));
   o+=G(26,'<rect x="40" y="262" width="340" height="50" rx="12" class="card"/>')+tc12(210,284,"ペットボトル",26.2,16,INK13)+tc12(210,304,"透明・軽い・丈夫",26.4,12.5,"var(--muted)")+G(38,'<rect x="420" y="262" width="340" height="50" rx="12" class="card"/>')+tc12(590,284,"繊維(ポリエステル)",38.2,16,INK13)+tc12(590,304,"衣類・フリース",38.4,12.5,"var(--muted)");
   o+=G(26,'<rect x="640" y="62" width="54" height="130" rx="14" style="fill:#CFE8F7;fill-opacity:.7;stroke:var(--ink);stroke-width:2"/><rect x="654" y="48" width="26" height="16" rx="3" style="fill:#3F7FD0;stroke:var(--ink);stroke-width:1.6"/>')+tc12(667,212,"PET",26.2,13,INK13);
@@ -5717,12 +5744,12 @@ function jar21(x,y,w,h,t,cap){return G(t,'<path d="M'+x+' '+y+' V'+(y+h)+' H'+(x
 var L21=[
 {d:6,caps:[[0,"第21回は、化学の基本法則です。物質の量について、昔の科学者たちが見つけた、5つの法則を、見ていきましょう。"]],svg:title1("質量保存・定比例・倍数比例・気体反応・アボガドロ")},
 /* 1 質量保存(実験) */
-{d:62,caps:[[0,"物質が化学変化しても、変化の前後で、物質全体の質量は変わりません。これを、質量保存の法則といいます。1774年、ラボアジエが、見つけました。"],[16,"スチールウールを、燃やします。燃やした後は、重くなります。鉄に、空気中の酸素が、結びついたからです。"],[30,"ろうそくを燃やすと、軽くなります。炭素や水素が、二酸化炭素や水蒸気になって、空気中へ、逃げたからです。"],[44,"どちらも、容器を密閉して、はかると、質量は変わりません。出入りした物質も、含めて、考えればよいのです。"]],
+{d:62,caps:[[0,"物質が化学変化しても、変化の前後で、物質全体の質量は変わりません。これを、質量保存の法則といいます。1774年、ラボアジエが、見つけました。"],[16,"スチールウールを、燃やします。燃やした後は、重くなります。鉄に、空気中の酸素が、結びついたからです。"],[30,"ろうそくを燃やすと、軽くなります。炭素や水素が、二酸化炭素や水蒸気になって、空気中へ、逃げたからです。"],[44,"どちらも、容器にふたをして、中のものが外に出ないようにして、はかると、質量は変わりません。出入りした物質も、含めて、考えればよいのです。"]],
  svg:function(){var o="";
   o+=G(.6,'<rect x="20" y="46" width="250" height="262" rx="12" class="card"/><rect x="285" y="46" width="250" height="262" rx="12" class="card"/><rect x="550" y="46" width="230" height="262" rx="12" class="card"/>');
-  o+=tc12(145,72,"スチールウール(開放)",16,15,INK13)+scl21(55,214,180,"増える",18,RD13)+G(18,'<path d="M110 198 q10 -14 20 0 t20 0 t20 0" style="fill:none;stroke:#8E9AA6;stroke-width:5;stroke-linecap:round"/>')+G(20,tc12(145,272,"Fe + O₂ → 鉄の酸化物",20,13,INK13)+'<path d="M135 186 C145 170 131 160 143 146 C151 162 161 172 153 186 Z" style="fill:'+OR13+';stroke:var(--ink);stroke-width:1.2"/>')+G(24,tc12(145,294,"酸素が結びつく → 重い",24,14.5,RD13));
-  o+=tc12(410,72,"ろうそく(開放)",30,15,INK13)+scl21(325,214,170,"減る",32,BL13)+G(32,'<rect x="395" y="150" width="24" height="60" rx="3" style="fill:#F7F0DC;stroke:var(--ink);stroke-width:1.6"/><path d="M407 150 C396 136 404 124 407 114 C412 126 420 138 407 150 Z" style="fill:'+OR13+';stroke:var(--ink);stroke-width:1.2"/>')+G(34,dot18(440,130,9,"#D8D8D8",0,0,-40,3,"CO₂",8)+dot18(460,150,9,"#CFE8F7",1,0,-40,3,"H₂O",8))+G(36,tc12(410,294,"CO₂・H₂O が逃げる → 軽い",36,14.5,BL13));
-  o+=tc12(665,72,"密閉してはかる",42,15,INK13)+jar21(600,120,130,110,42,true)+scl21(595,238,140,"変わらない",44,"#2E8F5B")+G(46,'<path d="M640 190 q10 -14 20 0 t20 0" style="fill:none;stroke:#8E9AA6;stroke-width:5;stroke-linecap:round"/>')+G(48,tc12(665,302,"出入りがなければ 同じ",48,14,"#2E8F5B"));
+  o+=tc12(145,72,"スチールウール(ふたなし)",16,15,INK13)+scl21(55,214,180,"増える",18,RD13)+G(18,'<path d="M110 198 q10 -14 20 0 t20 0 t20 0" style="fill:none;stroke:#8E9AA6;stroke-width:5;stroke-linecap:round"/>')+G(20,tc12(145,272,"Fe + O₂ → 鉄の酸化物",20,13,INK13)+'<path d="M135 186 C145 170 131 160 143 146 C151 162 161 172 153 186 Z" style="fill:'+OR13+';stroke:var(--ink);stroke-width:1.2"/>')+G(24,tc12(145,294,"酸素が結びつく → 重い",24,14.5,RD13));
+  o+=tc12(410,72,"ろうそく(ふたなし)",30,15,INK13)+scl21(325,214,170,"減る",32,BL13)+G(32,'<rect x="395" y="150" width="24" height="60" rx="3" style="fill:#F7F0DC;stroke:var(--ink);stroke-width:1.6"/><path d="M407 150 C396 136 404 124 407 114 C412 126 420 138 407 150 Z" style="fill:'+OR13+';stroke:var(--ink);stroke-width:1.2"/>')+G(34,dot18(440,130,9,"#D8D8D8",0,0,-40,3,"CO₂",8)+dot18(460,150,9,"#CFE8F7",1,0,-40,3,"H₂O",8))+G(36,tc12(410,294,"CO₂・H₂O が逃げる → 軽い",36,14.5,BL13));
+  o+=tc12(665,72,"ふたをして はかる",42,15,INK13)+jar21(600,120,130,110,42,true)+scl21(595,238,140,"変わらない",44,"#2E8F5B")+G(46,'<path d="M640 190 q10 -14 20 0 t20 0" style="fill:none;stroke:#8E9AA6;stroke-width:5;stroke-linecap:round"/>')+G(48,tc12(665,302,"出入りがなければ 同じ",48,14,"#2E8F5B"));
   return o;}},
 /* 2 質量保存(原子) */
 {d:62,caps:[[0,"なぜ、質量は、変わらないのでしょうか。化学変化は、原子の組みかえだからです。"],[10,"水素 H₂ 2個と、酸素 O₂ 1個から、水 H₂O 2個ができます。"],[24,"原子の種類も、数も、変わりません。組みかえているだけなので、質量の総和も、変わりません。"],[38,"質量で、確かめます。水素 2 個は、4.0 g。酸素 1 個ぶんは、32 g。合計 36 g です。"],[50,"水 2 個ぶんは、18 × 2 = 36 g。反応の前後で、同じです。"]],
@@ -5740,10 +5767,14 @@ var L21=[
 {d:70,caps:[[0,"次は、定比例の法則です。1799年、プルーストが見つけました。"],[8,"1つの化合物を、つくる成分元素の、質量の比は、いつも一定です。"],[18,"たとえば、水は、どこの水でも、水素と酸素の質量比が、1 : 8 です。H₂O で、水素 2、酸素 16 だからです。"],[34,"二酸化炭素は、炭素と酸素が、3 : 8。酸化銅(Ⅱ)は、銅と酸素が、4 : 1。酸化マグネシウムは、マグネシウムと酸素が、3 : 2 です。"],[52,"右のグラフは、銅を加熱して、酸化銅(Ⅱ)にしたときの、質量の変化です。原点を通る直線で、比例しています。"]],
  svg:function(){var o="",R=[["水 H₂O","H : O","2 : 16 = 1 : 8",18],["二酸化炭素 CO₂","C : O","12 : 32 = 3 : 8",34],["酸化銅(Ⅱ) CuO","Cu : O","64 : 16 = 4 : 1",36],["酸化マグネシウム MgO","Mg : O","24 : 16 = 3 : 2",38]];
   R.forEach(function(r,i){var y=50+i*66;o+=cardR(20,y,420,58,r[3])+tt(36,y+26,r[0],r[3]+.2,15,"nm","start")+tt(36,y+47,r[1],r[3]+.3,13,"cl","start")+tt(250,y+38,r[2],r[3]+.5,18,"hv","start");});
-  var gx=500,gy=290,sx=120,sy=100;
-  o+=G(52,'<rect x="460" y="46" width="320" height="262" rx="12" class="card"/><path d="M500 280 H760 M500 280 V70" style="stroke:var(--ink);stroke-width:2;fill:none"/>')+tc12(630,66,"Cu → CuO の質量",52.2,13,INK13)+tc12(630,304,"銅の質量[g]",52.4,12,"var(--muted)")+tc12(480,170,"CuO",52.6,12,"var(--muted)");
-  [[0.4,0.5],[0.8,1.0],[1.2,1.5],[1.6,2.0]].forEach(function(p,i){var x=500+p[0]*140,y=280-p[1]*88;o+=G(54+i*.8,'<circle cx="'+x+'" cy="'+y+'" r="5" style="fill:'+OR13+';stroke:var(--ink);stroke-width:1.2"/>')+G(54+i*.8,tc12(x,296,String(p[0]),54+i*.8,11,"var(--muted)"));});
-  o+=G(58,'<path d="M500 280 L724 56" style="stroke:'+OR13+';stroke-width:0"/><path d="M500 280 L700 104" style="stroke:'+OR13+';stroke-width:2.6;fill:none"/>')+G(60,tc12(670,140,"Cu : CuO = 4 : 5",60,14,OR13));
+  /* グラフ: 銅 0.4, 0.8, 1.2, 1.6 g → 酸化銅 0.5, 1.0, 1.5, 2.0 g(Cu : CuO = 4 : 5)。横 1 g = 140、縦 1 g = 76 */
+  var X0=520,Y0=252,gx=function(v){return X0+v*140;},gy=function(v){return Y0-v*76;};
+  o+=G(52,'<rect x="460" y="46" width="320" height="262" rx="12" class="card"/><path d="M'+X0+' '+Y0+' H764 M'+X0+' '+Y0+' V90" style="stroke:var(--ink);stroke-width:2;fill:none"/>')+tc12(620,66,"銅を加熱して 酸化銅(Ⅱ)にする",52.2,13,INK13)+tc12(X0-6,84,"CuO の質量[g]",52.4,11.5,"var(--muted)","start")+tc12(642,292,"銅の質量[g]",52.4,12,"var(--muted)");
+  [0.4,0.8,1.2,1.6].forEach(function(v,i){o+=G(53+i*.3,'<path d="M'+gx(v)+' '+Y0+' v5" style="stroke:var(--ink);stroke-width:1.5"/>')+tc12(gx(v),Y0+20,String(v),53+i*.3,11,"var(--muted)");});
+  [0.5,1.0,1.5,2.0].forEach(function(v,i){o+=G(53+i*.3,'<path d="M'+(X0-5)+' '+gy(v)+' h5" style="stroke:var(--ink);stroke-width:1.5"/>')+tc12(X0-9,gy(v)+4,v.toFixed(1),53+i*.3,11,"var(--muted)","end");});
+  o+=G(58,'<path d="M'+X0+' '+Y0+' L'+gx(1.6)+' '+gy(2.0)+'" style="stroke:'+OR13+';stroke-width:2.6;fill:none"/>');
+  [[0.4,0.5],[0.8,1.0],[1.2,1.5],[1.6,2.0]].forEach(function(p,i){o+=G(54+i*.8,'<circle cx="'+gx(p[0])+'" cy="'+gy(p[1])+'" r="5" style="fill:'+OR13+';stroke:var(--ink);stroke-width:1.2"/>');});
+  o+=G(60,tc12(690,226,"Cu : CuO = 4 : 5",60,14,OR13));
   return o;}},
 /* 4 問いかけは askAdd で index 4 */
 /* 4(→5) 倍数比例 */
@@ -5934,6 +5965,20 @@ SHIRYO["化学結合"][0].html=FE+SHIRYO["化学結合"][0].html.replace('<h4 st
 SHIRYO["化学結合"][1].html=FF+SHIRYO["化学結合"][1].html;
 
 (function(){var K=SHIRYO["物質の変化"],C=["#D0453A","#8A6FD0","#3FA57A","#E8793B","#E8793B","#3F7FD0","#C9A227","#8A6FD0","#3F7FD0"],i;for(i=0;i<K.length;i++)K[i].c=C[i]||"#3F7FD0";var B=SHIRYO["化学結合"];B[0].c="#3F7FD0";B[1].c="#2AA198";})();
+
+/* ---- 第21回: 定比例の法則のまとめ(章「身近な化学」) ---- */
+SHIRYO["身近な化学"]=SHIRYO["身近な化学"]||[];
+SHIRYO["身近な化学"].push({t:"定比例の法則のまとめ",sub:"第21回で紹介",c:"#E8793B",html:(function(){
+  var X0=70,Y0=230,gx=function(v){return X0+v*190;},gy=function(v){return Y0-v*88;},s="";
+  s+='<path d="M'+X0+' '+Y0+' H420 M'+X0+' '+Y0+' V28" stroke="currentColor" stroke-width="2" fill="none"/>';
+  [0.4,0.8,1.2,1.6].forEach(function(v){s+='<path d="M'+gx(v)+' '+Y0+' v6" stroke="currentColor" stroke-width="1.5"/>'+tx(gx(v),Y0+22,String(v),13);});
+  [0.5,1.0,1.5,2.0].forEach(function(v){s+='<path d="M'+(X0-6)+' '+gy(v)+' h6" stroke="currentColor" stroke-width="1.5"/>'+tx(X0-10,gy(v)+4,v.toFixed(1),13,"end");});
+  s+='<path d="M'+X0+' '+Y0+' L'+gx(1.6)+' '+gy(2.0)+'" stroke="#E8793B" stroke-width="3" fill="none"/>';
+  [[0.4,0.5],[0.8,1.0],[1.2,1.5],[1.6,2.0]].forEach(function(p){s+='<circle cx="'+gx(p[0])+'" cy="'+gy(p[1])+'" r="5.5" fill="#E8793B" stroke="#222"/>';});
+  s+=tx(X0+4,20,"酸化銅(Ⅱ) CuO の質量 [g]",14,"start")+tx(250,Y0+44,"銅 Cu の質量 [g]",14)+tx(300,170,"Cu : CuO = 4 : 5",16,"start","#C0562B",1);
+  return '<h4 style="--c:#E8793B">定比例の法則: 化合物の成分元素の質量比は、いつも一定</h4>'+SHT2("#E8793B",{},["化合物","質量比の計算","最も簡単な整数比"],[
+   ["水 H₂O","H : O = 2 : 16","1 : 8"],["二酸化炭素 CO₂","C : O = 12 : 32","3 : 8"],["酸化銅(Ⅱ) CuO","Cu : O = 64 : 16","4 : 1"],["酸化マグネシウム MgO","Mg : O = 24 : 16","3 : 2"]])+
+   '<p class="shn">質量比 = 原子量 × 原子の数 の比。</p><h4 style="--c:#E8793B">銅を加熱して酸化銅(Ⅱ)にするとき</h4>'+SF(440,292,s)+'<p class="shn">グラフは原点を通る直線で、銅の質量と酸化銅(Ⅱ)の質量は<b>比例</b>しています。銅 : 酸化銅(Ⅱ) = 4 : 5 なので、銅 2.0 g からは、酸化銅(Ⅱ)が 2.0 × <span style="display:inline-block;vertical-align:middle;text-align:center;line-height:1.3"><span style="display:block;border-bottom:1.5px solid currentColor;padding:0 3px">5</span><span style="display:block">4</span></span> = 2.5 g できます。</p>';})()});
 /* ========== 補9 共有結合の結晶【発展・補足】(ダイヤモンド・黒鉛・二酸化ケイ素) ========== */
 var DT=[[-.8,-.6],[.8,-.6],[-.55,.8],[.55,.8]],DI=[[.8,.6],[-.8,.6],[.55,-.8],[-.55,-.8]];
 /* ダイヤモンド型の網目。level0=中心, 1=となり, 2=そのとなり。tm=[t1,t2] 各段階の出現時刻 */

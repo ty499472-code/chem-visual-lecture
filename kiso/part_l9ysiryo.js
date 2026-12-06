@@ -137,3 +137,17 @@ SHIRYO["化学結合"][0].html=FE+SHIRYO["化学結合"][0].html.replace('<h4 st
 SHIRYO["化学結合"][1].html=FF+SHIRYO["化学結合"][1].html;
 
 (function(){var K=SHIRYO["物質の変化"],C=["#D0453A","#8A6FD0","#3FA57A","#E8793B","#E8793B","#3F7FD0","#C9A227","#8A6FD0","#3F7FD0"],i;for(i=0;i<K.length;i++)K[i].c=C[i]||"#3F7FD0";var B=SHIRYO["化学結合"];B[0].c="#3F7FD0";B[1].c="#2AA198";})();
+
+/* ---- 第21回: 定比例の法則のまとめ(章「身近な化学」) ---- */
+SHIRYO["身近な化学"]=SHIRYO["身近な化学"]||[];
+SHIRYO["身近な化学"].push({t:"定比例の法則のまとめ",sub:"第21回で紹介",c:"#E8793B",html:(function(){
+  var X0=70,Y0=230,gx=function(v){return X0+v*190;},gy=function(v){return Y0-v*88;},s="";
+  s+='<path d="M'+X0+' '+Y0+' H420 M'+X0+' '+Y0+' V28" stroke="currentColor" stroke-width="2" fill="none"/>';
+  [0.4,0.8,1.2,1.6].forEach(function(v){s+='<path d="M'+gx(v)+' '+Y0+' v6" stroke="currentColor" stroke-width="1.5"/>'+tx(gx(v),Y0+22,String(v),13);});
+  [0.5,1.0,1.5,2.0].forEach(function(v){s+='<path d="M'+(X0-6)+' '+gy(v)+' h6" stroke="currentColor" stroke-width="1.5"/>'+tx(X0-10,gy(v)+4,v.toFixed(1),13,"end");});
+  s+='<path d="M'+X0+' '+Y0+' L'+gx(1.6)+' '+gy(2.0)+'" stroke="#E8793B" stroke-width="3" fill="none"/>';
+  [[0.4,0.5],[0.8,1.0],[1.2,1.5],[1.6,2.0]].forEach(function(p){s+='<circle cx="'+gx(p[0])+'" cy="'+gy(p[1])+'" r="5.5" fill="#E8793B" stroke="#222"/>';});
+  s+=tx(X0+4,20,"酸化銅(Ⅱ) CuO の質量 [g]",14,"start")+tx(250,Y0+44,"銅 Cu の質量 [g]",14)+tx(300,170,"Cu : CuO = 4 : 5",16,"start","#C0562B",1);
+  return '<h4 style="--c:#E8793B">定比例の法則: 化合物の成分元素の質量比は、いつも一定</h4>'+SHT2("#E8793B",{},["化合物","質量比の計算","最も簡単な整数比"],[
+   ["水 H₂O","H : O = 2 : 16","1 : 8"],["二酸化炭素 CO₂","C : O = 12 : 32","3 : 8"],["酸化銅(Ⅱ) CuO","Cu : O = 64 : 16","4 : 1"],["酸化マグネシウム MgO","Mg : O = 24 : 16","3 : 2"]])+
+   '<p class="shn">質量比 = 原子量 × 原子の数 の比。</p><h4 style="--c:#E8793B">銅を加熱して酸化銅(Ⅱ)にするとき</h4>'+SF(440,292,s)+'<p class="shn">グラフは原点を通る直線で、銅の質量と酸化銅(Ⅱ)の質量は<b>比例</b>しています。銅 : 酸化銅(Ⅱ) = 4 : 5 なので、銅 2.0 g からは、酸化銅(Ⅱ)が 2.0 × <span style="display:inline-block;vertical-align:middle;text-align:center;line-height:1.3"><span style="display:block;border-bottom:1.5px solid currentColor;padding:0 3px">5</span><span style="display:block">4</span></span> = 2.5 g できます。</p>';})()});
