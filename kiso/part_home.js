@@ -21,7 +21,7 @@ var _sc0=showCover;
 showCover=function(){document.body.setAttribute("data-v","video");_sc0();};
 function showHome(){
   cancelAnimationFrame(S.raf);S.playing=false;S.view="home";document.body.setAttribute("data-v","home");document.documentElement.removeAttribute("data-book");
-  $("#app").innerHTML='<main class="wrap"><header class="mast"><div><p class="eyebrow-h">大学受験 化学</p><h1 class="logo">化学 ビジュアル講義</h1><p class="lead">動く図で学ぶ「動画学習」と、動画に沿った解説・演習のPDF「教材」が使えます。</p></div></header>'+
+  $("#app").innerHTML='<main class="wrap"><section class="hero">'+HERO_SVG+'<h1 class="logo">化学 ビジュアル講義</h1></section><header class="mast hm"><div><p class="eyebrow-h">大学受験 化学</p><p class="lead">動く図で学ぶ「動画学習」と、動画に沿った解説・演習のPDF「教材」が使えます。</p></div></header>'+
    '<div class="pearls"><button class="pearl" data-go="video"><span>動画学習</span></button><button class="pearl" data-go="kyozai"><span>教材</span></button></div></main>';
   window.scrollTo(0,0);
 }

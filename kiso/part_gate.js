@@ -5,7 +5,7 @@ function evalContent(code){eval(code);}
 function unpack(b64){var bin=atob(b64),u=new Uint8Array(bin.length),i;for(i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
   return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}
 var GATE=(function(){
-  var fb=null,auth=null,db=null,box=null;
+  var fb=null,auth=null,db=null,box=null,curEmail="";
   function el(h){var d=document.createElement("div");d.innerHTML=h;return d.firstChild;}
   function show(html){
     if(!box){box=el('<div id="gate" style="position:fixed;inset:0;z-index:99999;background:#F1F3EE;display:flex;align-items:center;justify-content:center;padding:20px;font-family:var(--sans,sans-serif)"></div>');document.body.appendChild(box);}
@@ -37,7 +37,7 @@ var GATE=(function(){
   }
   function loadContent(user){
     show(H+'<p style="color:#52625E;font-size:15px">読み込み中…</p>');
-    var email=(user.email||"").toLowerCase();
+    var email=(user.email||"").toLowerCase();curEmail=email;
     db.doc("members/"+email).get().then(function(m){
       if(!m.exists||m.data().active===false){denied(email);return null;}
       return db.doc("content/kiso").get();
@@ -48,7 +48,8 @@ var GATE=(function(){
         var code=r[0];
         evalContent(code);
         var sv=null;try{sv=localStorage.getItem("chem-book");}catch(e){}
-        setBook(sv||"kiso");hide();addOut(email);
+        var id0=sv||"kiso";
+        loadBook(id0,function(){setBook(id0);showHome();hide();addOut(email);setTimeout(prefetch,2500);});
       });
     }).catch(function(e){
       try{console.error("gate:",e&&e.message);}catch(x){}
@@ -56,6 +57,23 @@ var GATE=(function(){
       else show(H+'<p style="color:#B3412F;font-size:15px">読み込めませんでした。通信を確認して、ページを更新してください。</p>');
     });
   }
+  /* 本ごとの中身(content/<id>)を、開くときに読み込む。読み込み済みなら何もしない */
+  function loadBook(id,cb){
+    var b=BOOKS.filter(function(x){return x.id===id;})[0];
+    if(!b||!b.pk||b.pkLoaded){cb();return;}
+    (b.pkWait=b.pkWait||[]).push(cb);
+    if(b.pkWait.length>1)return;
+    db.doc("content/"+b.pk).get().then(function(c){
+      if(!c.exists||!c.data().pack)throw new Error("none");
+      return unpack(c.data().pack);
+    }).then(function(code){
+      window.__EV(code);b.pkLoaded=true;var w=b.pkWait;b.pkWait=null;w.forEach(function(f){f();});
+    }).catch(function(e){
+      b.pkWait=null;try{console.error("book:",e&&e.message);}catch(x){}
+      alert("この本の中身を読み込めませんでした。通信を確認して、もう一度お試しください。");
+    });
+  }
+  function prefetch(){BOOKS.forEach(function(b){if(b.pk&&!b.pkLoaded&&!b.pkWait)loadBook(b.id,function(){});});}
   /* 学習の記録(Clear)は、メールアドレスごとに Firestore へ保存。端末が変わっても引き継がれる */
   function loadProgress(email){
     var loc={},path="members/"+email+"/progress/clear";
@@ -74,7 +92,7 @@ var GATE=(function(){
     var b=el('<button id="gLogout" style="position:fixed;right:10px;bottom:10px;z-index:9999;font-size:12px;padding:6px 10px;border:1px solid #9FB3AC;border-radius:8px;background:#fff;color:#52625E;cursor:pointer">ログアウト</button>');
     b.title=email;b.onclick=function(){auth.signOut().then(function(){location.reload();});};document.body.appendChild(b);
   }
-  return {start:function(){
+  return {book:loadBook,getDoc:function(p){return db.doc(p).get();},email:function(){return curEmail;},start:function(){
     fb=window.firebase;
     if(!fb||!window.FIREBASE_CONFIG){show(H+'<p style="color:#B3412F;font-size:15px">接続の設定が見つかりません。</p>');return;}
     fb.initializeApp(window.FIREBASE_CONFIG);auth=fb.auth();db=fb.firestore();

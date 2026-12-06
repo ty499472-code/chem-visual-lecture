@@ -57,7 +57,9 @@ k=k.replace('var CHAPTERS=[','var CH_K=[',1)
 k=re.sub(r'var PAGES=\[\];\nvar KWS=\{\};\nCHAPTERS\.forEach[^\n]*\n','var KW_K={};\n',k,count=1)
 assert 'CHAPTERS.forEach' not in k
 k=k+open(d+'part_rmcommon.js').read()
-lessons=''.join(open(f).read() for f in sorted(glob.glob(d+'part_l[0-9]*.js')))+''.join(open(f).read() for f in sorted(glob.glob(d+'part_r[0-9]*.js')))
+lessons_l=''.join(open(f).read() for f in sorted(glob.glob(d+'part_l[0-9]*.js')))
+lessons_r=''.join(open(f).read() for f in sorted(glob.glob(d+'part_r[0-9]*.js')))
+lessons=lessons_l+lessons_r
 kws=''.join(open(f).read() for f in sorted(glob.glob(d+'part_kw*.js'))).replace('KWS[','KW_K[')+''.join(open(f).read() for f in sorted(glob.glob(d+'part_rkw*.js')))
 books='''
 var CHAPTERS=CH_O,PAGES=[],KWS=KW_O,VIDEOS=VID_O,BK=null;
@@ -103,7 +105,7 @@ rp("'<input type=\"range\" id=\"seek\"","'<button class=\"ib spd\" id=\"spd\" da
 rp("0:00 / '+fmt(S.total)+'</span>","0:00 / '+fmt(S.total/SPD)+'</span>")
 rp('  if(t.hasAttribute("data-play")){','  if(t.hasAttribute("data-spd")){SPD=SPD<1.2?1.3:SPD<1.4?1.6:1;try{localStorage.setItem("chem-spd",SPD);}catch(e){}t.textContent="×"+SPD;applyRate();update(false);return;}\n  if(t.hasAttribute("data-play")){')
 rp('S.last=performance.now();S.raf=requestAnimationFrame(tick);','S.last=performance.now();applyRate();S.raf=requestAnimationFrame(tick);')
-gl=open(d+'part_gloss.js').read()+open(d+'part_quiz.js').read()+open(d+'part_home.js').read()+open(d+'part_chal.js').read()
+gl=open(d+'part_gloss.js').read()+open(d+'part_quiz.js').read()+open(d+'part_hero.js').read()+open(d+'part_home.js').read()+open(d+'part_chal.js').read()
 import os,json
 
 # ===== 教材PDF(kyozai/out の meta.json と lessonN.pdf) =====
@@ -121,7 +123,9 @@ for n,m in sorted(kzmeta.items(),key=_kzkey):
     for i,c in enumerate(ch):kzpack['kz%s_%d'%(n,i)]={'d':c}
     if n.isdigit():kzlocal[n]=pdf
     kzitems.append('%s:{t:%s,p:%d,c:%d,k:%s,f:%s}'%(json.dumps(n),json.dumps(m['t'],ensure_ascii=False),m['pages'],len(ch),json.dumps(m.get('k',''),ensure_ascii=False),json.dumps(m.get('f',''),ensure_ascii=False)))
-kzjs='\nBOOKS[0].kz={'+','.join(kzitems)+'};\nBOOKS[1].vid={1:R1,2:R2,3:R3};\n'
+kzjs_k='\nBOOKS[0].kz={'+','.join(kzitems)+'};\n'
+vid_r='\nBOOKS[1].vid={1:R1,2:R2,3:R3,4:R4,5:R5,6:R6};\n'
+kzjs=kzjs_k+vid_r
 tail2=tail.replace('applyEd();setBook(sv||"kiso");','applyEd();setBook(sv||"kiso");showHome();')
 assert 'showHome();' in tail2
 kzlocaljs='\nvar KZ_LOCAL='+json.dumps(kzlocal)+';\n'
@@ -136,16 +140,31 @@ qi=q.index('/* ---- 問題データ ---- */')
 qeng,qdat=q[:qi],q[qi:]
 dbgline='window.__dbg=function(){return {S:S,CLR:CLR};};'
 qdat=qdat.replace(dbgline,'')
-gl_eng=open(d+'part_gloss.js').read()+qeng+dbgline+'\n'+open(d+'part_home.js').read()+open(d+'part_chal.js').read()
+gl_eng=open(d+'part_gloss.js').read()+qeng+dbgline+'\n'+open(d+'part_hero.js').read()+open(d+'part_home.js').read()+open(d+'part_chal.js').read()
 books_w=books.replace('vid:{1:L1,2:L2,"補2":L2S,3:L3,"補3":L3S,4:L4,"補4":L4S,"ド4":L4D,"基4":L4B,"発4":L4A,5:L5,"補5":L5S,6:L6,"ド6":L6D,"基6":L6B,"発6":L6A,7:L7,"補7":L7S,8:L8,"補8":L8S,"補8-2":L8S2,9:L9,"補9":L9S,10:L10,"補10":L10S,"補10-2":L10S2,11:L11,"補11":L11S,12:L12,"補12":L12S,"補12-2":L12S2,13:L13,"補13":L13S,14:L14,"補14":L14S,"補14-2":L14S2,15:L15,"補15":L15S,"補15-2":L15S2,"補15-3":L15S3,16:L16,17:L17,"補16":L16S,"補16-2":L16S2,"補17":L17S,18:L18,19:L19,20:L20,21:L21}','vid:{}')
 assert books_w!=books
 gate=open(d+'part_gate.js').read()
 tail_w=tail.replace('var sv=null;try{sv=localStorage.getItem("chem-book");}catch(er){}\napplyEd();setBook(sv||"kiso");','applyEd();GATE.start();')
 assert 'GATE.start' in tail_w
-content=lessons+kws+qdat+kzjs+'\nBOOKS[0].vid={1:L1,2:L2,"補2":L2S,3:L3,"補3":L3S,4:L4,5:L5,"補5":L5S,6:L6,"ド6":L6D,"基6":L6B,"発6":L6A,7:L7,"補7":L7S,8:L8,"補8":L8S,"補8-2":L8S2,9:L9,"補9":L9S,10:L10,"補10":L10S,"補10-2":L10S2,11:L11,"補11":L11S,12:L12,"補12":L12S,"補12-2":L12S2,13:L13,"補13":L13S,14:L14,"補14":L14S,"補14-2":L14S2,15:L15,"補15":L15S,"補15-2":L15S2,"補15-3":L15S3,16:L16,17:L17,"補16":L16S,"補16-2":L16S2,"補17":L17S,18:L18,19:L19,20:L20,21:L21};\n'
+PK=['riron']  # 別配信にする本(content/<id> に登録する)
+for _id in PK:
+    _a='{id:"%s",'%_id
+    assert _a in books_w
+    books_w=books_w.replace(_a,'{id:"%s",pk:"%s",'%(_id,_id),1)
+_old='else setBook(t.getAttribute("data-book"));return;}'
+assert _old in tail_w
+tail_w=tail_w.replace(_old,'else{var _bid=t.getAttribute("data-book");GATE.book(_bid,function(){setBook(_bid);});}return;}',1)
+_old2='setBook(sv||"kiso");}'
+assert _old2 in gl_eng
+gl_eng=gl_eng.replace(_old2,'var _b0=sv||"kiso";GATE.book(_b0,function(){setBook(_b0);});}',1)
+_old3='if(x.book.id!==BK.id)setBook(x.book.id);'
+assert _old3 in gl_eng
+gl_eng=gl_eng.replace(_old3,'if(x.book.id!==BK.id){if(x.book.pk&&!x.book.pkLoaded){GATE.book(x.book.id,function(){});e.stopPropagation();return;}setBook(x.book.id);}',1)
+content=lessons_l+kws+qdat+kzjs_k+'\nBOOKS[0].vid={1:L1,2:L2,"補2":L2S,3:L3,"補3":L3S,4:L4,5:L5,"補5":L5S,6:L6,"ド6":L6D,"基6":L6B,"発6":L6A,7:L7,"補7":L7S,8:L8,"補8":L8S,"補8-2":L8S2,9:L9,"補9":L9S,10:L10,"補10":L10S,"補10-2":L10S2,11:L11,"補11":L11S,12:L12,"補12":L12S,"補12-2":L12S2,13:L13,"補13":L13S,14:L14,"補14":L14S,"補14-2":L14S2,15:L15,"補15":L15S,"補15-2":L15S2,"補15-3":L15S3,16:L16,17:L17,"補16":L16S,"補16-2":L16S2,"補17":L17S,18:L18,19:L19,20:L20,21:L21};\n'+'window.__EV=function(x){return eval(x);};\n'
 cdn='<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script src="config.js"></script>\n'
 open(W+'public/index.html','w').write(head+'\n'+cdn+front+'\n'+o+'\n'+k+books_w+gl_eng+gate+tail_w)
 os.makedirs(W+'content',exist_ok=True)
 open(W+'content/kiso.js','w').write(content)
+open(W+'content/riron.js','w').write(lessons_r+vid_r)
 json.dump(kzpack,open(W+'content/kyozai.pack','w'))
 print('WEB',len(content),os.path.getsize(W+'public/index.html'))

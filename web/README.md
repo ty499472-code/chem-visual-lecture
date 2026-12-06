@@ -38,3 +38,11 @@ Firebase コンソール → Firestore → `members` コレクション → 「�
 - PDFは `/home/claude/kyozai`(原稿 `data.js`、作成 `node build.js`)で作り、`python3 build2.py` で `content/kyozai.pack` にまとまります
 - 管理ページの「①-2 教材PDFを登録」で `kyozai.pack` を選んで登録(Firestore の `content/kz{回}_{番号}`。購入者だけ読めます)
 - ダウンロード時に、ログイン中のメールアドレスが各ページへ透かしで入ります(pdf-lib をCDNから読み込み)
+
+
+## 教材の中身を本ごとに分けて配信(2026-12-06〜)
+- `content/kiso.pack` = 化学基礎の授業・問題・共通の道具(Firestore `content/kiso`)
+- `content/riron.pack` = 理論化学の授業(`content/riron`)。ログイン後に裏で読み込み、理論化学タブを開くときに使う
+- 1書類は約1MBまで。各 .pack は `node tools/pack.cjs` が出すサイズで確認(1MB超なら警告)
+- 管理ページ「① 教材の中身を登録」で、.pack をまとめて選んで登録(ファイル名がそのまま書類名)
+- 無機・有機を別配信にするときは、build2.py の `PK=['riron']` に追加し、content/ に <id>.js を出す
