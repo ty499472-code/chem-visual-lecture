@@ -3,7 +3,11 @@ function scl21(x,y,w,txt,t,col){return G(t,'<rect x="'+x+'" y="'+y+'" width="'+w
 function jar21(x,y,w,h,t,cap){return G(t,'<path d="M'+x+' '+y+' V'+(y+h)+' H'+(x+w)+' V'+y+'" style="fill:#EAF3FA;fill-opacity:.7;stroke:var(--ink);stroke-width:2"/>'+(cap?'<rect x="'+(x-4)+'" y="'+(y-10)+'" width="'+(w+8)+'" height="10" rx="3" style="fill:#8E9AA6;stroke:var(--ink);stroke-width:1.6"/>':''));}
 /* 電子天秤(皿・本体・表示窓)。a: はじめの表示,b: あとの表示(時刻 ta に切りかわる) */
 function bal21(cx,w,t,a,b,ta,col){var o=G(t,'<rect x="'+(cx-w*.38)+'" y="200" width="'+(w*.76)+'" height="7" rx="3" style="fill:#B7BDC4;stroke:var(--ink);stroke-width:1.6"/><rect x="'+(cx-6)+'" y="207" width="12" height="5" style="fill:#8E9AA6;stroke:var(--ink);stroke-width:1.2"/><rect x="'+(cx-w/2)+'" y="212" width="'+w+'" height="40" rx="9" style="fill:#D5DADF;stroke:var(--ink);stroke-width:2"/><rect x="'+(cx-w*.3)+'" y="219" width="'+(w*.6)+'" height="25" rx="4" style="fill:#1E2A2E;stroke:var(--ink);stroke-width:1.2"/><circle cx="'+(cx+w*.4)+'" cy="232" r="3.2" style="fill:#9AA3AB;stroke:var(--ink);stroke-width:1"/><circle cx="'+(cx-w*.4)+'" cy="232" r="3.2" style="fill:#9AA3AB;stroke:var(--ink);stroke-width:1"/><rect x="'+(cx-w/2+10)+'" y="252" width="18" height="4" rx="2" style="fill:#6C757D"/><rect x="'+(cx+w/2-28)+'" y="252" width="18" height="4" rx="2" style="fill:#6C757D"/>');
-  if(b){o+=ko(ta,tc12(cx,238,a,t+.3,16,"#7CFF9E"))+G(ta,tc12(cx,238,b,ta,16,col||"#7CFF9E"));}else o+=tc12(cx,238,a,t+.3,16,col||"#7CFF9E");return o;}
+  if(b&&typeof b==="object"){/* 数字が 1 目盛りずつ 変わっていく(デジタル表示) */
+    var n=Math.round(Math.abs(b.v1-b.v0)/b.st),k,v,tk,sw=function(t0,t1,txt){var g='<g class="sw" style="--d:'+t0+'s">'+(t1?'<g class="swo" style="--d:'+t1+'s">'+txt+'</g>':txt)+'</g>';return g;};
+    o+=sw(t+.3,ta,tc12(cx,238,a,0,16,"#7CFF9E"));
+    for(k=1;k<=n;k++){v=(b.v0+(b.v1>b.v0?1:-1)*b.st*k).toFixed(1)+" g";tk=ta+(k-1)*b.dt;o+=sw(tk,k<n?tk+b.dt:0,tc12(cx,238,v,0,16,col||"#7CFF9E"));}
+  }else if(b){o+=ko(ta,tc12(cx,238,a,t+.3,16,"#7CFF9E"))+G(ta,tc12(cx,238,b,ta,16,col||"#7CFF9E"));}else o+=tc12(cx,238,a,t+.3,16,col||"#7CFF9E");return o;}
 /* 炎(外炎・中炎・内炎の3層)。基部 (x,y)、拡大率 s */
 function fl21(x,y,s,t){var P='M0 0 C-11 -3 -14 -17 -7 -30 C-4 -37 -2 -43 -1 -52 C5 -44 13 -31 13 -17 C13 -6 8 -1 0 0Z';
   return G(t,'<g transform="translate('+x+' '+y+') scale('+s+')"><g class="flame"><path d="'+P+'" style="fill:#F28C28;stroke:var(--ink);stroke-width:'+(1.4/s).toFixed(2)+'"/><path d="'+P+'" transform="translate(1.6 -1) scale(.66 .72)" style="fill:#FFC23D"/><path d="'+P+'" transform="translate(2.6 -1) scale(.34 .44)" style="fill:#FFF4B8"/></g></g>');}
@@ -23,7 +27,7 @@ var L21=[
   o+=G(.6,'<rect x="20" y="46" width="250" height="262" rx="12" class="card"/><rect x="285" y="46" width="250" height="262" rx="12" class="card"/><rect x="550" y="46" width="230" height="262" rx="12" class="card"/>');
   /* ---- ① スチールウール(大気中) ---- */
   var c1=145;
-  o+=tc12(c1,72,"スチールウール(大気中)",16,15,INK13)+bal21(c1,200,16.4,"5.0 g","7.2 g",25,RD13);
+  o+=tc12(c1,72,"スチールウール(大気中)",16,15,INK13)+bal21(c1,200,16.4,"5.0 g",{v0:5.0,v1:7.2,st:.1,dt:.45},20.5,"#FF8A70");
   o+=G(16.6,wool21(c1,184,74,28,7,"#9AA3AB",1.3,44));
   o+=G(19,'<ellipse cx="'+c1+'" cy="186" rx="44" ry="15" style="fill:#FF8A3D;fill-opacity:.35"/>')+fl21(c1-20,188,.5,19)+fl21(c1+4,184,.62,19.3)+fl21(c1+24,189,.46,19.6);
   for(i=0;i<4;i++)o+=dot18(c1-30+i*20,178,1.8,"#FFB347",19.6+i*.5,(i-1.5)*6,-34,2,"",0);
@@ -33,7 +37,7 @@ var L21=[
   o+=G(26,tc12(c1,276,"Fe + O₂ → 鉄の酸化物",26,13,INK13))+G(28,tc12(c1,298,"酸素が結びつく → 重い",28,14.5,RD13));
   /* ---- ② ろうそく(大気中) ---- */
   var c2=410;
-  o+=tc12(c2,72,"ろうそく(大気中)",30,15,INK13)+bal21(c2,200,30.4,"20.0 g","19.4 g",40,BL13);
+  o+=tc12(c2,72,"ろうそく(大気中)",30,15,INK13)+bal21(c2,200,30.4,"20.0 g",{v0:20.0,v1:19.4,st:.1,dt:.9},34,"#7CC4FF");
   var can=function(h){return '<rect x="'+(c2-26)+'" y="196" width="52" height="5" rx="2" style="fill:#C9A24A;stroke:var(--ink);stroke-width:1.2"/><rect x="'+(c2-13)+'" y="'+(197-h)+'" width="26" height="'+h+'" rx="2.5" style="fill:#F7F0DC;stroke:var(--ink);stroke-width:1.6"/><path d="M'+(c2-8)+' '+(199-h)+' V'+(190)+'" style="stroke:#FFFFFF;stroke-width:2.4;stroke-linecap:round;opacity:.7"/><path d="M'+c2+' '+(197-h)+' v-8" style="stroke:#3B2F2A;stroke-width:1.8;stroke-linecap:round"/>';};
   o+=ko(40,G(30.6,can(58)+fl21(c2,139,.78,30.6)))+G(40,can(34)+fl21(c2,163,.78,40));
   [["CO₂","#D8D8D8",-16,0],["H₂O","#CFE8F7",14,1.3],["CO₂","#D8D8D8",-4,2.6],["H₂O","#CFE8F7",8,3.9]].forEach(function(g,k){o+=dot18(c2+g[2],120-(k%2)*8,9.5,g[1],32+g[3],(k<2?-1:1)*(30+k*10),-40,4.2,g[0],8);});

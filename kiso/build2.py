@@ -10,6 +10,8 @@ head=head.replace('</style>','''.mv{animation:mv var(--dur,2s) linear infinite b
 @keyframes lvl{from{transform:scaleY(var(--s0,.1))}to{transform:scaleY(var(--s1,1))}}
 .bx{animation:bxk var(--px,3s) linear infinite alternate;animation-delay:calc(var(--d,0s) - var(--t,0s) - var(--ph,0s))}@keyframes bxk{from{transform:translateX(0)}to{transform:translateX(var(--rx,0px))}}
 .by{animation:byk var(--px,3s) linear infinite alternate;animation-delay:calc(var(--d,0s) - var(--t,0s) - var(--ph,0s))}@keyframes byk{from{transform:translateY(0)}to{transform:translateY(var(--rx,0px))}}
+.sw{animation:swk .001s steps(1) both;animation-delay:calc(var(--d,0s) - var(--t,0s))}@keyframes swk{from{opacity:0}to{opacity:1}}
+.swo{animation:swo .001s steps(1) both;animation-delay:calc(var(--d,0s) - var(--t,0s))}@keyframes swo{from{opacity:1}to{opacity:0}}
 .zm{transform-origin:0 0;animation:zmk var(--dur,1.6s) ease-in-out both;animation-delay:calc(var(--d,0s) - var(--t,0s))}
 @keyframes zmk{from{transform:scale(var(--s0,1))}to{transform:scale(var(--s1,1))}}
 .tr1{animation:tr1 var(--dur,4s) ease-in-out both;animation-delay:calc(var(--d,0s) - var(--t,0s))}
