@@ -46,6 +46,9 @@ text.atxb{font-family:var(--sans)}
 front=L(190,194)
 o=L(195,1009).replace('動画あり','本編')
 o=o.replace('var CHAPTERS=[','var CH_O=[',1)
+_old='{roman:"Ⅴ",title:"入試で差がつく整理",pages:[[16,"反応のつながり図",0],[17,"構造決定の演習",0]]}'
+assert _old in o
+o=o.replace(_old,'{roman:"Ⅴ",title:"天然高分子",pages:[[16,"単糖と二糖",0],[17,"多糖",0],[18,"アミノ酸とタンパク質",0],[19,"核酸と酵素",0]]},\n {roman:"Ⅵ",title:"合成高分子",pages:[[20,"合成繊維",0],[21,"合成樹脂とゴム",0],[22,"機能性高分子",0]]},\n {roman:"Ⅶ",title:"入試で差がつく整理",pages:[[23,"反応のつながり図",0],[24,"構造決定の演習",0]]}',1)
 o=re.sub(r'var PAGES=\[\];\nvar KWS=\{\};\nCHAPTERS\.forEach[^\n]*\n','var KW_O={};\n',o,count=1)
 o=o.replace('var VIDEOS={','var VID_O={',1).replace('KWS[','KW_O[')
 assert 'CHAPTERS.forEach' not in o
@@ -53,14 +56,15 @@ k=open(d+'part_common.js').read()
 k=k.replace('var CHAPTERS=[','var CH_K=[',1)
 k=re.sub(r'var PAGES=\[\];\nvar KWS=\{\};\nCHAPTERS\.forEach[^\n]*\n','var KW_K={};\n',k,count=1)
 assert 'CHAPTERS.forEach' not in k
+k=k+open(d+'part_rmcommon.js').read()
 lessons=''.join(open(f).read() for f in sorted(glob.glob(d+'part_l[0-9]*.js')))
 kws=''.join(open(f).read() for f in sorted(glob.glob(d+'part_kw*.js'))).replace('KWS[','KW_K[')
 books='''
 var CHAPTERS=CH_O,PAGES=[],KWS=KW_O,VIDEOS=VID_O,BK=null;
 var BOOKS=[
  {id:"kiso",name:"化学基礎",ch:CH_K,kw:KW_K,vid:{1:L1,2:L2,"補2":L2S,3:L3,"補3":L3S,4:L4,"補4":L4S,"ド4":L4D,"基4":L4B,"発4":L4A,5:L5,"補5":L5S,6:L6,"ド6":L6D,"基6":L6B,"発6":L6A,7:L7,"補7":L7S,8:L8,"補8":L8S,"補8-2":L8S2,9:L9,"補9":L9S,10:L10,"補10":L10S,"補10-2":L10S2,11:L11,"補11":L11S,12:L12,"補12":L12S,"補12-2":L12S2,13:L13,"補13":L13S,14:L14,"補14":L14S,"補14-2":L14S2,15:L15,"補15":L15S,"補15-2":L15S2,"補15-3":L15S3,16:L16,17:L17,"補16":L16S,"補16-2":L16S2,"補17":L17S,18:L18,19:L19,20:L20,21:L21},lead:"動く図で、原子の構造から酸化還元まで。章を開くと、各回の動画が順に再生されます。"},
- {id:"riron",name:"理論化学",soon:1},
- {id:"muki",name:"無機化学",soon:1},
+ {id:"riron",name:"理論化学",ch:CH_R,kw:KW_R,vid:{},lead:"気体・溶液・熱・平衡まで、動く粒子の図で理論化学を。章を開くと、各回の動画が順に再生されます。"},
+ {id:"muki",name:"無機化学",ch:CH_M,kw:KW_M,vid:{},lead:"元素ごとの性質と反応を、色と変化で。章を開くと、各回の動画が順に再生されます。"},
  {id:"yuki",name:"有機化学",ch:CH_O,kw:KW_O,vid:VID_O,lead:"動く図で、炭素の手の数から反応の見通しまで。章を開くと、各回の動画が順に再生されます。"}
 ];
 function renderTabs(){
