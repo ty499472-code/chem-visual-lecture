@@ -45,4 +45,4 @@ Firebase コンソール → Firestore → `members` コレクション → 「�
 - `content/riron.pack` = 理論化学の授業(`content/riron`)。ログイン後に裏で読み込み、理論化学タブを開くときに使う
 - 1書類は約1MBまで。各 .pack は `node tools/pack.cjs` が出すサイズで確認(1MB超なら警告)
 - 管理ページ「① 教材の中身を登録」で、.pack をまとめて選んで登録(ファイル名がそのまま書類名)
-- 無機・有機を別配信にするときは、build2.py の `PK=['riron']` に追加し、content/ に <id>.js を出す
+- `content/yuki.pack` = 有機化学(同様)。無機を別配信にするときは、build2.py の `PK` に追加し、content/ に <id>.js を出す

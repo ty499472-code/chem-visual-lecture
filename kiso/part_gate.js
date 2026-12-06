@@ -58,7 +58,7 @@ var GATE=(function(){
     });
   }
   /* 本ごとの中身(content/<id>)を、開くときに読み込む。読み込み済みなら何もしない */
-  function loadBook(id,cb){
+  function loadBook(id,cb,quiet){
     var b=BOOKS.filter(function(x){return x.id===id;})[0];
     if(!b||!b.pk||b.pkLoaded){cb();return;}
     (b.pkWait=b.pkWait||[]).push(cb);
@@ -70,10 +70,10 @@ var GATE=(function(){
       window.__EV(code);b.pkLoaded=true;var w=b.pkWait;b.pkWait=null;w.forEach(function(f){f();});
     }).catch(function(e){
       b.pkWait=null;try{console.error("book:",e&&e.message);}catch(x){}
-      alert("この本の中身を読み込めませんでした。通信を確認して、もう一度お試しください。");
+      if(!quiet)alert("この本の中身を読み込めませんでした。通信を確認して、もう一度お試しください。");
     });
   }
-  function prefetch(){BOOKS.forEach(function(b){if(b.pk&&!b.pkLoaded&&!b.pkWait)loadBook(b.id,function(){});});}
+  function prefetch(){BOOKS.forEach(function(b){if(b.pk&&!b.pkLoaded&&!b.pkWait)loadBook(b.id,function(){},true);});}
   /* 学習の記録(Clear)は、メールアドレスごとに Firestore へ保存。端末が変わっても引き継がれる */
   function loadProgress(email){
     var loc={},path="members/"+email+"/progress/clear";
