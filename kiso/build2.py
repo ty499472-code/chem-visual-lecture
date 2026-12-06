@@ -57,8 +57,8 @@ k=k.replace('var CHAPTERS=[','var CH_K=[',1)
 k=re.sub(r'var PAGES=\[\];\nvar KWS=\{\};\nCHAPTERS\.forEach[^\n]*\n','var KW_K={};\n',k,count=1)
 assert 'CHAPTERS.forEach' not in k
 k=k+open(d+'part_rmcommon.js').read()
-lessons=''.join(open(f).read() for f in sorted(glob.glob(d+'part_l[0-9]*.js')))
-kws=''.join(open(f).read() for f in sorted(glob.glob(d+'part_kw*.js'))).replace('KWS[','KW_K[')
+lessons=''.join(open(f).read() for f in sorted(glob.glob(d+'part_l[0-9]*.js')))+''.join(open(f).read() for f in sorted(glob.glob(d+'part_r[0-9]*.js')))
+kws=''.join(open(f).read() for f in sorted(glob.glob(d+'part_kw*.js'))).replace('KWS[','KW_K[')+''.join(open(f).read() for f in sorted(glob.glob(d+'part_rkw*.js')))
 books='''
 var CHAPTERS=CH_O,PAGES=[],KWS=KW_O,VIDEOS=VID_O,BK=null;
 var BOOKS=[
@@ -121,7 +121,7 @@ for n,m in sorted(kzmeta.items(),key=_kzkey):
     for i,c in enumerate(ch):kzpack['kz%s_%d'%(n,i)]={'d':c}
     if n.isdigit():kzlocal[n]=pdf
     kzitems.append('%s:{t:%s,p:%d,c:%d,k:%s,f:%s}'%(json.dumps(n),json.dumps(m['t'],ensure_ascii=False),m['pages'],len(ch),json.dumps(m.get('k',''),ensure_ascii=False),json.dumps(m.get('f',''),ensure_ascii=False)))
-kzjs='\nBOOKS[0].kz={'+','.join(kzitems)+'};\n'
+kzjs='\nBOOKS[0].kz={'+','.join(kzitems)+'};\nBOOKS[1].vid={1:R1};\n'
 tail2=tail.replace('applyEd();setBook(sv||"kiso");','applyEd();setBook(sv||"kiso");showHome();')
 assert 'showHome();' in tail2
 kzlocaljs='\nvar KZ_LOCAL='+json.dumps(kzlocal)+';\n'
