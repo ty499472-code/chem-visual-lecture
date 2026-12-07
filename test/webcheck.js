@@ -1,0 +1,15 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1300,height:900}});
+const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
+await p.route('**/*',r=>r.request().url().startsWith('file:')?r.continue():r.abort());
+await p.goto('file:///tmp/webtest.html');await p.waitForTimeout(1500);
+await p.click('button[data-go=video]');await p.waitForTimeout(800);
+const o={};o.shKiso=await p.evaluate(()=>document.querySelectorAll('.shbtn').length);
+o.chBtn=await p.evaluate(()=>[].filter.call(document.querySelectorAll('.chbtn'),x=>!x.classList.contains('off')).length);
+await p.click('[data-book=riron]');await p.waitForTimeout(1000);
+o.shR=await p.evaluate(()=>[].map.call(document.querySelectorAll('.shbtn'),x=>x.textContent));
+await p.screenshot({path:'webchk.png'});
+await p.evaluate(()=>{var h=document.querySelector('[data-go=home]');h&&h.click();});await p.waitForTimeout(300);
+await p.click('button[data-go=kyozai]');await p.waitForTimeout(500);
+o.kz=await p.evaluate(()=>document.querySelectorAll('.kzbtn').length);
+console.log(JSON.stringify(o));console.log(errs);await b.close();})();

@@ -77,6 +77,8 @@ if __name__=='__main__':
     sh=open(R+'kiso/part_l9zsiryo_r.js',encoding='utf8').read()
     s=re.sub(r'\n/\*SHR\*/.*?/\*SHRend\*/','',s,flags=re.S)
     s+='\n/*SHR*/'+sh+'/*SHRend*/\n'
+    s=re.sub(r'\n/\*EXP\*/.*?/\*EXPend\*/','',s,flags=re.S)
+    s+='\n/*EXP*/window.CHAL=CHAL;window.SHIRYO=SHIRYO;/*EXPend*/\n'
     open(p,'w',encoding='utf8').write(s)
     kp=R+'web/content/kyozai.pack';d=json.load(open(kp))
     for k in [k for k in d if re.match(r'kz(rw|ra)',k)]:del d[k]

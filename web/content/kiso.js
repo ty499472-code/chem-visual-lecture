@@ -6844,3 +6844,5 @@ SHIRYO["反応の速さと化学平衡"]=[
  '<p class="shn">反応するには、Eₐ(山の高さ)以上のエネルギーで衝突する必要がある。<br>触媒は山を低くするだけで、反応物と生成物のエネルギー差(反応熱)は変えない。</p>'}
 ];
 /*SHRend*/
+
+/*EXP*/window.CHAL=CHAL;window.SHIRYO=SHIRYO;/*EXPend*/
