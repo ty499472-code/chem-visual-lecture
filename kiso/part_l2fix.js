@@ -256,3 +256,50 @@ L2[10].svg=function(){
   o+=lab(360,160,"ろ紙",4,"start")+ldr(356,156,278,170,4.2);
   o+=cardR(560,100,220,190,.4)+tt(670,134,"吸着の強さ",34,16,"hv")+tt(582,172,"弱い→よく進む",34,15,"cl","start")+tt(582,210,"強い→あまり進まない",36,15,"cl","start")+tt(582,252,"Rf=色素の移動距離/溶媒の移動距離",40,12,"mut","start");
   return o;};
+
+/* ---- 分留(補足): 左の装置を描き直し ---- */
+L2[6].svg=function(){
+  var o="",i;
+  /* --- 左: 分留の装置 --- */
+  o+=SPD+'<defs><pattern id="gz3" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0L6 6M6 0L0 6" style="stroke:#6E767B;stroke-width:.8;fill:none"/></pattern></defs>';
+  o+=G(.3,spBase(14,330,160)+spRod(26,56,326,7));
+  o+=G(.4,'<path d="M80 286 L64 324 M110 288 L110 326 M140 286 L156 324" style="stroke:var(--ink);stroke-width:3;fill:none;stroke-linecap:round"/><ellipse cx="110" cy="284" rx="46" ry="6" style="fill:#D5DADD;stroke:var(--ink);stroke-width:2"/><ellipse cx="110" cy="284" rx="42" ry="4" style="fill:url(#gz3)"/>'+GW.burner(110,326,24,{flame:false}));
+  o+=G(.8,GW.flaskR(110,238,40,22,6,{lv:.38,liq:"#BFE0F0"}));
+  var cw='M98 194 L98 182',dl='';
+  for(i=0;i<5;i++){var yy=176-i*20;cw+=' L98 '+(yy+6)+' L104 '+yy+' L98 '+(yy-6);}
+  var cr='M122 194 L122 184';
+  for(i=0;i<5;i++){var y2=166-i*20;cr+=' L122 '+(y2+6)+' L116 '+y2+' L122 '+(y2-6);}
+  o+=G(1,'<rect x="98" y="92" width="24" height="104" style="fill:#DCEFF4;fill-opacity:.3;stroke:none"/><path d="'+cw+' L98 92" style="fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/><path d="'+cr+' L122 92" style="fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/><rect x="101" y="96" width="2.4" height="90" style="fill:#fff;opacity:.7"/>');
+  o+=G(.6,spBoss(30,150)+spArm(30,94,150)+'<rect x="94" y="144" width="34" height="12" rx="3" style="fill:url(#spV);stroke:var(--ink);stroke-width:1.8"/>');
+  o+=G(1.6,'<rect x="108.6" y="46" width="3.6" height="62" rx="1.8" style="fill:#fff;stroke:var(--ink);stroke-width:1.4"/><rect x="109.8" y="70" width="1.4" height="38" style="fill:#D8423B"/><circle cx="110" cy="110" r="4.6" style="fill:#D8423B;stroke:var(--ink);stroke-width:1.3"/>'+GW.stopper(110,82,30,24,16));
+  o+=G(2,tube("M122 109 L152 103",8,"#DCEFF4")+'<g transform="translate(150 104) rotate(24) scale(.5)">'+spLiebig(0,0,0,1,2)+'</g>');
+  o+=lab(86,196,"分留管",3,"end")+ldr(90,194,97,186,3.2)+lab(86,56,"温度計",3.4,"end")+ldr(90,54,105,60,3.6);
+  o+=lab(134,172,"上ほど低温",4,"start",14)+lab(204,60,"冷却器",4.4,"start")+ldr(220,66,218,124,4.6);
+  o+=ko(23,lab(158,250,"液体空気",5,"start")+ldr(154,246,132,244,5.2));
+  /* 加熱 */
+  o+=G(8,tt(200,324,"ゆっくり加熱",8.2,14,"hv","start"));
+  /* 蒸気の上昇と、フラスコの泡 */
+  var v="";for(i=0;i<5;i++)v+=mvd(110,196,0,-86,1.8,10+i*.5,3,"#8FB6D6");for(i=0;i<4;i++)v+=mvd(98+i*9,262,0,-22,1.1,10+i*.4,2.6,"#fff");
+  o+=ko(30,v);
+  /* 受けの試験管(窒素→酸素)と、ずらし */
+  o+=G(2.4,'<g class="trv" style="--d:19s;--dur:1.4s;--mx:-46px;--my:0px">'+GW.tube(298,300,28,96,{anim:[14,5,.05,1],lvTop:.42,liq:"#9CC8F0"})+GW.tube(344,300,28,96,{anim:[19.8,4,.05,1],lvTop:.42,liq:"#CFE9F5"})+'</g>');
+  var d1="";for(i=0;i<6;i++)d1+=mvd(300,176,0,52,.8,14+i*.8,2.2,"#9CC8F0");
+  var d2="";for(i=0;i<5;i++)d2+=mvd(300,176,0,52,.8,20+i*.8,2.2,"#CFE9F5");
+  o+=ko(19,d1)+ko(24,d2);
+  o+=G(14,'<g class="out" style="--d:19s"><text x="298" y="324" text-anchor="middle" class="hv" style="font-size:14px">窒素 N₂</text></g>')+G(20,ko(23,tt(298,324,"酸素 O₂",20,14,"hv")));
+  /* --- 右: 沸点と温度の変化(液体空気) --- */
+  var R="";
+  R+=tt(600,56,"液体空気 = N₂ + O₂",7.2,17,"nm");
+  R+='<g class="fadein" style="--d:13s"><line x1="460" y1="76" x2="460" y2="292" style="stroke:var(--ink);stroke-width:2.2"/><line x1="460" y1="292" x2="770" y2="292" style="stroke:var(--ink);stroke-width:2.2"/></g>';
+  R+=tt(462,72,"温度",13,14,"mut","start")+tt(770,312,"加熱時間",13,14,"mut","end");
+  R+='<path class="draw" pathLength="1" d="M470 280 L500 236 L568 236 L596 156 L690 156 L720 112" style="--d:13.5s;--dur:9s;stroke:var(--accent);stroke-width:3.6;fill:none"/>';
+  R+=G(15,tt(534,224,"N₂ −196℃",15,15,"hv"))+G(18.6,tt(642,144,"O₂ −183℃",18.6,15,"hv"));
+  o+=ko(22.6,R);
+  /* --- 右: 石油の分留塔 --- */
+  var T="";
+  T+=G(23,'<rect x="500" y="64" width="110" height="232" rx="8" style="fill:#DCEFF4;fill-opacity:.22;stroke:var(--ink);stroke-width:2.2"/>')+tt(430,70,"低温",23,14,"mut","start")+tt(430,292,"高温",23,14,"mut","start")+'<g class="fadein" style="--d:23s"><path d="M446 84 L446 270 M440 262 L446 272 L452 262" style="stroke:var(--flame);stroke-width:2.4;fill:none"/></g>';
+  [[102,"ガソリン","30〜180℃",24],[152,"灯油","170〜250℃",25.4],[202,"軽油","240〜350℃",26.8],[252,"重油など","350℃〜",28.2]].forEach(function(r){
+    T+=G(r[3],'<line x1="500" y1="'+(r[0]+22)+'" x2="610" y2="'+(r[0]+22)+'" style="stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 3"/><path d="M610 '+r[0]+' L634 '+r[0]+'" style="stroke:var(--ink);stroke-width:2.2"/>')+tt(640,r[0]-2,r[1],r[3],16,"hv","start")+tt(640,r[0]+16,r[2],r[3]+.2,13,"mut","start");});
+  T+=tt(555,312,"原油を加熱して入れる",23.6,13,"cl");
+  o+=T;
+  return o;};

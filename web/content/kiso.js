@@ -1051,6 +1051,53 @@ L2[10].svg=function(){
   o+=cardR(560,100,220,190,.4)+tt(670,134,"吸着の強さ",34,16,"hv")+tt(582,172,"弱い→よく進む",34,15,"cl","start")+tt(582,210,"強い→あまり進まない",36,15,"cl","start")+tt(582,252,"Rf=色素の移動距離/溶媒の移動距離",40,12,"mut","start");
   return o;};
 
+/* ---- 分留(補足): 左の装置を描き直し ---- */
+L2[6].svg=function(){
+  var o="",i;
+  /* --- 左: 分留の装置 --- */
+  o+=SPD+'<defs><pattern id="gz3" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0L6 6M6 0L0 6" style="stroke:#6E767B;stroke-width:.8;fill:none"/></pattern></defs>';
+  o+=G(.3,spBase(14,330,160)+spRod(26,56,326,7));
+  o+=G(.4,'<path d="M80 286 L64 324 M110 288 L110 326 M140 286 L156 324" style="stroke:var(--ink);stroke-width:3;fill:none;stroke-linecap:round"/><ellipse cx="110" cy="284" rx="46" ry="6" style="fill:#D5DADD;stroke:var(--ink);stroke-width:2"/><ellipse cx="110" cy="284" rx="42" ry="4" style="fill:url(#gz3)"/>'+GW.burner(110,326,24,{flame:false}));
+  o+=G(.8,GW.flaskR(110,238,40,22,6,{lv:.38,liq:"#BFE0F0"}));
+  var cw='M98 194 L98 182',dl='';
+  for(i=0;i<5;i++){var yy=176-i*20;cw+=' L98 '+(yy+6)+' L104 '+yy+' L98 '+(yy-6);}
+  var cr='M122 194 L122 184';
+  for(i=0;i<5;i++){var y2=166-i*20;cr+=' L122 '+(y2+6)+' L116 '+y2+' L122 '+(y2-6);}
+  o+=G(1,'<rect x="98" y="92" width="24" height="104" style="fill:#DCEFF4;fill-opacity:.3;stroke:none"/><path d="'+cw+' L98 92" style="fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/><path d="'+cr+' L122 92" style="fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/><rect x="101" y="96" width="2.4" height="90" style="fill:#fff;opacity:.7"/>');
+  o+=G(.6,spBoss(30,150)+spArm(30,94,150)+'<rect x="94" y="144" width="34" height="12" rx="3" style="fill:url(#spV);stroke:var(--ink);stroke-width:1.8"/>');
+  o+=G(1.6,'<rect x="108.6" y="46" width="3.6" height="62" rx="1.8" style="fill:#fff;stroke:var(--ink);stroke-width:1.4"/><rect x="109.8" y="70" width="1.4" height="38" style="fill:#D8423B"/><circle cx="110" cy="110" r="4.6" style="fill:#D8423B;stroke:var(--ink);stroke-width:1.3"/>'+GW.stopper(110,82,30,24,16));
+  o+=G(2,tube("M122 109 L152 103",8,"#DCEFF4")+'<g transform="translate(150 104) rotate(24) scale(.5)">'+spLiebig(0,0,0,1,2)+'</g>');
+  o+=lab(86,196,"分留管",3,"end")+ldr(90,194,97,186,3.2)+lab(86,56,"温度計",3.4,"end")+ldr(90,54,105,60,3.6);
+  o+=lab(134,172,"上ほど低温",4,"start",14)+lab(204,60,"冷却器",4.4,"start")+ldr(220,66,218,124,4.6);
+  o+=ko(23,lab(158,250,"液体空気",5,"start")+ldr(154,246,132,244,5.2));
+  /* 加熱 */
+  o+=G(8,tt(200,324,"ゆっくり加熱",8.2,14,"hv","start"));
+  /* 蒸気の上昇と、フラスコの泡 */
+  var v="";for(i=0;i<5;i++)v+=mvd(110,196,0,-86,1.8,10+i*.5,3,"#8FB6D6");for(i=0;i<4;i++)v+=mvd(98+i*9,262,0,-22,1.1,10+i*.4,2.6,"#fff");
+  o+=ko(30,v);
+  /* 受けの試験管(窒素→酸素)と、ずらし */
+  o+=G(2.4,'<g class="trv" style="--d:19s;--dur:1.4s;--mx:-46px;--my:0px">'+GW.tube(298,300,28,96,{anim:[14,5,.05,1],lvTop:.42,liq:"#9CC8F0"})+GW.tube(344,300,28,96,{anim:[19.8,4,.05,1],lvTop:.42,liq:"#CFE9F5"})+'</g>');
+  var d1="";for(i=0;i<6;i++)d1+=mvd(300,176,0,52,.8,14+i*.8,2.2,"#9CC8F0");
+  var d2="";for(i=0;i<5;i++)d2+=mvd(300,176,0,52,.8,20+i*.8,2.2,"#CFE9F5");
+  o+=ko(19,d1)+ko(24,d2);
+  o+=G(14,'<g class="out" style="--d:19s"><text x="298" y="324" text-anchor="middle" class="hv" style="font-size:14px">窒素 N₂</text></g>')+G(20,ko(23,tt(298,324,"酸素 O₂",20,14,"hv")));
+  /* --- 右: 沸点と温度の変化(液体空気) --- */
+  var R="";
+  R+=tt(600,56,"液体空気 = N₂ + O₂",7.2,17,"nm");
+  R+='<g class="fadein" style="--d:13s"><line x1="460" y1="76" x2="460" y2="292" style="stroke:var(--ink);stroke-width:2.2"/><line x1="460" y1="292" x2="770" y2="292" style="stroke:var(--ink);stroke-width:2.2"/></g>';
+  R+=tt(462,72,"温度",13,14,"mut","start")+tt(770,312,"加熱時間",13,14,"mut","end");
+  R+='<path class="draw" pathLength="1" d="M470 280 L500 236 L568 236 L596 156 L690 156 L720 112" style="--d:13.5s;--dur:9s;stroke:var(--accent);stroke-width:3.6;fill:none"/>';
+  R+=G(15,tt(534,224,"N₂ −196℃",15,15,"hv"))+G(18.6,tt(642,144,"O₂ −183℃",18.6,15,"hv"));
+  o+=ko(22.6,R);
+  /* --- 右: 石油の分留塔 --- */
+  var T="";
+  T+=G(23,'<rect x="500" y="64" width="110" height="232" rx="8" style="fill:#DCEFF4;fill-opacity:.22;stroke:var(--ink);stroke-width:2.2"/>')+tt(430,70,"低温",23,14,"mut","start")+tt(430,292,"高温",23,14,"mut","start")+'<g class="fadein" style="--d:23s"><path d="M446 84 L446 270 M440 262 L446 272 L452 262" style="stroke:var(--flame);stroke-width:2.4;fill:none"/></g>';
+  [[102,"ガソリン","30〜180℃",24],[152,"灯油","170〜250℃",25.4],[202,"軽油","240〜350℃",26.8],[252,"重油など","350℃〜",28.2]].forEach(function(r){
+    T+=G(r[3],'<line x1="500" y1="'+(r[0]+22)+'" x2="610" y2="'+(r[0]+22)+'" style="stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 3"/><path d="M610 '+r[0]+' L634 '+r[0]+'" style="stroke:var(--ink);stroke-width:2.2"/>')+tt(640,r[0]-2,r[1],r[3],16,"hv","start")+tt(640,r[0]+16,r[2],r[3]+.2,13,"mut","start");});
+  T+=tt(555,312,"原油を加熱して入れる",23.6,13,"cl");
+  o+=T;
+  return o;};
+
 /*L2FIXend*/
 /* 左上の見出し(いま何の説明かを示す) */
 function HDR(list){var o="";list.forEach(function(h){var w=h[2].length*15+34;o+='<g class="fadein" style="--d:'+h[0]+'s"><g class="out" style="--d:'+h[1]+'s"><rect x="8" y="6" width="'+w+'" height="26" rx="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/><text x="22" y="24" class="hv" text-anchor="start" style="font-size:14px">'+h[2]+'</text></g></g>';});return o;}
@@ -1260,6 +1307,181 @@ L2.splice(11,0,
   o+=tg("補足",24);
   return o;}}
 );
+/*L2FIX2*/
+/* ===== 第2回 補足の器具の描き直し(吸引ろ過・ろ紙・保温漏斗・栓の溝・沸騰石・TLC) ===== */
+var CUG='<defs><linearGradient id="spCu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E4E27"/><stop offset=".3" stop-color="#E0A06A"/><stop offset=".55" stop-color="#C47A44"/><stop offset="1" stop-color="#7A3F1E"/></linearGradient><linearGradient id="spPo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D9DBDC"/><stop offset=".35" stop-color="#FAFAF9"/><stop offset="1" stop-color="#BEC2C4"/></linearGradient></defs>';
+function spChip(x,y,r){r=r||6;return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:#F1E7D4;stroke:#8C7A58;stroke-width:1.3"/><circle cx="'+(x-r*.35)+'" cy="'+(y-r*.3)+'" r="'+(r*.16)+'" style="fill:#8C7A58"/><circle cx="'+(x+r*.3)+'" cy="'+(y+r*.1)+'" r="'+(r*.16)+'" style="fill:#8C7A58"/><circle cx="'+(x-r*.05)+'" cy="'+(y+r*.45)+'" r="'+(r*.14)+'" style="fill:#8C7A58"/>';}
+/* ---- 11 吸引ろ過 ---- */
+L2[11].svg=function(){
+  var o=SPD+CUG,i;
+  /* 吸引瓶(厚手のフラスコ・側管つき) */
+  o+=G(.8,GW.flaskE(170,318,156,36,176,86,{anim:[34,10,.04,1],lv:.3})+'<rect x="186" y="176" width="26" height="9" rx="2" style="fill:#EAF4F8;stroke:var(--ink);stroke-width:2"/><rect x="209" y="173" width="7" height="15" rx="2" style="fill:#EAF4F8;stroke:var(--ink);stroke-width:2"/>');
+  /* ゴム栓とブフナー漏斗(多孔板・ろ紙) */
+  o+=G(3,GW.stopper(170,138,50,38,32));
+  o+=G(.3,'<path d="M112 62 L112 98 L152 124 L152 138 L188 138 L188 124 L228 98 L228 62 Z" style="fill:url(#spPo);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/><rect x="106" y="56" width="128" height="9" rx="3" style="fill:url(#spPo);stroke:var(--ink);stroke-width:2"/><line x1="114" y1="96" x2="226" y2="96" style="stroke:var(--ink);stroke-width:2"/>');
+  for(i=0;i<14;i++)o+=G(.5,'<circle cx="'+(122+i*7.4)+'" cy="'+(98.5)+'" r="1.2" style="fill:var(--ink)"/>');
+  o+=G(4,'<rect x="114" y="92" width="112" height="4" rx="1.5" style="fill:#fff;stroke:var(--ink);stroke-width:1.2"/>');
+  /* 安全瓶(ガラス管2本つき) */
+  o+=G(5,GW.flaskE(392,318,112,28,130,64,{})+GW.stopper(392,186,36,28,16)+'<path d="M384 178 L384 160 L398 160 M400 178 L400 168 L418 168" style="fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round"/><path d="M384 178 L384 160 L398 160 M400 178 L400 168 L418 168" style="fill:none;stroke:#EAF4F8;stroke-width:2.4;stroke-linecap:round"/>');
+  /* 水道の蛇口・アスピレーター・流し */
+  o+=G(7,'<rect x="548" y="22" width="90" height="26" rx="5" style="fill:url(#spV);stroke:var(--ink);stroke-width:2"/><rect x="572" y="46" width="22" height="26" style="fill:url(#spV);stroke:var(--ink);stroke-width:2"/><path d="M574 72 L592 72 L592 82 L574 82 Z" style="fill:#5E666B;stroke:var(--ink);stroke-width:1.6"/><path d="M572 84 L594 84 L594 156 L587 172 L587 244 L581 262 L579 262 L579 244 L579 172 L572 156 Z" style="fill:#EAF4F8;fill-opacity:.7;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/><rect x="574" y="96" width="2.4" height="52" style="fill:#fff;opacity:.85"/><rect x="594" y="170" width="24" height="9" rx="2" style="fill:#EAF4F8;stroke:var(--ink);stroke-width:2"/><path d="M500 300 L660 300 L650 322 L510 322 Z" style="fill:url(#spPo);stroke:var(--ink);stroke-width:2"/><ellipse cx="580" cy="300" rx="70" ry="5" style="fill:#BFE0F0;stroke:var(--ink);stroke-width:1.6"/>');
+  /* ゴム管: 吸引瓶→安全瓶(外せる) / 安全瓶→アスピレーター */
+  o+=G(6,'<g class="trv" style="--d:50.5s;--dur:1.6s;--mx:0px;--my:-50px">'+tube("M216 180 L260 180 Q290 180 300 168 L384 160",9,RB)+'</g>');
+  o+=G(6,tube("M418 168 L470 168 Q490 168 500 175 L618 175",9,RB));
+  var w="",a="";
+  for(i=0;i<7;i++)w+=mvd(583,90,0,200,1.4,13+i*.2,3.4,"#2F78C4");
+  w=ko(56,w);
+  for(i=0;i<5;i++)a+=mvd(224,180,150,-14,1.8,14+i*.44,3,"#8A8F94")+mvd(420,168,190,7,2,14+i*.44,3,"#8A8F94");
+  a=ko(50.6,a);
+  o+=w+a;
+  o+=lab(262,84,"ブフナー漏斗",1,"start")+ldr(232,80,258,82,1.2);
+  o+=lab(262,112,"ろ紙",2,"start")+ldr(226,94,258,108,2.2);
+  o+=lab(262,276,"吸引瓶",3,"start")+ldr(244,274,258,274,3.2);
+  o+=lab(458,276,"安全瓶",4,"start")+ldr(446,274,454,274,4.2);
+  o+=lab(310,150,"ゴム管",5,"middle");
+  o+=lab(630,200,"アスピレーター",6,"start",15)+ldr(596,196,626,198,6.2);
+  o+=lab(646,40,"水道水",7,"start");
+  o+=ko(34,G(28,'<rect x="116" y="88" width="108" height="8" style="fill:#7FB6E8;opacity:.8"/>')+lab(262,140,"溶媒でぬらして密着",28.4,"start"));
+  var p="";
+  p+=G(31,'<g transform="translate(206 46) rotate(-42) translate(30 4)">'+GW.beaker(0,40,36,40,{lv:.6,spout:1,nograd:1})+'</g><line x1="212" y1="40" x2="172" y2="84" style="stroke:var(--ink);stroke-width:6;stroke-linecap:round"/><line x1="212" y1="40" x2="172" y2="84" style="stroke:#DDE4E8;stroke-width:3.2;stroke-linecap:round"/>');
+  for(i=0;i<8;i++)p+=mvd(204,48,-30,34,1.1,32+i*.7,3.2,"#7FB6E8");
+  p+=lab(262,24,"試料をガラス棒に伝わらせて注ぐ",31.4,"start");
+  o+=ko(44,p);
+  o+=ko(51,G(33,'<rect x="116" y="76" width="108" height="16" style="'+LQ+'"/>'));
+  var q="";for(i=0;i<5;i++)q+=mvd(140+i*16,40,0,40,1,44.3+i*.4,3,"#2F78C4");
+  q+=lab(262,24,"純水で沈殿を洗う",44.4,"start");
+  o+=ko(49.5,q);
+  o+=num(1,300,206,51)+num(2,545,50,56.5);
+  o+=tt(300,334,"①ゴム管を外す → ②水を止める",52,20,"hv");
+  return o;};
+/* ---- 12 ろ紙の折り方 ---- */
+L2[12].svg=function(){
+  var o=SPD+cardR(20,44,460,150,.2)+cardR(500,44,280,150,13)+cardR(20,206,760,126,25);
+  var S="stroke:var(--ink);stroke-width:2;fill:#fff;stroke-linejoin:round",k;
+  var PF='<defs><linearGradient id="spPp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E6E8E4"/></linearGradient></defs>';
+  o+=PF;
+  o+=G(1,'<circle cx="80" cy="110" r="34" style="stroke:var(--ink);stroke-width:2;fill:url(#spPp)"/><line x1="46" y1="110" x2="114" y2="110" style="stroke:#9AA3A8;stroke-width:1.2;stroke-dasharray:4 3"/>')+tt(80,172,"円形のろ紙",1.2,15,"cl");
+  o+=arr1(122,110,150,3)+G(4,'<path d="M178 110 A34 34 0 0 1 246 110 Z" style="stroke:var(--ink);stroke-width:2;fill:url(#spPp);stroke-linejoin:round"/><line x1="212" y1="110" x2="212" y2="78" style="stroke:#9AA3A8;stroke-width:1.2;stroke-dasharray:4 3"/>')+tt(212,172,"半分に折る",4.2,15,"cl");
+  o+=arr1(262,110,290,6.5)+G(7,'<path d="M330 120 L330 86 A34 34 0 0 1 364 120 Z" style="stroke:var(--ink);stroke-width:2;fill:url(#spPp);stroke-linejoin:round"/>')+tt(338,172,"4分の1に折る",7.2,15,"cl");
+  o+=arr1(382,110,404,9)+G(10,'<path d="M424 82 L444 132 L464 82 Z" style="fill:url(#spPp);stroke:var(--ink);stroke-width:2;stroke-linejoin:round"/><ellipse cx="444" cy="82" rx="20" ry="6" style="fill:#F4F4F1;stroke:var(--ink);stroke-width:2"/><path d="M444 88 L444 130" style="stroke:#B5BBBE;stroke-width:1.2"/>')+tt(444,172,"円錐に開く",10.2,15,"cl");
+  var pts=[],i;for(i=0;i<24;i++){var r=i%2?30:40,an=i*Math.PI/12;pts.push((640+r*Math.cos(an)).toFixed(1)+","+(120+r*Math.sin(an)).toFixed(1));}
+  o+=tt(640,74,"ひだ折りろ紙",13.2,18,"nm")+G(14,'<polygon points="'+pts.join(" ")+'" style="stroke:var(--ink);stroke-width:2;fill:url(#spPp);stroke-linejoin:round"/>');
+  for(i=0;i<12;i++){o+=G(14.2,'<line x1="640" y1="120" x2="'+(640+30*Math.cos(i*Math.PI/6+Math.PI/12)).toFixed(1)+'" y2="'+(120+30*Math.sin(i*Math.PI/6+Math.PI/12)).toFixed(1)+'" style="stroke:#B5BBBE;stroke-width:.9"/>');}
+  o+=tt(640,180,"表面積が大きい → 速い",16,15,"hv");
+  /* 漏斗とろ紙(実物の漏斗) */
+  o+=G(25.4,GW.funnel(150,222,170,70,34,{paper:true,cut:true,sw:8}));
+  o+=G(36,'<line x1="92" y1="252" x2="208" y2="252" style="stroke:var(--flame);stroke-width:2.5;stroke-dasharray:6 4"/><path d="M262 232 L262 252 M256 238 L262 232 L268 238 M256 246 L262 252 L268 246" style="stroke:var(--ink);stroke-width:2;fill:none"/>');
+  o+=lab(290,228,"ろ紙は漏斗より一回り小さく",26.5,"start",17)+lab(290,262,"試料は上端から約1cm下まで",36.4,"start",17)+lab(290,296,"ろ過後は沈殿を純水で洗う",41,"start",17);
+  o+=tg("補足",40);
+  return o;};
+
+/* ---- 13 保温漏斗・水浴・油浴・マントルヒーター ---- */
+L2[13].svg=function(){
+  var o=SPD+CUG+cardR(20,44,290,286,.2)+cardR(325,44,185,286,27)+cardR(525,44,255,286,34),i;
+  o+=tt(165,74,"保温漏斗",1,20,"nm");
+  /* スタンドとリング */
+  o+=G(1,spBase(24,326,240)+spRod(262,150,322,8)+spBoss(266,236)+spArm(266,194,236));
+  /* 銅の外套(湯が入る)+ガラス漏斗 */
+  o+=G(1.5,'<path d="M92 104 L238 104 L190 226 L190 262 L140 262 L140 226 Z" style="fill:url(#spCu);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/><path d="M104 108 L226 108 L186 214 L144 214 Z" style="fill:#9CCBEA;opacity:.9"/>');
+  o+=G(2.2,'<path d="M110 100 L220 100 L178 232 L178 276 L158 276 L158 232 Z" style="fill:#EAF4F8;fill-opacity:.8;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/><path d="M116 104 L214 104 L166 228 Z" style="fill:#fff;stroke:#9AA3A8;stroke-width:1.2"/><rect x="104" y="96" width="122" height="7" rx="3" style="fill:url(#spCu);stroke:var(--ink);stroke-width:1.8"/>');
+  /* 注水口(上)と加熱用の側管(下) */
+  o+=G(3,'<path d="M232 106 L262 84" style="stroke:var(--ink);stroke-width:12;stroke-linecap:round"/><path d="M232 106 L262 84" style="stroke:url(#spCu);stroke-width:8;stroke-linecap:round"/><rect x="258" y="72" width="14" height="10" rx="2" transform="rotate(-36 265 77)" style="fill:#5E666B;stroke:var(--ink);stroke-width:1.4"/>');
+  o+=G(3,'<path d="M104 150 L66 214" style="stroke:var(--ink);stroke-width:12;stroke-linecap:round"/><path d="M104 150 L66 214" style="stroke:url(#spCu);stroke-width:8;stroke-linecap:round"/>');
+  o+=G(4,'<g transform="translate(60 232)"><path d="M0 0 C-10 -6 -10 -16 0 -26 C10 -16 10 -6 0 0 Z" class="flame" style="fill:#7FB2F5;stroke:#3C6FC4;stroke-width:1.2"/><path d="M0 0 C-4 -3 -4 -8 0 -14 C4 -8 4 -3 0 0 Z" style="fill:#F6E27A"/></g>'+GW.burner(60,322,84,{flame:false}));
+  /* 熱い試料液・ろ液 */
+  o+=G(6,'<path d="M118 108 L212 108 L196 150 L134 150 Z" style="fill:#BFE0F0;opacity:.95"/>');
+  o+=GW.beaker?G(8,GW.beaker(168,324,84,44,{lv:.15})):'';
+  for(i=0;i<3;i++)o+=mvd(168,278,0,36,.9,15+i*.45,2.4,"#6FAAD2");
+  o+=lab(236,150,"熱水",1.6,"start",14)+ldr(204,150,232,148,1.7)+lab(246,64,"注水口",1.4,"start",14)+lab(90,262,"加熱部",1.8,"start",14)+ldr(88,258,70,244,1.9)+lab(222,306,"ろ液",8.6,"start",14)+ldr(218,302,206,304,8.8);
+  /* 水浴・油浴 */
+  o+=tt(418,74,"水浴・油浴",27.4,18,"nm");
+  o+=G(28,'<path d="M368 292 L368 306 M468 292 L468 306 M368 306 L468 306" style="stroke:var(--ink);stroke-width:3;fill:none"/><ellipse cx="418" cy="288" rx="52" ry="6" style="fill:#D5DADD;stroke:var(--ink);stroke-width:2"/><ellipse cx="418" cy="288" rx="48" ry="4" style="fill:url(#gz3)"/>'.replace('url(#gz3)','#BFC5C8'));
+  o+=G(28.4,GW.beaker(418,284,100,120,{lv:.7,liq:"#BFE0F0"}));
+  o+=G(29,GW.flaskR(418,214,26,16,40,{lv:.4,liq:"#F6D8A8"})+'<line x1="418" y1="124" x2="418" y2="214" style="stroke:var(--ink);stroke-width:3"/>');
+  o+=G(30,'<path d="M401 168 L401 150" style="stroke:var(--ink);stroke-width:2"/>');
+  o+=lab(334,96,"100℃以下:水",30,"start",14)+lab(334,116,"100℃以上:油",31.5,"start",14);
+  /* マントルヒーター */
+  o+=tt(652,74,"マントルヒーター",41,18,"nm");
+  o+=G(41.4,GW.flaskR(652,204,50,24,50,{lv:.45,liq:"#F6D8A8"}));
+  o+=G(41.8,'<path d="M594 206 A58 58 0 0 0 710 206 L700 226 A48 36 0 0 1 604 226 Z" style="fill:#8F8A83;stroke:var(--ink);stroke-width:2.2"/><path d="M600 214 A52 52 0 0 0 704 214" style="fill:none;stroke:#F08A3E;stroke-width:3;opacity:.85"/><rect x="620" y="268" width="64" height="38" rx="6" style="fill:url(#spBk);stroke:var(--ink);stroke-width:2"/><circle cx="652" cy="287" r="10" style="fill:#D5DADD;stroke:var(--ink);stroke-width:1.6"/><line x1="652" y1="287" x2="658" y2="281" style="stroke:var(--ink);stroke-width:2"/>');
+  o+=lab(540,300,"電源・つまみ",42.4,"start",14);
+  o+=G(42,'<text x="652" y="118" text-anchor="middle" class="hv" style="font-size:15px">引火しやすい物質に</text>');
+  o+=tg("補足",44);
+  return o;};
+/* ---- 14 分液ろうとの栓の溝と空気孔(首の部分を拡大して断面で) ---- */
+L2[14].svg=function(){
+  var o=SPD+cardR(30,40,360,290,.2)+cardR(410,40,360,290,.2);
+  function neck(cx,d,al){
+    var s="",L=cx-24,R=cx+24;
+    /* 首(ガラス)と、そこにあいた小さな空気孔 */
+    s+=G(d,'<path d="M'+L+' 112 L'+L+' 126 M'+L+' 146 L'+L+' 214 C'+L+' 232 '+(cx-92)+' 236 '+(cx-92)+' 270 L'+(cx-92)+' 322 L'+(cx+92)+' 322 L'+(cx+92)+' 270 C'+(cx+92)+' 236 '+R+' 232 '+R+' 214 L'+R+' 112" style="fill:#EAF4F8;fill-opacity:.5;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round"/><rect x="'+(L-6)+'" y="106" width="'+(R-L+12)+'" height="8" rx="3" style="fill:#EAF4F8;stroke:var(--ink);stroke-width:2.2"/><path d="M'+(cx-86)+' 290 L'+(cx+86)+' 290 L'+(cx+86)+' 318 L'+(cx-86)+' 318 Z" style="fill:#BFE0F0;opacity:.85"/><rect x="'+(L+3)+'" y="150" width="3" height="60" style="fill:#fff;opacity:.8"/>');
+    /* すりあわせの栓(頭・差し込む部分・溝) */
+    s+=G(d+1,'<path d="M'+(cx-12-0)+' 112 L'+(cx+12)+' 112 L'+(cx+10)+' 200 L'+(cx-10)+' 200 Z" style="fill:#EAF4F8;fill-opacity:.85;stroke:var(--ink);stroke-width:2.2"/><path d="M'+(cx-38)+' 84 Q'+(cx-38)+' 60 '+cx+' 60 Q'+(cx+38)+' 60 '+(cx+38)+' 84 L'+(cx+30)+' 106 L'+(cx-30)+' 106 Z" style="fill:#EAF4F8;fill-opacity:.9;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round"/><path d="M'+(cx-28)+' 78 Q'+(cx-24)+' 66 '+(cx-10)+' 64" style="stroke:#fff;stroke-width:4;fill:none;stroke-linecap:round;opacity:.9"/>');
+    /* 栓の溝: 合わせた側=左(空気孔の高さにある)、ずらした側=手前 */
+    var gx=al?cx-12:cx-3;
+    s+=G(d+2,'<rect x="'+gx+'" y="106" width="6" height="64" rx="2" style="fill:var(--paper,#fff);stroke:var(--ink);stroke-width:1.6"/>');
+    return s;}
+  function pn(cx,al){
+    var k=al?0:1,L=cx-80,t="";
+    t+=neck(cx,3,al);
+    t+=lab(cx-60,100,"栓の溝",3.8,"end",14)+ldr(cx-56,98,cx-14,124,3.9)+lab(cx-60,150,"空気孔",3.5,"end",14)+ldr(cx-56,148,cx-24,136,3.6);
+    if(al){var a="",i;for(i=0;i<4;i++)a+=mvd(cx-54,136,32,0,1.3,11+i*.45,3.2,"#8A8F94")+mvd(cx-18,142,0,60,1.3,11.4+i*.45,3.2,"#8A8F94");t+=ko(24,a);}
+    else t+=G(25,'<g transform="translate('+(cx-24)+' 136)"><line x1="-7" y1="-7" x2="7" y2="7" style="stroke:#C8203F;stroke-width:3.5"/><line x1="-7" y1="7" x2="7" y2="-7" style="stroke:#C8203F;stroke-width:3.5"/></g>');
+    t+=G(37,'<g transform="translate('+cx+' 250)"><circle r="16" style="fill:var(--flame);stroke:var(--ink);stroke-width:1.2"/><text y="7" text-anchor="middle" style="font:700 22px var(--sans);fill:#fff">!</text></g>');
+    return '<g transform="translate('+cx+' 82) scale(.86) translate('+(-cx)+' -60)">'+t+'</g>';}
+  o+=pn(210,true)+pn(590,false);
+  o+=tt(210,66,"合わせる:空気が出入りできる",10,18,"hv")+tt(590,66,"ずらす:密閉される",24,18,"hv");
+  return o;};
+/* ---- 15 沸騰石の入れ忘れ ---- */
+L2[15].svg=function(){
+  var o=SPD+cardR(30,44,360,286,.2)+cardR(410,44,360,286,.2),i;
+  function rig(cx,d,fl){
+    var s=G(d,'<path d="M'+(cx-36)+' 266 L'+(cx-54)+' 316 M'+cx+' 268 L'+cx+' 318 M'+(cx+36)+' 266 L'+(cx+54)+' 316" style="stroke:var(--ink);stroke-width:3;fill:none;stroke-linecap:round"/><ellipse cx="'+cx+'" cy="266" rx="46" ry="6" style="fill:#D5DADD;stroke:var(--ink);stroke-width:2"/><ellipse cx="'+cx+'" cy="266" rx="42" ry="4" style="fill:#BFC5C8"/>');
+    s+=G(d,GW.burner(cx,324,36,{flame:false})+GW.flaskE(cx,262,124,24,128,50,{lv:.42}));
+    return s;}
+  function flame(cx,d){return G(d,'<g class="flame"><path d="M'+cx+' 290 C'+(cx-9)+' 286 '+(cx-9)+' 280 '+cx+' 272 C'+(cx+9)+' 280 '+(cx+9)+' 286 '+cx+' 290 Z" style="fill:#7FB2F5;stroke:#3C6FC4;stroke-width:1.2"/><path d="M'+cx+' 290 C'+(cx-4)+' 287 '+(cx-4)+' 283 '+cx+' 278 C'+(cx+4)+' 283 '+(cx+4)+' 287 '+cx+' 290 Z" style="fill:#F6E27A"/></g>');}
+  o+=rig(210,.5)+rig(590,.5)+flame(210,.9)+tt(210,76,"×  加熱中に入れる",8,20,"nm")+tt(590,76,"○  冷ましてから入れる",20,20,"nm");
+  /* 左: 加熱したまま石を入れる → 突沸 */
+  o+=G(9,'<g class="trv" style="--d:9s;--dur:1.2s;--mx:0px;--my:120px">'+spChip(210,128,7)+'</g>');
+  o+=ko(10.2,"");
+  var b="";for(i=0;i<9;i++)b+=mvd(188+i*5,236,(i%3-1)*10,-100-(i%4)*14,.9,10.4+i*.1,4.5+(i%3),"#E6F3FA");
+  o+=b+G(11,'<text x="210" y="112" text-anchor="middle" style="font:700 26px var(--sans);fill:#C8203F">突沸!</text>');
+  o+=G(10.4,'<path d="M196 150 L192 130 M224 150 L228 130 M210 146 L210 120" style="stroke:#C8203F;stroke-width:3;stroke-linecap:round;fill:none"/>');
+  /* 右: 加熱を止める → 冷めてから石を入れる → 加熱 */
+  o+=ko(20,flame(590,.9));
+  o+=ko(31,G(22,'<text x="590" y="98" text-anchor="middle" class="cl" style="font-size:16px">加熱を止める</text><text x="590" y="120" text-anchor="middle" class="cl" style="font-size:16px">液温が下がるまで待つ</text>'));
+  o+=G(27,'<g class="trv" style="--d:27s;--dur:1.2s;--mx:0px;--my:114px">'+spChip(590,134,7)+'</g>');
+  o+=ko(28.4,"");
+  o+=G(28.4,spChip(590,246,7));
+  o+=flame(590,31);
+  var sm="";for(i=0;i<4;i++)sm+=mvd(584+i*4,236,0,-26,1.4,32+i*.5,2.2,"#fff");
+  o+=sm+G(31.5,'<text x="590" y="98" text-anchor="middle" class="hv" style="font-size:17px">沸騰石を入れてから</text><text x="590" y="120" text-anchor="middle" class="hv" style="font-size:17px">もう一度加熱する</text>');
+  return o;};
+/* ---- 16 薄層クロマトグラフィー ---- */
+L2[16].svg=function(){
+  var o=SPD,Y0=256;
+  o+=G(.3,GW.beaker(180,302,244,232,{})+'<path d="M64 70 Q180 56 296 70 Q180 80 64 70 Z" style="fill:#EAF4F8;fill-opacity:.8;stroke:var(--ink);stroke-width:2"/>');
+  o+=lvl('<rect x="63" y="274" width="234" height="27" style="'+LQ+'"/>',.6,1,0,1);
+  /* プレート(ガラス板+シリカゲル層) */
+  o+=G(1,'<rect x="130" y="86" width="110" height="212" rx="2" style="fill:#F4F2EA;stroke:var(--ink);stroke-width:2"/><rect x="133" y="89" width="104" height="206" style="fill:none;stroke:#D2CFC2;stroke-width:1"/><line x1="130" y1="'+Y0+'" x2="240" y2="'+Y0+'" style="stroke:#7B7F82;stroke-width:1.6"/>');
+  o+=lvl('<rect x="133" y="112" width="104" height="160" style="fill:#7FB6E8;opacity:.35"/>',14,12,0,1);
+  o+=ko(14,dotc(165,Y0-2,5,"#2E7D32",8,1)+dotc(205,Y0-2,5,"#C8203F",8.2,1));
+  o+=G(14,'<g class="trv" style="--d:14s;--dur:12s;--mx:0px;--my:-92px"><circle cx="165" cy="'+(Y0-2)+'" r="5" style="fill:#2E7D32;stroke:var(--ink);stroke-width:1.2"/></g>');
+  o+=G(14,'<g class="trv" style="--d:14s;--dur:12s;--mx:0px;--my:-46px"><circle cx="205" cy="'+(Y0-2)+'" r="5" style="fill:#C8203F;stroke:var(--ink);stroke-width:1.2"/></g>');
+  o+=lab(310,264,"原点(鉛筆の線)",3.2,"start",15)+ldr(244,Y0,306,260,3.4);
+  o+=lab(310,296,"溶媒",1,"start");
+  o+=lab(310,116,"溶媒の先端",26,"start")+ldr(244,112,306,114,26.2);
+  o+=lab(94,64,"ふた",1.2,"end",14)+ldr(98,62,120,70,1.3);
+  var dx=(function(x,y1,y2,d){return G(d,'<path d="M'+x+' '+y1+' L'+x+' '+y2+' M'+(x-5)+' '+(y1-8)+' L'+x+' '+y1+' L'+(x+5)+' '+(y1-8)+' M'+(x-5)+' '+(y2+8)+' L'+x+' '+y2+' L'+(x+5)+' '+(y2+8)+'" style="stroke:var(--flame);stroke-width:2;fill:none"/>');});
+  o+=dx(112,168,Y0,28.5)+tt(100,214,"a",29,20,"hv","end");
+  o+=dx(252,112,Y0,28.8)+tt(268,190,"b",29,20,"hv","start");
+  o+=cardR(430,60,340,92,28)+fe12(556,90,"Rf値 =","a","b",30,22,"var(--ink)")+tt(600,142,"a:試料の移動距離  b:溶媒の移動距離",30.4,15,"cl");
+  o+=cardR(430,170,340,100,32)+tt(600,200,"例  溶媒 6.0cm 進んだとき",32.4,16,"mut")+tt(600,230,"A 3.6cm → Rf = 0.60",33,20,"nm")+tt(600,258,"B 1.8cm → Rf = 0.30",35,20,"nm");
+  o+=G(38,'<rect x="430" y="286" width="340" height="40" rx="10" style="fill:var(--surface);stroke:var(--flame);stroke-width:2"/><text x="600" y="313" text-anchor="middle" class="hv" style="font-size:17px">条件が同じなら、物質ごとに一定</text>');
+  o+=tg("補足",44);
+  return o;};
+
+/*L2FIX2end*/
 /* 見出し(吸引ろ過〜)と、まとめの位置 */
 addHd2(L2,11,[[0,999,"吸引ろ過"]]);
 addHd2(L2,12,[[0,999,"ろ紙の折り方"]]);
@@ -1268,9 +1490,85 @@ addHd2(L2,14,[[0,999,"栓の溝と空気孔"]]);
 addHd2(L2,15,[[0,999,"沸騰石の入れ忘れ"]]);
 addHd2(L2,16,[[0,999,"薄層クロマト(TLC)"]]);
 addHd2(L2,17,[[0,999,"身近な抽出"]]);
+/*L2FIX3*/
+/* ===== 第2回 補足: 溶解度と析出量(冷却・蒸発) と 挑戦問題 ===== */
+function spXtal(x,y,k,s){s=s||1;var r=(k*47)%60-30;return '<g transform="translate('+x+' '+y+') rotate('+r+') scale('+s+')"><polygon points="-5,2 -2,-5 5,-3 6,3 0,5" style="fill:#fff;stroke:#7B8A92;stroke-width:1.2;stroke-linejoin:round"/><line x1="-2" y1="-4" x2="0" y2="3" style="stroke:#C8D3D8;stroke-width:.9"/></g>';}
+function spSolBeaker(cx,by,w,h,lv,d,crys,n){
+  var s=GW.beaker(cx,by,w,h,{lv:lv,liq:"#CFE6F4"}),i;
+  for(i=0;i<(crys||0);i++)s+=G(d+i*.15,spXtal(cx-w/2+14+(i*17)%(w-28),by-8-((i*7)%3)*5,i+1));
+  return s;}
+var SOLQ={t:2,id:"sol"};
+var SOLA={d:56,caps:[[0,"溶解度の数字を使うと、冷やしたときに出てくる結晶の量を計算できます。例は硝酸カリウムです。溶解度は60℃で110、20℃で32です。単位は、水100グラムに溶ける最大の質量です。"],[12,"60℃の飽和水溶液420グラムを、20℃まで冷やします。まず、60℃の飽和水溶液の組成を見ます。水100グラムに硝酸カリウムが110グラム溶けていて、溶液は合わせて210グラムです。"],[26,"20℃では、水100グラムに溶けるのは32グラムだけです。ですから、110から32をひいた78グラムが、結晶になって出てきます。"],[38,"ここで比に注目します。溶液210グラムのとき、結晶は78グラムです。溶液が420グラムなら、結晶は同じ割合で出ます。"],[48,"よって、420に210ぶんの78をかけて、156グラムです。"]],
+ svg:function(){
+  var o=SPD,i;
+  /* 表 */
+  o+=cardR(20,44,360,98,.3)+tt(200,72,"硝酸カリウム KNO₃ の溶解度  [g/水100 g]",.6,15,"hv");
+  o+=G(1,'<line x1="40" y1="82" x2="360" y2="82" style="stroke:var(--line);stroke-width:1.4"/><line x1="200" y1="82" x2="200" y2="130" style="stroke:var(--line);stroke-width:1.4"/>');
+  o+=tt(120,104,"60℃",1.2,17,"nm")+tt(280,104,"20℃",1.2,17,"nm")+tt(120,130,"110",1.4,22,"hv")+tt(280,130,"32",1.4,22,"hv");
+  /* ビーカー(60℃: 全部溶けている → 20℃: 結晶が出る) */
+  o+=G(12,spSolBeaker(110,318,110,126,.78,12,0));
+    o+=tt(110,162,"60℃",12.5,18,"hv")+tt(110,182,"飽和水溶液 420 g",12.6,15,"cl");
+  o+=G(26,'<path d="M178 250 L230 250 M222 242 L230 250 L222 258" style="stroke:var(--ink);stroke-width:3;fill:none;stroke-linecap:round"/>')+tt(204,236,"冷やす",26.4,15,"cl");
+  o+=G(26.6,spSolBeaker(300,318,110,126,.78,27,10));
+  o+=tt(300,162,"20℃",27,18,"hv")+tt(300,182,"結晶が出る",27.2,15,"cl");
+  /* 右: 棒の図 */
+  o+=cardR(400,44,380,286,.3);
+  o+=tt(590,74,"60℃の飽和水溶液 210 g",12.4,16,"hv");
+  o+=G(13,'<rect x="430" y="88" width="120" height="30" style="fill:#BFE0F0;stroke:var(--ink);stroke-width:1.6"/><rect x="550" y="88" width="132" height="30" style="fill:#F2B66B;stroke:var(--ink);stroke-width:1.6"/>');
+  o+=tt(490,108,"水 100",13.4,15,"nm")+tt(616,108,"KNO₃ 110",13.4,15,"nm");
+  o+=tt(590,152,"20℃に冷やすと",26.4,16,"hv");
+  o+=G(27,'<rect x="430" y="164" width="120" height="30" style="fill:#BFE0F0;stroke:var(--ink);stroke-width:1.6"/><rect x="550" y="164" width="38" height="30" style="fill:#F2B66B;stroke:var(--ink);stroke-width:1.6"/><rect x="588" y="164" width="94" height="30" style="fill:#fff;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:4 3"/>');
+  o+=tt(490,184,"水 100",27.4,15,"nm")+tt(569,184,"32",27.4,15,"nm")+tt(635,184,"結晶 78",28,15,"hv");
+  o+=tt(590,226,"比:溶液 210 g → 結晶 78 g",38.4,17,"nm");
+  o+=tt(590,256,"溶液 420 g のとき",48,16,"cl")+fe12(448,292,"結晶 =  420 ×","78","210",48.4,22,"var(--ink)")+tt(676,298,"= 156 g",50,24,"hv","start");
+  o+=tg("補足",12);
+  return o;}};
+var SOLB={d:50,caps:[[0,"水が蒸発すると、結晶が出てきます。20℃の硝酸カリウムの飽和水溶液から、水がゆっくり蒸発していく様子です。"],[11,"温度が同じなら、水100グラムに溶けるのは32グラムのままです。水が50グラム減ると、溶けていられるのは、32グラムの半分の16グラムです。"],[26,"溶けていられなくなった16グラムが、結晶として出てきます。温度は変えていません。"],[36,"冷却と蒸発の両方があるときは、先に蒸発させて、そのあとで冷却します。水の量が変わるので、残った水の量を先に書き出してから考えます。"],[44,"結晶が水和物のときは、結晶の中に入っている水の分も考えます。これは挑戦問題で練習します。"]],
+ svg:function(){
+  var o=SPD,i;
+  o+=cardR(20,44,360,286,.3);
+  o+=tt(200,74,"20℃ 飽和水溶液(水 100 g あたり KNO₃ 32 g)",.6,15,"hv");
+  o+=G(1,lvl('<rect x="127" y="179" width="146" height="137" style="fill:#CFE6F4;opacity:.9"/>',4,26,1,.62));
+  o+=G(1,GW.beaker(200,318,150,170,{}));
+  /* 蒸気 */
+  var v="";for(i=0;i<6;i++)v+=mvd(150+i*20,176,(i%2?6:-6),-70,2.2,3+i*.8,3.2,"#C9D8E0");
+  o+=ko(30,v);
+  /* 結晶がたまる */
+  for(i=0;i<9;i++)o+=G(16+i*1.2,spXtal(150+(i*23)%100,312-((i*5)%3)*6,i+1));
+  o+=lab(300,154,"水が蒸発",5,"start",14)+lab(300,300,"結晶",18,"start",14)+ldr(296,298,236,308,18.2);
+  o+=cardR(400,44,380,286,.3);
+  o+=tt(590,76,"水 50 g が蒸発したとき",11.4,16,"hv");
+  o+=tt(590,112,"水 100 g : 溶ける量 32 g",12,17,"nm");
+  o+=tt(590,142,"= 水 50 g : 溶ける量 x",13,17,"nm");
+  o+=fe12(450,190,"x =  32 ×","50","100",18,22,"var(--ink)")+tt(630,196,"= 16 g",20,24,"hv","start");
+  o+=G(26.4,'<rect x="430" y="224" width="320" height="44" rx="10" style="fill:var(--surface);stroke:var(--flame);stroke-width:2"/><text x="590" y="253" text-anchor="middle" class="hv" style="font-size:17px">この 16 g が結晶として出る</text>');
+  o+=G(36.4,'<rect x="430" y="278" width="320" height="38" rx="10" style="fill:var(--surface);stroke:var(--line);stroke-width:1.6"/><text x="590" y="303" text-anchor="middle" class="cl" style="font-size:15px">先に蒸発 → あとで冷却</text>');
+  o+=tg("補足",11);
+  return o;}};
+L2.splice(17,0,SOLA,SOLB);
+addHd2(L2,17,[[0,999,"溶解度と析出量:冷却"]]);
+addHd2(L2,18,[[0,999,"溶解度と析出量:蒸発"]]);
+/* ========== 第2回 入試レベル 挑戦問題 ========== */
+var CHAL=CHAL||{};
+CHAL[2]=[
+{t:"挑戦1 溶解度と結晶の析出量(冷却と水の蒸発)",
+ q:"硝酸カリウム KNO<sub>3</sub> の溶解度(水100 g に溶ける最大の質量)は、60℃で 110 g、20℃で 32 g である。次の問いに答えよ。",
+ sub:["60℃の硝酸カリウムの飽和水溶液 420 g を 20℃まで冷却すると、何 g の結晶が析出するか。","60℃の硝酸カリウムの飽和水溶液 420 g から、温度を 60℃に保ったまま水 50 g を蒸発させると、何 g の結晶が析出するか。","60℃の硝酸カリウムの飽和水溶液 420 g から水 100 g を蒸発させ、そのあと 20℃まで冷却すると、全部で何 g の結晶が析出するか。"],
+ hints:["60℃の飽和水溶液は、水 100 g に KNO<sub>3</sub> 110 g が溶けていて、溶液は 210 g である。420 g はその2倍である。","(2) 温度が同じなら、水 100 g に溶ける量は変わらない。減った水 50 g に溶けていた分が結晶になる。","(3) 先に水の量を書き出す。蒸発のあと、水は何 g 、溶けている KNO<sub>3</sub> は何 g 残っているか。そのあとで20℃の溶解度と比べる。"],
+ ans:"(1) 156 g　(2) 55 g　(3) 188 g",
+ sol:["<b>(1)</b> 60℃の飽和水溶液 210 g(水 100 g + KNO<sub>3</sub> 110 g)を 20℃にすると、水 100 g には 32 g しか溶けないので、110 − 32 = 78 g が結晶になる。","比は、溶液 210 g : 結晶 78 g = 420 g : <i>x</i> なので、<i>x</i> = 420 × "+FR("78","210")+" = <b>156 g</b>","<b>(2)</b> 60℃では、水 100 g に 110 g 溶ける。水 50 g に溶けていた分は、110 × "+FR("50","100")+" = <b>55 g</b>","<b>(3)</b> 60℃の飽和水溶液 420 g は、水 200 g と KNO<sub>3</sub> 220 g である。","水 100 g を蒸発させると、水は 100 g、KNO<sub>3</sub> は 220 g のまま残る。","20℃では、水 100 g に 32 g しか溶けないので、結晶は 220 − 32 = <b>188 g</b>","(蒸発の分と冷却の分を分けると、蒸発で 110 g、冷却で 110 − 32 = 78 g で、合わせて 188 g と確かめられる)"]},
+{t:"挑戦2 水和物の結晶の析出(硫酸銅(Ⅱ)五水和物)",
+ q:"硫酸銅(Ⅱ) CuSO<sub>4</sub>(無水物)の溶解度は、60℃で 40 g、20℃で 20 g(水100 g あたりの無水物の質量)である。結晶は硫酸銅(Ⅱ)五水和物 CuSO<sub>4</sub>・5H<sub>2</sub>O として析出する。式量は CuSO<sub>4</sub> = 160、H<sub>2</sub>O = 18 とする。",
+ sub:["60℃の硫酸銅(Ⅱ)の飽和水溶液 280 g を 20℃まで冷却すると、CuSO<sub>4</sub>・5H<sub>2</sub>O の結晶は何 g 析出するか。有効数字2桁で答えよ。","CuSO<sub>4</sub>・5H<sub>2</sub>O の結晶 50 g を水に溶かして、60℃の飽和水溶液をつくりたい。加える水は何 g か。"],
+ hints:["CuSO<sub>4</sub>・5H<sub>2</sub>O = 250。結晶 1 g 中に、CuSO<sub>4</sub> が "+FR("160","250")+" g、水が "+FR("90","250")+" g 含まれる。","(1) 析出した結晶を <i>x</i> g とおく。結晶に含まれる CuSO<sub>4</sub> と水の分だけ、溶液の中の溶質と水が減る。","(1) 冷却後の溶液は飽和なので、「溶質 : 水 = 20 : 100」になる。"],
+ ans:"(1) 70 g　(2) 62 g",
+ sol:["<b>(1)</b> 60℃の飽和水溶液 280 g は、水 200 g と CuSO<sub>4</sub> 80 g である。","析出した CuSO<sub>4</sub>・5H<sub>2</sub>O を <i>x</i> g とすると、その中の CuSO<sub>4</sub> は "+FR("160","250")+" <i>x</i> g、水は "+FR("90","250")+" <i>x</i> g。","冷却後の溶液は、CuSO<sub>4</sub> が 80 − "+FR("160","250")+" <i>x</i>、水が 200 − "+FR("90","250")+" <i>x</i> で、20℃の飽和水溶液である。","溶質 : 水 = 20 : 100 より、"+FR("80 − 0.64<i>x</i>","200 − 0.36<i>x</i>")+" = "+FR("20","100"),"5(80 − 0.64<i>x</i>) = 200 − 0.36<i>x</i>　→　400 − 3.2<i>x</i> = 200 − 0.36<i>x</i>　→　200 = 2.84<i>x</i>","<i>x</i> = 70.4 ≒ <b>70 g</b>","<b>(2)</b> 結晶 50 g 中に、CuSO<sub>4</sub> は 50 × "+FR("160","250")+" = 32 g、水は 50 × "+FR("90","250")+" = 18 g 含まれる。","加える水を <i>y</i> g とすると、60℃の飽和水溶液は 溶質 : 水 = 40 : 100 なので、"+FR("32","18 + <i>y</i>")+" = "+FR("40","100"),"18 + <i>y</i> = 80　→　<i>y</i> = <b>62 g</b>"]}
+];
+
+/*L2FIX3end*/
 /* 第2回は10分に収めるため、発展・補足を別項目(補2)に分ける。17(抽出の身近な例)は本編に残す */
-var L2S=[{d:8,caps:[[0,"ここは発展・補足です。本編の第2回で学んだ分離の方法をさらに深めます。分留、吸引ろ過、ろ紙の折り方、保温漏斗、栓の溝、沸騰石、薄層クロマトグラフィーを見ていきます。"]],svg:title1("分留・吸引ろ過・保温漏斗・薄層クロマトグラフィー")}].concat([L2[6]],L2.slice(11,17));
-L2.splice(11,6);
+var L2S=[{d:8,caps:[[0,"ここは発展・補足です。本編の第2回で学んだ分離の方法をさらに深めます。分留、吸引ろ過、ろ紙の折り方、保温漏斗、栓の溝、沸騰石、薄層クロマトグラフィーを見ていきます。"]],svg:title1("分留・吸引ろ過・保温漏斗・薄層クロマトグラフィー")}].concat([L2[6]],L2.slice(11,19));
+L2.splice(11,8);
 L2.splice(6,1);
 /* ========== 第3回 構成元素の確認 ========== */
 function addHd2(arr,i,list){var f=arr[i].svg,D=arr[i].d;list=list.map(function(h){return [h[0],Math.min(h[1],D),h[2]];});arr[i].svg=function(p,e){return f(p,e)+HDR(list);};}
