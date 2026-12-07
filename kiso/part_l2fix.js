@@ -22,14 +22,14 @@ function spRingFront(cx,y,rx){return '<path d="M'+(cx-rx)+' '+y+' A'+rx+' '+(rx*
 function spShine(x,y,h,w){return '<rect x="'+x+'" y="'+y+'" width="'+(w||3.4)+'" height="'+h+'" rx="'+((w||3.4)/2)+'" style="fill:#fff;opacity:.7"/>';}
 /* ---- ろ過の選択問題: ろうと台+ろうと+ろ紙+ビーカー+ガラス棒 を1組 ---- */
 function spFilt(x0,rod,touch,t0,ok){
-  var o="",fx=x0+80,bt=282,bw=92,bcx=touch?fx+43:fx+1,top=112,i;
+  var o="",fx=x0+80,bt=282,bw=92,bcx=touch?fx+39.6:fx+1,top=112,i;
   var lx=rod?fx+20:fx+8,ly=rod?90:80;
   o+=G(t0,spBase(x0+8,bt,152)+spRod(x0+22,92,bt-4,8));
   o+=G(t0+.2,spBoss(x0+26,148)+spArm(x0+26,fx-26,148)+spRingBack(fx,148,27));
   /* 受けのビーカー(目盛り・液・つや) */
   o+=G(t0+.3,GW.beaker(bcx,bt-5,bw,100,{lv:.15,nograd:0}));
   /* ろうと(ろ紙つき) */
-  o+=G(t0+.4,GW.funnel(fx,top,70,48,64,{paper:true,cut:true,sw:7}));
+  o+=G(t0+.4,GW.funnel(fx,top,70,48,64,{paper:true,cut:true,sw:7,flip:touch}));
   o+=G(t0+.5,spRingFront(fx,148,27));
   /* ろうとの中の液 */
   o+=G(t0+.7,'<path d="M'+(fx-15)+' '+(top+30)+' L'+(fx+15)+' '+(top+30)+' L'+(fx+2)+' '+(top+44)+' L'+(fx-2)+' '+(top+44)+' Z" style="fill:url(#spW);opacity:.9"/>');
@@ -45,11 +45,11 @@ function spFilt(x0,rod,touch,t0,ok){
   }
   /* 足の先から出る液 */
   if(touch){
-    o+=G(t0+1,'<path d="M'+(fx-3)+' '+(top+114)+' L'+(fx-3)+' '+(bt-5-15)+'" style="stroke:#86BDE0;stroke-width:2.4;fill:none;stroke-linecap:round"/>');
-    for(i=0;i<3;i++)o+=mvd(fx-3,top+112,0,70,1.1,t0+1+i*.4,1.8,"#6FAAD2");
+    o+=G(t0+1,'<path d="M'+(fx-3)+' '+(top+122)+' L'+(fx-3)+' '+(bt-5-15)+'" style="stroke:#86BDE0;stroke-width:2.2;fill:none;stroke-linecap:round"/>');
+    for(i=0;i<3;i++)o+=mvd(fx-3,top+124,0,26,.9,t0+1+i*.4,1.6,"#6FAAD2");
   }else{
-    for(i=0;i<3;i++)o+=mvd(fx+1,top+114,0,64,.9,t0+1+i*.35,2.4,"#6FAAD2");
-    [[bcx-22,bt-34],[bcx+20,bt-40],[bcx-8,bt-52],[bcx+30,bt-30]].forEach(function(p,k){o+=G(t0+1.8+k*.15,'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(k%2?1.8:2.6)+'" style="fill:#86BDE0;stroke:#4E8CB5;stroke-width:.8"/>');});
+    for(i=0;i<3;i++)o+=mvd(fx+1,top+122,0,34,.8,t0+1+i*.35,2.4,"#6FAAD2");
+    [[bcx-14,bt-26],[bcx+12,bt-30],[bcx-2,bt-34]].forEach(function(p,k){o+=G(t0+1.8+k*.15,'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(k%2?1.8:2.6)+'" style="fill:#86BDE0;stroke:#4E8CB5;stroke-width:.8"/>');});
   }
   return o;}
 L2[3].svg=function(){
@@ -136,18 +136,18 @@ L2[4].svg=function(){
   o+=G(20,hose2('M311 112 L311 94 Q311 82 323 82 L348 82')+hose2('M500 262 L500 284 Q500 296 488 296 L468 296'));
   /* --- アダプター・三角フラスコ --- */
   o+=G(25,tube('M566 212 L592 216 Q650 226 650 262',8,"#EAF4F8")+'<path d="M570 208 L582 211" style="stroke:#fff;stroke-width:2;opacity:.8"/>');
-  o+=G(26,GW.flaskE(AX,326,84,26,92,26,{anim:[38.6,12,.02,.12],liq:"#D5E3E9"})+'<polygon points="634,229 666,229 669,247 631,247" style="fill:#C9CDD2;stroke:var(--ink);stroke-width:1.8"/><path d="M634 237 L667 237" style="stroke:var(--ink);stroke-width:1;opacity:.45"/>');
+  o+=G(26,GW.flaskE(AX,326,84,26,92,26,{anim:[38.6,12,.02,.12],liq:"#9FD3CC"})+'<polygon points="634,229 666,229 669,247 631,247" style="fill:#C9CDD2;stroke:var(--ink);stroke-width:1.8"/><path d="M634 237 L667 237" style="stroke:var(--ink);stroke-width:1;opacity:.45"/>');
   /* --- 動き --- */
   [[120,246,0],[134,247,.5],[147,246,.9],[128,240,1.3],[142,242,.2]].forEach(function(b,i){o+=mvd(b[0],b[1],(i%2?2:-2),-18,1.5,29+b[2],2.2,"#fff");});
   [0,.7,1.4].forEach(function(k){o+=mvd(135,176,0,-34,1.8,31+k,3,"#C9CED2")+mvd(148,142,100,17,1.1,32.4+k*.5,3,"#C9CED2");});
   var cd='<g transform="translate('+OX+' '+OY+') rotate(10)">';
   [0,.9,1.8,2.7].forEach(function(k){cd+=mvd(-12,0,150,0,3,33+k,2.6,"#C9CED2");});
-  [0,1,2].forEach(function(k){cd+=mvd(160,2.6,112,0,2.6,38+k*.9,2.6,"#F4F7F8");});
+  [0,1,2].forEach(function(k){cd+=mvd(160,2.6,112,0,2.6,38+k*.9,2.6,"#7CC4BA");});
   [0,.8,1.6,2.4].forEach(function(k){cd+=mvd(250,-6,-200,0,3.4,30+k,2.6,"#1F6FD0")+mvd(250,6,-200,0,3.4,30.4+k,2.6,"#1F6FD0");});
   o+=cd+'</g>';
   [0,.6,1.2,1.8].forEach(function(k){o+=mvd(468,296,0,0,.1,0,0,"none");o+=mvd(488,296,0,0,.1,0,0,"none");});
   [0,.6,1.2,1.8].forEach(function(k){o+=mvd(500,284,0,-20,1.2,30+k,2.6,"#1F6FD0")+mvd(311,100,0,-18,1.2,34+k,2.6,"#1F6FD0");});
-  [0,.9,1.8].forEach(function(k){o+=mvd(650,240,0,70,1.5,38.6+k,2.8,"#F4F7F8");});
+  [0,.9,1.8].forEach(function(k){o+=mvd(650,240,0,70,1.5,38.6+k,2.8,"#7CC4BA");});
   /* --- ラベル --- */
   o+=lab(122,64,"温度計",11,"end")+ldr(124,60,131,66,11.2);
   o+=lab(46,176,"スタンド",3.4,"start");

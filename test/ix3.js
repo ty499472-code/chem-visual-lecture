@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file:///home/claude/chem-dbg.html');await p.waitForTimeout(800);
+console.log(JSON.stringify(await p.evaluate(()=>{const B=__kz.BOOKS.find(x=>x.id==='kiso');const r=[];for(const k in B.vid)B.vid[k].forEach((s,i)=>{if(s.caps[0][1].indexOf('氷を−3℃')==0)r.push([k,i])});return r})));await b.close();})();
