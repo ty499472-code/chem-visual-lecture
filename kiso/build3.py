@@ -1,0 +1,31 @@
+# 公開ページ(base_chem.html)を土台に、part_r*.js / part_rkw.js だけ差し替えて chem-all.html を作る
+import re,glob,os,json,sys
+d='/home/claude/kiso/'
+B=open('/home/claude/base_chem.html',encoding='utf8').read()
+def parts():
+    fs=sorted(glob.glob(d+'part_r[0-9]*.js'))
+    return fs
+def vidline():
+    items=[]
+    for f in parts():
+        m=re.match(r'part_r(\d+)(s?)\.js',os.path.basename(f));n,s=m.group(1),m.group(2)
+        items.append((int(n),1 if s else 0,('"補%s":R%sS'%(n,n)) if s else '%s:R%s'%(n,n)))
+    items.sort()
+    return 'BOOKS[1].vid={'+','.join(i[2] for i in items)+'};'
+lessons_r=''.join(open(f,encoding='utf8').read() for f in parts())
+rkw=open(d+'part_rkw.js',encoding='utf8').read()
+S0='/* ========== 理論化学 第1回 気体の性質 ========== */'
+i0=B.index(S0);i1=B.index('\nKW_K[1]=[',i0)
+out=B[:i0]+lessons_r+B[i1+1:]   # i1+1: 改行は lessons_r 末尾の改行と重複させない
+out=re.sub(r'^BOOKS\[1\]\.vid=\{.*\};$',lambda m:vidline(),out,count=1,flags=re.M)
+j0=out.index('KW_R[1]=[');j1=out.index('\nvar CHAPTERS=CH_O',j0)
+out=out[:j0]+rkw+out[j1:]
+open('/home/claude/chem-all.html','w',encoding='utf8').write(out)
+# Web 用
+W='/home/claude/chem-visual-lecture/web/content/'
+open(W+'riron.js','w',encoding='utf8').write(lessons_r+'\n'+vidline()+'\n')
+k=open(W+'kiso.js',encoding='utf8').read()
+a=k.index('KW_R[1]=[');b=k.index('/* ---- 問題データ ---- */',a)
+k=k[:a]+rkw+k[b:]
+open(W+'kiso.js','w',encoding='utf8').write(k)
+print('BUILD ok',len(out),len(lessons_r))
