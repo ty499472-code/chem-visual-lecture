@@ -6,68 +6,71 @@ var SOLS=[
 /* 0 タイトル */
 {d:10,caps:[[0,"ここは発展・補足です。再結晶で使った溶解度を、くわしく見ていきます。溶解度の意味、溶解度曲線の読み方、飽和水溶液の濃さ、そして結晶がどれだけ出るかの計算を学びます。"]],svg:function(p){return titleSVG(p,'<text class="sub fadein" x="60" y="248" style="--d:1.2s">溶解度 ・ 溶解度曲線 ・ 結晶の析出量</text>');}},
 /* 1 溶解度とは: 溶解平衡 */
-{d:50,caps:[[0,"物質が水に溶ける量には、限りがあります。溶けきれなくなった状態を飽和といい、その水溶液を飽和水溶液といいます。"],[11,"粒子の動きで見てみます。水の中に固体を入れると、固体の表面から粒子が溶け出していきます。"],[22,"同時に、溶けた粒子が固体の表面にもどってもいきます。飽和水溶液では、溶け出す粒子の数と、もどる粒子の数が等しくなります。"],[34,"だから見かけ上、溶けている量は変わりません。この状態を溶解平衡といいます。"],[42,"水100グラムに溶ける物質の最大の質量を、溶解度といいます。温度が決まれば、物質ごとに決まった値です。"]],
+{d:50,caps:[[0,"物質が水に溶ける量には、限りがあります。溶けきれなくなった状態を飽和といい、その水溶液を飽和水溶液といいます。"],[11,"粒子の動きで見てみます。水の中に固体があると、固体の表面から粒子が溶け出して、水の中に散らばっていきます。"],[22,"同時に、溶けた粒子が固体の表面にもどってもいきます。飽和水溶液では、溶け出す粒子の数と、もどる粒子の数が等しくなります。"],[34,"だから見かけ上、溶けている量は変わりません。この状態を溶解平衡といいます。"],[42,"水100グラムに溶ける物質の最大の質量を、溶解度といいます。温度が決まれば、物質ごとに決まった値です。"]],
  svg:function(){
-  var o=SPD,i,X0=52,X1=392,Y0=96,Y1=262;
+  var o=SPD,k,i,e,P=12.2,R=6,CX=216,BY=299;
   o+=cardR(20,44,392,286,.3)+tt(216,70,"飽和水溶液の粒子のようす(拡大)",.5,15,"hv");
-  o+=G(1,'<rect x="'+X0+'" y="'+Y0+'" width="'+(X1-X0)+'" height="'+(290-Y0)+'" rx="10" style="fill:#CFE6F4;stroke:var(--ink);stroke-width:2.4"/>');
-  /* 固体(結晶) */
-  var cr='';for(i=0;i<8;i++)cr+='<circle cx="'+(148+(i%4)*26)+'" cy="'+(262+Math.floor(i/4)*24)+'" r="9.5" style="fill:#E8782A;stroke:var(--ink);stroke-width:1.3"/>';
-  o+=G(2,cr)+tt(60,270,"固体",2.4,13,"cl","start");
-  /* 溶けた粒子(壁・結晶・水面ではね返りながら動く) */
-  var ps=[[110,150],[170,190],[250,130],[300,210],[340,160],[210,230],[80,230],[360,230]],d0=[12,13.4,14.8,16.2,17.6,19,20.4,21.8];
-  ps.forEach(function(p,k){o+=bncG(X0+2,Y0+2,X1-2,252,8,d0[k],70+(k*29)%40,60+(k*43)%40,p[0],p[1],'<circle r="8" style="fill:#E8782A;stroke:var(--ink);stroke-width:1.3"/>');});
-  /* 溶ける→もどる 矢印 */
-  o+=G(12,'<path d="M168 254 L168 214" style="stroke:#C8203F;stroke-width:3.2;fill:none;stroke-linecap:round"/><path d="M161 222 L168 212 L175 222" style="stroke:#C8203F;stroke-width:3.2;fill:none;stroke-linecap:round"/>')+tt(168,204,"溶ける",12.4,13,"cl");
-  o+=G(22,'<path d="M234 214 L234 254" style="stroke:#1F6FD0;stroke-width:3.2;fill:none;stroke-linecap:round"/><path d="M227 246 L234 256 L241 246" style="stroke:#1F6FD0;stroke-width:3.2;fill:none;stroke-linecap:round"/>')+tt(234,204,"もどる",22.4,13,"cl");
-  o+=G(34,'<rect x="86" y="298" width="248" height="26" rx="10" style="fill:var(--surface);stroke:var(--flame);stroke-width:2"/><text x="210" y="316" text-anchor="middle" class="hv" style="font-size:14px">溶ける数 = もどる数(溶解平衡)</text>');
-  /* 右: まとめ */
+  o+=G(1,GW.beaker(216,308,300,204,{lv:.84,liq:"#CFE6F4"}));
+  var ev=[[6,1],[6,4],[6,7],[5,0],[5,9],[4,0]],Ts=[12,15,18,24,28,32],Tr=[23,26,29,35,38,41];
+  var pos=function(k,i){return [CX+(i-(14-k)/2)*P,BY-k*10.56];};
+  var c=function(p){return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+R+'" style="fill:#E8782A;stroke:var(--ink);stroke-width:.9"/>';};
+  var td=function(p,dx,dy,d){return '<g class="trv" style="--d:'+d+'s;--dur:3s;--mx:'+dx+'px;--my:'+dy+'px"><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+R+'" style="fill:#E8782A;stroke:var(--ink);stroke-width:.9"/></g>';};
+  var isEv=function(k,i){for(var q=0;q<ev.length;q++)if(ev[q][0]==k&&ev[q][1]==i)return q;return -1;};
+  var cr='';
+  for(k=0;k<7;k++)for(i=0;i<15-k;i++){var p=pos(k,i),q=isEv(k,i);cr+=q<0?c(p):ko(Ts[q],c(p));}
+  o+=G(1.5,cr);
+  ev.forEach(function(q,e){var p=pos(q[0],q[1]),dx=(e%2?8:-8),p2=[p[0]+dx2(e),p[1]-46];
+    o+=ko(Ts[e]+2.3,td(p,dx,-46,Ts[e]));
+    o+=G(Tr[e],ko(Tr[e]+3,td(p2,-dx2(e),46,Tr[e])));
+    o+=G(Tr[e]+3,c(p));
+    function dx2(n){return n%2?-8:8;}
+  });
+  o+=G(12,'<text x="74" y="226" class="cl" style="font-size:14px;fill:#C8203F">↑ 溶ける</text>');
+  o+=G(23,'<text x="74" y="250" class="cl" style="font-size:14px;fill:#1F6FD0">↓ もどる</text>');
+  o+=tt(300,232,"固体",1.8,13,"cl","start");
   o+=cardR(430,44,350,286,.3);
   o+=tt(605,76,"飽和水溶液",.6,16,"hv")+tt(605,100,"溶けきれなくなった水溶液",.8,14,"cl");
-  o+=G(34,'<path d="M470 150 L740 150" style="stroke:var(--line);stroke-width:1.4"/>');
-  o+=tt(605,176,"溶解度",42,18,"hv")+tt(605,200,"水 100 g に溶ける物質の最大の質量[g]",42.2,13,"cl");
-  o+=spBar(470,218,120,34,"#BFE0F0","水 100 g",42.4)+spBar(590,218,150,34,"#F2B66B","物質 S g",42.6)+tt(605,282,"単位は g/100 g水  温度で決まる",43,14,"cl");
+  o+=G(34,'<path d="M462 124 L748 124" style="stroke:var(--line);stroke-width:1.4"/><rect x="462" y="140" width="286" height="58" rx="12" style="fill:var(--surface);stroke:var(--flame);stroke-width:2"/><text x="605" y="166" text-anchor="middle" class="hv" style="font-size:17px">溶ける数 = もどる数</text><text x="605" y="188" text-anchor="middle" class="cl" style="font-size:14px">→ 溶解平衡</text>');
+  o+=tt(605,238,"溶解度",42,18,"hv")+tt(605,262,"水 100 g に溶ける物質の最大の質量",42.2,13,"cl")+tt(605,286,"温度が決まれば、物質ごとに決まった値",42.4,13,"cl");
   o+=tg("補足",1);
   return o;}},
 /* 2 溶解度曲線 */
-{d:62,caps:[[0,"溶解度を温度ごとに表したグラフを、溶解度曲線といいます。硝酸カリウム、塩化ナトリウム、硫酸銅(Ⅱ)の曲線です。"],[13,"固体の溶解度は、ふつう温度が高いほど大きくなります。硝酸カリウムは変化が大きく、60℃では110、20℃では32です。"],[26,"塩化ナトリウムは、温度が変わっても、ほとんど変わりません。そのため、冷やしても結晶があまり出ません。"],[36,"曲線の上の点は、ちょうど飽和した溶液です。曲線より下の点は、まだ溶ける余裕のある不飽和の溶液です。"],[48,"曲線より上の点は、溶けきれない分が結晶として出ている状態です。"],[56,"値を読むときは、点から横に線をのばして、縦軸の目盛りを読みます。"]],
+{d:62,caps:[[0,"溶解度を温度ごとに表したグラフを、溶解度曲線といいます。硝酸カリウムの曲線です。固体の溶解度は、ふつう温度が高いほど大きくなります。"],[12,"60℃の曲線の高さは110です。60℃では、水100グラムに110グラムまで溶ける、という意味です。この高さを、棒で表します。"],[26,"この棒を、そのまま20℃のところまで、横にずらしていきます。"],[36,"20℃の曲線の高さは32です。棒のうち、曲線をこえた部分は、溶けきれません。これが結晶になって出てきます。"],[48,"結晶の量は、110ひく32で、78グラムです。"],[54,"曲線の上にのった点は、ちょうど飽和した状態です。曲線より下は、まだ溶ける不飽和です。曲線をこえた分は、結晶になります。"]],
  svg:function(){
   var o=SPD,i,OX=96,OY=290,kx=4.4,ky=1.3,X=function(t){return OX+t*kx;},Y=function(v){return OY-v*ky;};
   o+=cardR(20,40,760,296,.3);
-  /* 目盛り */
   for(i=0;i<=4;i++){o+='<line x1="'+X(i*20)+'" y1="'+(OY)+'" x2="'+X(i*20)+'" y2="'+(OY-176)+'" style="stroke:var(--line);stroke-width:1;stroke-dasharray:3 4"/>'+tt(X(i*20),OY+20,String(i*20),.4,13,"mut");}
   for(i=0;i<=3;i++){o+='<line x1="'+OX+'" y1="'+Y(i*50)+'" x2="'+X(80)+'" y2="'+Y(i*50)+'" style="stroke:var(--line);stroke-width:1;stroke-dasharray:3 4"/>'+tt(OX-8,Y(i*50)+5,String(i*50),.4,13,"mut","end");}
   o+='<g class="fadein" style="--d:.3s"><line x1="'+OX+'" y1="'+OY+'" x2="'+OX+'" y2="'+(OY-186)+'" style="stroke:var(--ink);stroke-width:2.4"/><line x1="'+OX+'" y1="'+OY+'" x2="'+(X(80)+14)+'" y2="'+OY+'" style="stroke:var(--ink);stroke-width:2.4"/></g>';
   o+=tt(OX+4,OY-190,"溶解度 [g/水100 g]",.4,13,"mut","start")+tt(X(40),OY+40,"温度[℃]",.4,13,"mut");
-  var D={kno3:[[0,13],[10,21],[20,32],[30,46],[40,64],[50,85],[60,110],[70,138],[80,169]],cuso4:[[0,14],[20,20],[40,29],[60,40],[80,55]],nacl:[[0,36],[20,36],[40,36.5],[60,37],[80,38]]};
-  var pth=function(a){var s="";a.forEach(function(p,k){s+=(k?' L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1);});return s;};
-  var cv=function(a,col,d,dur){return '<path class="draw" pathLength="1" d="'+pth(a)+'" style="--d:'+d+'s;--dur:'+dur+'s;stroke:'+col+';stroke-width:3.6;fill:none;stroke-linejoin:round;stroke-linecap:round"/>';};
-  o+=cv(D.kno3,"#E8782A",1.5,5)+cv(D.nacl,"#2E7D32",5,3.5)+cv(D.cuso4,"#1F6FD0",8,4);
-  o+=tt(X(80)+8,Y(169)+4,"KNO₃",6.5,15,"nm","start")+tt(X(80)+8,Y(55)-6,"CuSO₄",12.5,15,"nm","start")+tt(X(80)+8,Y(38)+16,"NaCl",8.8,15,"nm","start");
-  /* 60℃と20℃を読む */
-  var rd=function(t,v,d){return G(d,'<line x1="'+X(t)+'" y1="'+OY+'" x2="'+X(t)+'" y2="'+Y(v)+'" style="stroke:var(--flame);stroke-width:1.8;stroke-dasharray:5 4"/><line x1="'+OX+'" y1="'+Y(v)+'" x2="'+X(t)+'" y2="'+Y(v)+'" style="stroke:var(--flame);stroke-width:1.8;stroke-dasharray:5 4"/>')+spPt(X(t),Y(v),d+.3,"#E8782A")+tt(OX+34,Y(v)-6,String(v),d+.5,15,"hv","middle");};
-  o+=rd(60,110,15)+rd(20,32,19);
-  /* 領域 */
-  o+=G(36,'<text x="'+X(40)+'" y="'+(Y(64)+34)+'" text-anchor="middle" class="cl" style="font-size:14px"></text>');
-  o+=spPt(X(70),Y(100),36.4,"#fff")+tt(X(70)+12,Y(100)+5,"不飽和",36.6,14,"cl","start")+spPt(X(50),Y(85),38,"#E8782A")+tt(X(50)-10,Y(85)+5,"飽和(曲線上)",38.2,14,"hv","end");
-  o+=spPt(X(50),Y(118),48.4,"#fff")+tt(X(50)-10,Y(118)+5,"結晶が出ている",48.6,14,"cl","end");
-  /* 右の説明 */
-  o+=cardR(530,56,236,200,.5)+tt(648,84,"固体の溶解度",.8,16,"hv");
-  o+=tt(648,118,"温度が高い → 大きい",14,15,"nm")+tt(648,150,"KNO₃  変化が大きい",14.4,15,"nm")+tt(648,182,"NaCl  ほとんど変わらない",26.4,15,"nm")+tt(648,222,"→ 再結晶には KNO₃",27,15,"hv");
+  var K=[[0,13],[10,21],[20,32],[30,46],[40,64],[50,85],[60,110],[70,138],[80,169]],pth="";
+  K.forEach(function(p,k){pth+=(k?' L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1);});
+  o+='<path class="draw" pathLength="1" d="'+pth+'" style="--d:1.5s;--dur:5s;stroke:#E8782A;stroke-width:3.6;fill:none;stroke-linejoin:round;stroke-linecap:round"/>'+tt(X(80)+8,Y(169)+4,"KNO₃",6.5,15,"nm","start");
+  var x60=X(60),x20=X(20),top=Y(110),bw=28,bh=OY-top;
+  o+=G(13,'<line x1="'+OX+'" y1="'+top+'" x2="'+x60+'" y2="'+top+'" style="stroke:var(--flame);stroke-width:1.8;stroke-dasharray:5 4"/>')+tt(OX+30,top-6,"110",13.4,15,"hv");
+  o+=G(27,'<rect x="'+(x60-bw/2)+'" y="'+top+'" width="'+bw+'" height="'+bh+'" style="fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 3"/>');
+  o+=G(13,'<g class="trv" style="--d:27s;--dur:6s;--mx:'+(x20-x60)+'px;--my:0px"><rect x="'+(x60-bw/2)+'" y="'+top+'" width="'+bw+'" height="'+bh+'" style="fill:#F2B66B;stroke:var(--ink);stroke-width:1.8"/></g>');
+  o+=spPt(x60,top,13.4,"#E8782A");
+  o+=G(34,'<line x1="'+OX+'" y1="'+Y(32)+'" x2="'+x20+'" y2="'+Y(32)+'" style="stroke:var(--flame);stroke-width:1.8;stroke-dasharray:5 4"/>')+tt(OX+30,Y(32)-6,"32",34.4,15,"hv");
+  o+=G(37,'<rect x="'+(x20-bw/2)+'" y="'+top+'" width="'+bw+'" height="'+(Y(32)-top)+'" style="fill:#fff;stroke:#C8203F;stroke-width:2;stroke-dasharray:4 3"/>')+tt(x20,top-10,"結晶 78 g",48,16,"hv")+spPt(x20,Y(32),37.2,"#E8782A");
+  o+=cardR(530,56,236,220,.5)+tt(648,84,"固体の溶解度",.8,16,"hv")+tt(648,116,"温度が高い → 大きい",1,15,"nm");
+  o+=G(54,'<path d="M552 136 L744 136" style="stroke:var(--line);stroke-width:1.4"/>')+tt(648,166,"曲線上 = 飽和",54.4,15,"nm")+tt(648,196,"曲線の下 = 不飽和",55.2,15,"nm")+tt(648,226,"曲線をこえた分 = 結晶",56,15,"hv");
   o+=tg("補足",13);
   return o;}},
 /* 3 飽和水溶液の濃さ */
-{d:50,caps:[[0,"溶解度の値から、飽和水溶液の濃さを求められます。60℃の硝酸カリウムの飽和水溶液で考えます。"],[10,"水100グラムに、硝酸カリウムが110グラム溶けています。溶液の質量は、100と110をあわせて、210グラムです。"],[22,"質量パーセント濃度は、溶液の質量のうち、溶質の質量が何パーセントかを表します。溶液210グラムのうち、溶質は110グラムです。"],[34,"よって、210ぶんの110に100をかけて、およそ52パーセントです。"],[42,"水100グラムの分だけを分母にしてはいけません。溶液の質量は、溶質の質量もふくみます。"]],
+{d:50,caps:[[0,"溶解度の値から、飽和水溶液の濃さを求められます。60℃の硝酸カリウムの飽和水溶液で考えます。"],[10,"ビーカーの中の水は100グラム、溶けている硝酸カリウムは110グラムです。あわせた溶液の質量は、210グラムです。"],[22,"質量パーセント濃度は、溶液の質量のうち、溶質の質量が何パーセントかを表します。溶質の質量を、溶液の質量でわって、100をかけます。"],[34,"溶液210グラムのうち、溶質は110グラムです。よって、210ぶんの110に100をかけて、およそ52パーセントです。"],[42,"水100グラムの分だけを、分母にしてはいけません。溶液の質量には、溶質の質量もふくまれます。"]],
  svg:function(){
-  var o=SPD;
-  o+=cardR(20,44,360,286,.3)+tt(200,74,"60℃ の KNO₃ 飽和水溶液",.5,16,"hv");
-  o+=G(1,GW.beaker(200,300,130,160,{lv:.78,liq:"#CFE6F4"}))+tt(200,238,"飽和水溶液",2,16,"hv")+tt(200,260,"210 g",2.2,16,"hv");
-  o+=cardR(400,44,380,286,.3);
-  o+=tt(590,76,"溶液の質量",10.4,16,"hv");
-  o+=spBar(430,92,116,34,"#BFE0F0","水 100 g",10.6)+spBar(546,92,132,34,"#F2B66B","KNO₃ 110 g",11)+G(12,'<path d="M430 142 L678 142" style="stroke:var(--ink);stroke-width:1.8"/><path d="M430 136 L430 148 M678 136 L678 148" style="stroke:var(--ink);stroke-width:1.8"/>')+tt(554,166,"溶液 210 g",12.4,15,"nm");
-  o+=tt(590,206,"質量パーセント濃度",22.4,16,"hv");
-  o+=fe12(436,252,"濃度 =","110","210",34.4,22,"var(--ink)")+tt(578,258,"× 100 ≒ 52 %",34.8,22,"hv","start");
-  o+=G(42,'<rect x="430" y="278" width="324" height="40" rx="10" style="fill:var(--surface);stroke:#C8203F;stroke-width:2"/><text x="592" y="304" text-anchor="middle" class="hv" style="font-size:15px;fill:#C8203F">× 分母を水 100 g にしない(110/100 だと 100% をこえる)</text>');
+  var o=SPD,i,R=lcg(5);
+  o+=cardR(20,44,400,286,.3)+tt(220,70,"60℃ の KNO₃ 飽和水溶液",.5,16,"hv");
+  o+=G(1,GW.beaker(220,208,170,112,{lv:.8,liq:"#CFE6F4"}));
+  for(i=0;i<36;i++){o+=bncG(139,124,301,205,3.4,2+i*.1,14+(i*7)%11,13+(i*5)%12,139+R()*160,124+R()*75,'<circle r="3.4" style="fill:#E8782A;stroke:var(--ink);stroke-width:.7"/>');}
+  o+=tt(124,243,"水の質量",10.4,14,"nm","end")+spBar(134,228,100,22,"#BFE0F0","100 g",10.4);
+  o+=tt(124,273,"溶質の質量",13,14,"nm","end")+spBar(134,258,110,22,"#F2B66B","110 g",13);
+  o+=tt(124,303,"溶液の質量",17,14,"nm","end")+spBar(134,288,100,22,"#BFE0F0","100 g",17)+spBar(234,288,110,22,"#F2B66B","110 g",17.2)+tt(352,304,"= 210 g",18,15,"hv","start");
+  o+=cardR(436,44,344,286,.3)+tt(608,74,"質量パーセント濃度",22,16,"hv");
+  o+=fe12(456,126,"濃度[%] =","溶質の質量","溶液の質量",22.4,15,"var(--ink)")+tt(628,131,"× 100",22.8,15,"nm","start");
+  o+=fe12(456,204,"=","110","210",34,20,"var(--ink)")+tt(540,210,"× 100 ≒ 52 %",34.4,20,"hv","start");
+  o+=G(42,'<rect x="456" y="262" width="304" height="40" rx="10" style="fill:var(--surface);stroke:#C8203F;stroke-width:2"/><text x="608" y="287" text-anchor="middle" class="hv" style="font-size:14px;fill:#C8203F">× 分母を水の質量 100 g だけにしない</text>');
   o+=tg("補足",20);
   return o;}},
 /* 4 冷却による析出量 */
@@ -114,29 +117,26 @@ var SOLS=[
   o+=tg("補足",11);
   return o;}},
 /* 6 水和物の析出 */
-{d:70,caps:[[0,"結晶が水和物のときは、結晶の中に水が入っています。硫酸銅(Ⅱ)五水和物は、CuSO4の1個に水5個がついた青い結晶です。"],[12,"式量は、CuSO4が160、5H2Oが90で、合わせて250です。結晶250グラムのうち、CuSO4が160グラム、水が90グラムです。"],[24,"まず、水和物をそのまま水に溶かす場合です。結晶25グラムには、CuSO4が16グラム、水が9グラム入っています。これを20℃の飽和水溶液にします。"],[36,"20℃では、溶質と水の比が、20対100です。溶質16グラムなら、水は80グラム必要です。結晶の中にすでに水が9グラムあるので、加える水は71グラムです。"],[48,"次に、飽和水溶液を冷やして水和物が出る場合です。結晶が出ると、溶液から溶質だけでなく、水も減ります。"],[58,"出た結晶をxグラムとして、溶液に残る溶質と水を、xで表します。冷却後の溶液も飽和なので、溶質と水の比が、溶解度の比になることを使って、方程式をつくります。"]],
+{d:70,caps:[[0,"結晶が水和物のときは、結晶の中に水が入っています。硫酸銅(Ⅱ)五水和物は、CuSO4の1組に、水5個がついた青い結晶です。"],[12,"式量は、CuSO4が160、5H2Oが90で、合わせて250です。結晶250グラムのうち、CuSO4が160グラム、水が90グラムです。"],[24,"まず、水和物をそのまま水に溶かす場合です。結晶25グラムには、CuSO4が16グラム、水が9グラム入っています。これを20℃の飽和水溶液にします。"],[36,"20℃では、溶質と水の比が、20対100です。溶質16グラムなら、水は80グラム必要です。結晶の中にすでに水が9グラムあるので、加える水は71グラムです。"],[48,"次に、飽和水溶液を冷やして水和物が出る場合です。結晶が出ると、溶液から溶質だけでなく、水も減ります。"],[58,"出た結晶をxグラムとして、溶液に残る溶質と水を、xで表します。冷却後の溶液も飽和なので、溶質と水の比が、溶解度の比になることを使って、方程式をつくります。"]],
  svg:function(){
-  var o=SPD,i,j;
-  o+=cardR(20,44,360,286,.3)+tt(200,72,"CuSO₄・5H₂O の結晶",.5,16,"hv");
-  /* 結晶の模型: 格子(Cu²⁺・SO₄²⁻)と水分子 */
-  o+=G(1,'<rect x="60" y="92" width="280" height="150" rx="8" style="fill:#7FB6E8;fill-opacity:.55;stroke:var(--ink);stroke-width:2.4"/>');
-  for(i=0;i<5;i++)for(j=0;j<3;j++){var cx=92+i*54,cy=118+j*44;
-    o+=G(2+(i+j)*.15,'<circle cx="'+cx+'" cy="'+cy+'" r="9" style="fill:#B87333;stroke:var(--ink);stroke-width:1.3"/><rect x="'+(cx+10)+'" y="'+(cy-9)+'" width="18" height="18" rx="4" style="fill:#F2D45C;stroke:var(--ink);stroke-width:1.3"/>');
-    o+=G(6+(i+j)*.2,'<circle cx="'+(cx+8)+'" cy="'+(cy+24)+'" r="4" style="fill:#fff;stroke:var(--ink);stroke-width:1"/><circle cx="'+(cx-8)+'" cy="'+(cy+24)+'" r="4" style="fill:#fff;stroke:var(--ink);stroke-width:1"/>');}
-  o+=G(3,'<circle cx="86" cy="270" r="7" style="fill:#B87333;stroke:var(--ink);stroke-width:1.2"/>')+tt(100,275,"Cu²⁺",3.2,13,"cl","start")+G(3,'<rect x="150" y="262" width="14" height="14" rx="3" style="fill:#F2D45C;stroke:var(--ink);stroke-width:1.2"/>')+tt(170,275,"SO₄²⁻",3.2,13,"cl","start")+G(6,'<circle cx="250" cy="270" r="4" style="fill:#fff;stroke:var(--ink);stroke-width:1.2"/>')+tt(262,275,"H₂O(結晶水)",6.2,13,"cl","start");
-  o+=tt(200,304,"CuSO₄ 1個につき H₂O 5個",6.4,14,"hv");
+  var o=SPD,i;
+  o+=cardR(20,44,360,286,.3)+tt(200,72,"CuSO₄・5H₂O の組成(1組)",.5,16,"hv");
+  o+=G(2,'<circle cx="150" cy="146" r="28" style="fill:#B87333;stroke:var(--ink);stroke-width:2"/><text x="150" y="152" text-anchor="middle" style="font:700 16px var(--sans);fill:#fff">Cu²⁺</text><rect x="190" y="118" width="58" height="56" rx="10" style="fill:#F2D45C;stroke:var(--ink);stroke-width:2"/><text x="219" y="152" text-anchor="middle" style="font:700 15px var(--sans);fill:var(--ink)">SO₄²⁻</text>');
+  o+=tt(200,206,"CuSO₄ 1組",2.4,15,"hv");
+  for(i=0;i<5;i++){o+=G(6+i*.9,'<circle cx="'+(68+i*66)+'" cy="250" r="19" style="fill:#fff;stroke:var(--ink);stroke-width:1.8"/><text x="'+(68+i*66)+'" y="255" text-anchor="middle" style="font:700 13px var(--sans);fill:var(--ink)">H₂O</text>');}
+  o+=tt(200,296,"結晶水 5個",11,15,"hv")+tt(200,320,"CuSO₄ 1組につき H₂O 5個",11.4,13,"cl");
   o+=cardR(400,44,380,286,.3);
   o+=tt(590,72,"結晶 250 g の中身",12.4,16,"hv");
   o+=spBar(420,86,230,26,"#F2D45C","CuSO₄ 160",12.6)+spBar(650,86,106,26,"#fff","水 90",13);
-  o+=tt(590,128,"結晶 25 g を溶かして 20℃ の飽和水溶液に",24.4,14,"hv");
-  o+=tt(590,150,"結晶 25 g = CuSO₄ 16 g + 水 9 g",25,14,"nm");
-  o+=tt(590,172,"溶質 : 水 = 20 : 100 より 水 = 16 × 5 = 80 g",36.4,14,"nm");
+  o+=tt(590,134,"結晶 25 g を溶かして 20℃ の飽和水溶液に",24.4,14,"hv");
+  o+=tt(590,154,"結晶 25 g = CuSO₄ 16 g + 水 9 g",25,14,"nm");
+  o+=tt(590,174,"溶質 : 水 = 20 : 100 より 水 = 16 × 5 = 80 g",36.4,14,"nm");
   o+=tt(590,194,"加える水 = 80 − 9 = 71 g",37.4,16,"hv");
   o+=G(48,'<path d="M420 204 L760 204" style="stroke:var(--line);stroke-width:1.4"/>');
-  o+=tt(590,224,"冷却で結晶 x g が出ると",48.4,14,"hv");
-  o+=fe12(430,256,"溶質 = (もとの溶質) −","160","250",50,15,"var(--ink)")+tt(644,261,"x",50,15,"nm","start");
-  o+=fe12(430,292,"水 = (もとの水) −","90","250",52,15,"var(--ink)")+tt(618,297,"x",52,15,"nm","start");
-  o+=tt(590,324,"冷却後も飽和 → 溶質 : 水 = 20 : 100",59,14,"nm");
+  o+=tt(590,222,"冷却で結晶 x g が出ると",48.4,14,"hv");
+  o+=fe12(430,252,"溶質 = (もとの溶質) −","160","250",50,15,"var(--ink)")+tt(644,257,"x",50,15,"nm","start");
+  o+=fe12(430,288,"水 = (もとの水) −","90","250",52,15,"var(--ink)")+tt(618,293,"x",52,15,"nm","start");
+  o+=tt(590,325,"冷却後も飽和 → 溶質 : 水 = 20 : 100",59,14,"nm");
   o+=tg("補足",13);
   return o;}}
 ];
