@@ -28,8 +28,7 @@ var R6=[
  svg:function(){var o="";
   o+=cube6(50,70,110,"b",.6,BL13,OR13,10)+G(1,tc12(150,264,"体心立方格子",1,15,INK13));
   o+=cube6(300,70,110,"f",18,BL13,OR13,10)+G(19,tc12(400,264,"面心立方格子",19,15,INK13));
-  o+=G(32,tc12(660,264,"六方最密構造",32,15,INK13))+hexl6(580,100,4,16,BL13,32)+hexl6(596,150,4,16,OR13,34.4,0)+hexl6(580,200,4,16,BL13,36);
-  o+=G(34,tc12(740,116,"A",34,14,BL13)+tc12(740,166,"B",35,14,OR13)+tc12(740,216,"A",36,14,BL13));
+  o+=G(32,tc12(660,264,"六方最密構造",32,15,INK13));(function(){var r=17,sp=34,rh=29.4,Y=[112,141.4,170.8,200.2],C=[BL13,OR13,BL13,OR13],L=["A","B","A","B"],tm=[32,33.4,34.8,36.2];Y.forEach(function(y,k){var q="";for(var i=0;i<5;i++){q+='<circle cx="'+(585+i*sp+(k%2?sp/2:0))+'" cy="'+y+'" r="'+r+'" style="fill:'+C[k]+';stroke:var(--ink);stroke-width:1.6"/>';}o+=G(tm[k],q)+G(tm[k]+.2,tc12(762,y+5,L[k],tm[k]+.2,14,C[k]));});})();
   o+=G(46,'<rect x="40" y="282" width="226" height="34" rx="17" style="fill:'+BL13+';fill-opacity:.14;stroke:'+BL13+';stroke-width:1.6"/>')+tc12(153,305,"配位数 8(Na・Fe)",46.2,14,INK13);
   o+=G(50,'<rect x="288" y="282" width="226" height="34" rx="17" style="fill:'+OR13+';fill-opacity:.14;stroke:'+OR13+';stroke-width:1.6"/>')+tc12(401,305,"配位数 12(Cu・Ag・Al)",50.2,14,INK13);
   o+=G(54,'<rect x="536" y="282" width="226" height="34" rx="17" style="fill:'+OR13+';fill-opacity:.14;stroke:'+OR13+';stroke-width:1.6"/>')+tc12(649,305,"配位数 12(Mg・Zn)",54.2,14,INK13);
