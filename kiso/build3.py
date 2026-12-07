@@ -31,5 +31,5 @@ k=open(W+'kiso.js',encoding='utf8').read()
 a=k.index('KW_R[1]=[');b=k.index('/* ---- 問題データ ---- */',a)
 k=k[:a]+rkw+k[b:]
 open(W+'kiso.js','w',encoding='utf8').write(k)
-import subprocess;print(subprocess.check_output(['python3',d+'kzr.py']).decode())
+import subprocess;print(subprocess.check_output(['python3',d+'theme2.py']).decode());print(subprocess.check_output(['python3',d+'kzr.py']).decode())
 print('BUILD ok',len(out),len(lessons_r))
