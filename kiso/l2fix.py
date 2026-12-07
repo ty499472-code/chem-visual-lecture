@@ -25,7 +25,7 @@ for p in ('/home/claude/chem-all.html',R+'web/content/kiso.js'):
     open(p,'w',encoding='utf8').write(s);print('l2fix',p)
 
 # --- 第2回: 選択問題の場面を削除、補足のキーワードを溶解度に ---
-KWN='KW_K["補2"]=[\n ["溶解度",1,"水100gに溶ける物質の最大の質量(g/100g水)。温度で決まる。"],\n ["飽和水溶液・溶解平衡",1,"溶けきれなくなった水溶液。溶け出す粒子の数ともどる粒子の数が等しい状態。"],\n ["溶解度曲線",2,"溶解度を温度ごとに表したグラフ。曲線の上は結晶が出る、下は不飽和。"],\n ["飽和水溶液の濃さ",3,"質量パーセント濃度=溶質/(水+溶質)×100。分母は溶液全体の質量。"],\n ["結晶の析出量(冷却)",4,"溶液の質量:析出量=高温の溶液:(溶解度の差) の比で求める。"],\n ["結晶の析出量(蒸発)",5,"温度が同じなら、減った水に溶けていた分が析出。蒸発→冷却の順に水の量を書き出す。"],\n ["水和物の析出",6,"結晶に含まれる溶質と水の分だけ溶液から減る。残りが飽和の比になる式を立てる。"]\n];\n'
+KWN='KW_K["補2"]=[\n ["溶解度",1,"水100gに溶ける物質の最大の質量(g/100g水)。温度で決まる。"],\n ["飽和水溶液・溶解平衡",1,"溶けきれなくなった水溶液。溶け出す粒子の数ともどる粒子の数が等しい状態。"],\n ["溶解度曲線",2,"溶解度を温度ごとに表したグラフ。曲線の上は結晶が出る、下は不飽和。"],\n ["飽和水溶液の濃さ",3,"質量パーセント濃度=溶質/(水+溶質)×100。分母は溶液全体の質量。"],\n ["結晶の析出量(冷却)",4,"溶液の質量:析出量=高温の溶液:(溶解度の差) の比で求める。"],\n ["結晶の析出量(蒸発)",5,"温度が同じなら、減った水に溶けていた分が析出。蒸発→冷却の順に水の量を書き出す。"],\n ["水和物の組成",6,"CuSO₄・5H₂Oは結晶250 gのうちCuSO₄160 g・水90 g。"],\n ["水和物の析出量",7,"溶質をx、結晶中の水をyとおき、溶解度の比で式を立てる。"]\n];\n'
 for p in ('/home/claude/chem-all.html',R+'web/content/kiso.js'):
     s=open(p,encoding='utf8').read()
     a=s.index('KW_K["補2"]=[');b=s.index('];\n',a)+3
@@ -37,3 +37,12 @@ for p in ('/home/claude/chem-all.html',R+'web/content/kiso.js'):
         assert s.count(t)==1
         s=s.replace(t,t+'L2.pop();/*L2POP*/\n',1)
     open(p,'w',encoding='utf8').write(s);print('kw/pop',p)
+
+# --- 字幕のキーワード色 ---
+CSS_A='.cap sub{font-size:.7em;line-height:0}'
+for pth in ('/home/claude/chem-all.html',R+'web/public/index.html',R+'kiso/part_head.html'):
+    z=open(pth,encoding='utf8').read()
+    if '.ckw{' not in z:
+        assert z.count(CSS_A)>=1,pth
+        z=z.replace(CSS_A,CSS_A+'\n.cap .ckw{color:#FFD65C;font-weight:700}',1)
+        open(pth,'w',encoding='utf8').write(z);print('css',pth)
