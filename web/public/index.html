@@ -736,25 +736,30 @@ function showHome(){
    '<div class="pearls"><button class="pearl" data-go="video"><span>動画学習</span></button><button class="pearl" data-go="kyozai"><span>教材</span></button></div></main>';
   window.scrollTo(0,0);
 }
+function kzM(n){return (BOOKS[0].kz&&BOOKS[0].kz[n])||(BOOKS[1].kz&&BOOKS[1].kz[n])||{};}
+function kzSec(CH,kz,pre,all){
+  return CH.map(function(c){
+    var rows=c.pages.filter(function(p){return all?true:typeof p[0]==="number";});
+    return '<section class="chap" style="display:block"><div class="roman">第'+c.roman+'章</div><h2 style="margin:2px 0 12px">'+esc(c.title)+'</h2>'+rows.map(function(p){
+      var id=String(p[0]).replace("補","s"),m=pre?null:kz[p[0]],w=kz[pre+"w"+id],an=kz[pre+"a"+id],bt="";
+      if(m)bt+='<button class="kzbtn" data-kz="'+p[0]+'">解説PDF</button>';
+      if(w)bt+='<button class="kzbtn" data-kz="'+pre+'w'+id+'">ワーク(表裏1枚)</button>';
+      if(an)bt+='<button class="kzbtn" data-kz="'+pre+'a'+id+'">解答</button>';
+      return '<div class="kzrow"><span class="no">'+p[0]+'</span><span class="tl">'+esc(p[1])+((m||w)?'<small>'+(m?'解説('+m.p+'ページ)':'')+(m&&w?' ／ ':'')+(w?'ワーク(A4 表裏1枚 表:穴埋め 裏:類題)・解答は別紙':'')+'</small>':'')+'</span><span class="kzbts">'+(bt||'<span class="kzsoon">準備中</span>')+'</span></div>';}).join("")+'</section>';
+  }).join("");
+}
 function showKyozai(){
   cancelAnimationFrame(S.raf);S.playing=false;S.view="kyozai";document.body.setAttribute("data-v","kyozai");
-  var kz=(BOOKS[0].kz)||{},h='<main class="wrap"><header class="mast"><div><p class="eyebrow-h">大学受験 化学 ・ 化学基礎</p><h1>教材</h1><p class="lead">各回のPDF教材です。「ワーク」は、表が穴埋めプリント、裏が類題の、A4 表裏1枚です。「解答」は別のPDFになっています。</p></div></header><div id="kzmsg" class="kzmsg"></div>';
-  CH_K.forEach(function(c){
-    var rows=c.pages.filter(function(p){return typeof p[0]==="number";});
-    h+='<section class="chap" style="display:block"><div class="roman">第'+c.roman+'章</div><h2 style="margin:2px 0 12px">'+esc(c.title)+'</h2>'+rows.map(function(p){
-      var m=kz[p[0]],w=kz["w"+p[0]],an=kz["a"+p[0]],bt="";
-      if(m)bt+='<button class="kzbtn" data-kz="'+p[0]+'">解説PDF</button>';
-      if(w)bt+='<button class="kzbtn" data-kz="w'+p[0]+'">ワーク(表裏1枚)</button>';
-      if(an)bt+='<button class="kzbtn" data-kz="a'+p[0]+'">解答</button>';
-      return '<div class="kzrow"><span class="no">'+p[0]+'</span><span class="tl">'+esc(p[1])+((m||w)?'<small>'+(m?'解説('+m.p+'ページ)':'')+(m&&w?' ／ ':'')+(w?'ワーク(A4 表裏1枚 表:穴埋め 裏:類題)・解答は別紙':'')+'</small>':'')+'</span><span class="kzbts">'+(bt||'<span class="kzsoon">準備中</span>')+'</span></div>';}).join("")+'</section>';
-  });
+  var h='<main class="wrap"><header class="mast"><div><p class="eyebrow-h">大学受験 化学 ・ 化学基礎 / 理論化学</p><h1>教材</h1><p class="lead">各回のPDF教材です。「ワーク」は、表が穴埋めプリント、裏が類題の、A4 表裏1枚です。「解答」は別のPDFになっています。</p></div></header><div id="kzmsg" class="kzmsg"></div>';
+  h+='<h2 class="kzbook" style="margin:18px 0 6px;font-size:22px">化学基礎</h2>'+kzSec(CH_K,BOOKS[0].kz||{},"",false);
+  h+='<h2 class="kzbook" style="margin:28px 0 6px;font-size:22px">理論化学</h2>'+kzSec(CH_R,BOOKS[1].kz||{},"r",true);
   $("#app").innerHTML=h+'<p class="foot">ダウンロードしたPDFには、ご購入者のメールアドレスが透かしで入ります。無断での転載・再配布はご遠慮ください。</p></main>';
   window.scrollTo(0,0);
 }
 function kzB64(b){var bin=atob(b),u=new Uint8Array(bin.length),i;for(i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;}
 function kzFetch(n){
   if(typeof KZ_LOCAL!=="undefined"&&KZ_LOCAL[n])return Promise.resolve(KZ_LOCAL[n]);
-  var m=BOOKS[0].kz[n],ps=[],i;
+  var m=kzM(n),ps=[],i;
   for(i=0;i<m.c;i++)ps.push(GATE.getDoc("content/kz"+n+"_"+i).then(function(d){if(!d.exists)throw new Error("none");return d.data().d;}));
   return Promise.all(ps).then(function(a){return a.join("");});
 }
@@ -774,7 +779,7 @@ function kzStamp(P,bytes,email){
     return doc.save();});});
 }
 function kzDownload(n,btn){
-  var m=BOOKS[0].kz[n],msg=document.getElementById("kzmsg"),old=btn.textContent;
+  var m=kzM(n),msg=document.getElementById("kzmsg"),old=btn.textContent;
   btn.disabled=true;btn.textContent="準備中…";msg.textContent="";
   Promise.all([kzFetch(n),kzLib()]).then(function(r){return kzStamp(r[1],kzB64(r[0]),kzEmail());}).then(function(out){
     var url=URL.createObjectURL(new Blob([out],{type:"application/pdf"})),a=document.createElement("a");

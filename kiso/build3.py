@@ -17,6 +17,9 @@ rkw=open(d+'part_rkw.js',encoding='utf8').read()
 S0='/* ========== 理論化学 第1回 気体の性質 ========== */'
 i0=B.index(S0);i1=B.index('\nKW_K[1]=[',i0)
 out=B[:i0]+lessons_r+B[i1+1:]   # i1+1: 改行は lessons_r 末尾の改行と重複させない
+shr=open(d+'part_l9zsiryo_r.js',encoding='utf8').read()
+_a=out.index('var SHIRYO=SHIRYO||{};\nSHIRYO["物質の変化とエネルギー"]=[');_b=out.index(S0)
+out=out[:_a]+shr+out[_b:]
 out=re.sub(r'^BOOKS\[1\]\.vid=\{.*\};$',lambda m:vidline(),out,count=1,flags=re.M)
 j0=out.index('KW_R[1]=[');j1=out.index('\nvar CHAPTERS=CH_O',j0)
 out=out[:j0]+rkw+out[j1:]
@@ -28,4 +31,5 @@ k=open(W+'kiso.js',encoding='utf8').read()
 a=k.index('KW_R[1]=[');b=k.index('/* ---- 問題データ ---- */',a)
 k=k[:a]+rkw+k[b:]
 open(W+'kiso.js','w',encoding='utf8').write(k)
+import subprocess;print(subprocess.check_output(['python3',d+'kzr.py']).decode())
 print('BUILD ok',len(out),len(lessons_r))
