@@ -49,32 +49,32 @@ L1.splice(10,0,
 /* 11 なぜ温度が上がらないのか(分子間の引力を切る) */
 {d:64,caps:[[0,"状態が変わっている間は、なぜ、加熱しても温度が上がらないのでしょうか。"],[6,"水分子どうしは、たがいに引きつけ合っています。氷では、この分子間の引力で、分子が決まった位置に固定されています。"],[16,"加えた熱は、分子を速く動かすためではなく、この引力を断ち切るために使われます。引力が切れるにつれて、分子が動けるようになり、氷は水に変わっていきます。だから、温度は0℃のままです。"],[32,"引力がすべて切れて、全部が水になると、熱は分子の動きを激しくするために使われます。そこで、温度が上がりはじめます。"],[44,"沸騰も同じです。加えた熱は、液体の分子どうしを引き離して、気体にするために使われます。だから、温度は100℃のままです。"],[58,"状態変化の間は、熱が引力を切るのに使われるので、温度が一定になります。"]],
  svg:function(){
-  var C=4,R=3,X0=116,Y0=106,DX=74,DY=56,r,c,k,o="";
+  var C=4,R=3,X0=146,Y0=150,DX=56,DY=42,r,c,k,o="";
   var cluster=function(t0,tb,spread,seed,jd){
-    var rr=rnd(seed),lines="",mols="",n=0,boil=tb>40,LR=[86,76,368,248],GR=[62,54,398,276],i=0;
+    var rr=rnd(seed),lines="",mols="",n=0,boil=tb>40,LR=[76,150,384,252],GR=[66,58,394,258],i=0;
     for(r=0;r<R;r++)for(c=0;c<C;c++){
       var x=X0+c*DX,y=Y0+r*DY,rot=Math.round(rr()*60-30),ox=((rr()-.5)*2*spread),oy=((rr()-.5)*2*spread*.6);
       if(!boil){
-        if(c<C-1){lines+=ko(tb+(n++)*.65,'<line x1="'+(x+20)+'" y1="'+y+'" x2="'+(x+DX-20)+'" y2="'+y+'" style="stroke:#3F7FD0;stroke-width:2.6;stroke-dasharray:5 4"/>');}
-        if(r<R-1){lines+=ko(tb+(n++)*.65,'<line x1="'+x+'" y1="'+(y+16)+'" x2="'+x+'" y2="'+(y+DY-16)+'" style="stroke:#3F7FD0;stroke-width:2.6;stroke-dasharray:5 4"/>');}
+        if(c<C-1){lines+=ko(tb+(n++)*.65,'<line x1="'+(x+12)+'" y1="'+y+'" x2="'+(x+DX-12)+'" y2="'+y+'" style="stroke:#3F7FD0;stroke-width:2.6;stroke-dasharray:5 4"/>');}
+        if(r<R-1){lines+=ko(tb+(n++)*.65,'<line x1="'+x+'" y1="'+(y+10)+'" x2="'+x+'" y2="'+(y+DY-10)+'" style="stroke:#3F7FD0;stroke-width:2.6;stroke-dasharray:5 4"/>');}
         /* 氷: 引力で固定 → 引力が切れて動きだし、水の中を跳ね返りながら動く(32秒から、温度が上がって速く) */
-        var tx=x+ox,ty=y+oy,te=tb+4+6,v=40+(i%4)*8,w=26+(i%3)*7,
-            ax=bpos(LR[0],LR[2],18,v,tx,32-te),ay=bpos(LR[1],LR[3],18,w,ty,32-te);
-        mols+=ko(te,G(t0,'<g class="trv" style="--d:'+(tb+4)+'s;--dur:6s;--mx:'+ox.toFixed(1)+'px;--my:'+oy.toFixed(1)+'px">'+mol("H2O",x,y,1,t0,rot)+'</g>'));
-        mols+=ko(32,bncG(LR[0],LR[1],LR[2],LR[3],18,te,v,w,tx,ty,mol("H2O",0,0,1,te,rot)));
-        mols+=bncG(LR[0],LR[1],LR[2],LR[3],18,32,v*2,w*2,ax,ay,mol("H2O",0,0,1,32,rot));
+        var tx=x+ox,ty=y+oy,te=tb+4+6,v=12+(i%4)*3,w=8+(i%3)*3,
+            ax=bpos(LR[0],LR[2],11,v,tx,32-te),ay=bpos(LR[1],LR[3],11,w,ty,32-te);
+        mols+=ko(te,G(t0,'<g class="trv" style="--d:'+(tb+4)+'s;--dur:6s;--mx:'+ox.toFixed(1)+'px;--my:'+oy.toFixed(1)+'px">'+mol("H2O",x,y,.6,t0,rot)+'</g>'));
+        mols+=ko(32,bncG(LR[0],LR[1],LR[2],LR[3],11,te,v,w,tx,ty,mol("H2O",0,0,.6,te,rot)));
+        mols+=bncG(LR[0],LR[1],LR[2],LR[3],11,32,v*1.6,w*1.6,ax,ay,mol("H2O",0,0,.6,32,rot));
       }else{
         /* 沸騰: 水の中を動いていた分子が、1個ずつ飛び出して、容器いっぱいに跳ね返る */
-        var ts=48+i*.65,v1=40+(i%4)*10,w1=30+(i%3)*8,v2=150+(i%4)*20,w2=120+(i%3)*25,
-            bx=bpos(LR[0],LR[2],18,v1,x,ts-t0),by=bpos(LR[1],LR[3],18,w1,y,ts-t0);
-        mols+=ko(ts,bncG(LR[0],LR[1],LR[2],LR[3],18,t0,v1,w1,x,y,mol("H2O",0,0,1,t0,rot)));
-        mols+=bncG(GR[0],GR[1],GR[2],GR[3],18,ts,v2,w2,bx,by,mol("H2O",0,0,1,ts,rot));
+        var ts=48+i*.65,v1=18+(i%4)*4,w1=12+(i%3)*4,v2=110+(i%4)*16,w2=90+(i%3)*18,
+            bx=bpos(LR[0],LR[2],11,v1,x,ts-t0),by=bpos(LR[1],LR[3],11,w1,y,ts-t0);
+        mols+=ko(ts,bncG(LR[0],LR[1],LR[2],LR[3],11,t0,v1,w1,x,y,mol("H2O",0,0,.6,t0,rot)));
+        mols+=bncG(GR[0],GR[1],GR[2],GR[3],11,ts,v2,w2,bx,by,mol("H2O",0,0,.6,ts,rot));
       }
       i++;}
     return G(t0,lines)+mols;};
   /* 左: 氷→水(0〜42秒)、右ではなく同じ枠で沸騰(44秒〜) */
   o+='<g class="fadein" style="--d:.3s"><rect class="glass" x="60" y="52" width="340" height="226" rx="14"/></g>';
-  o+=tt(230,40,"水分子のようす",.4,16,"mut");
+  o+=G(26,lvl('<rect x="62" y="144" width="336" height="132" rx="0" style="fill:#BFE0F0;opacity:.6"/>',50,16,1,.5));o+=tt(230,40,"水分子のようす",.4,16,"mut");
   o+=ko(43,cluster(5,19,16,11,.5))+ko(28,tt(230,293,"氷(固体)",5,16,"nm"))+G(28,ko(43,tt(230,292,"とけて、水(液体)",28,16,"nm")));
   o+=G(44,tt(230,293,"液体の水",44,16,"nm")+cluster(44,48,52,5,.2));
   /* 熱(下から加わる) */
