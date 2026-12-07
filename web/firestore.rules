@@ -10,9 +10,16 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/members/$(mail())).data.get('active', true) != false;
     }
     // 購入者リスト: 自分のメールの書類だけ読める。書き込みはコンソール(管理者)のみ
+    // 【無料公開期間】本人がメールを確認(ログイン)したうえで、自分のメールの書類を「無料」として1回だけ作れる。
+    //   更新・削除は管理者のみ(停止した人が自分で戻ることはできない)。有料化するときは、下の allow create の1行を消して再公開する。
     match /members/{email} {
       allow read: if (signedIn() && mail() == email) || isAdmin();
-      allow write: if isAdmin();
+      allow create: if signedIn() && mail() == email
+        && request.resource.data.keys().hasOnly(['active', 'plan', 'added'])
+        && request.resource.data.active == true
+        && request.resource.data.plan == 'free';
+      allow update, delete: if isAdmin();
+      allow create: if isAdmin();
     }
     // 学習の記録(Clear): 本人だけが読み書きできる
     match /members/{email}/progress/{doc} {

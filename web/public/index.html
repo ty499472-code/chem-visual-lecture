@@ -924,6 +924,8 @@ openPage=function(i,auto){_op3(i,auto);
 function evalContent(code){eval(code);}
 function unpack(b64){var bin=atob(b64),u=new Uint8Array(bin.length),i;for(i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
   return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}
+/* 無料公開期間の自動登録。有料化するときは false にし、firestore.rules の allow create(本人)の行も消す */
+var FREE_SIGNUP=true;
 var GATE=(function(){
   var fb=null,auth=null,db=null,box=null,curEmail="";
   function el(h){var d=document.createElement("div");d.innerHTML=h;return d.firstChild;}
@@ -936,7 +938,7 @@ var GATE=(function(){
   var H='<h2 style="margin:0 0 6px;font-size:20px;color:#16262B">化学 ビジュアル講義</h2>';
   var BTN='style="width:100%;padding:12px;border:0;border-radius:10px;background:#1F7A66;color:#fff;font-size:16px;font-weight:700;cursor:pointer"';
   function loginForm(msg){
-    show(H+'<p style="margin:0 0 16px;color:#52625E;font-size:14px;line-height:1.7">ご購入のメールアドレスを入力してください。ログイン用のリンクをお送りします。</p>'
+    show(H+'<p style="margin:0 0 16px;color:#52625E;font-size:14px;line-height:1.7">メールアドレスを入力してください。ログイン用のリンクをお送りします。<br>初めての方は、そのまま<b>無料</b>でご利用いただけます(登録は自動で行われます)。</p>'
       +'<input id="gMail" type="email" autocomplete="email" placeholder="メールアドレス" style="width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1.5px solid #9FB3AC;border-radius:10px;margin-bottom:12px">'
       +'<button id="gSend" '+BTN+'>ログインリンクを送る</button>'
       +'<p id="gMsg" style="margin:14px 0 0;font-size:14px;color:#B3412F;min-height:20px">'+(msg?esc(msg):'')+'</p>');
@@ -959,7 +961,12 @@ var GATE=(function(){
     show(H+'<p style="color:#52625E;font-size:15px">読み込み中…</p>');
     var email=(user.email||"").toLowerCase();curEmail=email;
     db.doc("members/"+email).get().then(function(m){
-      if(!m.exists||m.data().active===false){denied(email);return null;}
+      if(m.exists&&m.data().active===false){denied(email);return null;}
+      if(!m.exists){
+        if(!FREE_SIGNUP){denied(email);return null;}
+        /* 無料公開期間: 初めてログインした人を、無料の登録者として自動で名簿に入れる */
+        return db.doc("members/"+email).set({active:true,plan:"free",added:new Date().toISOString()}).then(function(){return db.doc("content/kiso").get();});
+      }
       return db.doc("content/kiso").get();
     }).then(function(c){
       if(c===null||c===undefined)return;

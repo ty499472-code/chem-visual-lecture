@@ -26,7 +26,7 @@ table{border-collapse:collapse;width:100%;margin-top:12px}td{border-top:1px soli
   <div class="msg" id="mp"></div>
   <label style="font-size:13px;display:block;margin:6px 0"><input type="checkbox" id="rev"> 停止中の人も、利用中に戻す</label>
   <button id="addAll">この人たちを一括で登録する</button> <button class="sub" id="stopAll">この人たちを一括で停止する</button><div class="msg" id="m2"></div></div>
- <div class="box"><h2>③ 購入者の一覧 <span id="cnt" style="font-weight:400;font-size:13px;color:#52625E"></span></h2>
+ <div class="box"><h2>③ 購入者の一覧(無料申込を含む) <span id="cnt" style="font-weight:400;font-size:13px;color:#52625E"></span></h2>
   <input type="email" id="em" placeholder="1人だけ追加するとき"> <button id="add">追加</button> <button class="sub" id="cp">一覧をコピー</button>
   <table id="tb"></table></div>
 </div>
@@ -58,7 +58,7 @@ function loadMembers(){
     var rows=[];s.forEach(function(d){rows.push(d);});rows.sort(function(a,b){return a.id<b.id?-1:1;});
     rows.forEach(function(d){
       var tr=document.createElement("tr"),a=document.createElement("td"),c=document.createElement("td"),e=document.createElement("td");
-      a.textContent=d.id;var on=d.data().active!==false;c.textContent=on?"利用中":"停止中";c.className=on?"ok":"off";
+      a.textContent=d.id;var on=d.data().active!==false;c.textContent=(on?"利用中":"停止中")+(d.data().plan==="free"?"(無料)":"");c.className=on?"ok":"off";
       var bt=document.createElement("button");bt.className="sub";bt.textContent=on?"停止":"再開";
       bt.onclick=function(){db.doc("members/"+d.id).set({active:!on},{merge:true}).then(loadMembers);};
       e.appendChild(bt);tr.appendChild(a);tr.appendChild(c);tr.appendChild(e);tb.appendChild(tr);});
