@@ -1,7 +1,7 @@
 /* ===== 第2回 混合物の分離: 図の描き直し(ガラスの厚み・つや・金属の質感・クランプまで) =====
    L2[3] ろ過の選択問題 / L2[4] 蒸留 / L2[5] 冷却水の向き / L2[7] 昇華法 / L2[9] 抽出 の svg を差し替える */
 var SPD='<defs><linearGradient id="spV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F8F9"/><stop offset=".5" stop-color="#C3CBD0"/><stop offset="1" stop-color="#8A949B"/></linearGradient>'
-+'<linearGradient id="spW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D5EAF7"/><stop offset="1" stop-color="#86BDE0"/></linearGradient>'
++'<linearGradient id="spW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FC0EC"/><stop offset="1" stop-color="#3F8FD0"/></linearGradient>'
 +'<linearGradient id="spGl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".3" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#6E96AB" stop-opacity=".25"/></linearGradient>'
 +'<linearGradient id="spRb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B98B63"/><stop offset=".5" stop-color="#8F6240"/><stop offset="1" stop-color="#6B472B"/></linearGradient>'
 +'<linearGradient id="spBk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#666B6F"/><stop offset=".5" stop-color="#34383B"/><stop offset="1" stop-color="#1B1D1F"/></linearGradient></defs>';
@@ -22,7 +22,7 @@ function spRingFront(cx,y,rx){return '<path d="M'+(cx-rx)+' '+y+' A'+rx+' '+(rx*
 function spShine(x,y,h,w){return '<rect x="'+x+'" y="'+y+'" width="'+(w||3.4)+'" height="'+h+'" rx="'+((w||3.4)/2)+'" style="fill:#fff;opacity:.7"/>';}
 /* ---- ろ過の選択問題: ろうと台+ろうと+ろ紙+ビーカー+ガラス棒 を1組 ---- */
 function spFilt(x0,rod,touch,t0,ok){
-  var o="",fx=x0+80,bt=300,bw=92,bcx=touch?fx+43:fx+1,top=112,i;
+  var o="",fx=x0+80,bt=282,bw=92,bcx=touch?fx+43:fx+1,top=112,i;
   var lx=rod?fx+20:fx+8,ly=rod?90:80;
   o+=G(t0,spBase(x0+8,bt,152)+spRod(x0+22,92,bt-4,8));
   o+=G(t0+.2,spBoss(x0+26,148)+spArm(x0+26,fx-26,148)+spRingBack(fx,148,27));
@@ -57,8 +57,8 @@ L2[3].svg=function(){
   S.forEach(function(s,i){var x0=18+i*196;
     o+=cardR(x0,34,184,292,.4+i*.4)+tt(x0+14,66,s[0],.6+i*.4,26,"ttl","start");
     o+=spFilt(x0,s[3],s[4],s[2]>0?.8+i*.4:.8,s[5]);
-    o+=tt(x0+92,321,s[1],s[2],15,"mut");
-    o+=G(s[2]+.6,'<circle cx="'+(x0+64)+'" cy="54" r="14" style="fill:'+(s[5]?'var(--accent)':'#C8203F')+'"/><text x="'+(x0+64)+'" y="61" text-anchor="middle" style="font:700 20px var(--sans);fill:#fff">'+(s[5]?'○':'×')+'</text>');
+    o+=tt(x0+92,316,s[1],s[2],15,"mut");
+    o+=G(s[2]+.6,(s[5]?'<rect x="'+(x0-2)+'" y="32" width="188" height="296" rx="12" style="fill:none;stroke:#1E9E5A;stroke-width:4"/>':'')+'<circle cx="'+(x0+64)+'" cy="54" r="14" style="fill:'+(s[5]?'#1E9E5A':'#C8203F')+'"/><text x="'+(x0+64)+'" y="61" text-anchor="middle" style="font:700 20px var(--sans);fill:#fff">'+(s[5]?'○':'×')+'</text>');
   });
   return o;};
 /* ---- リービッヒ冷却器(斜め): 外筒のガラス・内管・ゴム栓・冷却水の口 ----
@@ -83,11 +83,11 @@ L2[5].svg=function(){
   function an(ox,oy,good){
     var s='<g transform="translate('+ox+' '+oy+') rotate(10)">',k;
     if(!good){
-      [0,.8,1.6].forEach(function(k){s+=mvd(44,-52,0,50,1.2,12+k,2.6,"#2F78C4")+mvd(52,10,190,0,2.6,13.2+k,2.6,"#2F78C4")+mvd(256,20,0,34,1,15.8+k,2.6,"#2F78C4");});
+      [0,.8,1.6].forEach(function(k){s+=mvd(44,-52,0,50,1.2,12+k,2.6,"#1F6FD0")+mvd(52,10,190,0,2.6,13.2+k,2.6,"#1F6FD0")+mvd(256,20,0,34,1,15.8+k,2.6,"#1F6FD0");});
       [0,1,2,3].forEach(function(k){s+=mvd(-16,0,330,0,3,22+k*.8,2.6,"#8A9097");});
       for(k=0;k<5;k++)s+=G(21+k*.2,'<circle cx="'+(70+k*42)+'" cy="'+(-8+(k%2)*3)+'" r="2.4" style="fill:#fff;stroke:#8A9097;stroke-width:1"/>');
     }else{
-      [0,.7,1.4].forEach(function(k){s+=mvd(256,52,0,-34,1,32+k,2.6,"#2F78C4")+mvd(244,-11,-190,0,2.6,33+k,2.6,"#2F78C4")+mvd(244,11,-190,0,2.6,33.4+k,2.6,"#2F78C4")+mvd(44,-14,0,-34,1,36.6+k,2.6,"#2F78C4");});
+      [0,.7,1.4].forEach(function(k){s+=mvd(256,52,0,-34,1,32+k,2.6,"#1F6FD0")+mvd(244,-11,-190,0,2.6,33+k,2.6,"#1F6FD0")+mvd(244,11,-190,0,2.6,33.4+k,2.6,"#1F6FD0")+mvd(44,-14,0,-34,1,36.6+k,2.6,"#1F6FD0");});
       [0,1,2].forEach(function(k){s+=mvd(-16,0,150,0,1.6,40+k*.8,2.6,"#8A9097")+mvd(150,0,160,0,1.8,41.6+k*.8,2.8,"#5CA8D8");});
     }
     return s+'</g>';
@@ -136,18 +136,18 @@ L2[4].svg=function(){
   o+=G(20,hose2('M311 112 L311 94 Q311 82 323 82 L348 82')+hose2('M500 262 L500 284 Q500 296 488 296 L468 296'));
   /* --- アダプター・三角フラスコ --- */
   o+=G(25,tube('M566 212 L592 216 Q650 226 650 262',8,"#EAF4F8")+'<path d="M570 208 L582 211" style="stroke:#fff;stroke-width:2;opacity:.8"/>');
-  o+=G(26,GW.flaskE(AX,326,84,26,92,26,{anim:[38.6,12,.02,.12]})+'<polygon points="634,229 666,229 669,247 631,247" style="fill:#C9CDD2;stroke:var(--ink);stroke-width:1.8"/><path d="M634 237 L667 237" style="stroke:var(--ink);stroke-width:1;opacity:.45"/>');
+  o+=G(26,GW.flaskE(AX,326,84,26,92,26,{anim:[38.6,12,.02,.12],liq:"#D5E3E9"})+'<polygon points="634,229 666,229 669,247 631,247" style="fill:#C9CDD2;stroke:var(--ink);stroke-width:1.8"/><path d="M634 237 L667 237" style="stroke:var(--ink);stroke-width:1;opacity:.45"/>');
   /* --- 動き --- */
   [[120,246,0],[134,247,.5],[147,246,.9],[128,240,1.3],[142,242,.2]].forEach(function(b,i){o+=mvd(b[0],b[1],(i%2?2:-2),-18,1.5,29+b[2],2.2,"#fff");});
   [0,.7,1.4].forEach(function(k){o+=mvd(135,176,0,-34,1.8,31+k,3,"#C9CED2")+mvd(148,142,100,17,1.1,32.4+k*.5,3,"#C9CED2");});
   var cd='<g transform="translate('+OX+' '+OY+') rotate(10)">';
   [0,.9,1.8,2.7].forEach(function(k){cd+=mvd(-12,0,150,0,3,33+k,2.6,"#C9CED2");});
-  [0,1,2].forEach(function(k){cd+=mvd(160,2.6,112,0,2.6,38+k*.9,2.4,"#5CA8D8");});
-  [0,.8,1.6,2.4].forEach(function(k){cd+=mvd(250,-6,-200,0,3.4,30+k,2.6,"#2F78C4")+mvd(250,6,-200,0,3.4,30.4+k,2.6,"#2F78C4");});
+  [0,1,2].forEach(function(k){cd+=mvd(160,2.6,112,0,2.6,38+k*.9,2.6,"#F4F7F8");});
+  [0,.8,1.6,2.4].forEach(function(k){cd+=mvd(250,-6,-200,0,3.4,30+k,2.6,"#1F6FD0")+mvd(250,6,-200,0,3.4,30.4+k,2.6,"#1F6FD0");});
   o+=cd+'</g>';
   [0,.6,1.2,1.8].forEach(function(k){o+=mvd(468,296,0,0,.1,0,0,"none");o+=mvd(488,296,0,0,.1,0,0,"none");});
-  [0,.6,1.2,1.8].forEach(function(k){o+=mvd(500,284,0,-20,1.2,30+k,2.6,"#2F78C4")+mvd(311,100,0,-18,1.2,34+k,2.6,"#2F78C4");});
-  [0,.9,1.8].forEach(function(k){o+=mvd(650,240,0,70,1.5,38.6+k,2.6,"#5CA8D8");});
+  [0,.6,1.2,1.8].forEach(function(k){o+=mvd(500,284,0,-20,1.2,30+k,2.6,"#1F6FD0")+mvd(311,100,0,-18,1.2,34+k,2.6,"#1F6FD0");});
+  [0,.9,1.8].forEach(function(k){o+=mvd(650,240,0,70,1.5,38.6+k,2.8,"#F4F7F8");});
   /* --- ラベル --- */
   o+=lab(122,64,"温度計",11,"end")+ldr(124,60,131,66,11.2);
   o+=lab(46,176,"スタンド",3.4,"start");
@@ -177,7 +177,7 @@ L2[7].svg=function(){
   /* ビーカーと混合物(砂+ヨウ素の結晶) */
   o+=G(1.6,GW.beaker(CX,BY,106,116,{nograd:1})+'<g clip-path="url(#cbk)"><rect x="137" y="230" width="106" height="26" style="fill:#E3CFA3"/><path d="M137 230 Q160 226 190 231 T243 229 L243 233 L137 233 Z" style="fill:#EBDCB8"/></g>');
   [[148,241],[160,247],[172,238],[184,244],[198,240],[210,246],[222,239],[234,244],[155,233],[205,233],[228,233],[176,251],[216,252]].forEach(function(p,k){o+=G(1.8+k*.05,'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.4" style="fill:#B5986A"/>');});
-  [[154,238],[178,233],[196,246],[214,236],[228,246],[166,250],[238,238]].forEach(function(p,k){o+=G(1.8+k*.1,'<polygon points="'+(p[0]-3.5)+','+p[1]+' '+(p[0]-.5)+','+(p[1]-3.6)+' '+(p[0]+3.5)+','+(p[1]-1.5)+' '+(p[0]+2)+','+(p[1]+3)+'" style="fill:#4B2A78;stroke:#2B1648;stroke-width:.8"/><line x1="'+(p[0]-1.5)+'" y1="'+(p[1]-1.5)+'" x2="'+(p[0]+.5)+'" y2="'+(p[1]-2.4)+'" style="stroke:#B79CDA;stroke-width:1"/>');});
+  [[154,238],[178,233],[196,246],[214,236],[228,246],[166,250],[238,238]].forEach(function(p,k){o+=G(1.8+k*.1,ko(13+k*2.3,'<polygon points="'+(p[0]-3.5)+','+p[1]+' '+(p[0]-.5)+','+(p[1]-3.6)+' '+(p[0]+3.5)+','+(p[1]-1.5)+' '+(p[0]+2)+','+(p[1]+3)+'" style="fill:#4B2A78;stroke:#2B1648;stroke-width:.8"/><line x1="'+(p[0]-1.5)+'" y1="'+(p[1]-1.5)+'" x2="'+(p[0]+.5)+'" y2="'+(p[1]-2.4)+'" style="stroke:#B79CDA;stroke-width:1"/>'));});
   /* 紫の気体(ビーカー内に満ちる) */
   o+=G(15,'<rect x="139" y="150" width="102" height="82" clip-path="url(#cbk)" style="fill:url(#spHz)"/>');
   [[152,0],[168,.6],[184,1.2],[200,1.8],[216,.3],[230,.9],[176,2.4],[208,2.8]].forEach(function(p,k){o+=mvd(p[0],228,(190-p[0])/3,-62,3.2,15+p[1],3.4,"#7A4AB0");});
@@ -196,54 +196,49 @@ L2[7].svg=function(){
   o+=tg("出題ポイント",15);
   return o;};
 
-/* ---- 抽出(分液ろうと): 既存の動きはそのまま、スタンド・リング・コック・ビーカーを精巧に ---- */
+/* ---- 抽出(分液ろうと): 実物の形(洋ナシ形・すりあわせの栓・PTFEコック)で描き直し ---- */
 L2[9].svg=function(){
-  var o="",SF="fill:var(--surface);stroke:var(--ink);stroke-width:2";
-  var body='M168 44 L168 78 Q132 102 132 134 Q132 168 178 194 L178 214 L202 214 L202 194 Q248 168 248 134 Q248 102 212 78 L212 44 Z';
-  /* スタンド(支柱は短く) */
+  var o=SPD+'<defs><pattern id="spFr" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" style="fill:#8A949B"/></pattern></defs>',SF="fill:var(--surface);stroke:var(--ink);stroke-width:2";
+  var body='M179 54 L179 82 C179 98 140 108 140 144 C140 176 172 196 183 214 L183 226 L197 226 L197 214 C208 196 240 176 240 144 C240 108 201 98 201 82 L201 54 Z';
   o+=G(.3,spBase(52,322,210)+spRod(100,118,316,9));
-  /* リングのうしろ半分(ろうとの後ろ) */
-  o+=G(.8,spBoss(104,186)+spArm(104,150,186)+spRingBack(190,186,42));
-  /* ビーカー */
+  o+=G(.8,spBoss(104,180)+spArm(104,150,180)+spRingBack(190,180,38));
   o+=G(1.2,GW.beaker(191,322,82,74,{}));
   o+=G(51,lvl('<rect x="152" y="296" width="78" height="25" style="fill:#BFE0F0;opacity:.9"/>',52,8,.05,1));
-  /* ろうと本体(振る間ゆれる) */
   var g='<clipPath id="cfun"><path d="'+body+'"/></clipPath>';
-  /* 水層(褐色)→ヨウ素が移り、うすくなる */
-  g+=G(9,'<g clip-path="url(#cfun)"><g class="lvl" style="--d:52s;--dur:8s;--s0:1;--s1:.02"><rect x="120" y="132" width="140" height="84" style="fill:#BFE0F0;opacity:.9"/><rect x="120" y="132" width="140" height="84" class="out" style="fill:#B9803A;opacity:.6;--d:37s"/></g></g>');
-  /* ヘキサン層(無色→紫) */
-  g+=G(16,'<g clip-path="url(#cfun)"><g class="trv" style="--d:52s;--dur:8s;--mx:0px;--my:76px"><g class="lvl" style="--d:63s;--dur:9s;--s0:1;--s1:.02"><rect x="120" y="86" width="140" height="46" style="fill:#EAF2F5;opacity:.8"/><rect x="120" y="86" width="140" height="46" class="fadein" style="fill:#9A6BD1;opacity:.65;--d:37s"/></g></g></g><line x1="132" y1="132" x2="248" y2="132" class="out" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3;--d:52s"/>');
-  g+=G(1.6,'<path d="'+body+'" style="fill:#DCEFF4;fill-opacity:.14;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/><path d="M146 108 Q138 134 158 164" style="stroke:#fff;stroke-width:5;stroke-opacity:.6;stroke-linecap:round;fill:none"/><path d="'+body+'" style="fill:url(#pgG);opacity:.4;stroke:none"/>');
-  /* 混ざる粒 */
-  [[150,120],[172,108],[196,114],[220,110],[236,126],[160,148],[210,152],[188,170]].forEach(function(p,i){g+='<g class="out" style="--d:36s"><g class="mv" style="--mx:'+(i%2?12:-12)+'px;--my:'+(i%3?10:-10)+'px;--dur:1.1s;--d:'+(25+i*.25)+'s"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" style="fill:#9A6BD1;stroke:none;opacity:.85"/></g></g>';});
-  /* コック: 本体の横に短い取っ手。横=閉、縦=開 */
-  var HD='stroke:var(--ink);stroke-width:5;stroke-linecap:round';
-  g+=G(1.9,'<rect x="170" y="214" width="40" height="14" rx="4" style="fill:url(#spV);stroke:var(--ink);stroke-width:2"/><rect x="174" y="217" width="32" height="2.4" rx="1.2" style="fill:#fff;opacity:.7"/><path d="M185.5 228 L185.5 246 L190 253 L194.5 246 L194.5 228 Z" style="fill:#EAF4F8;stroke:var(--ink);stroke-width:2;stroke-linejoin:round"/><rect x="187" y="230" width="1.6" height="14" style="fill:#fff;opacity:.8"/><circle cx="212" cy="220" r="3.4" style="fill:var(--ink);stroke:none"/><line x1="212" y1="220" x2="236" y2="220" class="out" style="'+HD+';--d:50s"/>');
-  g+=G(50,ko(57,'<line x1="212" y1="220" x2="212" y2="244" style="'+HD+'"/>'));
-  g+=G(57,'<line x1="212" y1="220" x2="236" y2="220" style="'+HD+'"/>')+G(57.4,'<g class="out" style="--d:61s"><rect x="244" y="246" width="96" height="24" rx="12" style="fill:#FDEBD9;stroke:#E8782A;stroke-width:1.6"/><text x="292" y="263" text-anchor="middle" style="font-size:12px;fill:#B5530F;font-weight:700">横 = 閉じている</text></g>');
-  /* 栓: 手順3ではずす */
-  g+=G(1.6,'<g class="trv" style="--d:44s;--dur:1.2s;--mx:70px;--my:-22px">'+GW.stopper(190,32,56,40,20)+'</g>');
-  o+='<g class="trv" style="--d:62s;--dur:1.4s;--mx:150px;--my:0px"><g class="tilt" style="--d:63.6s;--dur:3s;--a:55deg;transform-origin:190px 100px"><g class="shk" style="--d:24s;--n:34;transform-origin:190px 150px">'+g+'</g></g></g>';
-  /* リングの手前半分 */
-  o+=G(1.2,spRingFront(190,186,42));
-  /* 流れ */
-  var DR='';[0,.6,1.2,1.8,2.4,3,3.6,4.2,4.8,5.4,6,6.6].forEach(function(k){DR+=mvd(190,246,0,60,.9,52+k*.5,2.4);});o+=ko(57,DR);
-  /* 上層を取り出す: ろうとを持ち上げて傾け、上の口からビーカーへ */
-  o+=G(63,'<path d="M378 128 L378 186 L438 186 L438 128" style="'+KS+'"/>');
-  o+=G(63,lvl('<rect x="379" y="170" width="58" height="15" style="fill:#C9B3E6;opacity:.9"/>',69,8,.05,1));
-  [0,.8,1.6,2.4,3.2,4,4.8,5.6].forEach(function(k){o+=mvd(388,76,22,50,1,67+k,3,"#9A6BD1");});
-  /* ラベル */
-  var LB="";LB+=lab(330,126,"ヘキサン層",16.4,"start")+ldr(326,122,246,112,16.6)+lab(330,172,"水層",9.4,"start")+ldr(326,168,238,160,9.6);
-  LB+=lab(330,200,"リング",1.2,"start")+ldr(326,196,234,188,1.4)+lab(330,238,"コック",2.2,"start")+ldr(326,234,212,222,2.4);
-  LB+=lab(330,300,"ビーカー",1.4,"start")+ldr(326,296,234,296,1.6)+lab(330,44,"栓(上の口)",1.8,"start")+ldr(326,40,222,38,2);
+  /* 液(つねに水平。傾けるときは逆回転して水平を保つ) */
+  var liq='<g class="tilt" style="--d:63.6s;--dur:3s;--a:-120deg;transform-origin:190px 120px">';
+  liq+='<g class="lvl" style="--d:52s;--dur:8s;--s0:1;--s1:.02"><rect x="120" y="132" width="140" height="98" style="fill:#BFE0F0;opacity:.9"/><rect x="120" y="132" width="140" height="98" class="out" style="fill:#B9803A;opacity:.62;--d:37s"/></g>';
+  liq+='<g class="trv" style="--d:63.6s;--dur:3s;--mx:0px;--my:-30px"><g class="trv" style="--d:52s;--dur:8s;--mx:0px;--my:76px"><g class="lvl" style="--d:63s;--dur:9s;--s0:1;--s1:.02"><rect x="120" y="92" width="140" height="40" style="fill:#EAF2F5;opacity:.8"/><rect x="120" y="92" width="140" height="40" class="fadein" style="fill:#9A6BD1;opacity:.65;--d:37s"/></g></g></g></g>';
+  g+=G(9,'<g clip-path="url(#cfun)">'+liq+'</g>');
+  g+=G(1.6,'<path d="'+body+'" style="fill:#DCEFF4;fill-opacity:.16;stroke:none"/><path d="'+body+'" style="fill:url(#pgG);opacity:.4;stroke:none"/><path d="'+body+'" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round"/><path d="M152 134 Q148 154 162 172" style="stroke:#fff;stroke-width:5;stroke-opacity:.65;stroke-linecap:round;fill:none"/><path d="M186 70 L186 80" style="stroke:#fff;stroke-width:2.4;stroke-opacity:.8;fill:none"/><rect x="172" y="50" width="36" height="6" rx="3" style="fill:#EAF4F8;stroke:var(--ink);stroke-width:2"/><rect x="180" y="60" width="20" height="20" style="fill:url(#spFr);opacity:.9"/>');
+  [[150,124],[172,110],[196,112],[220,118],[230,136],[158,150],[212,152],[188,168]].forEach(function(q,i){g+='<g class="out" style="--d:36s"><g class="mv" style="--mx:'+(i%2?12:-12)+'px;--my:'+(i%3?10:-10)+'px;--dur:1.1s;--d:'+(25+i*.25)+'s"><circle cx="'+q[0]+'" cy="'+q[1]+'" r="4" style="fill:#9A6BD1;stroke:none;opacity:.85"/></g></g>';});
+  /* コック: 横=閉じている(PTFEの栓), 縦=開いている */
+  var HD='fill:url(#spV);stroke:var(--ink);stroke-width:1.8';
+  g+=G(1.9,'<path d="M185.5 243 L185.5 258 L190 265 L194.5 258 L194.5 243" style="fill:#EAF4F8;stroke:var(--ink);stroke-width:2;stroke-linejoin:round"/><rect x="187" y="246" width="1.6" height="12" style="fill:#fff;opacity:.8"/><rect x="170" y="226" width="40" height="18" rx="5" style="fill:#EAF4F8;fill-opacity:.7;stroke:var(--ink);stroke-width:2.2"/><rect x="176" y="229" width="28" height="2.4" rx="1.2" style="fill:#fff;opacity:.85"/><rect x="164" y="231" width="62" height="9" rx="3" style="fill:#F4F6F7;stroke:var(--ink);stroke-width:1.8"/><circle cx="168" cy="235.5" r="4" style="fill:#F4F6F7;stroke:var(--ink);stroke-width:1.6"/><rect x="224" y="228" width="7" height="15" rx="2.5" style="fill:#F4F6F7;stroke:var(--ink);stroke-width:1.8"/>');
+  g+=G(1.9,'<g class="out" style="--d:50s"><rect x="231" y="231.5" width="26" height="8" rx="4" style="'+HD+'"/></g>');
+  g+=G(50,ko(57,'<rect x="227" y="243" width="8" height="26" rx="4" style="'+HD+'"/>'));
+  g+=G(57,'<rect x="231" y="231.5" width="26" height="8" rx="4" style="'+HD+'"/>')+G(57.4,'<g class="out" style="--d:61s"><rect x="270" y="250" width="96" height="24" rx="12" style="fill:#FDEBD9;stroke:#E8782A;stroke-width:1.6"/><text x="318" y="267" text-anchor="middle" style="font-size:12px;fill:#B5530F;font-weight:700">横 = 閉じている</text></g>');
+  /* 栓(すりあわせ。頭が大きい): 手順3ではずす */
+  var stp='<path d="M181 52 L199 52 L197 80 L183 80 Z" style="fill:#EAF4F8;fill-opacity:.8;stroke:var(--ink);stroke-width:2"/><rect x="185" y="54" width="2" height="24" style="fill:#fff;opacity:.8"/><path d="M166 40 Q166 28 190 28 Q214 28 214 40 L210 52 L170 52 Z" style="fill:#EAF4F8;fill-opacity:.85;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round"/><path d="M174 36 Q180 31 190 31" style="stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;opacity:.85"/>';
+  g+=G(1.6,ko(44,stp));
+  o+='<g class="trv" style="--d:62s;--dur:1.4s;--mx:150px;--my:0px"><g class="tilt" style="--d:63.6s;--dur:3s;--a:120deg;transform-origin:190px 100px"><g class="shk" style="--d:24s;--n:34;transform-origin:190px 150px">'+g+'</g></g></g>';
+  o+=G(1.2,spRingFront(190,180,38));
+  o+=G(44,'<g class="trv" style="--d:44s;--dur:1.4s;--mx:-128px;--my:262px">'+stp+'</g>');
+  var DR='';[0,.6,1.2,1.8,2.4,3,3.6,4.2,4.8,5.4,6,6.6].forEach(function(k){DR+=mvd(190,262,0,44,.9,52+k*.5,2.4);});o+=ko(57,DR);
+  /* 上層(ヘキサン)を上の口から: 受ける容器と、流れ出る筋 */
+  o+=G(63,GW.beaker(418,236,70,76,{}));
+  o+=G(66.4,'<path d="M392 132 Q404 150 410 196" style="stroke:#9A6BD1;stroke-width:5;fill:none;stroke-linecap:round"/>');
+  o+=ko(73.6,'<g></g>');
+  o+=G(66.6,lvl('<rect x="384" y="214" width="62" height="21" style="fill:#B58FE0;opacity:.9"/>',67,8,.05,1));
+  var LB="";LB+=lab(330,126,"ヘキサン層",16.4,"start")+ldr(326,122,236,112,16.6)+lab(330,172,"水層",9.4,"start")+ldr(326,168,236,160,9.6);
+  LB+=lab(330,200,"リング",1.2,"start")+ldr(326,196,226,184,1.4)+lab(330,238,"コック",2.2,"start")+ldr(326,234,232,236,2.4);
+  LB+=lab(330,300,"ビーカー",1.4,"start")+ldr(326,296,234,296,1.6)+lab(330,44,"栓(上の口)",1.8,"start")+ldr(326,40,216,38,2);
   o+=lab(14,170,"スタンド",.6,"start")+ldr(70,166,98,200,.8);
   o+=ko(61,LB);
-  /* 操作の順(順に表示) */
   o+=cardR(480,40,300,262,.4)+tt(630,72,"操作の順",3,16,"hv");
   [["栓をして振る",24],["静置して2層に分ける",37],["栓をはずす",44],["コックを開き下層を出す",50],["上層は上の口から出す",62]].forEach(function(e,i){o+=num(i+1,506,110+i*40,e[1])+tt(530,116+i*40,e[0],e[1]+.2,15,"cl","start");});
   o+=tg("出題ポイント",44);
   return o;};
-
 /* ---- クロマトグラフィー: ビーカー・ガラス棒 ---- */
 L2[10].svg=function(){
   var o="",SF="fill:var(--surface);stroke:var(--ink);stroke-width:2";
