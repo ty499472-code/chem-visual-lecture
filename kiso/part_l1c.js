@@ -75,10 +75,10 @@ L1.splice(10,0,
   /* 左: 氷→水(0〜42秒)、右ではなく同じ枠で沸騰(44秒〜) */
   o+='<g class="fadein" style="--d:.3s"><rect class="glass" x="60" y="52" width="340" height="226" rx="14"/></g>';
   o+=G(26,lvl('<rect x="62" y="144" width="336" height="132" rx="0" style="fill:#BFE0F0;opacity:.6"/>',50,16,1,.5));o+=tt(230,40,"水分子のようす",.4,16,"mut");
-  o+=ko(43,cluster(5,19,16,11,.5))+ko(28,tt(230,293,"氷(固体)",5,16,"nm"))+G(28,ko(43,tt(230,292,"とけて、水(液体)",28,16,"nm")));
+  o+=ko(43,cluster(5,19,16,11,.5))+ko(28,tt(230,298,"氷(固体)",5,16,"nm"))+G(28,ko(43,tt(230,297,"とけて、水(液体)",28,16,"nm")));
   o+=G(44,tt(230,293,"液体の水",44,16,"nm")+cluster(44,48,52,5,.2));
   /* 熱(下から加わる) */
-  var heat='';[150,230,310].forEach(function(x,i){heat+=fireF(x,339,.45,"#F08A24","#F7C24A","#FFF3C4",null);});
+  var heat='';[150,310].forEach(function(x,i){heat+=fireF(x,339,.45,"#F08A24","#F7C24A","#FFF3C4",null);});
   o+=G(16,heat)+tt(60,322,"加える熱",16,14,"cl","start");
   /* 右: 温度表示 */
   o+=cardR(430,52,330,226,.4);

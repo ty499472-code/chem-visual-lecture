@@ -328,10 +328,10 @@ L1.splice(10,0,
   /* 左: 氷→水(0〜42秒)、右ではなく同じ枠で沸騰(44秒〜) */
   o+='<g class="fadein" style="--d:.3s"><rect class="glass" x="60" y="52" width="340" height="226" rx="14"/></g>';
   o+=G(26,lvl('<rect x="62" y="144" width="336" height="132" rx="0" style="fill:#BFE0F0;opacity:.6"/>',50,16,1,.5));o+=tt(230,40,"水分子のようす",.4,16,"mut");
-  o+=ko(43,cluster(5,19,16,11,.5))+ko(28,tt(230,293,"氷(固体)",5,16,"nm"))+G(28,ko(43,tt(230,292,"とけて、水(液体)",28,16,"nm")));
+  o+=ko(43,cluster(5,19,16,11,.5))+ko(28,tt(230,298,"氷(固体)",5,16,"nm"))+G(28,ko(43,tt(230,297,"とけて、水(液体)",28,16,"nm")));
   o+=G(44,tt(230,293,"液体の水",44,16,"nm")+cluster(44,48,52,5,.2));
   /* 熱(下から加わる) */
-  var heat='';[150,230,310].forEach(function(x,i){heat+=fireF(x,339,.45,"#F08A24","#F7C24A","#FFF3C4",null);});
+  var heat='';[150,310].forEach(function(x,i){heat+=fireF(x,339,.45,"#F08A24","#F7C24A","#FFF3C4",null);});
   o+=G(16,heat)+tt(60,322,"加える熱",16,14,"cl","start");
   /* 右: 温度表示 */
   o+=cardR(430,52,330,226,.4);
@@ -339,7 +339,7 @@ L1.splice(10,0,
   o+=G(32,ko(43.5,tt(595,110,"全部が水になった",32,16,"mut")+tt(595,180,"↗ 上がる",32.4,44,"hv")+tt(595,232,"熱で分子の動きが激しくなる",33,15,"cl")));
   o+=G(44,tt(595,110,"いまの温度",44,16,"mut")+tt(595,180,"100℃",44,60,"hv")+G(47,tt(595,232,"熱を加えているのに変わらない",47,15,"cl")));
   o+=G(6.5,ko(15.5,tt(230,268,"分子が引力で固定されている",6.5,14,"cl")));
-  o+=G(16.5,ko(31,tt(230,268,"熱が引力を切るのに使われる",16.5,14,"cl")));
+  o+=G(16.5,ko(31,tt(230,80,"熱が引力を切るのに使われる",16.5,14,"cl")));
   o+=G(44.5,tt(230,268,"熱が引力を切って、はなれる",44.5,14,"cl"));
   return o;}},
 /* 12 純水と食塩水の沸点 */
@@ -1636,7 +1636,7 @@ L2.splice(6,1);
 L2.pop();/*L2POP*/
 /* ========== 第3回 構成元素の確認 ========== */
 function addHd2(arr,i,list){var f=arr[i].svg,D=arr[i].d;list=list.map(function(h){return [h[0],Math.min(h[1],D),h[2]];});arr[i].svg=function(p,e){return f(p,e)+HDR(list);};}
-function flameIc(x,y,s,col,d,op){return G(d,'<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 0 C-14 -4 -16 -22 -4 -38 C-2 -28 4 -26 6 -34 C16 -22 16 -6 0 0 Z" style="fill:'+col+';stroke:var(--ink);stroke-width:'+(1.4/s)+';opacity:'+(op||1)+'"/></g>');}
+function flameIc(x,y,s,col,d,op){var c1="#F08A24",c2="#F7C24A",c3="#FFF3C4";if(/^#[0-9A-Fa-f]{6}$/.test(col)&&col.toUpperCase()!="#F0A040"&&col.toUpperCase()!="#E8651A"){var m=function(k){var t="#",i,v;for(i=1;i<7;i+=2){v=parseInt(col.substr(i,2),16);v=Math.round(v+(255-v)*k);t+=("0"+v.toString(16)).slice(-2);}return t;};c1=col;c2=m(.5);c3=m(.88);}return fireF(x,y,s*.4,c1,c2,c3,d);}
 /* 本物らしい炎: 外側・中・芯の3層。(x,by)=底の中心, s=大きさ(高さ約100*s), sx=横の倍率 */
 function fireF(x,by,s,c1,c2,c3,d,sx){
   var P='M0 0 C-24 0 -34 -26 -24 -50 C-18 -66 -6 -72 -4 -100 C8 -86 14 -76 20 -62 C34 -40 28 0 0 0 Z';

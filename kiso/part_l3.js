@@ -1,6 +1,6 @@
 /* ========== 第3回 構成元素の確認 ========== */
 function addHd2(arr,i,list){var f=arr[i].svg,D=arr[i].d;list=list.map(function(h){return [h[0],Math.min(h[1],D),h[2]];});arr[i].svg=function(p,e){return f(p,e)+HDR(list);};}
-function flameIc(x,y,s,col,d,op){return G(d,'<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 0 C-14 -4 -16 -22 -4 -38 C-2 -28 4 -26 6 -34 C16 -22 16 -6 0 0 Z" style="fill:'+col+';stroke:var(--ink);stroke-width:'+(1.4/s)+';opacity:'+(op||1)+'"/></g>');}
+function flameIc(x,y,s,col,d,op){var c1="#F08A24",c2="#F7C24A",c3="#FFF3C4";if(/^#[0-9A-Fa-f]{6}$/.test(col)&&col.toUpperCase()!="#F0A040"&&col.toUpperCase()!="#E8651A"){var m=function(k){var t="#",i,v;for(i=1;i<7;i+=2){v=parseInt(col.substr(i,2),16);v=Math.round(v+(255-v)*k);t+=("0"+v.toString(16)).slice(-2);}return t;};c1=col;c2=m(.5);c3=m(.88);}return fireF(x,y,s*.4,c1,c2,c3,d);}
 /* 本物らしい炎: 外側・中・芯の3層。(x,by)=底の中心, s=大きさ(高さ約100*s), sx=横の倍率 */
 function fireF(x,by,s,c1,c2,c3,d,sx){
   var P='M0 0 C-24 0 -34 -26 -24 -50 C-18 -66 -6 -72 -4 -100 C8 -86 14 -76 20 -62 C34 -40 28 0 0 0 Z';
