@@ -6643,11 +6643,11 @@ function SHT2(col,o,h,r,cl){return SHT(h,r,cl,col,o);}
 /*L3SH*/
 SHIRYO["物質の構成"]=SHIRYO["物質の構成"]||[];
 SHIRYO["物質の構成"].push({t:"炎色反応の色と語呂合わせ",sub:"第3回で紹介",c:"#E8793B",
- html:SHT2("#E8793B",{},["元素","炎の色","語呂","読み方"],[["Li", "<span class=\"cd\" style=\"background:#E0343B\"></span>赤", "リアカー", "Li・赤(アカ)"], ["Na", "<span class=\"cd\" style=\"background:#F2C200\"></span>黄", "なき", "Na・黄(キ)"], ["K", "<span class=\"cd\" style=\"background:#B06AB3\"></span>赤紫", "K村", "K・紫(ムラ)"], ["Cu", "<span class=\"cd\" style=\"background:#1FAF9A\"></span>青緑", "動力", "銅(ドウ)・緑(リョク)"], ["Ca", "<span class=\"cd\" style=\"background:#F08A24\"></span>橙赤", "借りようと", "Ca・橙(トウ)"], ["Sr", "<span class=\"cd\" style=\"background:#C2185B\"></span>紅", "するもくれない", "Sr(スル)・紅(クレナイ)"], ["Ba", "<span class=\"cd\" style=\"background:#9CC23A\"></span>黄緑", "馬力", "Ba(バ)・緑(リョク)"]],["","","",""])+
+ html:SHT2("#E8793B",{},["元素","Li","Na","K","Cu","Ca","Sr","Ba"],[["炎の色", "<span class=\"cd\" style=\"background:#E0343B\"></span>赤", "<span class=\"cd\" style=\"background:#F2C200\"></span>黄", "<span class=\"cd\" style=\"background:#B06AB3\"></span>赤紫", "<span class=\"cd\" style=\"background:#1FAF9A\"></span>青緑", "<span class=\"cd\" style=\"background:#F08A24\"></span>橙赤", "<span class=\"cd\" style=\"background:#C2185B\"></span>紅", "<span class=\"cd\" style=\"background:#9CC23A\"></span>黄緑"], ["語呂", "リアカー", "なき", "K村", "動力", "借りようと", "するもくれない", "馬力"], ["読み方", "Li<br>赤(アカ)", "Na<br>黄(キ)", "K<br>紫(ムラ)", "銅(ドウ)<br>緑(リョク)", "Ca<br>橙(トウ)", "Sr(スル)<br>紅(クレナイ)", "Ba(バ)<br>緑(リョク)"]],["","","","","","","",""])+
  '<p class="shn" style="font-size:1.05em"><b style="color:#E0343B">リアカー</b> <b style="color:#F2C200">なき</b> <b style="color:#B06AB3">K村</b> <b style="color:#1FAF9A">動力</b> <b style="color:#F08A24">借りようと</b> <b style="color:#C2185B">するもくれない</b> <b style="color:#9CC23A">馬力</b> </p><p class="shn">炎色反応は、白金線に試料の水溶液をつけて、ガスバーナーの外炎に入れて調べる。色が元素ごとに決まっていることを利用する。</p>'});
 SHIRYO["物質の構成"].push({t:"構成元素の確認のまとめ",sub:"第3回で紹介",c:"#3F7FD0",
  html:SHT2("#3F7FD0",{},["調べる元素","方法","結果"],[["炭素 C","加熱して生じた気体(CO₂)を石灰水に通す","石灰水が白濁(CaCO₃)"],["水素 H","生じた液体(H₂O)を硫酸銅(Ⅱ)無水塩につける","白 → 青(五水和物)"],["水素 H","生じた液体(H₂O)を塩化コバルト紙につける","青 → 赤"],["塩素 Cl","Cl⁻を含む水溶液に硝酸銀 AgNO₃ を加える","白色沈殿(AgCl)"],["硫黄 S","S²⁻を含む水溶液に酢酸鉛(Ⅱ)を加える","黒色沈殿(PbS)"],["金属元素","炎色反応","Li赤・Na黄・K赤紫・Cu青緑・Ca橙赤・Sr紅・Ba黄緑"]],["","","","","",""])+
- '<p class="shn">NaHCO₃ を加熱する実験では、試験管の口を水平よりも下に向ける。管口にたまった水が、熱い底に流れて試験管が割れるのを防ぐため。</p>'});
+''});
 /*L3SHend*/
 SHIRYO["物質の変化"]=[
 {t:"酸・塩基の強弱と価数",sub:"第14回で紹介",
