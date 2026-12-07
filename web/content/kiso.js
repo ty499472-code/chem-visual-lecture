@@ -1917,6 +1917,61 @@ var GORO={d:66,caps:[[0,"炎色反応の7つの色を、語呂合わせで覚え
   o+=tg("語呂合わせ",1);
   return o;}};
 
+/* 4 炎色反応のしくみ(補足): 炎の中の原子で電子が上がり、もどるときに光が出る。つづいて元素ごとの違い、花火 */
+(function(){
+var KWd=function(t){return '<b class="ckw">'+t+'</b>';};
+L3[4].d=46;
+L3[4].caps=[[0,"なぜ炎に色がつくのでしょうか。炎の中の原子は、熱せられると、"+KWd("エネルギーの高い状態")+"になります。"],[11,"そのあと、もとの"+KWd("安定した状態")+"にもどるとき、受け取ったエネルギーを、"+KWd("光")+"として放出します。"],[22,"放出されるエネルギーは元素によって違うので、"+KWd("光の色")+"も元素によって変わります。"],[34,"花火の色は、この炎色反応を利用しています。"]];
+L3[4].svg=function(){
+  var o="",i,k,AX=92,AY=162,YH=112,YL=250,EX=603;
+  var ink="stroke:var(--ink);stroke-width:2.2";
+  /* ---- 0〜22秒: 炎の中の原子(左)とエネルギーの図(右) ---- */
+  var A=cardR(30,50,480,250,.3)+cardR(530,50,240,250,.3);
+  A+=G(.3,GW.burner(AX,262,60,{flame:false}))+fireF(AX,203,.8,"#F2C200","#F7DC5A","#FFF6C8",.4);
+  /* 炎の中の一部を拡大して、原子を見る */
+  var AX2=272;
+  A+=G(.6,'<circle cx="'+AX+'" cy="170" r="13" style="fill:none;stroke:var(--ink);stroke-width:1.8;stroke-dasharray:3 3"/><path d="M'+(AX+10)+' 160 L'+(AX2-52)+' 100 M'+(AX+10)+' 180 L'+(AX2-52)+' 220" style="stroke:var(--line);stroke-width:1.6;stroke-dasharray:4 4;fill:none"/>');
+  A+=G(.8,'<circle cx="'+AX2+'" cy="'+AY+'" r="76" style="fill:#FDFDFB;stroke:var(--ink);stroke-width:2"/><circle cx="'+AX2+'" cy="'+AY+'" r="62" style="fill:none;stroke:#7B8A92;stroke-width:1.6;stroke-dasharray:4 4"/><circle cx="'+AX2+'" cy="'+AY+'" r="30" style="fill:none;stroke:var(--ink);stroke-width:1.8"/><circle cx="'+AX2+'" cy="'+AY+'" r="9" style="fill:#C8203F;stroke:var(--ink);stroke-width:1.6"/>');
+  A+=tt(AX2,AY-86,"炎の中の原子(拡大)",.8,15,"hv");
+  var edot=function(x,y,s){return '<circle cx="'+x+'" cy="'+y+'" r="'+s+'" style="fill:#3F86D6;stroke:var(--ink);stroke-width:1.6"/>';};
+  A+=ko(11.4,G(.9,'<g class="trv" style="--d:5s;--dur:1.4s;--mx:32px;--my:0px">'+edot(AX2+30,AY,7.5)+'</g>'));
+  A+=G(11.2,'<g class="trv" style="--d:12s;--dur:1.2s;--mx:-32px;--my:0px">'+edot(AX2+62,AY,7.5)+'</g>');
+  A+=G(12.4,'<g class="trv" style="--d:12.4s;--dur:3s;--mx:84px;--my:0px"><path d="M'+(AX2+76)+' '+AY+' q8 -13 16 0 t16 0 t16 0" style="fill:none;stroke:#F2B800;stroke-width:3.6;stroke-linecap:round"/></g>');
+  A+=tt(436,AY-34,"光を放出",13.6,16,"hv");
+  /* 右: エネルギーの高さ */
+  A+=tt(650,76,"エネルギーの高さ",.3,15,"hv");
+  A+=G(.5,'<line x1="556" y1="'+YH+'" x2="650" y2="'+YH+'" style="'+ink+'"/><line x1="556" y1="'+YL+'" x2="650" y2="'+YL+'" style="'+ink+'"/>');
+  A+=lab(658,YH+5,"高い状態",.6,"start",13)+lab(658,YL+5,"安定した状態",.6,"start",13);
+  A+=ko(11.4,G(.6,'<g class="trv" style="--d:5s;--dur:1.4s;--mx:0px;--my:'+(YH-YL+9)+'px">'+edot(EX,YL-9,8)+'</g>'));
+  A+=G(11.2,'<g class="trv" style="--d:12s;--dur:1.2s;--mx:0px;--my:'+(YL-YH-9)+'px">'+edot(EX,YH+9,8)+'</g>');
+  A+=G(5,'<path d="M575 232 L575 134 M567 144 L575 134 L583 144" style="fill:none;stroke:#E8651A;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round"/>')+tt(566,188,"吸収",5.2,14,"cl","end");
+  A+=G(12.4,'<path d="M634 134 L634 232 M626 222 L634 232 L642 222" style="fill:none;stroke:#F2B800;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round"/>')+tt(642,188,"光",12.6,14,"cl","start");
+  o+=A;
+  o=cardR(30,50,480,250,.3)+cardR(530,50,240,250,.3)+ko(21.6,o.replace(cardR(30,50,480,250,.3)+cardR(530,50,240,250,.3),""));
+  /* ---- 22〜34秒: 元素ごとに、エネルギーの差が違う ---- */
+  var T=[["Li","赤","#E0343B",176,"小"],["Na","黄","#F2B800",138,"中"],["Cu","青緑","#1FAF9A",100,"大"]];
+  var B="";
+  T.forEach(function(e,j){var cx=105+j*165,d0=22.4+j*.9;
+    B+=ko(33.6,G(d0,'<line x1="'+(cx-52)+'" y1="'+e[3]+'" x2="'+(cx+52)+'" y2="'+e[3]+'" style="'+ink+'"/><line x1="'+(cx-52)+'" y1="'+YL+'" x2="'+(cx+52)+'" y2="'+YL+'" style="'+ink+'"/><path d="M'+cx+' '+(e[3]+8)+' L'+cx+' '+(YL-8)+' M'+(cx-8)+' '+(YL-18)+' L'+cx+' '+(YL-8)+' L'+(cx+8)+' '+(YL-18)+'" style="fill:none;stroke:'+e[2]+';stroke-width:4;stroke-linecap:round;stroke-linejoin:round"/>'));
+    B+=ko(33.6,tt(cx,YL+30,e[0]+"  "+e[1],d0+.4,17,"nm"));
+    B+=ko(33.6,G(d0+.6,'<text x="'+(cx+12)+'" y="'+Math.round((e[3]+YL)/2+5)+'" class="cl" style="font-size:13px">差 '+e[4]+'</text>'));});
+  B+=ko(33.6,tt(270,78,"放出するエネルギー(差)が元素ごとに違う",22.2,15,"hv"));
+  o+=B;
+  var C=ko(33.6,tt(650,76,"光の色",22.4,16,"hv"));
+  T.forEach(function(e,j){var y=118+j*58;C+=ko(33.6,flameIc(566,y+16,.9,e[2],23+j*.9)+tt(594,y+8,e[0]+"  "+e[1]+"色",23.2+j*.9,16,"nm","start")+tt(594,y+28,"差 "+e[4]+"",23.4+j*.9,13,"cl","start"));});
+  o+=C;
+  /* ---- 34〜46秒: 花火 ---- */
+  var F=[[110,170,"#E0343B","Sr"],[228,222,"#F2B800","Na"],[336,150,"#2FAE5A","Ba"],[438,214,"#2F6BD6","Cu"]];
+  o+=tt(270,78,"花火は、炎色反応を利用しています",34,15,"hv");
+  F.forEach(function(f,j){var d0=34.4+j*.5;
+    for(k=0;k<12;k++){var a=k/12*Math.PI*2;o+=G(d0,'<circle cx="'+(f[0]+Math.cos(a)*32).toFixed(1)+'" cy="'+(f[1]+Math.sin(a)*32).toFixed(1)+'" r="4" style="fill:'+f[2]+'"/><circle cx="'+(f[0]+Math.cos(a+.26)*18).toFixed(1)+'" cy="'+(f[1]+Math.sin(a+.26)*18).toFixed(1)+'" r="3" style="fill:'+f[2]+'"/>');}
+    o+=G(d0,'<circle cx="'+f[0]+'" cy="'+f[1]+'" r="4.6" style="fill:'+f[2]+'"/>');});
+  o+=tt(650,76,"花火の色",34.2,16,"hv");
+  [["赤","Sr","#E0343B"],["黄","Na","#F2B800"],["緑","Ba","#2FAE5A"],["青","Cu","#2F6BD6"]].forEach(function(e,j){var y=116+j*42;
+    o+=G(34.6+j*.5,'<circle cx="566" cy="'+y+'" r="11" style="fill:'+e[2]+';stroke:var(--ink);stroke-width:1.4"/>')+tt(592,y+6,e[0]+"  "+e[1],34.8+j*.5,17,"nm","start");});
+  return o;};
+})();
+
 /*L3FIXend*/
 addHd2(L3,1,[[0,999,"成分元素"]]);
 addHd2(L3,2,[[0,999,"炎色反応"]]);
