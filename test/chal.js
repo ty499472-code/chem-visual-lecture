@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file:///home/claude/chem-ch.html');await p.waitForTimeout(1200);
+const r=await p.evaluate(()=>{const o=[];try{const C=__CHf();for(const k in C){C[k].forEach((c,i)=>{const st=h=>String(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ');o.push({k:+k,i,t:st(c.t),q:st(c.q),sub:(c.sub||[]).map(st),ans:st(c.ans),sol:(c.sol||[]).map(st).join(' / ')})})}}catch(e){o.push({err:e.message})}return o});
+require('fs').writeFileSync('/tmp/chal.json',JSON.stringify(r,null,1));console.log(r.length, r[0]&&r[0].err);await b.close()})()

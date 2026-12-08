@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file:///home/claude/chem-dbg.html');await p.waitForTimeout(800);
+const r=await p.evaluate(()=>{const o=[];const B=__kz.BOOKS.find(x=>x.id==='kiso');for(const k in B.vid){B.vid[k].forEach((s,i)=>{if(s.svg&&(()=>{try{return /class="flame"/.test(String(s.svg()))}catch(e){return false}})())o.push([isNaN(k)?k:+k,i,s.d])})}return o});console.log(JSON.stringify(r));await b.close()})()

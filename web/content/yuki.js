@@ -559,12 +559,16 @@ function spin3d(t){
   var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var th=0.6+(rm?0:t*0.75),ph=0.38,ct=Math.cos(th),st=Math.sin(th),cp=Math.cos(ph),sp=Math.sin(ph),out="";
   M3D.forEach(function(m){
+    if(m.sw){th=0.45+m.sw*Math.sin(t*0.8);ct=Math.cos(th);st=Math.sin(th);}
     var P=m.atoms.map(function(a){
       var x=a[1]*ct+a[3]*st,z=-a[1]*st+a[3]*ct,y=a[2]*cp-z*sp,z2=a[2]*sp+z*cp,f=1+z2*0.1;
       return {k:a[0],x:m.cx+m.s*x,y:m.cy+m.s*y,z:z2,f:f,r:a[4]*f};
     }),it=[];
-    m.bonds.forEach(function(b){var p=P[b[0]],q=P[b[1]];it.push({z:(p.z+q.z)/2,s:'<line x1="'+p.x.toFixed(1)+'" y1="'+p.y.toFixed(1)+'" x2="'+q.x.toFixed(1)+'" y2="'+q.y.toFixed(1)+'" stroke="#9aa0a6" stroke-width="'+(8*(p.f+q.f)/2).toFixed(1)+'" stroke-linecap="round"/>'});});
-    P.forEach(function(p){it.push({z:p.z,s:'<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+p.r.toFixed(1)+'" fill="url(#g'+p.k+')" stroke="rgba(0,0,0,.3)" stroke-width="1"/>'});});
+    m.bonds.forEach(function(b){var p=P[b[0]],q=P[b[1]],n=b[2]||1,w=(p.f+q.f)/2,dx=q.x-p.x,dy=q.y-p.y,L=Math.sqrt(dx*dx+dy*dy)||1,k,s="",off=(n>1?7:0)*w;
+      for(k=0;k<n;k++){var o=(k-(n-1)/2)*off,ox=-dy/L*o,oy=dx/L*o,a1=(p.x+ox).toFixed(1),b1=(p.y+oy).toFixed(1),a2=(q.x+ox).toFixed(1),b2=(q.y+oy).toFixed(1),bw=n>1?4.6:9;
+        s+='<line x1="'+a1+'" y1="'+b1+'" x2="'+a2+'" y2="'+b2+'" stroke="#6F7A80" stroke-width="'+(bw*w).toFixed(1)+'" stroke-linecap="round"/><line x1="'+a1+'" y1="'+b1+'" x2="'+a2+'" y2="'+b2+'" stroke="#E2E8EA" stroke-width="'+(bw*.4*w).toFixed(1)+'" stroke-linecap="round"/>';}
+      it.push({z:(p.z+q.z)/2,s:s});});
+    P.forEach(function(p){it.push({z:p.z,s:'<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+p.r.toFixed(1)+'" fill="url(#g'+p.k+')" stroke="rgba(0,0,0,.3)" stroke-width="1"/><circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+p.r.toFixed(1)+'" fill="url(#kSph)"/>'});});
     it.sort(function(a,b){return a.z-b.z});
     it.forEach(function(e){out+=e.s;});
   });

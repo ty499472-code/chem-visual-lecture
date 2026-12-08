@@ -3455,8 +3455,8 @@ function edA(cx,cy,s,sym,spec,d,step){var o=tt(cx,cy+8.5*s,sym,d,24*s,"nm"),k=0,
 /* 最外殻電子n個の電子式(ORDの順に打つ。tms=各点の出現時刻) */
 function edN(cx,cy,s,sym,n,tms,sd){var o=tt(cx,cy+8.5*s,sym,sd,24*s,"nm"),i,c=ECOL[sym]||"#444";
   var ex=sym.length>1?9:0;
-  /* 電子が入る4つの部屋(破線)を先に描いておき、空席を見せる */
-  [[0,-19,10,7],[0,19,10,7],[-19-ex,0,7,10],[19+ex,0,7,10]].forEach(function(q){o+=G(sd,'<ellipse cx="'+(cx+q[0]*s).toFixed(1)+'" cy="'+(cy+q[1]*s).toFixed(1)+'" rx="'+(q[2]*s).toFixed(1)+'" ry="'+(q[3]*s).toFixed(1)+'" style="fill:none;stroke:#9AA8A6;stroke-width:'+Math.max(1.4,s*.9).toFixed(1)+';stroke-dasharray:5 4"/>');});
+  /* 電子が入る席(四角の破線の箱)を、2席ずつのセットで4組、先に描いておく */
+  ORD.forEach(function(q){var qx=q[0]+(q[0]>10?ex:(q[0]<-10?-ex:0));o+=G(sd,'<rect x="'+(cx+(qx-4.5)*s).toFixed(1)+'" y="'+(cy+(q[1]-4.5)*s).toFixed(1)+'" width="'+(9*s).toFixed(1)+'" height="'+(9*s).toFixed(1)+'" rx="'+(1.8*s).toFixed(1)+'" style="fill:none;stroke:#9AA8A6;stroke-width:'+Math.max(1.3,s*1.1).toFixed(1)+';stroke-dasharray:3.4 2.6"/>');});
   for(i=0;i<n;i++)o+=edot((cx+(ORD[i][0]+(ORD[i][0]>10?ex:(ORD[i][0]<-10?-ex:0)))*s).toFixed(1),(cy+ORD[i][1]*s).toFixed(1),tms[i],c,3.3*s);return o;}
 function pairD(x,y,o,c1,c2,d,s){var dx=o==="h"?4.5*s:0,dy=o==="v"?4.5*s:0;return edot((x-dx).toFixed(1),(y-dy).toFixed(1),d,c1,3.3*s)+edot((x+dx).toFixed(1),(y+dy).toFixed(1),d,c2,3.3*s);}
 var EFM={
@@ -3468,6 +3468,7 @@ var EFM={
  HCl:{a:[[-30,0,"H"],[30,0,"Cl"]],sh:[[-3,0,"v","H","Cl"]],lp:[[30,-19,"h","Cl"],[30,19,"h","Cl"],[54,0,"v","Cl"]],hl:[[-3,0,18,30]]},
  Clm:{a:[[0,0,"Cl"]],sh:[],lp:[[0,-19,"h","Cl"],[0,19,"h","Cl"],[-25,0,"v","Cl"],[25,0,"v","Cl"]],hl:[]},
  H3O:{a:[[-46,0,"H"],[0,0,"O"],[46,0,"H"],[0,-46,"H"]],sh:[[-23,0,"v","H","O"],[23,0,"v","H","O"],[0,-23,"h","O","O"]],lp:[[0,19,"h","O"]],hl:[[-23,0,18,30],[23,0,18,30],[0,-23,30,18]]},
+ CCl4:{a:[[-52,0,"Cl"],[0,0,"C"],[52,0,"Cl"],[0,-46,"Cl"],[0,46,"Cl"]],sh:[[-26,0,"v","Cl","C"],[26,0,"v","Cl","C"],[0,-23,"h","Cl","C"],[0,23,"h","Cl","C"]],lp:[[-52,-19,"h","Cl"],[-52,19,"h","Cl"],[-76,0,"v","Cl"],[52,-19,"h","Cl"],[52,19,"h","Cl"],[76,0,"v","Cl"],[-24,-46,"v","Cl"],[24,-46,"v","Cl"],[0,-65,"h","Cl"],[-24,46,"v","Cl"],[24,46,"v","Cl"],[0,65,"h","Cl"]],hl:[[-26,0,18,30],[26,0,18,30],[0,-23,30,18],[0,23,30,18]]},
  N2:{a:[[-32,0,"N"],[32,0,"N"]],sh:[[0,-10,"h","N","N"],[0,0,"h","N","N"],[0,10,"h","N","N"]],lp:[[-51,0,"v","N"],[51,0,"v","N"]],hl:[[0,0,30,38]]}
 };
 /* P={a:時刻,s:共有電子対,l:非共有電子対,h:共有の緑枠,L:非共有の橙枠} */
@@ -3487,11 +3488,12 @@ function efr(kind,cx,cy,s,t0,t1,sel){var M=EFM[kind],o="",COL="#D6336C",mx=0,my=
     M.lp.forEach(function(q){var ds=M.a.map(function(b){return dist(q,b);});
       if(M.a[ds.indexOf(Math.min.apply(null,ds))]===at){pts.push([q[0],q[1]]);n+=2;}});
     var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;pts.forEach(function(p){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);});
-    return {at:at,n:n,x0:x0-13,x1:x1+13,y0:y0-14,y1:y1+14};});
+    return {at:at,n:n,x0:x0-13,x1:x1+13,y0:y0-14,y1:y1+13};});
   M.a.forEach(function(a){mx+=a[0];my+=a[1];});mx/=M.a.length;my/=M.a.length;
-  var cI=-1,cd=1e9;if(M.a.length>=3)M.a.forEach(function(a,i){var dd=Math.sqrt((a[0]-mx)*(a[0]-mx)+(a[1]-my)*(a[1]-my));if(dd<cd){cd=dd;cI=i;}});
+  var fnI=-1;var cI=-1,cd=1e9;if(M.a.length>=3)M.a.forEach(function(a,i){var dd=Math.sqrt((a[0]-mx)*(a[0]-mx)+(a[1]-my)*(a[1]-my));if(dd<cd){cd=dd;cI=i;}});
+  M.a.forEach(function(a,i){if(fnI<0&&i!==cI)fnI=i;});
   rings.forEach(function(r,k){var h=r.at[2]==="H",ax=r.at[0]-mx,ay=r.at[1]-my,lx,ly,an="middle";
-    var ce=(k===cI);if(sel==="c"&&!ce)return;if((sel==="h"||sel==="n")&&ce)return;
+    var ce=(k===cI);if(sel==="1"&&(ce||k!==fnI))return;if(sel==="c"&&!ce)return;if((sel==="h"||sel==="n")&&ce)return;
     if(!ce){if(Math.abs(ax)>=Math.abs(ay)&&ax<0){lx=r.x0-3;ly=(r.y0+r.y1)/2+5;an="end";}else{lx=r.x1+3;ly=(r.y0+r.y1)/2+5;an="start";}}
     else if(r.x1-r.x0>90){lx=(r.x0+r.x1)/2;ly=r.y0-5;an="middle";}else{lx=r.x0-2;ly=r.y0-4;an="end";}
     var g='<rect x="'+(cx+r.x0*s).toFixed(1)+'" y="'+(cy+r.y0*s).toFixed(1)+'" width="'+((r.x1-r.x0)*s).toFixed(1)+'" height="'+((r.y1-r.y0)*s).toFixed(1)+'" rx="'+(16*s).toFixed(1)+'" style="fill:none;stroke:'+COL+';stroke-width:2.4;stroke-dasharray:2 5;stroke-linecap:round"/>'+
@@ -3520,6 +3522,85 @@ function ballM(kind,cx,cy,s,d){var HC="#BDE3F5",o="",P=function(x,y){return [cx+
   if(kind==="CO2")o=B(0,0,10.5,AC.C)+B(-17,0,9.5,AC.O)+B(17,0,9.5,AC.O);
   if(kind==="N2")o=B(-9,0,9,AC.N)+B(9,0,9,AC.N);
   return G(d,o);}
+
+/* 3D 球モデル(回転) */
+if(typeof M3D==="undefined")var M3D=null;
+function spin3d(t){
+  var g=document.getElementById("m3d");if(!g||!M3D)return;
+  var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var th=0.6+(rm?0:t*0.75),ph=0.38,ct=Math.cos(th),st=Math.sin(th),cp=Math.cos(ph),sp=Math.sin(ph),out="";
+  M3D.forEach(function(m){
+    if(m.sw){th=0.45+m.sw*Math.sin(t*0.8);ct=Math.cos(th);st=Math.sin(th);}
+    var P=m.atoms.map(function(a){
+      var x=a[1]*ct+a[3]*st,z=-a[1]*st+a[3]*ct,y=a[2]*cp-z*sp,z2=a[2]*sp+z*cp,f=1+z2*0.1;
+      return {k:a[0],x:m.cx+m.s*x,y:m.cy+m.s*y,z:z2,f:f,r:a[4]*f};
+    }),it=[];
+    m.bonds.forEach(function(b){var p=P[b[0]],q=P[b[1]],n=b[2]||1,w=(p.f+q.f)/2,dx=q.x-p.x,dy=q.y-p.y,L=Math.sqrt(dx*dx+dy*dy)||1,k,s="",off=(n>1?7:0)*w;
+      for(k=0;k<n;k++){var o=(k-(n-1)/2)*off,ox=-dy/L*o,oy=dx/L*o,a1=(p.x+ox).toFixed(1),b1=(p.y+oy).toFixed(1),a2=(q.x+ox).toFixed(1),b2=(q.y+oy).toFixed(1),bw=n>1?4.6:9;
+        s+='<line x1="'+a1+'" y1="'+b1+'" x2="'+a2+'" y2="'+b2+'" stroke="#6F7A80" stroke-width="'+(bw*w).toFixed(1)+'" stroke-linecap="round"/><line x1="'+a1+'" y1="'+b1+'" x2="'+a2+'" y2="'+b2+'" stroke="#E2E8EA" stroke-width="'+(bw*.4*w).toFixed(1)+'" stroke-linecap="round"/>';}
+      it.push({z:(p.z+q.z)/2,s:s});});
+    P.forEach(function(p){it.push({z:p.z,s:'<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+p.r.toFixed(1)+'" fill="url(#g'+p.k+')" stroke="rgba(0,0,0,.3)" stroke-width="1"/><circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+p.r.toFixed(1)+'" fill="url(#kSph)"/>'});});
+    it.sort(function(a,b){return a.z-b.z});
+    it.forEach(function(e){out+=e.s;});
+  });
+  g.innerHTML=out;
+}
+/* ===== 第9回: 席(四角の破線の箱)と、お互いの空席を埋める共有 ===== */
+var SETP={T:[[-4.5,-19],[4.5,-19]],B:[[-4.5,19],[4.5,19]],L:[[-19,-4.5],[-19,4.5]],R:[[19,-4.5],[19,4.5]]};
+function seatP(S,i,ex){var p=SETP[S][i];return [p[0]+(S==="R"?ex:(S==="L"?-ex:0)),p[1]];}
+function seatAtom(cx,cy,s,sym,sets,els,d,de){
+  var ex=sym.length>1?9:0,c=ECOL[sym]||"#444",o=tt(cx,cy+8.5*s,sym,d,24*s,"nm");
+  sets.split("").forEach(function(S){[0,1].forEach(function(i){var p=seatP(S,i,ex);
+    o+=G(d,'<rect x="'+(cx+(p[0]-4.5)*s).toFixed(1)+'" y="'+(cy+(p[1]-4.5)*s).toFixed(1)+'" width="'+(9*s).toFixed(1)+'" height="'+(9*s).toFixed(1)+'" rx="'+(1.8*s).toFixed(1)+'" style="fill:none;stroke:#9AA8A6;stroke-width:'+Math.max(1.3,s*1.1).toFixed(1)+';stroke-dasharray:3.4 2.6"/>');});});
+  els.split(" ").forEach(function(t,k){if(!t)return;var p=seatP(t.charAt(0),+t.charAt(1),ex);
+    o+=edot((cx+p[0]*s).toFixed(1),(cy+p[1]*s).toFixed(1),de+k*.1,c,3.3*s);});
+  return o;}
+function m3dDefs(){return '<defs>'+[["H","#ffffff","#aeb4b8"],["C","#8a9096","#2f3338"],["N","#7fa6f0","#2a4fa8"],["O","#f08a80","#b4291f"],["Cl","#8fe3a0","#1f7a3a"]].map(function(g){return '<radialGradient id="g'+g[0]+'" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="'+g[1]+'"/><stop offset="1" stop-color="'+g[2]+'"/></radialGradient>';}).join("")+'</defs>';}
+var T3=1/Math.sqrt(3);
+var M9={
+ H2O:{c:"O",ce:"T0 T1 B0 B1 L0 R0",lg:[["H","L"],["H","R"]],s:1.8,tx:272,
+  nm:"水 H₂O",cn:"酸素原子",ln:"水素原子",cE:"電子が6個で、空いている席が2つ",lE:"電子が1個で、空いている席が1つ",np:2,sh:2,
+  lpc:"酸素原子に非共有電子対が2組できました。",
+  mdl:{c:["O",0,-.2,0,30],a:[["H",.79,.412,0,19],["H",-.79,.412,0,19]],sc:96},form:"折れ線形"},
+ NH3:{c:"N",ce:"T0 T1 L0 R0 B0",lg:[["H","L"],["H","R"],["H","B"]],s:1.6,tx:318,
+  nm:"アンモニア NH₃",cn:"窒素原子",ln:"水素原子",cE:"電子が5個で、空いている席が3つ",lE:"電子が1個で、空いている席が1つ",np:1,sh:3,
+  lpc:"窒素原子に非共有電子対が1組できました。",
+  mdl:{c:["N",0,-.2,0,30],a:[["H",.928,.373,0,19],["H",.928*Math.cos(2.094),.373,.928*Math.sin(2.094),19],["H",.928*Math.cos(4.189),.373,.928*Math.sin(4.189),19]],sc:92},form:"三角錐形"},
+ CH4:{c:"C",ce:"T0 B0 L0 R0",lg:[["H","T"],["H","L"],["H","R"],["H","B"]],s:1.6,tx:322,
+  nm:"メタン CH₄",cn:"炭素原子",ln:"水素原子",cE:"電子が4個で、空いている席が4つ",lE:"電子が1個で、空いている席が1つ",np:0,sh:4,
+  lpc:"メタンには非共有電子対がありません。",
+  mdl:{c:["C",0,0,0,28],a:[["H",T3,T3,T3,18],["H",T3,-T3,-T3,18],["H",-T3,T3,-T3,18],["H",-T3,-T3,T3,18]],sc:82},form:"正四面体形"},
+ CCl4:{c:"C",ce:"T0 B0 L0 R0",lg:[["Cl","T"],["Cl","L"],["Cl","R"],["Cl","B"]],s:1.45,tx:314,
+  nm:"四塩化炭素 CCl₄",cn:"炭素原子",ln:"塩素原子",cE:"電子が4個で、空いている席が4つ",lE:"電子が7個で、空いている席が1つ",np:12,sh:4,
+  lpc:"塩素原子1個につき非共有電子対が3組で、全部で12組できました。",
+  mdl:{c:["C",0,0,0,22],a:[["Cl",1.5*T3,1.5*T3,1.5*T3,26],["Cl",1.5*T3,-1.5*T3,-1.5*T3,26],["Cl",-1.5*T3,1.5*T3,-1.5*T3,26],["Cl",-1.5*T3,-1.5*T3,1.5*T3,26]],sc:58},form:"正四面体形"}
+};
+function MK9(k){var M=M9[k],s=M.s,X1=200,X2=600,Yc=170,OP={L:"R",R:"L",T:"B",B:"T"},ex=function(sym){return sym.length>1?9:0;};
+  var caps=[
+   [0,M.nm+" です。破線の四角は、電子が入る席です。"+M.cn+"は"+M.cE+"。"+M.ln+"は"+M.lE+"。"],
+   [10,"原子が近づいて、お互いの空いている席を、相手の電子で埋めます。電子を共有するのです。"],
+   [17,"できた共有電子対は"+M.sh+"組です。"],
+   [22,"できた電子式を、原子ごとに見てみましょう。"+M.cn+"で見ると、まわりの電子は8個ですよね。"],
+   [27,(k==="CCl4"?"塩素原子で見ても、8個です。どれも安定です。":"水素原子で見ると、まわりの電子は2個です。どちらも安定です。")],
+   [31.5,"残った、対になっている電子は非共有電子対です。"+M.lpc],
+   [37.5,"左の図を、実際の分子模型にしてみます。"+M.form+"で、結合の棒が、共有電子対1組を表す価標です。"]];
+  return {d:48,caps:caps,svg:function(){
+    var o="",top="",mv=32*s,i;
+    top+=seatAtom(X1,Yc,s,M.c,"TBLR",M.ce,.4,.8);
+    M.lg.forEach(function(L,j){var sym=L[0],S=L[1],e=ex(sym),dd=(38+e)*s,fx=X1,fy=Yc,mx=0,my=0,sets,els;
+      if(S==="L"){fx=X1-dd-mv;mx=mv;}else if(S==="R"){fx=X1+dd+mv;mx=-mv;}else if(S==="T"){fy=Yc-dd-mv;my=mv;}else{fy=Yc+dd+mv;my=-mv;}
+      var F=OP[S];
+      if(sym==="H"){sets=F;els=F+"1";}else{sets="TBLR";els=F+"1";"TBLR".split("").forEach(function(Q){if(Q!==F)els+=" "+Q+"0 "+Q+"1";});}
+      top+='<g class="trv" style="--d:11s;--dur:3.2s;--mx:'+mx.toFixed(1)+'px;--my:'+my.toFixed(1)+'px">'+seatAtom(fx,fy,s,sym,sets,els,.4,.9+j*.15)+'</g>';});
+    o+=ko(37.5,top);
+    o+=arr1(344,Yc,396,17)+efm(k,X2,Yc,s,{a:17.5,s:18.5,h:19,l:31.5,L:32});
+    o+=efr(k,X2,Yc,s,22.5,27,"c")+(k==="CCl4"?efr(k,X2,Yc,s,27.5,31,"1"):efr(k,X2,Yc,s,27.5,31,"h"));
+    o+=tt(X2,M.tx,"共有 "+M.sh+"組 ・ 非共有 "+M.np+"組",32,15,"cl");
+    /* 分子模型(回転) */
+    var m=M.mdl,atoms=[[m.c[0],m.c[1],m.c[2],m.c[3],m.c[4]]].concat(M.mdl.a),bonds=[];for(i=1;i<atoms.length;i++)bonds.push([0,i]);
+    M3D=[{cx:X1,cy:Yc,s:m.sc,atoms:atoms,bonds:bonds}];
+    o+=m3dDefs()+'<g class="fadein" style="--d:37.5s"><g id="m3d"></g></g>'+G(38.5,'<rect x="'+(X1-70)+'" y="296" width="140" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(X1,317,"棒 = 価標",38.8,16,"hv");
+    return o;}};}
 var L9=[
 {d:6,caps:[[0,"第9回は原子どうしが電子を共有してできる、共有結合を学びます。"]],svg:title1("共有結合・電子式・構造式・配位結合")},
 /* 1 共有結合のでき方(なぜ共有するのか → どうやって) */
@@ -3553,46 +3634,34 @@ var L9=[
   o+=G(83,'<rect x="450" y="268" width="324" height="40" rx="20" style="fill:var(--accent);opacity:.16"/>')+tt(612,297,"共有結合 = 非金属どうし",83.4,20,"hv");
   return o;}},
 /* 2 電子式 */
-{d:62,caps:[[0,"原子の最外殻電子を点で表した式を電子式といいます。"],[6,"酸素原子で書いてみましょう。酸素は最外殻電子が6個です。元素記号のまわりには、上下左右に電子が入る部屋が4つあります。"],[17,"はじめの4個は、1つの部屋に1個ずつ入れます。5個目と6個目は、すでに電子がいる部屋に入れて対にします。"],[27,"対になっている電子を非共有電子対といいます。対になっていない電子が不対電子です。酸素原子には非共有電子対が2組、不対電子が2個あります。"],[41,"ほかの元素も同じように書けます。不対電子の数がほかの原子と結びつく、手の数になります。"]],
+{d:62,caps:[[0,"原子の最外殻電子を点で表した式を電子式といいます。"],[6,"酸素原子で書いてみましょう。酸素は最外殻電子が6個です。元素記号のまわりには、電子が入る席があります。破線の四角の箱で、2席ずつのセットが、上下左右に4組です。"],[17,"はじめの4個は、4組のセットに1個ずつ入れます。5個目と6個目は、すでに電子がいるセットの、空いている席に入れて対にします。"],[27,"対になっている電子を非共有電子対といいます。対になっていない電子が不対電子です。酸素原子には非共有電子対が2組、不対電子が2個あります。"],[41,"ほかの元素も同じように書けます。不対電子の数がほかの原子と結びつく、手の数になります。"]],
  svg:function(){var o="",s=2.8,X=170,Y=182,i;
   var T=[8.4,10.4,12.4,14.4,18,20];
   o+=ko(41,edN(X,Y,s,"O",6,T,6));
-  o+=ko(41,G(28,'<ellipse cx="'+X+'" cy="'+(Y-19*s)+'" rx="24" ry="15" style="fill:none;stroke:#E8742A;stroke-width:3;stroke-dasharray:6 4"/><ellipse cx="'+(X+19*s)+'" cy="'+Y+'" rx="15" ry="24" style="fill:none;stroke:#E8742A;stroke-width:3;stroke-dasharray:6 4"/><circle cx="'+(X+4.5*s)+'" cy="'+(Y+19*s)+'" r="12" style="fill:none;stroke:#1E9E5A;stroke-width:3"/><circle cx="'+(X-19*s)+'" cy="'+(Y+4.5*s)+'" r="12" style="fill:none;stroke:#1E9E5A;stroke-width:3"/>'));
-  o+=ko(41,G(28,'<ellipse cx="340" cy="120" rx="22" ry="13" style="fill:none;stroke:#E8742A;stroke-width:3;stroke-dasharray:6 4"/><circle cx="340" cy="200" r="12" style="fill:none;stroke:#1E9E5A;stroke-width:3"/>')+tt(370,127,"非共有電子対(2組)",28.4,19,"hv","start")+tt(370,207,"不対電子(2個)",29.4,19,"hv","start"));
+  o+=ko(41,G(28,'<rect x="'+(X-9*s-6)+'" y="'+(Y-19*s-4.5*s-6)+'" width="'+(18*s+12)+'" height="'+(9*s+12)+'" rx="9" style="fill:none;stroke:#E8742A;stroke-width:3;stroke-dasharray:6 4"/><rect x="'+(X+19*s-4.5*s-6)+'" y="'+(Y-9*s-6)+'" width="'+(9*s+12)+'" height="'+(18*s+12)+'" rx="9" style="fill:none;stroke:#E8742A;stroke-width:3;stroke-dasharray:6 4"/><circle cx="'+(X+4.5*s)+'" cy="'+(Y+19*s)+'" r="12" style="fill:none;stroke:#1E9E5A;stroke-width:3"/><circle cx="'+(X-19*s)+'" cy="'+(Y+4.5*s)+'" r="12" style="fill:none;stroke:#1E9E5A;stroke-width:3"/>'));
+  o+=ko(41,G(28,'<rect x="316" y="108" width="48" height="24" rx="8" style="fill:none;stroke:#E8742A;stroke-width:3;stroke-dasharray:6 4"/><circle cx="340" cy="200" r="12" style="fill:none;stroke:#1E9E5A;stroke-width:3"/>')+tt(370,127,"非共有電子対(2組)",28.4,19,"hv","start")+tt(370,207,"不対電子(2個)",29.4,19,"hv","start"));
   /* 他の元素 */
   var EL=[["H",1],["C",4],["N",5],["O",6],["F",7],["Ne",8]],un=[1,4,3,2,1,0];
   EL.forEach(function(e,k){var x=360+(k%3)*140,y=50+Math.floor(k/3)*128,tm=[],j;for(j=0;j<e[1];j++)tm.push(42+k*.6+j*.25);
     o+=cardR(x-60,y,128,114,41.5+k*.4)+edN(x+4,y+48,1.4,e[0],e[1],tm,42+k*.6)+tt(x+4,y+100,"不対電子 "+un[k]+"個",44+k*.4,14,"cl");});
   return o;}},
-/* 3 分子のでき方 */
-{d:70,caps:[[0,"水 H₂O です。酸素原子の不対電子は2個、水素原子の不対電子は1個ずつです。"],[8,"酸素原子と水素原子が不対電子を1個ずつ出し合い、共有電子対を2組つくります。"],[15,"できた水の電子式を、原子ごとに見てみましょう。酸素原子で見ると、まわりの電子は8個ですよね。"],[19.5,"水素原子で見ると、まわりの電子は2個です。どちらも安定です。"],[23,"残った、対になっている電子は非共有電子対です。"],[28,"アンモニア NH₃ では窒素原子の不対電子が3個。水素3個と共有電子対を3組つくります。非共有電子対は1組です。"],[42,"窒素原子で見ると、まわりの電子は8個ですよね。"],[46,"水素原子で見ると、まわりの電子は2個です。"],[49,"メタン CH₄ では炭素原子の不対電子が4個。水素4個と共有電子対を4組つくります。非共有電子対はありません。"],[58,"炭素原子で見ると、まわりの電子は8個ですよね。"],[62,"水素原子で見ると、まわりの電子は2個です。"],[65,"どの原子も貴ガスと同じ安定な電子配置になっています。"]],
- svg:function(){var o="",B=[0,28,49],X=[135,400,665],Yb=96,Ya=236;
-  /* H2O */
-  o+=G(.4,edA(X[0]-70,Yb,1,"H","r",.5)+edA(X[0],Yb,1,"O","T B l r",.5)+edA(X[0]+70,Yb,1,"H","l",.5));
-  o+=arrD(X[0],150,192,B[0]+8)+efm("H2O",X[0],Ya,1,{a:B[0]+8.5,s:B[0]+9.5,h:B[0]+10,l:B[0]+15,L:B[0]+15.5});
-  o+=tt(X[0],300,"共有 2組 ・ 非共有 2組",B[0]+16,15,"cl")+efr("H2O",X[0],Ya,1,16.5,19.5,"c")+efr("H2O",X[0],Ya,1,20,0,"h");
-  /* NH3 */
-  o+=G(B[1]+.4,edA(X[1]-70,Yb,1,"H","r",B[1]+.5)+edA(X[1],Yb,1,"N","T l r b",B[1]+.5)+edA(X[1]+70,Yb,1,"H","l",B[1]+.5)+edA(X[1],Yb+56,1,"H","t",B[1]+.5));
-  o+=arrD(X[1]+46,Yb+30,192,B[1]+7)+efm("NH3",X[1],Ya,1,{a:B[1]+7.5,s:B[1]+8.5,h:B[1]+9,l:B[1]+13,L:B[1]+13.5});
-  o+=tt(X[1],314,"共有 3組 ・ 非共有 1組",B[1]+14,15,"cl")+efr("NH3",X[1],Ya,1,B[1]+14.5,B[1]+18,"c")+efr("NH3",X[1],Ya,1,B[1]+18.5,0,"h");
-  /* CH4 */
-  o+=G(B[2]+.4,edA(X[2]-64,Yb+8,1,"H","r",B[2]+.5)+edA(X[2],Yb+8,1,"C","t r b l",B[2]+.5)+edA(X[2]+64,Yb+8,1,"H","l",B[2]+.5)+edA(X[2],Yb-44,1,"H","b",B[2]+.5)+edA(X[2],Yb+60,1,"H","t",B[2]+.5));
-  o+=arrD(X[2]+50,Yb+36,192,B[2]+6)+efm("CH4",X[2],Ya,1,{a:B[2]+6.5,s:B[2]+7.5,h:B[2]+8});
-  o+=tt(X[2],314,"共有 4組 ・ 非共有 0組",B[2]+9,15,"cl")+efr("CH4",X[2],Ya,1,B[2]+9.5,B[2]+13,"c")+efr("CH4",X[2],Ya,1,B[2]+13.5,0,"h");
-  return o;}},
+/* 3-6 分子のでき方(席を埋め合う → 電子式 → 分子模型) */
+MK9('H2O'),MK9('NH3'),MK9('CH4'),MK9('CCl4'),
 /* 4 二重結合・三重結合 */
-{d:58,caps:[[0,"二酸化炭素 CO₂ では炭素原子の不対電子が4個、酸素原子の不対電子が2個ずつです。"],[10,"炭素原子と酸素原子の間で共有電子対が2組できます。このように2組の共有電子対による結合を、二重結合といいます。"],[17,"炭素原子で見ると、まわりの電子は8個ですよね。"],[21.5,"酸素原子で見ても、8個です。どちらも安定です。"],[26,"窒素分子 N₂ では窒素原子の不対電子は、3個ずつ。共有電子対が3組できます。3組の共有電子対による結合を三重結合といいます。"],[42,"窒素原子で見ると、まわりの電子は8個ですよね。どちらの原子も安定な電子配置です。"],[50,"共有電子対が1組なら単結合、2組なら二重結合、3組なら三重結合です。"]],
+{d:64,caps:[[0,"二酸化炭素 CO₂ では炭素原子の不対電子が4個、酸素原子の不対電子が2個ずつです。"],[10,"炭素原子と酸素原子の間で共有電子対が2組できます。このように2組の共有電子対による結合を、二重結合といいます。"],[17,"炭素原子で見ると、まわりの電子は8個ですよね。"],[21.5,"酸素原子で見ても、8個です。どちらも安定です。"],[26,"窒素分子 N₂ では窒素原子の不対電子は、3個ずつ。共有電子対が3組できます。3組の共有電子対による結合を三重結合といいます。"],[42,"窒素原子で見ると、まわりの電子は8個ですよね。どちらの原子も安定な電子配置です。"],[50,"共有電子対が1組なら単結合、2組なら二重結合、3組なら三重結合です。"],[55.5,"実際の分子模型では、二重結合は棒が2本、三重結合は棒が3本です。"]],
  svg:function(){var o="",Yb=104,Ya=212;
   /* CO2 */
-  o+=G(.4,edA(100,Yb,1,"O","T B R!",.5)+edA(225,Yb,1,"C","L! R!",.5)+edA(350,Yb,1,"O","T B L!",.5));
-  o+=arrD(225,140,172,6)+efm("CO2",225,Ya,1.15,{a:7,s:9.5,h:10,l:14,L:14.5});
+  o+=ko(55.5,G(.4,edA(100,Yb,1,"O","T B R!",.5)+edA(225,Yb,1,"C","L! R!",.5)+edA(350,Yb,1,"O","T B L!",.5)));
+  o+=ko(55.5,arrD(225,140,172,6))+efm("CO2",225,Ya,1.15,{a:7,s:9.5,h:10,l:14,L:14.5});
   o+=tt(225,296,"共有電子対 2組 = 二重結合",16,16,"hv")+efr("CO2",225,Ya,1.15,17.5,22,"c")+efr("CO2",225,Ya,1.15,22.5,0,"n");
   /* N2 */
-  o+=G(26,edA(545,Yb,1,"N","L t b r",26.5)+edA(655,Yb,1,"N","R t b l",26.5));
-  o+=arrD(600,140,172,31)+efm("N2",600,Ya,1.3,{a:32,s:34,h:34.5,l:38,L:38.5});
+  o+=ko(55.5,G(26,edA(545,Yb,1,"N","L t b r",26.5)+edA(655,Yb,1,"N","R t b l",26.5)));
+  o+=ko(55.5,arrD(600,140,172,31))+efm("N2",600,Ya,1.3,{a:32,s:34,h:34.5,l:38,L:38.5});
   o+=ringc(600-41.6,Ya,36,43,"#2E9E6B")+ringc(600+41.6,Ya,36,43.5,"#2E9E6B");
   o+=tt(600,296,"共有電子対 3組 = 三重結合",44,16,"hv")+efr("N2",600,Ya,1.3,43.5,0,"all");
   o+=G(50,'<rect x="150" y="30" width="500" height="34" rx="17" style="fill:var(--accent);opacity:.14"/>')+tt(400,54,"1組 = 単結合  /  2組 = 二重結合  /  3組 = 三重結合",50.4,17,"hv");
+  M3D=[{cx:225,cy:Yb,s:46,atoms:[["C",0,0,0,19],["O",-1.3,0,0,18],["O",1.3,0,0,18]],bonds:[[0,1,2],[0,2,2]],sw:.55},{cx:600,cy:Yb,s:64,atoms:[["N",-.52,0,0,17],["N",.52,0,0,17]],bonds:[[0,1,3]],sw:.55}];
+  o+=m3dDefs()+'<g class="fadein" style="--d:55s"><g id="m3d"></g></g>'+tt(225,156,"二重結合 = 棒2本",56,15,"hv")+tt(600,156,"三重結合 = 棒3本",56.4,15,"hv");
   return o;}},
 /* 5 分子式・電子式・構造式・形 */
 {d:66,caps:[[0,"分子を表す、いろいろな式を整理しましょう。まず、分子式です。原子の種類と数を元素記号で表します。"],[10,"つぎに、電子式です。共有電子対も非共有電子対もすべて点で表します。"],[21,"電子式の共有電子対1組を1本の線で表した式を、構造式といいます。この線を価標といいます。二重結合は2本、三重結合は3本です。"],[37,"構造式では非共有電子対はふつう書きません。"],[43,"分子の形も見てみましょう。水は折れ線形、アンモニアは三角錐形、メタンは正四面体形、二酸化炭素と窒素は直線形です。"]],
@@ -3633,11 +3702,11 @@ var L9=[
 ];
 addHd2(L9,1,[[0,999,"共有結合"]]);
 addHd2(L9,2,[[0,999,"電子式"]]);
-addHd2(L9,3,[[0,999,"分子の電子式"]]);
-addHd2(L9,4,[[0,999,"二重結合・三重結合"]]);
-addHd2(L9,5,[[0,999,"分子の表し方"]]);
-addHd2(L9,6,[[0,999,"配位結合"]]);
-addHd2(L9,7,[[0,999,"まとめ"]]);
+addHd2(L9,3,[[0,999,"分子の電子式"]]);addHd2(L9,4,[[0,999,"分子の電子式"]]);addHd2(L9,5,[[0,999,"分子の電子式"]]);addHd2(L9,6,[[0,999,"分子の電子式"]]);
+addHd2(L9,7,[[0,999,"二重結合・三重結合"]]);
+addHd2(L9,8,[[0,999,"分子の表し方"]]);
+addHd2(L9,9,[[0,999,"配位結合"]]);
+addHd2(L9,10,[[0,999,"まとめ"]]);
 
 /* 共有結合と分子(非金属どうし・分子の定義) */
 (function(){
