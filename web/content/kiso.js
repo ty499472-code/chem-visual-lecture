@@ -3134,11 +3134,11 @@ addHd2(L7S,6,[[0,999,"電子親和力の周期性"]]);
 addHd2(L7S,7,[[0,999,"まとめ"]]);
 /* ========== 第8回 イオンとイオン結合 ========== */
 var C_CAT="#F4C95D",C_AN="#7FCB8E";
-function ion(x,y,r,lab,col,d,sz){return G(d,'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.6"/><text x="'+x+'" y="'+(y+(sz||r*.62)*.36)+'" text-anchor="middle" style="font:700 '+(sz||Math.round(r*.62))+'px var(--sans);fill:var(--ink)">'+lab+'</text>');}
+function ion(x,y,r,lab,col,d,sz){return G(d,'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.6"/><text x="'+x+'" y="'+(y+(sz||r*.62)*.36)+'" text-anchor="middle" style="font:700 '+(sz||Math.round(r*.62))+'px var(--sans);fill:#0B1322">'+lab+'</text>');}
 function dbar(x1,x2,y,d,col){return G(d,'<line x1="'+(x1+9)+'" y1="'+y+'" x2="'+(x2-9)+'" y2="'+y+'" style="stroke:'+(col||'var(--ink)')+';stroke-width:2.6"/><path d="M'+x2+' '+y+' L'+(x2-12)+' '+(y-6)+' L'+(x2-12)+' '+(y+6)+'Z" style="fill:'+(col||'var(--ink)')+'"/><path d="M'+x1+' '+y+' L'+(x1+12)+' '+(y-6)+' L'+(x1+12)+' '+(y+6)+'Z" style="fill:'+(col||'var(--ink)')+'"/>');}
 function pcl(x,y,k,d,s){/* 多原子イオンのかんたんな図(○の中に元素記号) */
   s=s||1;var P={O:["#F0875A",11],N:["#7FA2E8",11],H:["#F4F4F0",8],C:["#9AA0A6",11],S:["#F4D35E",13],P:["#E0A040",12]},o="";
-  function a(t,dx,dy){var q=P[t],r=q[1]*s;o+='<circle cx="'+(x+dx*s).toFixed(1)+'" cy="'+(y+dy*s).toFixed(1)+'" r="'+r.toFixed(1)+'" style="fill:'+q[0]+';stroke:var(--ink);stroke-width:1.3"/><text x="'+(x+dx*s).toFixed(1)+'" y="'+(y+dy*s+r*.36).toFixed(1)+'" text-anchor="middle" style="font:700 '+(r*1.05).toFixed(1)+'px var(--sans);fill:var(--ink)">'+t+'</text>';}
+  function a(t,dx,dy){var q=P[t],r=q[1]*s;o+='<circle cx="'+(x+dx*s).toFixed(1)+'" cy="'+(y+dy*s).toFixed(1)+'" r="'+r.toFixed(1)+'" style="fill:'+q[0]+';stroke:var(--ink);stroke-width:1.3"/><text x="'+(x+dx*s).toFixed(1)+'" y="'+(y+dy*s+r*.36).toFixed(1)+'" text-anchor="middle" style="font:700 '+(r*1.05).toFixed(1)+'px var(--sans);fill:#0B1322">'+t+'</text>';}
   if(k==="NH4"){a("N",0,0);a("H",-22,-16);a("H",22,-16);a("H",-22,18);a("H",22,18);}
   if(k==="OH"){a("O",-8,0);a("H",12,-9);}
   if(k==="NO3"){a("N",0,0);a("O",0,-24);a("O",-21,14);a("O",21,14);}
