@@ -20,6 +20,13 @@ table{border-collapse:collapse;width:100%;margin-top:12px}td{border-top:1px soli
  <div class="box"><h2>①-2 教材PDFを登録(更新)</h2>
   <p style="font-size:14px;color:#52625E;margin:0 0 10px"><code>web/content/kyozai.pack</code> を選んで「PDFを登録」を押します。PDFを作り直したら、もう一度登録します。</p>
   <input type="file" id="fk" accept=".pack,.json"> <button id="upk">PDFを登録</button><div class="msg" id="m1k"></div></div>
+ <div class="box"><h2>お知らせを掲載する(ホーム画面に出ます)</h2>
+  <p style="font-size:14px;color:#52625E;margin:0 0 10px">タイトルと本文を入れて「掲載する」を押すと、すぐにホーム画面へ出ます。新しい順に並び、6件目からは「これまでのお知らせ」に入ります。</p>
+  <input type="text" id="nt" placeholder="タイトル(例: 第6回を追加しました)" maxlength="60" style="width:100%;box-sizing:border-box;padding:10px;font-size:15px;border:1.5px solid #9FB3AC;border-radius:10px;margin-bottom:8px">
+  <textarea id="nb" rows="4" placeholder="本文(省略できます。改行はそのまま表示されます)" maxlength="600"></textarea>
+  <div class="msg" id="mn"></div>
+  <button id="nadd">掲載する</button>
+  <table id="ntb"></table></div>
  <div class="box"><h2>② 購入者をまとめて登録(認証を通す)</h2>
   <p style="font-size:14px;color:#52625E;margin:0 0 10px">申し込みメールや注文一覧、表計算の列などから、メールアドレスを<b>そのまま貼り付け</b>てください。改行・カンマ・空白で区切られていても、<code>名前 &lt;mail@example.com&gt;</code> の形でも、アドレスだけを自動で拾います(重複と大文字小文字はそろえます)。</p>
   <textarea id="bulk" rows="7" placeholder="ここに貼り付け(何件でも)"></textarea>
@@ -87,6 +94,21 @@ function adminUI(){
       (function next(){if(i>=ks.length){say("m1k","登録しました("+ks.length+"件)。",true);return;}
         db.doc("content/"+ks[i]).set({d:o[ks[i]].d,updated:new Date().toISOString()}).then(function(){i++;say("m1k","登録中…("+i+"/"+ks.length+")",true);next();}).catch(function(){say("m1k","登録できませんでした("+ks[i]+")。",false);});})();};
     r.readAsText(f,"utf-8");};
+
+  var NI=[];
+  function nsave(msg){return db.doc("content/news").set({items:NI,updated:new Date().toISOString()}).then(function(){say("mn",msg,true);nrender();}).catch(function(){say("mn","保存できませんでした。",false);});}
+  function nrender(){var tb=$("ntb");tb.innerHTML="";
+    NI.slice().sort(function(a,b){return (b.d||"")<(a.d||"")?-1:((b.d||"")>(a.d||"")?1:((b.id||0)-(a.id||0)));}).forEach(function(x){
+      var tr=document.createElement("tr"),a=document.createElement("td"),e=document.createElement("td");
+      a.textContent=(x.d||"")+"  "+(x.t||"");var bt=document.createElement("button");bt.className="sub";bt.textContent="削除";
+      bt.onclick=function(){NI=NI.filter(function(y){return y.id!==x.id;});nsave("削除しました。");};
+      e.appendChild(bt);tr.appendChild(a);tr.appendChild(e);tb.appendChild(tr);});
+    if(!NI.length){var tr=document.createElement("tr"),td=document.createElement("td");td.textContent="お知らせはまだありません。";tr.appendChild(td);tb.appendChild(tr);}}
+  db.doc("content/news").get().then(function(d){NI=(d.exists&&d.data().items)||[];nrender();}).catch(function(){});
+  $("nadd").onclick=function(){var t=$("nt").value.trim(),b=$("nb").value.trim();
+    if(!t){say("mn","タイトルを入れてください。",false);return;}
+    var n=new Date(Date.now()+9*3600000),d=n.toISOString().slice(0,10).replace(/-/g,"/");
+    NI.push({id:Date.now(),d:d,t:t,b:b});$("nt").value="";$("nb").value="";nsave("掲載しました。ホーム画面に出ます。");};
   $("add").onclick=function(){var v=$("em").value.trim().toLowerCase();
     if(!/^[^@\s\/]+@[^@\s\/]+\.[^@\s\/]+$/.test(v)){say("m2","メールアドレスを確認してください。",false);return;}
     db.doc("members/"+v).set({active:true,added:new Date().toISOString()}).then(function(){say("m2",v+" を追加しました。",true);$("em").value="";loadMembers();}).catch(function(){say("m2","追加できませんでした。",false);});};
