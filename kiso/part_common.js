@@ -44,7 +44,7 @@ function mol(kind,x,y,s,d,rot){
   else if(kind==="H2")a=[["H",-5,0,6],["H",5,0,6]];
   else if(kind==="Cl2")a=[["Cl",-10,0,10],["Cl",10,0,10]];
   else if(kind==="H2O")a=[["O",0,-3,10],["H",-11,8,6],["H",11,8,6]];
-  else if(kind==="CO2")a=[["O",-19,0,9],["C",0,0,8],["O",19,0,9]];
+  else if(kind==="CO2")a=[["C",0,0,10],["O",-16,0,9],["O",16,0,9]];
   else if(kind==="Ar")a=[["Ar",0,0,9]];
   else if(kind==="Na")a=[["Na",0,0,10]];
   else if(kind==="Fe")a=[["Fe",0,0,11]];
