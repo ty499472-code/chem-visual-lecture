@@ -1,4 +1,4 @@
-<!-- © 米井 化学 ビジュアル講義。本教材(動画・図・解説・問題・PDFを含む)の無断での複製・転載・再配布・録画の公開を禁止します。ログインしたメールアドレスは利用の記録・PDFの透かしに使われます。 -->
+<!-- © KAGAKU SHURA 化学 ビジュアル講義。本教材(動画・図・解説・問題・PDFを含む)の無断での複製・転載・再配布・録画の公開を禁止します。ログインしたメールアドレスは利用の記録・PDFの透かしに使われます。 -->
 <title>化学 ビジュアル講義</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
@@ -1019,7 +1019,7 @@ var GATE=(function(){
   function addOut(email){
     if(document.getElementById("gLogout"))return;
     try{console.log("%c停止してください","color:#B3412F;font-size:28px;font-weight:700","");console.log("%cこの教材は著作物です。中身の取り出し・複製・転載・再配布・録画の公開は禁止されています。ログインしたメールアドレス("+email+")は、利用の記録とPDFの透かしに使われています。","color:#16262B;font-size:14px;line-height:1.8");}catch(x){}
-    document.body.appendChild(el('<div style="position:fixed;left:10px;bottom:10px;z-index:9998;font-size:11px;color:#7C8B90;pointer-events:none">© 米井 ・ 無断転載禁止</div>'));
+    document.body.appendChild(el('<div style="position:fixed;left:10px;bottom:10px;z-index:9998;font-size:11px;color:#7C8B90;pointer-events:none">© KAGAKU SHURA ・ 無断転載禁止</div>'));
     var b=el('<button id="gLogout" style="position:fixed;right:10px;bottom:10px;z-index:9999;font-size:12px;padding:6px 10px;border:1px solid #9FB3AC;border-radius:8px;background:#fff;color:#52625E;cursor:pointer">ログアウト</button>');
     b.title=email;b.onclick=function(){auth.signOut().then(function(){location.reload();});};document.body.appendChild(b);
   }
