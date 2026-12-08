@@ -4077,45 +4077,58 @@ var L11=[
 {d:6,caps:[[0,"第11回は金属結合と結晶の種類をまとめます。"]],svg:title1("金属結合と結晶")},
 /* 1 金属結合のでき方 */
 {d:58,caps:[[0,"金属の原子は価電子を放しやすい性質があります。たとえば、ナトリウムの価電子は1個です。"],[14,"金属の原子がたくさん集まると価電子はもとの原子から離れて、結晶全体を自由に動きまわります。この電子を自由電子といいます。"],[30,"電子を放した原子は陽イオンになります。"],[40,"この金属の陽イオンと自由電子の間の静電気的な引力による結合が、金属結合です。"],[50,"自由電子はどの原子のものでもなく、結晶全体で共有されています。"]],
- svg:function(){var o="",r=rnd(11),i,j,n=0,A="",C="";
-  for(j=0;j<3;j++)for(i=0;i<6;i++){var x=150+i*100,y=100+j*84;
-    A+=ion(x,y,25,"Na",AC.Na,.5+n*.1,18);
-    C+=ion(x,y,25,"Na⁺",C_CAT,14.6,16);
-    var mx=Math.round((r()-.5)*70),my=Math.round((r()-.5)*50);
-    o+=G(1+n*.1,'<g class="trv" style="--d:14s;--dur:3s;--mx:'+mx+'px;--my:'+my+'px"><g class="jit" style="--d:17s;--dur:'+(.35+r()*.4).toFixed(2)+'s;--mx:'+Math.round(10+r()*14)+'px;--my:'+Math.round(8+r()*12)+'px"><circle cx="'+(x+22)+'" cy="'+(y-12)+'" r="5.2" style="fill:'+E11+';stroke:var(--ink);stroke-width:1"/></g></g>');n++;}
-  o=ko(14.4,A)+C+o;
-  o+=G(.6,tt(400,44,"ナトリウムの結晶",.6,16,"hv"));
-  o+=G(.8,tt(110,330,"● 価電子(1個)",.8,13,"cl","start"));
-  o+=G(18,'<ellipse cx="400" cy="188" rx="330" ry="122" style="fill:none;stroke:'+E11+';stroke-width:2;stroke-dasharray:6 5"/>')+tt(400,328,"自由電子 … 結晶全体を動きまわる",18.4,15,"hv");
-  o+=G(31,tt(80,300,"Na⁺ … 金属の陽イオン",31,13,"cl","start"));
-  o+=G(41,'<rect x="170" y="48" width="460" height="28" rx="14" style="fill:var(--accent);opacity:.18"/>')+tt(400,68,"金属陽イオン と 自由電子 の 静電気的な引力 = 金属結合",41.4,13,"hv");
+ svg:function(){var o="",r=rnd(11),i,j,n=0,A="",C="",EL="",sp=60,R0=21,cols=6,rows=3,xs0=250,ys0=110;
+  for(j=0;j<rows;j++)for(i=0;i<cols;i++){var x=xs0+i*sp,y=ys0+j*sp,up=(i%2===0),ex=x+16,ey=y+(up?-12:12),lane=up?-18:18;
+    A+=ion(x,y,R0,"Na",AC.Na,.5+n*.08,17);
+    C+=ion(x,y,R0,"Na⁺",C_CAT,14.6,16);
+    var dir=r()<.5?-1:1,avail=dir>0?(572-ex):(ex-228),rx=dir*Math.round(Math.min(230,avail)*(.55+r()*.45)),px=(2.6+r()*2.4).toFixed(2),ph=(r()*1.2).toFixed(2);
+    EL+=G(1+n*.08,'<g class="trv" style="--d:14s;--dur:2.6s;--mx:0px;--my:'+lane+'px"><g class="bx" style="--d:16.8s;--px:'+px+'s;--rx:'+rx+'px;--ph:'+ph+'s"><circle cx="'+ex+'" cy="'+ey+'" r="5" style="fill:'+E11+';stroke:var(--ink);stroke-width:1"/></g></g>');n++;}
+  o+=G(14.2,'<rect x="215" y="65" width="370" height="210" rx="26" style="fill:rgba(63,127,208,.08);stroke:rgba(63,127,208,.38);stroke-width:1.6"/>');
+  o+=ko(14.4,A)+C+EL;
+  o+=G(.6,tt(400,38,"ナトリウムの結晶",.6,17,"hv"));
+  o+=ko(14,G(.9,'<circle cx="300" cy="326" r="5" style="fill:'+E11+';stroke:var(--ink);stroke-width:1"/>')+tt(312,331,"価電子(1個)",.9,13,"cl","start"));
+  o+=ko(40.5,G(18,'<rect x="215" y="288" width="370" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(400,309,"自由電子 … 結晶全体を 動きまわる",18.4,15,"hv"));
+  o+=G(31,'<circle cx="262" cy="326" r="8" style="fill:'+C_CAT+';stroke:var(--ink);stroke-width:1.4"/><circle cx="470" cy="326" r="5" style="fill:'+E11+';stroke:var(--ink);stroke-width:1"/>')+tt(276,331,"Na⁺ … 金属の陽イオン",31,13,"cl","start")+tt(482,331,"自由電子",31,13,"cl","start");
+  o+=G(41,'<rect x="130" y="288" width="540" height="30" rx="15" style="fill:var(--accent);opacity:.18"/>')+tt(400,309,"金属陽イオン と 自由電子 の 静電気的な引力 = 金属結合",41.4,15,"hv");
   return o;}},
 /* 2 電気と熱 */
 {d:52,caps:[[0,"金属に電圧をかけると自由電子が一方向に動きます。このため、金属は電気をよく通します。これを電気伝導性といいます。"],[16,"また、金属の一部を熱するとそこの自由電子が、激しく動き、熱を全体に運びます。このため、熱もよく伝えます。これを熱伝導性といいます。"],[34,"金属は自由電子が光を反射するので特有の輝きをもちます。これが金属光沢です。"]],
- svg:function(){var A="",B="",i,j,r=rnd(5),n=0;
-  A+=tt(400,44,"電気を通す(電気伝導性)",.4,16,"hv");
-  for(j=0;j<3;j++)for(i=0;i<7;i++){var x=150+i*85,y=120+j*62;A+=ion(x,y,20,"M⁺",C_CAT,.6,14);
-    A+=G(2,'<g class="trv" style="--d:3s;--dur:12s;--mx:'+(110)+'px;--my:0px"><g class="jit" style="--d:2s;--dur:'+(.4+r()*.3).toFixed(2)+'s;--mx:8px;--my:'+Math.round(8+r()*8)+'px"><circle cx="'+(x+(j%2?-26:26)).toFixed(0)+'" cy="'+(y+(i%2?-18:18))+'" r="5" style="fill:'+E11+';stroke:var(--ink);stroke-width:1"/></g></g>');}
-  A+=G(1,'<path d="M60 70 L60 300" style="stroke:#D64545;stroke-width:5"/><path d="M740 70 L740 300" style="stroke:#3F7FD0;stroke-width:5"/>')+tt(60,58,"−",1,24,"hv")+tt(740,58,"+",1,24,"hv");
-  A+=G(5,tt(400,320,"自由電子が 一方向に動く → 電流",5,15,"cl"));
-  var o=ko(15.6,A);
-  B+=tt(400,44,"熱を伝える(熱伝導性)",16.4,16,"hv");
-  B+=G(16.6,'<defs><linearGradient id="hg11" x1="0" x2="1"><stop offset="0" stop-color="#E8553B" stop-opacity=".55"/><stop offset="1" stop-color="#E8553B" stop-opacity="0"/></linearGradient></defs><rect x="70" y="80" width="660" height="210" rx="10" style="fill:url(#hg11)"/>');
-  for(j=0;j<3;j++)for(i=0;i<7;i++){var x2=150+i*85,y2=120+j*62;B+=G(16.8,'<g class="vib" style="--d:17s;--dur:'+(.12+i*.05).toFixed(2)+'s">'+'<circle cx="'+x2+'" cy="'+y2+'" r="20" style="fill:'+C_CAT+';stroke:var(--ink);stroke-width:1.6"/></g>');
-    B+=el11(x2+(j%2?-26:26),y2+(i%2?-18:18),17+i*.1,Math.max(.12,.5-i*.06),18-i*2,14);}
-  B+=G(20,tt(400,320,"熱いところの 電子が 激しく動いて 熱を運ぶ",20,15,"cl"));
+ svg:function(){var sp=60,R0=21,cols=6,rows=3,xs0=250,ys0=110,i,j,k,A="",B="",o="";
+  var back=function(t,fill,stroke){return G(t,'<rect x="215" y="65" width="370" height="210" rx="26" style="fill:'+fill+';stroke:'+stroke+';stroke-width:1.6"/>');};
+  var lat=function(t,vib){var s="";for(j=0;j<rows;j++)for(i=0;i<cols;i++){var x=xs0+i*sp,y=ys0+j*sp;
+    s+=vib?G(t,'<g class="vib" style="--d:'+t+'s;--dur:'+(.1+i*.035).toFixed(2)+'s;--ax:'+(4.4-i*.7).toFixed(1)+'px;--ay:'+(4.4-i*.7).toFixed(1)+'px">'+ion(x,y,R0,"M⁺",C_CAT,0,15)+'</g>'):ion(x,y,R0,"M⁺",C_CAT,t,15);}return s;};
+  /* 電気 */
+  A+=tt(400,38,"電気を通す(電気伝導性)",.4,17,"hv")+back(.5,"rgba(63,127,208,.08)","rgba(63,127,208,.38)")+lat(.7,false);
+  A+=G(1,'<rect x="150" y="70" width="14" height="200" rx="7" style="fill:#E0554F;stroke:var(--ink);stroke-width:1.4"/><rect x="636" y="70" width="14" height="200" rx="7" style="fill:#3F7FD0;stroke:var(--ink);stroke-width:1.4"/>')+tt(157,296,"−",1,26,"hv")+tt(643,296,"+",1,26,"hv");
+  for(k=0;k<4;k++)for(i=0;i<3;i++)A+=G(3,'<g class="mv" style="--d:'+(2+k*.45+i*.05).toFixed(2)+'s;--dur:2.4s;--mx:120px;--my:0px"><circle cx="'+(232+i*120)+'" cy="'+(80+k*60)+'" r="5" style="fill:'+E11+';stroke:var(--ink);stroke-width:1"/></g>');
+  A+=G(5,'<rect x="215" y="288" width="370" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(400,309,"自由電子が 一方向に動く → 電流",5,15,"hv");
+  o+=ko(15.6,A);
+  /* 熱 */
+  B+=tt(400,38,"熱を伝える(熱伝導性)",16.4,17,"hv");
+  B+=G(16.6,'<defs><linearGradient id="hg11b" x1="0" x2="1"><stop offset="0" stop-color="#E8553B" stop-opacity=".5"/><stop offset="1" stop-color="#E8553B" stop-opacity=".02"/></linearGradient></defs><rect x="215" y="65" width="370" height="210" rx="26" style="fill:url(#hg11b);stroke:rgba(232,85,59,.4);stroke-width:1.6"/>');
+  B+=lat(16.8,true);
+  B+=tt(180,175,"高温",16.8,16,"hv")+tt(620,175,"低温",16.8,16,"hv");
+  for(k=0;k<4;k++)for(i=0;i<3;i++)B+=G(18,'<g class="mv" style="--d:'+(18+k*.3).toFixed(2)+'s;--dur:'+(.9+i*.55).toFixed(2)+'s;--mx:'+(110-i*20)+'px;--my:'+((k%2?1:-1)*10)+'px"><circle cx="'+(232+i*120)+'" cy="'+(80+k*60)+'" r="5" style="fill:'+E11+';stroke:var(--ink);stroke-width:1"/></g>');
+  B+=G(20,'<rect x="170" y="288" width="460" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(400,309,"熱いところの 電子が 激しく動いて 熱を運ぶ",20,15,"hv");
   o+=ko(33.4,B);
   /* 光沢 */
-  o+=tt(400,44,"金属光沢",34,16,"hv");
-  o+=G(34.4,'<rect x="260" y="110" width="280" height="130" rx="14" style="fill:url(#mt11);stroke:var(--ink);stroke-width:2"/><defs><linearGradient id="mt11" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7F7F7"/><stop offset=".45" stop-color="#9AA5AB"/><stop offset=".6" stop-color="#E9EDEF"/><stop offset="1" stop-color="#8C979D"/></linearGradient></defs>');
-  o+=G(36,'<path d="M110 70 L330 150" style="stroke:#F2B42A;stroke-width:4"/><path d="M330 150 L520 60" style="stroke:#F2B42A;stroke-width:4;stroke-dasharray:6 4"/>')+tt(120,60,"光",36,15,"hv")+tt(560,60,"反射",37,15,"hv");
-  o+=G(38,tt(400,276,"自由電子が 光を反射する",38,16,"hv"));
+  o+=tt(400,38,"金属光沢",34,17,"hv");
+  o+=G(34.4,'<defs><linearGradient id="mt11" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAFBFB"/><stop offset=".45" stop-color="#9FAAB1"/><stop offset=".6" stop-color="#EEF1F2"/><stop offset="1" stop-color="#8C979D"/></linearGradient></defs><polygon points="190,196 610,196 650,166 230,166" style="fill:#F4F7F8;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/><rect x="190" y="196" width="420" height="44" rx="4" style="fill:url(#mt11);stroke:var(--ink);stroke-width:1.6"/><polygon points="610,196 650,166 650,210 610,240" style="fill:#8C979D;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/><polygon points="230,170 330,170 300,194 200,194" style="fill:#fff;opacity:.7"/>');
+  o+=G(36,'<line x1="400" y1="176" x2="400" y2="76" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4"/><path d="M140 66 L398 174" style="fill:none;stroke:#F2A81E;stroke-width:4;stroke-linecap:round"/><path d="M398 174 L380.9 173.3 L385.5 162.3Z" style="fill:#F2A81E"/><path d="M402 174 L660 66" style="fill:none;stroke:#F2A81E;stroke-width:4;stroke-linecap:round;stroke-dasharray:1 0"/><path d="M660 66 L647.5 77.7 L642.9 66.7Z" style="fill:#F2A81E"/>')+tt(140,56,"入射光",36,15,"hv","start")+tt(660,56,"反射光",37,15,"hv","end");
+  o+=G(38,'<rect x="215" y="272" width="370" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(400,293,"自由電子が 光を反射する",38,15,"hv");
   return o;}}
 ];
-askAdd(L11,ask({ans:"結合が保たれるかどうか",q:"金属はたたくと薄く広がりますが食塩の結晶はたたくと割れます。|このちがいは何によるのでしょうか。",cap:"金属はたたくと薄く広がります。ところが食塩の結晶はたたくと割れてしまいます。このちがいは何によるのでしょうか。考えてみましょう。",
- ac:"答えはずれても結合が保たれるかどうか、です。金属は原子がずれても自由電子が全体を結びつけています。食塩の結晶はずれると同じ電荷が向き合って、反発します。次でくわしく見ましょう。",
- figQ:function(r){return ko(r,tt(200,170,"金属",.6,20,"hv")+tt(200,210,"たたく → 薄く広がる",.9,16,"cl")+tt(600,170,"食塩の結晶",1.2,20,"hv")+tt(600,210,"たたく → 割れる",1.5,16,"cl")+ion(560,275,22,"Na⁺",C_CAT,1.8,14)+ion(610,275,22,"Cl⁻",C_AN,1.8,14)+ion(660,275,22,"Na⁺",C_CAT,1.8,14)+ion(150,275,22,"M⁺",C_CAT,1.8,14)+ion(200,275,22,"M⁺",C_CAT,1.8,14)+ion(250,275,22,"M⁺",C_CAT,1.8,14));},
- figA:function(r){return tt(400,120,"ずれても 結合が 保たれるか?",r+.3,22,"hv")+tt(200,200,"金属 … 保たれる",r+1,18,"nm")+tt(600,200,"イオン結晶 … 保たれない",r+1.6,18,"nm");}}),3);
+/* 3 電気・熱の伝わりやすさ(順位) */
+var RANK11={d:48,caps:[[0,"金属の電気の通しやすさ、電気伝導性を、比べてみましょう。"],[8,"いちばん高いのは銀 Ag で、つぎに銅 Cu、金 Au、アルミニウム Al の順です。鉄 Fe はこれらよりずっと低くなります。"],[24,"熱の伝わりやすさ、熱伝導性も同じ順です。銀、銅、金、アルミニウムの順に高くなります。"],[38,"銅は銀の次に電気をよく通し、安いので電線に使われます。"]],
+ svg:function(){var o="",D=[["銀 Ag","#C9D3D9",[100,100]],["銅 Cu","#DB8D5E",[95,93]],["金 Au","#EBC84A",[72,74]],["アルミニウム Al","#B0BDC6",[60,55]],["鉄 Fe","#7F8B93",[16,19]]],P=[["電気伝導性",30,2,0],["熱伝導性",420,24,1]];
+  P.forEach(function(p){var px=p[1],t0=p[2],k=p[3];
+    o+=cardR(px-10,40,370,262,t0-.2)+tt(px+175,74,p[0],t0,19,"hv")+tt(px+175,96,"銀を100とした比",t0+.2,13,"cl");
+    D.forEach(function(d,idx){var y=116+idx*34,v=d[2][k],t=t0+(k?0:6)+idx*.6;
+      o+=tt(px+116,y+17,d[0],t,14,"nm","end")+G(t,'<rect x="'+(px+124)+'" y="'+y+'" width="190" height="22" rx="11" style="fill:#EEF1F2"/>')+'<rect class="grow" x="'+(px+124)+'" y="'+y+'" width="'+(v*1.9).toFixed(0)+'" height="22" rx="11" style="--d:'+(t+.3).toFixed(1)+'s;fill:'+d[1]+';stroke:var(--ink);stroke-width:1.3"/>'+tt(px+322,y+17,v,t+.6,14,"hv","start");});});
+  o+=G(38,'<rect x="170" y="308" width="460" height="28" rx="14" style="fill:var(--accent);opacity:.16"/>')+tt(400,327,"銅は 安くて よく通すので 電線に使われる",38.4,14,"hv");
+  return o;}};
+L11.splice(3,0,RANK11);
+addHd2(L11,3,[[0,999,"電気・熱の伝わりやすさ"]]);
 L11.splice(L11.length,0,
 /* 4 展性・延性 */
 {d:58,caps:[[0,"金属に力を加えて、原子の層をずらしてみます。"],[8,"金属では原子の位置がずれても自由電子が全体をつつんで結合を、保ちつづけます。"],[20,"このため、金属は割れずに薄く広がります。これを展性といいます。また、細くのびます。これを延性といいます。"],[34,"一方、イオン結晶では層がずれると同じ電荷のイオンが向き合います。"],[44,"すると、静電気的な反発がはたらき、結晶は割れてしまいます。"]],
@@ -4142,16 +4155,17 @@ L11.splice(L11.length,0,
   return o;}},
 /* 6 見分け方 */
 {d:52,caps:[[0,"物質がどの結晶かは次の順で見分けられます。"],[8,"まず、金属元素だけでできていれば、金属結晶です。"],[18,"金属元素と非金属元素の組み合わせなら、イオン結晶です。"],[28,"非金属元素だけなら、分子をつくるかどうかで分かれます。分子をつくれば、分子結晶、つくらなければ、共有結合の結晶です。"],[42,"ダイヤモンドや、二酸化ケイ素は後者です。"]],
- svg:function(){var o="",bx=function(x,y,w,h,s,t,c){return G(t,'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="12" style="fill:'+(c||"var(--accent-soft)")+';stroke:var(--ink);stroke-width:1.6"/>')+tt(x+w/2,y+h/2+5,s,t+.2,14,"nm");};
-  o+=bx(310,40,180,40,"どんな元素から?",.4);
-  o+=line1(400,80,170,130,8,"var(--ink)",2)+line1(400,80,400,130,18,"var(--ink)",2)+line1(400,80,640,130,28,"var(--ink)",2);
-  o+=bx(80,130,180,42,"金属元素だけ",8.4)+bx(310,130,180,42,"金属 + 非金属",18.4)+bx(550,130,180,42,"非金属だけ",28.4);
-  o+=G(10,line1(170,172,170,230,10,"var(--ink)",2))+bx(80,230,180,42,"金属結晶",10.4,"#F4C95D");
-  o+=G(20,line1(400,172,400,230,20,"var(--ink)",2))+bx(310,230,180,42,"イオン結晶",20.4,"#7FCB8E");
-  o+=line1(640,172,560,200,30,"var(--ink)",2)+line1(640,172,720,200,30,"var(--ink)",2)+tt(560,196,"分子をつくる",30.4,13,"cl","end")+tt(722,196,"つくらない",30.6,13,"cl","start");
-  o+=bx(500,230,130,42,"分子結晶",31,"#7FB6E0")+bx(650,230,130,42,"共有結合の結晶",43,"#E8793B");
-  o+=tt(570,300,"CO₂ ・ I₂",32,13,"cl")+tt(715,300,"C ・ SiO₂",44,13,"cl");
-  o+=tt(170,300,"Fe ・ Cu ・ Na",11,13,"cl")+tt(400,300,"NaCl ・ MgO",21,13,"cl");
+ svg:function(){var o="",LC="#5B6B73",bx=function(x,y,w,h,s,t,c){return G(t,'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="12" style="fill:'+(c||"var(--accent-soft)")+';stroke:var(--ink);stroke-width:1.6"/>')+tt(x+w/2,y+h/2+5,s,t+.2,15,"nm");};
+  o+=bx(290,34,180,40,"どんな元素から?",.4);
+  o+=line1(380,74,380,100,.8,LC,2.2);
+  o+=line1(380,100,150,100,8,LC,2.2)+line1(150,100,150,124,8,LC,2.2)+line1(380,100,380,124,18,LC,2.2)+line1(380,100,620,100,28,LC,2.2)+line1(620,100,620,124,28,LC,2.2);
+  o+=bx(60,124,180,42,"金属元素だけ",8.4)+bx(290,124,180,42,"金属 + 非金属",18.4)+bx(530,124,180,42,"非金属だけ",28.4);
+  o+=line1(150,166,150,232,10,LC,2.2)+bx(75,232,150,42,"金属結晶",10.4,"#F4C95D");
+  o+=line1(380,166,380,232,20,LC,2.2)+bx(305,232,150,42,"イオン結晶",20.4,"#7FCB8E");
+  o+=line1(620,166,620,184,29,LC,2.2)+line1(545,184,705,184,29.4,LC,2.2)+line1(545,184,545,232,30,LC,2.2)+line1(705,184,705,232,42,LC,2.2);
+  o+=tt(537,214,"分子をつくる",30.4,13,"cl","end")+tt(713,214,"つくらない",42.4,13,"cl","start");
+  o+=bx(480,232,130,42,"分子結晶",31,"#7FB6E0")+bx(630,232,150,42,"共有結合の結晶",43,"#E8793B");
+  o+=tt(150,298,"Fe ・ Cu ・ Na",11,14,"cl")+tt(380,298,"NaCl ・ MgO",21,14,"cl")+tt(545,298,"CO₂ ・ I₂",32,14,"cl")+tt(705,298,"C ・ SiO₂",44,14,"cl");
   return o;}},
 /* 7 まとめ */
 {d:34,caps:[[0,"第11回のまとめです。"],[4,"金属結合は金属の陽イオンと自由電子による結合です。"],[14,"自由電子のはたらきで電気や熱をよく通し、展性、延性、金属光沢をもちます。"],[24,"結晶はイオン結晶、分子結晶、共有結合の結晶、金属結晶の四つに分けられます。"]],
