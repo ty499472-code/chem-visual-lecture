@@ -1165,6 +1165,14 @@ function kReal(s){
       if(L<.42||(m.indexOf(' rx="')<0&&L<.8))return m;
       return m.replace(f[0],"fill:color-mix(in srgb,"+c+" 24%,#0F1B33)"+f[0].slice(-1)).replace("stroke:var(--ink)","stroke:"+c);});
   }
+  s=s.replace(/((?:fill|stroke|stop-color)(?::|="))(#[0-9A-Fa-f]{6})(?![0-9A-Fa-f])/g,function(m,p,c){
+    var r=parseInt(c.substr(1,2),16),g=parseInt(c.substr(3,2),16),b=parseInt(c.substr(5,2),16),mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+    var L=(r*.299+g*.587+b*.114)/255,Sx=mx?(mx-mn)/mx:0;
+    var pu=b>g*1.25&&r>g*1.1&&L<.5&&Sx>.25;
+    if(!pu&&(L>=.24||Sx<.3))return m;
+    var q=pu&&L>=.24?.4:.58;
+    var k=function(v){return Math.round(v+(255-v)*q).toString(16).padStart(2,"0");};
+    return p+"#"+k(r)+k(g)+k(b);});
   return K_SPH+s;}
 function update(force){
   var sc=S.scenes,acc=0,si=sc.length-1,start=0,i;
