@@ -3456,7 +3456,7 @@ function edA(cx,cy,s,sym,spec,d,step){var o=tt(cx,cy+8.5*s,sym,d,24*s,"nm"),k=0,
 function edN(cx,cy,s,sym,n,tms,sd){var o=tt(cx,cy+8.5*s,sym,sd,24*s,"nm"),i,c=ECOL[sym]||"#444";
   var ex=sym.length>1?9:0;
   /* 電子が入る席(四角の破線の箱)を、2席ずつのセットで4組、先に描いておく */
-  ORD.forEach(function(q){var qx=q[0]+(q[0]>10?ex:(q[0]<-10?-ex:0));o+=G(sd,'<rect x="'+(cx+(qx-4.5)*s).toFixed(1)+'" y="'+(cy+(q[1]-4.5)*s).toFixed(1)+'" width="'+(9*s).toFixed(1)+'" height="'+(9*s).toFixed(1)+'" rx="'+(1.8*s).toFixed(1)+'" style="fill:none;stroke:#9AA8A6;stroke-width:'+Math.max(1.3,s*1.1).toFixed(1)+';stroke-dasharray:3.4 2.6"/>');});
+  ORD.forEach(function(q,qi){if((sym==="H"||sym==="He")&&qi!==0&&qi!==4)return;var qx=q[0]+(q[0]>10?ex:(q[0]<-10?-ex:0));o+=G(sd,'<rect x="'+(cx+(qx-4.5)*s).toFixed(1)+'" y="'+(cy+(q[1]-4.5)*s).toFixed(1)+'" width="'+(9*s).toFixed(1)+'" height="'+(9*s).toFixed(1)+'" rx="'+(1.8*s).toFixed(1)+'" style="fill:none;stroke:#9AA8A6;stroke-width:'+Math.max(1.3,s*1.1).toFixed(1)+';stroke-dasharray:3.4 2.6"/>');});
   for(i=0;i<n;i++)o+=edot((cx+(ORD[i][0]+(ORD[i][0]>10?ex:(ORD[i][0]<-10?-ex:0)))*s).toFixed(1),(cy+ORD[i][1]*s).toFixed(1),tms[i],c,3.3*s);return o;}
 function pairD(x,y,o,c1,c2,d,s){var dx=o==="h"?4.5*s:0,dy=o==="v"?4.5*s:0;return edot((x-dx).toFixed(1),(y-dy).toFixed(1),d,c1,3.3*s)+edot((x+dx).toFixed(1),(y+dy).toFixed(1),d,c2,3.3*s);}
 var EFM={
@@ -3593,7 +3593,7 @@ function MK9(k){var M=M9[k],s=M.s,X1=200,X2=600,Yc=170,OP={L:"R",R:"L",T:"B",B:"
       if(sym==="H"){sets=F;els=F+"1";}else{sets="TBLR";els=F+"1";"TBLR".split("").forEach(function(Q){if(Q!==F)els+=" "+Q+"0 "+Q+"1";});}
       top+='<g class="trv" style="--d:11s;--dur:3.2s;--mx:'+mx.toFixed(1)+'px;--my:'+my.toFixed(1)+'px">'+seatAtom(fx,fy,s,sym,sets,els,.4,.9+j*.15)+'</g>';});
     o+=ko(37.5,top);
-    o+=arr1(344,Yc,396,17)+efm(k,X2,Yc,s,{a:17.5,s:18.5,h:19,l:31.5,L:32});
+    o+=arr1(344,Yc,396,17)+efm(k,X2,Yc,s,{a:17.5,s:18.5,h:19,l:19.5,L:31.5});
     o+=efr(k,X2,Yc,s,22.5,27,"c")+(k==="CCl4"?efr(k,X2,Yc,s,27.5,31,"1"):efr(k,X2,Yc,s,27.5,31,"h"));
     o+=tt(X2,M.tx,"共有 "+M.sh+"組 ・ 非共有 "+M.np+"組",32,15,"cl");
     /* 分子模型(回転) */
