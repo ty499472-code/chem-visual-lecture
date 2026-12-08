@@ -871,15 +871,17 @@ rowHTML=function(p){
   var ready=!!VIDEOS[p.tag],txt=typeof p.tag==="string",h=hasCh(p);
   return '<button class="row" data-open="'+p.i+'"><span class="no'+(txt?' tg':'')+'">'+p.tag+'</span><span class="tt">'+esc(p.title)+'</span><span class="sts"><span class="st'+(ready?' on':'')+'">'+(ready?'<i class="tri"></i>本編':'制作前')+'</span>'+(ready?'<span class="chbtn'+(h?'':' off')+'" role="button" '+(h?'tabindex="0" data-chal="'+p.i+'"':'aria-disabled="true"')+'>問題挑戦'+(h?'':'(準備中)')+'</span>':'')+'</span></button>';
 };
-function closeCh(){var c=document.getElementById("chal");if(c)c.remove();document.body.style.overflow="";}
+var CH_CUR=null,CH_TAG=null;
+function closeCh(){if(window.cvStop)window.cvStop();var c=document.getElementById("chal");if(c)c.remove();document.body.style.overflow="";}
 function openCh(i){
   var p=PAGES[i],a=(typeof CHAL!=="undefined"&&CHAL[p.tag])||[];if(!a.length)return;
   closeCh();
-  var h='<div class="chp" role="dialog" aria-label="挑戦問題"><div class="chh"><h2>'+(typeof p.tag==="number"?'第'+p.tag+'回 ':'')+esc(p.title)+' ― 入試レベル 挑戦問題</h2><button class="chx" data-chx>閉じる ✕</button></div><p class="chs">まず自分で解いてみましょう。ヒントと解答・解説は、押すと開きます。</p>';
-  a.forEach(function(q){
+  var h='<div class="chp" role="dialog" aria-label="挑戦問題"><div class="chh"><h2>'+(typeof p.tag==="number"?'第'+p.tag+'回 ':'')+esc(p.title)+' ― 入試レベル 挑戦問題</h2><button class="chx" data-chx>閉じる ✕</button></div><p class="chs">まず自分で解いてみましょう。ヒント・解答・解説は、押すと開きます。</p>';
+  CH_CUR=a;CH_TAG=p.tag;a.forEach(function(q,qi){
     h+='<section class="cq"><h3>'+q.t+'</h3><div class="qt">'+q.q+(q.sub?'<ol>'+q.sub.map(function(s){return '<li>'+s+'</li>';}).join("")+'</ol>':'')+'</div>';
     if(q.hints)h+='<details><summary>ヒントを見る</summary><ol class="hn">'+q.hints.map(function(s){return '<li>'+s+'</li>';}).join("")+'</ol></details>';
-    h+='<details><summary>解答・解説を見る</summary><div class="an">'+q.ans+'</div><div class="sl">'+q.sol.map(function(s){return '<span class="ln">'+s+'</span>';}).join("")+'</div></details></section>';
+    h+='<details><summary>解答を見る</summary><div class="an">'+q.ans+'</div></details>';
+    h+='<details class="dv" data-qi="'+qi+'"><summary>解説を見る'+(q.vid?'(動画)':'')+'</summary>'+(q.vid?'<div class="cvp"><div class="stage paused"><div class="art"><svg viewBox="0 0 800 340" role="img" aria-label="解説動画"></svg></div><div class="cap"></div></div><div class="cvc"><button type="button" data-cvp>▶ 再生</button><div class="cvb"><i></i></div><span class="cvt">0:00</span></div></div>':'')+'<div class="sl">'+q.sol.map(function(s){return '<span class="ln">'+s+'</span>';}).join("")+'</div></details></section>';
   });
   h+='</div>';
   var d=document.createElement("div");d.id="chal";d.innerHTML=h;document.body.appendChild(d);document.body.style.overflow="hidden";d.scrollTop=0;
@@ -893,6 +895,57 @@ document.addEventListener("click",function(e){
 },true);
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeCh();
   if((e.key==="Enter"||e.key===" ")&&e.target.getAttribute&&e.target.getAttribute("data-chal")){e.preventDefault();openCh(+e.target.getAttribute("data-chal"));}});
+
+/* ---- 挑戦問題の解説動画(ミニプレイヤー) ---- */
+(function(){
+var st=document.createElement("style");st.textContent=
+"#chal .cvp{margin:8px 0 10px}#chal .cvp .stage{border-radius:12px}"+
+"#chal .cvc{display:flex;align-items:center;gap:10px;margin-top:8px}"+
+"#chal .cvc button{font:inherit;font-weight:700;font-size:13px;padding:5px 14px;border-radius:99px;border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}"+
+"#chal .cvc button:hover{background:var(--accent);color:var(--accent-ink,#fff)}"+
+"#chal .cvc .cvb{flex:1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}#chal .cvc .cvb i{display:block;height:100%;width:0;background:var(--accent)}"+
+"#chal .cvc .cvt{font:12px var(--mono);color:var(--muted)}";
+document.head.appendChild(st);
+var CV=null;
+function cvStop(){if(CV){cancelAnimationFrame(CV.raf);CV=null;}}
+window.cvStop=cvStop;
+function cvStart(box,vid,tag){
+  cvStop();
+  var art=box.querySelector("svg"),cap=box.querySelector(".cap"),stage=box.querySelector(".stage"),bar=box.querySelector(".cvb i"),tm=box.querySelector(".cvt"),pb=box.querySelector("[data-cvp]");
+  var sc=vid.sc,tot=0;sc.forEach(function(s){tot+=s.d;});
+  var S={t:0,si:-1,ci:-1,last:performance.now(),play:true,tag:tag};CV=S;
+  function fmt(x){x=Math.floor(x);return Math.floor(x/60)+":"+("0"+x%60).slice(-2);}
+  function frame(now){
+    if(CV!==S)return;
+    if(S.play){S.t+=Math.min(.1,(now-S.last)/1000);}
+    S.last=now;
+    if(S.t>=tot){S.t=tot;S.play=false;stage.classList.add("paused");pb.textContent="↻ もう一度";}
+    var acc=0,si=sc.length-1,start=0,i;
+    for(i=0;i<sc.length;i++){if(S.t<acc+sc[i].d){si=i;start=acc;break;}acc+=sc[i].d;if(i===sc.length-1)start=acc-sc[i].d;}
+    var local=Math.min(S.t-start,sc[si].d);
+    if(si!==S.si){art.style.setProperty("--t",local.toFixed(2)+"s");art.innerHTML=kReal(sc[si].svg());S.si=si;S.ci=-1;}
+    var ci=0;sc[si].caps.forEach(function(c,k){if(c[0]<=local)ci=k;});
+    if(ci!==S.ci){cap.innerHTML="<span>"+kwHi(sc[si].caps[ci][1],S.tag)+"</span>";S.ci=ci;}
+    bar.style.width=(S.t/tot*100).toFixed(1)+"%";tm.textContent=fmt(S.t)+" / "+fmt(tot);
+    S.raf=requestAnimationFrame(frame);
+  }
+  stage.classList.remove("paused");pb.textContent="❚❚ 一時停止";
+  S.toggle=function(){
+    if(S.t>=tot){S.t=0;S.si=-1;S.play=true;stage.classList.remove("paused");pb.textContent="❚❚ 一時停止";return;}
+    S.play=!S.play;stage.classList.toggle("paused",!S.play);pb.textContent=S.play?"❚❚ 一時停止":"▶ 再生";
+  };
+  S.raf=requestAnimationFrame(frame);
+}
+document.addEventListener("toggle",function(e){
+  var d=e.target;if(!d||!d.classList||!d.classList.contains("dv"))return;
+  var box=d.querySelector(".cvp");if(!box)return;
+  if(d.open){var a=CH_CUR&&CH_CUR[+d.getAttribute("data-qi")];if(a&&a.vid)cvStart(box,a.vid,CH_TAG);}
+  else cvStop();
+},true);
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-cvp]");if(b&&CV){e.stopImmediatePropagation();CV.toggle();}
+},true);
+})();
 /* ---- 資料(章の一覧表) ---- */
 var st2=document.createElement("style");st2.textContent=
 ".shiryo{margin-top:16px;border-top:1px dashed var(--line);padding-top:10px}.shiryo .shh{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.1em;margin-bottom:6px}"+
