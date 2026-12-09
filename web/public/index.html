@@ -881,7 +881,7 @@ function openCh(i){
     h+='<section class="cq"><h3>'+q.t+'</h3><div class="qt">'+q.q+(q.sub?'<ol>'+q.sub.map(function(s){return '<li>'+s+'</li>';}).join("")+'</ol>':'')+'</div>';
     if(q.hints)h+='<details><summary>ヒントを見る</summary><ol class="hn">'+q.hints.map(function(s){return '<li>'+s+'</li>';}).join("")+'</ol></details>';
     h+='<details><summary>解答を見る</summary><div class="an">'+q.ans+'</div></details>';
-    h+='<details class="dv" data-qi="'+qi+'"><summary>解説を見る'+(q.vid?'(動画)':'')+'</summary>'+(q.vid?'<div class="cvp"><div class="stage paused"><div class="art"><svg viewBox="0 0 800 340" role="img" aria-label="解説動画"></svg></div><div class="cap"></div></div><div class="cvc"><button type="button" data-cvp>▶ 再生</button><div class="cvb"><i></i></div><span class="cvt">0:00</span></div></div>':'')+'<div class="sl">'+q.sol.map(function(s){return '<span class="ln">'+s+'</span>';}).join("")+'</div></details></section>';
+    h+='<details class="dv" data-qi="'+qi+'"><summary>解説を見る'+(q.vid?'(動画)':'')+'</summary>'+(q.vid?'<div class="cvp"><div class="stage paused"><div class="art"><svg viewBox="0 0 800 340" role="img" aria-label="解説動画"></svg></div><div class="cap"></div></div><div class="cvc"><button type="button" data-cvp>▶ 再生</button><div class="cvb"><i></i></div><span class="cvt">0:00</span><button type="button" data-cvz>⛶ 拡大</button></div></div>':'')+'<div class="sl">'+q.sol.map(function(s){return '<span class="ln">'+s+'</span>';}).join("")+'</div></details></section>';
   });
   h+='</div>';
   var d=document.createElement("div");d.id="chal";d.innerHTML=h;document.body.appendChild(d);document.body.style.overflow="hidden";d.scrollTop=0;
@@ -904,7 +904,9 @@ var st=document.createElement("style");st.textContent=
 "#chal .cvc button{font:inherit;font-weight:700;font-size:13px;padding:5px 14px;border-radius:99px;border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}"+
 "#chal .cvc button:hover{background:var(--accent);color:var(--accent-ink,#fff)}"+
 "#chal .cvc .cvb{flex:1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}#chal .cvc .cvb i{display:block;height:100%;width:0;background:var(--accent)}"+
-"#chal .cvc .cvt{font:12px var(--mono);color:var(--muted)}";
+"#chal .cvc .cvt{font:12px var(--mono);color:var(--muted)}"+
+"#chal .cvp.cvz{position:fixed;inset:0;z-index:90;margin:0;background:rgba(6,10,20,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;--zw:min(98vw,calc((100vh - 110px)*2.05))}"+
+"#chal .cvp.cvz .stage{width:var(--zw)}#chal .cvp.cvz .cvc{width:var(--zw);margin-top:10px}#chal .cvp.cvz .cvc button{font-size:15px;padding:7px 18px}#chal .cvp.cvz .cvt{color:#9DB0D3;font-size:14px}";
 document.head.appendChild(st);
 var CV=null;
 function cvStop(){if(CV){cancelAnimationFrame(CV.raf);CV=null;}}
@@ -942,6 +944,13 @@ document.addEventListener("toggle",function(e){
   if(d.open){var a=CH_CUR&&CH_CUR[+d.getAttribute("data-qi")];if(a&&a.vid)cvStart(box,a.vid,CH_TAG);}
   else cvStop();
 },true);
+function cvZoom(on){var b=document.querySelector("#chal .cvp.cvz");if(b&&on!==true){b.classList.remove("cvz");var z=b.querySelector("[data-cvz]");if(z)z.textContent="⛶ 拡大";return true;}return false;}
+document.addEventListener("click",function(e){
+  var z=e.target.closest&&e.target.closest("[data-cvz]");
+  if(z){e.stopImmediatePropagation();e.preventDefault();var box=z.closest(".cvp");if(box.classList.contains("cvz"))cvZoom();else{box.classList.add("cvz");z.textContent="✕ 縮小";}return;}
+  if(e.target.classList&&e.target.classList.contains("cvz")){e.stopImmediatePropagation();cvZoom();return;}
+},true);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&cvZoom()){e.stopImmediatePropagation();e.preventDefault();}},true);
 document.addEventListener("click",function(e){
   var b=e.target.closest&&e.target.closest("[data-cvp]");if(b&&CV){e.stopImmediatePropagation();CV.toggle();}
 },true);

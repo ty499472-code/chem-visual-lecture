@@ -67,13 +67,13 @@ function SC(h,steps,ans,ansCap,fig,opt){
       if(nxt!==null)cur=ko(nxt,cur);
       o+=cur;
       if(nxt!==null){
-        var pv=G(nxt,'<text x="400" y="274" text-anchor="middle" style="font:600 '+Math.min(16,fzz(eqs[j],16))+'px var(--sans);fill:var(--muted)">'+eqs[j]+'</text>');
+        var pv=G(nxt,'<text x="400" y="272" text-anchor="middle" style="font:600 '+Math.min(15,fzz(eqs[j],16))+'px var(--sans);fill:var(--muted)">'+eqs[j]+'</text>');
         var nn=(j<n-2)?ts[j+2]:(j==n-2&&ans?ta:null);
         if(j==n-1)nn=null;
         if(nn!==null&&j<n-1)pv=ko(nn,pv);
         o+=pv;}
     }
-    if(ans)o+=G(ta,'<rect x="150" y="264" width="500" height="58" rx="14" style="fill:var(--accent);opacity:.16"/>')+tt(400,302,ans,ta+.2,fzz(ans,30),"hv");
+    if(ans)o+=G(ta,'<rect x="150" y="280" width="500" height="48" rx="14" style="fill:var(--accent);opacity:.16"/>')+tt(400,313,ans,ta+.2,fzz(ans,27),"hv");
     return o;}};
 }
 // 既存の場面(PART)の見出し・式・字幕はそのままに、図だけ差し替える
@@ -124,7 +124,7 @@ FGS(2,1,[
   o+=BK(430,80,110,130,.55,C.tl,ts[1],{lab:"60℃の飽和溶液にしたい",tg:.2,fs:13});
   o+=DOTS(GRID(446,150,4,3,20,18),6,C.bl,ts[1]+.4,.05);
   o+=GM(ts[1]+1,0,24,CI(486,40,12,C.tl,ts[1]+1,{lab:"水",fs:10}),1.4);
-  o+=TX(486,72,"水 y g を加える",ts[1]+1,13,C.tl);
+  o+=TX(520,46,"水 y g を加える",ts[1]+1,13,C.tl,"start");
   o+=NB(650,130,"32 : (18+y)",ts[1]+.6,C.or,17);o+=TX(650,160,"= 40 : 100",ts[1]+.6,17,C.or);
   o+=TX(650,200,"y = 62 g",ts[2],18,C.tl);
   return o;},
@@ -198,7 +198,7 @@ function DECAY(x0,y0,w,h,mk,t,o){o=o||{};var s='',i,pts=[],N=60,xm=o.xmax||3,ym=
  for(i=0;i<=N;i++){var n=xm*i/N;pts.push((x0+w*n/xm).toFixed(1)+','+(y0-h*Math.pow(.5,n)).toFixed(1));}
  s+=G(t+.3,'<polyline points="'+pts.join(' ')+'" style="fill:none;stroke:'+C.bl+';stroke-width:3.5"/>');
  var k;for(k=0;k<=Math.floor(xm);k++){s+=LN(x0+w*k/xm,y0,x0+w*k/xm,y0+6,t,"var(--ink)",2);s+=TX(x0+w*k/xm,y0+22,String(k),t,13);}
- s+=TX(x0+w+6,y0+20,"n(半減期の回数)",t,13,"var(--muted)","end");
+ s+=TX(x0+w,y0+40,"n(半減期の回数)",t,13,"var(--muted)","end");
  s+=TX(x0-6,y0-h+6,"1",t,13,"var(--ink)","end");s+=TX(x0-6,y0-h/2+5,"1/2",t,13,"var(--ink)","end");s+=TX(x0-6,y0-h/4+5,"1/4",t,13,"var(--ink)","end");s+=TX(x0-6,y0-h/8+5,"1/8",t,13,"var(--ink)","end");
  return s;}
 function MARK(x0,y0,w,h,n,xm,t,lab,col,o){o=o||{};var x=x0+w*n/xm,y=y0-h*Math.pow(.5,n),s='';
@@ -216,7 +216,7 @@ FGS(5,1,[
  function(ts){var o='',x0=120,y0=200,w=380,h=120;
   o+=DECAY(x0,y0,w,h,[],ts[0],{xmax:3});
   o+=MARK(x0,y0,w,h,1,3,ts[0]+.8,"1/2",C.gy,{dx:10,dy:-8});o+=MARK(x0,y0,w,h,2,3,ts[0]+1.6,"1/4",C.gy,{dx:10,dy:-8});
-  o+=MARK(x0,y0,w,h,3,3,ts[0]+2.4,"1/8 = (1/2)³ → n = 3",C.or,{dx:-8,dy:-34,an:"end"});
+  o+=MARK(x0,y0,w,h,3,3,ts[0]+2.4,"1/8 = (1/2)³ → n = 3",C.or,{dx:14,dy:4});
   return o;},
  function(ts){var o='',i;
   o+=LN(80,160,730,160,ts[0],"var(--ink)",3);
@@ -372,7 +372,7 @@ FGS(15,0,[
   o+=ko(ts[2],IONS(hp,"H⁺",C.rd,ts[0]+.2));o+=IONS(op.slice(2),"OH⁻",C.bl,ts[1]+.6);
   o+=ko(ts[2]+1.7,IONS(op.slice(0,2),"OH⁻",C.bl,ts[1]+.2));
   o+=TX(130,140,"1個 = 1 mmol",ts[0]+.4,12,"var(--muted)");
-  for(i=0;i<2;i++)o+=G(ts[2],GM(0,380,0,'<circle cx="'+hp[i][0]+'" cy="110" r="11" style="fill:'+C.rd+';stroke:rgba(0,0,0,.35)"/><text x="'+hp[i][0]+'" y="113" text-anchor="middle" style="font:700 9px var(--sans);fill:#fff">H⁺</text>',1.4).replace('--d:0s','--d:'+ts[2]+'s'));
+  for(i=0;i<2;i++)o+=ko(ts[2]+1.8,G(ts[2],GM(0,380,0,'<circle cx="'+hp[i][0]+'" cy="110" r="11" style="fill:'+C.rd+';stroke:rgba(0,0,0,.35)"/><text x="'+hp[i][0]+'" y="113" text-anchor="middle" style="font:700 9px var(--sans);fill:#fff">H⁺</text>',1.4).replace('--d:0s','--d:'+ts[2]+'s')));
   o+=CI(480,110,11,C.tl,ts[2]+1.8,{lab:"H₂O",fs:7});o+=CI(540,110,11,C.tl,ts[2]+1.8,{lab:"H₂O",fs:7});
   o+=G(ts[2]+1.8,'<text x="300" y="195" text-anchor="middle" style="font:700 16px var(--sans);fill:'+C.tl+'">H⁺ + OH⁻ → H₂O(2組)</text>');
   o+=NB(620,200,"OH⁻ が 2.0 mmol 余る",ts[2]+2.4,C.bl,16);
