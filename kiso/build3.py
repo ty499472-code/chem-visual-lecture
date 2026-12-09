@@ -31,5 +31,18 @@ k=open(W+'kiso.js',encoding='utf8').read()
 a=k.index('KW_R[1]=[');b=k.index('/* ---- 問題データ ---- */',a)
 k=k[:a]+rkw+k[b:]
 open(W+'kiso.js','w',encoding='utf8').write(k)
+
+# 無機化学(muki)
+def parts_m():return sorted(glob.glob(d+'part_m[0-9]*.js'))
+def vidline_m():
+    items=[]
+    for f in parts_m():
+        m=re.match(r'part_m(\d+)\.js',os.path.basename(f))
+        if int(m.group(1))>0:items.append((int(m.group(1)),'%s:M%s'%(m.group(1),m.group(1))))
+    items.sort()
+    return 'BOOKS[2].vid={'+','.join(i[1] for i in items)+'};'
+mles=''.join(open(f,encoding='utf8').read() for f in parts_m())
+mkw=open(d+'part_mkw.js',encoding='utf8').read()
+open(W+'muki.js','w',encoding='utf8').write(mles+'\n'+mkw+'\n'+vidline_m()+'\n')
 import subprocess;print(subprocess.check_output(['python3',d+'theme2.py']).decode());print(subprocess.check_output(['python3',d+'kzr.py']).decode())
 print('BUILD ok',len(out),len(lessons_r))
