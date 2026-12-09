@@ -27,3 +27,9 @@ function yZig(n,lab,order){var A=[],B=[],i;for(i=0;i<n;i++){A.push([i-(n-1)/2,(i
 function yPoly(n,L,rot,lab,dbl){var A=[],B=[],R=L/(2*Math.sin(Math.PI/n)),hx=L*.8660254,vy=L/2,i;
  for(i=0;i<n;i++){var a=(rot===undefined?-90:rot)*Math.PI/180+2*Math.PI*i/n;A.push([R*Math.cos(a)/hx,R*Math.sin(a)/vy,lab||"C"]);}
  for(i=0;i<n;i++)B.push([i,(i+1)%n,(dbl&&dbl.indexOf(i)>=0)?2:1]);return [A,B];}
+/* 六員環: subs={頂点番号:ラベル}, dbl=二重結合する辺(既定 0,2,4)。頂点0=上、時計回り。置換基は外向きに環の辺と同じ長さ */
+function yBz(subs,dbl){var P=[[0,-2],[1,-1],[1,1],[0,2],[-1,1],[-1,-1]],A=[],B=[],i,k;dbl=dbl||[0,2,4];
+ for(i=0;i<6;i++)A.push([P[i][0],P[i][1],"C"]);
+ for(i=0;i<6;i++)B.push([i,(i+1)%6,dbl.indexOf(i)>=0?2:1]);
+ for(k in subs){k=+k;A.push(P[k][0]<0?[2*P[k][0],2*P[k][1],subs[k],"L"]:[2*P[k][0],2*P[k][1],subs[k]]);B.push([k,A.length-1,1]);}
+ return [A,B];}
