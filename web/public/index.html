@@ -866,7 +866,8 @@ var st=document.createElement("style");st.textContent=
 "#chal .an{font-size:18px;font-weight:800;color:var(--accent);margin:6px 0}"+
 "#chal .sl{font-size:15px;line-height:2.05}#chal .sl .ln{display:block}#chal .sl b{color:var(--accent)}";
 document.head.appendChild(st);
-function hasCh(p){return typeof CHAL!=="undefined"&&CHAL[p.tag]&&CHAL[p.tag].length;}
+function chKey(p){return (typeof BK!=="undefined"&&BK&&BK.id&&BK.id!=="kiso"?BK.id+":":"")+p.tag;}
+function hasCh(p){return typeof CHAL!=="undefined"&&CHAL[chKey(p)]&&CHAL[chKey(p)].length;}
 rowHTML=function(p){
   if(isSup(p))return "";
   var ready=!!VIDEOS[p.tag],txt=typeof p.tag==="string",h=hasCh(p);
@@ -875,7 +876,7 @@ rowHTML=function(p){
 var CH_CUR=null,CH_TAG=null;
 function closeCh(){if(window.cvStop)window.cvStop();var c=document.getElementById("chal");if(c)c.remove();document.body.style.overflow="";}
 function openCh(i){
-  var p=PAGES[i],a=(typeof CHAL!=="undefined"&&CHAL[p.tag])||[];if(!a.length)return;
+  var p=PAGES[i],a=(typeof CHAL!=="undefined"&&CHAL[chKey(p)])||[];if(!a.length)return;
   closeCh();
   var h='<div class="chp" role="dialog" aria-label="挑戦問題"><div class="chh"><h2>'+(typeof p.tag==="number"?'第'+p.tag+'回 ':'')+esc(p.title)+' ― 入試レベル 挑戦問題</h2><button class="chx" data-chx>閉じる ✕</button></div><p class="chs">まず自分で解いてみましょう。ヒント・解答・解説は、押すと開きます。</p>';
   CH_CUR=a;CH_TAG=p.tag;a.forEach(function(q,qi){
