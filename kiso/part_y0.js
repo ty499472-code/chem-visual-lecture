@@ -21,3 +21,9 @@ function ymol(ox,oy,A,B,t,o){o=o||{};var L=o.L||YL,hx=o.sq?L:L*0.8660254,vy=o.sq
  return s;}
 /* 非共有電子対などの点 */
 function yDot(x,y,t,col,r){return G(t,'<circle cx="'+x+'" cy="'+y+'" r="'+(r||3.2)+'" style="fill:'+(col||"#7FE0F0")+';stroke:#0F1B33;stroke-width:.8"/>');}
+/* ジグザグ鎖 n 個の炭素: 原子と結合を返す。[A,B] */
+function yZig(n,lab,order){var A=[],B=[],i;for(i=0;i<n;i++){A.push([i-(n-1)/2,(i%2)-.5,lab||"C"]);if(i)B.push([i-1,i,(order&&order[i-1])||1]);}return [A,B];}
+/* 正 n 角形(辺の長さが L で等しい)。回転 rot(度)、ラベル lab、二重結合の位置 dbl=[辺番号...] */
+function yPoly(n,L,rot,lab,dbl){var A=[],B=[],R=L/(2*Math.sin(Math.PI/n)),hx=L*.8660254,vy=L/2,i;
+ for(i=0;i<n;i++){var a=(rot===undefined?-90:rot)*Math.PI/180+2*Math.PI*i/n;A.push([R*Math.cos(a)/hx,R*Math.sin(a)/vy,lab||"C"]);}
+ for(i=0;i<n;i++)B.push([i,(i+1)%n,(dbl&&dbl.indexOf(i)>=0)?2:1]);return [A,B];}
