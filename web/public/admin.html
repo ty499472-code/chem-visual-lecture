@@ -54,6 +54,8 @@ function login(){
   var i=document.createElement("input");i.type="email";i.placeholder="メールアドレス";m.appendChild(i);m.appendChild(document.createTextNode(" "));
   var b=document.createElement("button");b.textContent="リンクを送る";m.appendChild(b);
   var g=document.createElement("div");g.className="msg";m.appendChild(g);
+  var gb=document.createElement("button");gb.textContent="Google でログイン";gb.style.marginTop="10px";m.appendChild(gb);
+  gb.onclick=function(){var pv=new fb.auth.GoogleAuthProvider();auth.signInWithPopup(pv).catch(function(e){g.className="msg ng";g.textContent="Google でログインできませんでした。";});};
   b.onclick=function(){var v=i.value.trim().toLowerCase();if(!v)return;
     auth.sendSignInLinkToEmail(v,{url:location.origin+location.pathname,handleCodeInApp:true}).then(function(){
       try{localStorage.setItem("gateEmail",v);}catch(e){}g.className="msg ok";g.textContent="メールを送りました。届いたリンクを、この端末で開いてください。";

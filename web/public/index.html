@@ -999,11 +999,20 @@ var GATE=(function(){
   var H='<h2 style="margin:0 0 6px;font-size:20px;color:#16262B">化学 ビジュアル講義</h2>';
   var BTN='style="width:100%;padding:12px;border:0;border-radius:10px;background:#1F7A66;color:#fff;font-size:16px;font-weight:700;cursor:pointer"';
   function loginForm(msg){
-    show(H+'<p style="margin:0 0 16px;color:#52625E;font-size:14px;line-height:1.7">メールアドレスを入力してください。ログイン用のリンクをお送りします。<br>初めての方は、そのまま<b>無料</b>でご利用いただけます(登録は自動で行われます)。</p>'
+    show(H+'<p style="margin:0 0 16px;color:#52625E;font-size:14px;line-height:1.7">Google アカウントでログインするか、メールアドレスを入力してください(メールにはログイン用のリンクをお送りします)。<br>初めての方は、そのまま<b>無料</b>でご利用いただけます(登録は自動で行われます)。</p>'
+      +'<button id="gGoogle" style="width:100%;padding:12px;border:1.5px solid #9FB3AC;border-radius:10px;background:#fff;color:#16262B;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:12px">Google アカウントでログイン</button><p style="margin:0 0 12px;text-align:center;color:#52625E;font-size:12px">または、メールのリンクでログイン</p>'
       +'<input id="gMail" type="email" autocomplete="email" placeholder="メールアドレス" style="width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1.5px solid #9FB3AC;border-radius:10px;margin-bottom:12px">'
       +'<button id="gSend" '+BTN+'>ログインリンクを送る</button>'
       +'<p style="margin:12px 0 0;color:#52625E;font-size:12px;line-height:1.7">ご利用にあたり、本教材(動画・図・解説・問題・PDF)の<b>無断での複製・転載・再配布・録画の公開は禁止</b>します。ログインしたメールアドレスは、利用の記録とPDFの透かしに使われます。ログインすると、これに同意したものとみなします。</p>'
       +'<p id="gMsg" style="margin:14px 0 0;font-size:14px;color:#B3412F;min-height:20px">'+(msg?esc(msg):'')+'</p>');
+    document.getElementById("gGoogle").onclick=function(){
+      var g=document.getElementById("gMsg"),pv=new fb.auth.GoogleAuthProvider();pv.setCustomParameters({prompt:"select_account"});
+      g.style.color="#52625E";g.textContent="Google に接続中…";
+      auth.signInWithPopup(pv).catch(function(e){
+        var c=e&&e.code||"";
+        if(c==="auth/popup-blocked"||c==="auth/operation-not-supported-in-this-environment"){auth.signInWithRedirect(pv);return;}
+        g.style.color="#B3412F";g.textContent=c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request"?"ログインを中止しました。":"Google でログインできませんでした。もう一度お試しください。";});
+    };
     document.getElementById("gSend").onclick=function(){
       var m=(document.getElementById("gMail").value||"").trim().toLowerCase(),g=document.getElementById("gMsg");
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){g.textContent="メールアドレスを確認してください。";return;}
