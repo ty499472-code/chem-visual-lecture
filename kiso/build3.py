@@ -44,5 +44,18 @@ def vidline_m():
 mles=''.join(open(f,encoding='utf8').read() for f in parts_m())
 mkw=open(d+'part_mkw.js',encoding='utf8').read()
 open(W+'muki.js','w',encoding='utf8').write(mles+'\n'+mkw+'\n'+vidline_m()+'\n')
+
+# 有機化学(yuki): part_y0=共通部品, part_y1.. = 各回, part_ykw=用語
+def parts_y():return sorted(glob.glob(d+'part_y[0-9]*.js'))
+def vidline_y():
+    items=[]
+    for f in parts_y():
+        m=re.match(r'part_y(\d+)\.js',os.path.basename(f))
+        if int(m.group(1))>0:items.append((int(m.group(1)),'%s:Y%s'%(m.group(1),m.group(1))))
+    items.sort()
+    return 'BOOKS[3].vid={'+','.join(i[1] for i in items)+'};'
+yles=''.join(open(f,encoding='utf8').read() for f in parts_y())
+ykw=open(d+'part_ykw.js',encoding='utf8').read()
+open(W+'yuki.js','w',encoding='utf8').write(yles+'\n'+ykw+'\n'+vidline_y()+'\n')
 import subprocess;print(subprocess.check_output(['python3',d+'theme2.py']).decode());print(subprocess.check_output(['python3',d+'kzr.py']).decode())
 print('BUILD ok',len(out),len(lessons_r))

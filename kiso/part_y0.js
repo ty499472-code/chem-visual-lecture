@@ -1,0 +1,23 @@
+/* ========== 有機化学 共通の部品 ========== */
+function MS(head,texts,fn){var c=[],t=0,i;for(i=0;i<texts.length;i++){c.push(+t.toFixed(1));t+=Math.ceil(Array.from(texts[i]).length/4.2)+1.5;}
+ var d=Math.ceil(t+3),caps=texts.map(function(s,i){return [c[i],s];});
+ return {d:d,caps:caps,svg:function(p,e){return fn(c,d)+HDR([[0,d,head]]);}};}
+function cd10(x,y,w,h,t){return G(t,'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="12" class="card"/>');}
+/* ---- 構造式: 結合の長さはすべて同じ(YL)。座標は格子 (a,b): x = a×YL×cos30°, y = b×YL÷2 (o.sq なら x=a×YL, y=b×YL の正方格子)。
+   使える結合の向きは (±1,±1) と (0,±2) だけで、どれも長さが YL になる。 ---- */
+var YL=46,YCOL={C:"#EEF2F7",O:"#FF7B6B",N:"#7FB0FF",H:"#B8C0CC",Cl:"#6FD48A",Br:"#D9774E",S:"#F2C230"};
+function yKey(s,left){var m=left?s.match(/(Cl|Br|[CONHS])$/):s.match(/^(Cl|Br|[CONHS])/);return m?m[1]:"C";}
+/* A=[[a,b,ラベル,左向き(省略可)]...]  B=[[i,j,次数(1,2,3,"w"くさび,"d"破線)]...]  o={L,dt,fs,gap} */
+function ymol(ox,oy,A,B,t,o){o=o||{};var L=o.L||YL,hx=o.sq?L:L*0.8660254,vy=o.sq?L:L/2,gap=o.gap||(L*.24),fs=o.fs||Math.round(L*.4),dt=o.dt||0,s="",P=[],k;
+ A.forEach(function(a){P.push([ox+a[0]*hx,oy+a[1]*vy]);});
+ B.forEach(function(b,n){var p=P[b[0]],q=P[b[1]],ord=b[2]||1,dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,nx=-uy,ny=ux,tb=t+Math.max(b[0],b[1])*dt-(dt?dt/2:0);
+  var ga=A[b[0]][2]?gap:0,gb=A[b[1]][2]?gap:0,x1=p[0]+ux*ga,y1=p[1]+uy*ga,x2=q[0]-ux*gb,y2=q[1]-uy*gb,g="",offs=ord===2?[-3.6,3.6]:ord===3?[-5.5,0,5.5]:[0];
+  if(ord==="w"){g='<path d="M'+x1+' '+y1+' L'+(x2+nx*5)+' '+(y2+ny*5)+' L'+(x2-nx*5)+' '+(y2-ny*5)+' Z" style="fill:var(--ink)"/>';}
+  else if(ord==="d"){for(k=1;k<=6;k++){var f=k/6.5,cx=x1+(x2-x1)*f,cy=y1+(y2-y1)*f,w=1+4.5*f;g+='<line x1="'+(cx+nx*w)+'" y1="'+(cy+ny*w)+'" x2="'+(cx-nx*w)+'" y2="'+(cy-ny*w)+'" style="stroke:var(--ink);stroke-width:2"/>';}}
+  else offs.forEach(function(d){g+='<line x1="'+(x1+nx*d)+'" y1="'+(y1+ny*d)+'" x2="'+(x2+nx*d)+'" y2="'+(y2+ny*d)+'" style="stroke:var(--ink);stroke-width:2.6;stroke-linecap:round"/>';});
+  s+=G(tb,g);});
+ A.forEach(function(a,i){if(!a[2])return;var left=a[3]==="L",key=yKey(a[2],left),col=YCOL[key]||"#EEF2F7",kw=fs*(key.length>1?.62:.36);
+  s+=G(t+i*dt,'<text x="'+(P[i][0]+(left?kw:-kw))+'" y="'+(P[i][1]+fs*.36)+'" text-anchor="'+(left?"end":"start")+'" font-size="'+fs+'" font-weight="700" style="fill:'+col+';stroke:#0F1B33;stroke-width:3;paint-order:stroke;font-family:var(--sans)">'+a[2]+'</text>');});
+ return s;}
+/* 非共有電子対などの点 */
+function yDot(x,y,t,col,r){return G(t,'<circle cx="'+x+'" cy="'+y+'" r="'+(r||3.2)+'" style="fill:'+(col||"#7FE0F0")+';stroke:#0F1B33;stroke-width:.8"/>');}
