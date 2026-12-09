@@ -1,0 +1,33 @@
+name: ChemVisual
+options:
+  bundleIdPrefix: com.kagakubansyou
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""   # ← Apple Developer の Team ID を入れる
+targets:
+  ChemVisual:
+    type: application
+    platform: iOS
+    sources:
+      - path: ChemVisual
+        excludes: ["Web/**"]
+      - path: ChemVisual/Web
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kagakubansyou.chemvisual
+        INFOPLIST_KEY_CFBundleDisplayName: 動画で見る参考書
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+schemes:
+  ChemVisual:
+    build: { targets: { ChemVisual: all } }
+    run:
+      storeKitConfiguration: ChemVisual/Products.storekit
