@@ -1227,6 +1227,10 @@ function kReal(s){
     var k=function(v){return Math.round(v+(255-v)*q).toString(16).padStart(2,"0");};
     return p+"#"+k(r)+k(g)+k(b);});
   return K_SPH+s;}
+function tg(label,d){
+  var w=26+Array.from(label).length*20,x=780-w;
+  return '<g class="fadein" style="--d:'+d+'s"><rect class="chip" x="'+x+'" y="6" width="'+w+'" height="32" rx="16"/><text class="chiptx" x="'+(x+w/2)+'" y="29" text-anchor="middle" style="font-size:17px">'+label+'</text></g>';
+}
 function update(force){
   var sc=S.scenes,acc=0,si=sc.length-1,start=0,i;
   for(i=0;i<sc.length;i++){if(S.t<acc+sc[i].d){si=i;start=acc;break;}acc+=sc[i].d;if(i===sc.length-1)start=acc-sc[i].d;}
