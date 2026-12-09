@@ -2,22 +2,20 @@ import SwiftUI
 
 struct ContentView: View {
     @EnvironmentObject var store: Store
+    @State private var showPaywall = false
 
     var body: some View {
-        if store.purchased {
-            WebView().ignoresSafeArea(edges: .bottom)
-        } else {
-            paywall
-        }
+        WebView(paid: store.purchased) { if !store.purchased { showPaywall = true } }
+            .ignoresSafeArea(edges: .bottom)
+            .sheet(isPresented: $showPaywall) { paywall.presentationDetents([.medium]) }
+            .onChange(of: store.purchased) { _, p in if p { showPaywall = false } }
     }
 
     private var paywall: some View {
         VStack(spacing: 16) {
-            Spacer()
-            Text("動画で見る参考書").font(.largeTitle.bold())
-            Text("動く図で学ぶ化学。全回を買い切りで、ずっと使えます。")
+            Text("全回を解放").font(.title2.bold())
+            Text("第1回は無料です。続きの全回と教材を、買い切りでずっと使えます。追加される回も含みます。")
                 .multilineTextAlignment(.center).foregroundStyle(.secondary)
-            Spacer()
             Button {
                 Task { await store.buy() }
             } label: {
@@ -28,6 +26,7 @@ struct ContentView: View {
             .disabled(store.product == nil)
             Button("購入を復元") { Task { await store.restore() } }
             if !store.message.isEmpty { Text(store.message).font(.footnote).foregroundStyle(.secondary) }
+            Button("閉じる") { showPaywall = false }.font(.footnote)
         }
         .padding(24)
     }

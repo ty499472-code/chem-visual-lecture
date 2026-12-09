@@ -1,6 +1,8 @@
 /* Firebase の代わり。ログイン済み・会員として扱い、教材は同梱ファイルから返す。購入の判定はアプリ(StoreKit)側。 */
 (function () {
   window.FIREBASE_CONFIG = {};
+  window.__PAID = !!window.__PAID;
+  window.__paywall = function () { try { window.webkit.messageHandlers.paywall.postMessage(1); } catch (e) { alert('全回の購入が必要です'); } };
   var user = { email: "app@local" };
   var st = document.createElement("style");
   st.textContent = "#gLogout{display:none!important}";

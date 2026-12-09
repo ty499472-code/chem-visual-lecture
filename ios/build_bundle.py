@@ -10,6 +10,15 @@ h = (W / "public" / "index.html").read_text(encoding="utf8")
 h = re.sub(r'<script src="https://www\.gstatic\.com/firebasejs/[^"]+"></script>', "", h)
 h = h.replace('<script src="config.js"></script>', '<script src="shim.js"></script><script src="packs.js"></script>')
 h = re.sub(r'https://cdn\.jsdelivr\.net/npm/pdf-lib@1\.17\.1/dist/pdf-lib\.min\.js', "pdf-lib.min.js", h)
+# 無料は「化学基礎 第1回」だけ。それ以外の回・教材・挑戦問題は、購入前なら購入画面(アプリ側)を出す
+def patch(old, new):
+    global h
+    assert h.count(old) == 1, old
+    h = h.replace(old, new)
+PAY = 'if(!window.__PAID){window.__paywall();return;}'
+patch('function openPage(i,auto){', 'function openPage(i,auto){if(!window.__PAID&&!(BK&&BK.id==="kiso"&&PAGES[i]&&PAGES[i].tag===1)){window.__paywall();return;}')
+patch('function showKyozai(){', 'function showKyozai(){' + PAY)
+patch('function openCh(i){', 'function openCh(i){' + PAY)
 assert "shim.js" in h, "config.js のタグが見つかりません"
 (OUT / "index.html").write_text(h, encoding="utf8")
 
