@@ -107,3 +107,9 @@ KW_M[12]=[
  ["沈殿が溶ける組み合わせ",5,"NH₃水過剰: Cu²⁺・Zn²⁺・Ag⁺。NaOH過剰: Al³⁺・Zn²⁺・Sn²⁺・Pb²⁺。"],
  ["問いかけ",6,"[Fe(CN)₆]⁴⁻ の配位数は 6。"]
 ];
+KW_M[13]=[
+ ["沈殿をつくる陰イオン",1,"Cl⁻: AgCl・PbCl₂ 白。SO₄²⁻: Ba・Pb・Ca 白。CO₃²⁻: Ca・Ba 白。CrO₄²⁻: Ag₂CrO₄ 赤褐・PbCrO₄・BaCrO₄ 黄。"],
+ ["硫化物の沈殿",2,"酸性: CuS・PbS・Ag₂S 黒、CdS 黄。中性・塩基性: ZnS 白、FeS・NiS 黒、MnS 淡桃。"],
+ ["金属イオンの系統分離",3,"HCl→AgCl、酸性 H₂S→CuS、HNO₃煮沸後 NH₃水→Fe(OH)₃、塩基性 H₂S→ZnS、(NH₄)₂CO₃→CaCO₃、Na⁺ は残る。"],
+ ["問いかけ",4,"酸性で H₂S を通じて沈殿するのは Cu²⁺。"]
+];
