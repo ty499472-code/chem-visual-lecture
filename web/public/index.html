@@ -1317,6 +1317,7 @@ document.addEventListener("click",function(e){
   if(t.hasAttribute("data-prev")&&S.pi>0){openPage(S.pi-1);return;}
   if(t.hasAttribute("data-next")&&S.pi<PAGES.length-1){openPage(S.pi+1);return;}
 });
+["change","pointerup","touchend","mouseup"].forEach(function(ev){document.addEventListener(ev,function(e){var k=document.getElementById("seek");if(k&&(e.target===k||ev!=="change")&&document.activeElement===k&&ev!=="keyup")setTimeout(function(){if(document.activeElement===k)k.blur();},0);},true);});
 document.addEventListener("input",function(e){
   if(e.target.id==="seek"){S.t=(+e.target.value)/10;update(true);}
 });
