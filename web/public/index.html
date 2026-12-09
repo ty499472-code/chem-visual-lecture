@@ -78,6 +78,7 @@ h1{margin:6px 0 10px;font-family:var(--serif);font-weight:800;font-size:clamp(48
 .stage{container-type:inline-size;position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
 .art{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:2.5cqw 2.5cqw}
 .art svg{display:block;width:100%;height:auto}
+@keyframes hpul{from{opacity:.4}to{opacity:1}}.hpul{animation:hpul 1s ease-in-out infinite alternate;animation-delay:calc(var(--d,0s) - var(--t,0s))}.stage.paused .hpul{animation-play-state:paused}
 .badge{position:absolute;top:10px;left:12px;font-family:var(--mono);font-size:11px;padding:1px 9px;border:1px solid var(--accent);color:var(--accent);border-radius:999px;background:var(--surface);z-index:1}
 .cap{display:flex;align-items:center;min-height:3.8em;padding:.6em 1.1em;background:var(--cap-bg);color:var(--cap-fg);font-size:clamp(14px,2.6cqw,24px);line-height:1.55;font-weight:500}
 .cap sub{font-size:.7em;line-height:0}
