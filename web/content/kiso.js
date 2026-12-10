@@ -9685,6 +9685,14 @@ CHAL["yuki:24"]=[
 
 
 
+
+
+
+
+
+
+
+
 /* ========== 第20回 身近な化学(合金と高分子) ========== */
 var CN19={C:"#9AA0A6",O:"#F0875A",H:"#F4F4F0"};
 function at19(x,y,lab,t,r,col){r=r||10;col=col||CN19[lab]||"#fff";return G(t,'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.4"/><text x="'+x+'" y="'+(y+r*.38)+'" text-anchor="middle" style="font:700 '+Math.round(r*1.1)+'px var(--sans);fill:var(--ink)">'+lab+'</text>');}
@@ -10128,7 +10136,34 @@ SHIRYO["化学結合"][0].html=FE+SHIRYO["化学結合"][0].html.replace('<h4 st
 SHIRYO["化学結合"][1].html=FF+SHIRYO["化学結合"][1].html;
 
 (function(){var K=SHIRYO["物質の変化"],C=["#D0453A","#8A6FD0","#3FA57A","#E8793B","#E8793B","#3F7FD0","#C9A227","#8A6FD0","#3F7FD0"],i;for(i=0;i<K.length;i++)K[i].c=C[i]||"#3F7FD0";var B=SHIRYO["化学結合"];B[0].c="#3F7FD0";if(B[1])B[1].c="#2AA198";})();
-(function(){var B=SHIRYO["化学結合"];B[0].html+='<h4 style="--c:#2AA198">結晶の4つの分類</h4>'+B[1].html;B.splice(1,1);B[0].c="#3F7FD0";})();
+(function(){var B=SHIRYO["化学結合"];B.splice(1,1);B[0].c="#3F7FD0";
+ /* 結合と結晶を1つの表に(列 = 4種類、図は各列に1回だけ) */
+ function F(b){return '<svg viewBox="0 0 170 118" style="width:100%;max-width:170px;height:auto;display:block;margin:0 auto">'+b+'</svg>';}
+ var g1=F(ionGrid(85,58,3,34,13));
+ var g2=(function(){var o="",i,j;for(j=0;j<3;j++)for(i=0;i<4;i++){var x=40+i*30,y=28+j*30;if(i<3)o+='<line x1="'+x+'" y1="'+y+'" x2="'+(x+30)+'" y2="'+y+'" stroke="#333" stroke-width="2.4"/>';if(j<2)o+='<line x1="'+x+'" y1="'+y+'" x2="'+x+'" y2="'+(y+30)+'" stroke="#333" stroke-width="2.4"/>';}
+  for(j=0;j<3;j++)for(i=0;i<4;i++)o+=cc(40+i*30,28+j*30,9,"#8FA3B8");return F(o+tx(85,112,"線 = 共有結合",11));})();
+ var g3=(function(){var o="",P=[[28,20],[100,16],[58,50],[126,52],[30,82],[102,86]];P.forEach(function(q){o+=covPair(q[0],q[1]);});
+  o+='<line x1="56" y1="20" x2="92" y2="16" stroke="#8A6FD0" stroke-width="1.6" stroke-dasharray="3 3"/><line x1="66" y1="42" x2="46" y2="28" stroke="#8A6FD0" stroke-width="1.6" stroke-dasharray="3 3"/><line x1="86" y1="51" x2="118" y2="52" stroke="#8A6FD0" stroke-width="1.6" stroke-dasharray="3 3"/><line x1="64" y1="58" x2="46" y2="76" stroke="#8A6FD0" stroke-width="1.6" stroke-dasharray="3 3"/>';
+  return F(o+tx(85,116,"点線 = 分子間力(弱い)",11,0,"#8A6FD0"));})();
+ var g4=F(metalFig(85,52,3,2,36,13)+'<circle cx="34" cy="112" r="3.6" fill="'+BLc+'"/>'+tx(42,116,"自由電子",11,"start",BLc,1));
+ var H=["イオン結合","共有結合","分子間力","金属結合"],C={"イオン結合":"#E8793B","共有結合":"#3F7FD0","分子間力":"#8A6FD0","金属結合":"#C9A227"};
+ var R=[["図",g1,g2,g3,g4],
+  ["結びつくもの","陽イオン と 陰イオン<br>(金属 + 非金属)","非金属の原子どうし","分子どうし","金属の原子どうし"],
+  ["結びつきの正体","静電気力(クーロン力)","共有電子対","ファンデルワールス力・水素結合など","自由電子"],
+  ["できる結晶","<b>イオン結晶</b>","<b>共有結合の結晶</b>","<b>分子結晶</b>","<b>金属結晶</b>"],
+  ["構成粒子","陽イオン・陰イオン","原子(網目状につながる)","分子","金属の陽イオン と 自由電子"],
+  ["融点","高い","非常に高い","低い(昇華しやすいものも)","高いものが多い(Hg は液体)"],
+  ["電気伝導性","固体: ×<br>融解・水溶液: ○","×(黒鉛は ○)","×","○"],
+  ["性質","かたいが、もろい(へき開)","非常にかたい","やわらかい","展性・延性・金属光沢"],
+  ["例","NaCl, MgO, CaCl₂, CaCO₃","ダイヤモンド, SiO₂, Si","H₂O(氷), CO₂(ドライアイス), I₂","Fe, Cu, Na, Al"]];
+ var t='<table class="shtb" style="--tc:#3F7FD0"><thead><tr><th></th>'+H.map(function(h){return '<th style="text-align:center"><span class="chip" style="--c:'+C[h]+'">'+h+'</span></th>';}).join("")+'</tr></thead><tbody>'+R.map(function(r,i){return '<tr'+(i===3?' style="border-top:2px solid #2AA198"':'')+'><th scope="row">'+r[0]+'</th>'+r.slice(1).map(function(x){return '<td'+(i===0?' style="vertical-align:middle"':'')+'>'+x+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table>';
+ var mi='<h4 style="--c:#8A6FD0">分子間力のくわしい内容</h4>'+FE2+SHT2("#8A6FD0",{},["力","はたらく分子","強さの目安","例・特徴"],[
+  ["ファンデルワールス力","すべての分子(無極性分子にも)","弱い ・ 分子が大きい(分子量が大きい)ほど強い","CH₄, I₂ ・ 分子量が大きいほど沸点が高い"],
+  ["双極子間の力","極性分子","ファンデルワールス力より少し強い","HCl, H₂S"],
+  ["水素結合","F・O・N に結合した H と、別の分子の F・O・N","分子間力の中では強い","HF, H₂O, NH₃ ・ 沸点が異常に高い"]]);
+ B[0].t="化学結合・分子間力・結晶のまとめ";
+ B[0].html=t+'<p class="shn">図・結びつくもの・結びつきの正体は「結びつき」、「できる結晶」から下は、その結びつきでできる結晶の性質。共有結合は、H₂O・CO₂ などの分子の中の原子どうしもつないでいる(分子どうしは分子間力)。</p>'+mi+'<p class="shn">強さの順: 共有結合・イオン結合・金属結合 ≫ 水素結合 &gt; 双極子間の力 &gt; ファンデルワールス力。分子間力は、結合に比べてずっと弱いので、分子結晶は融点が低い。</p>';
+})();
 
 /* ---- 第21回: 化学の基本法則のまとめ(章「身近な化学」) ---- */
 SHIRYO["身近な化学"]=SHIRYO["身近な化学"]||[];
