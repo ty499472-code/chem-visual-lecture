@@ -12,7 +12,7 @@
   function loadKz() {
     return new Promise(function (res, rej) {
       if (window.__KZ) return res();
-      var s = document.createElement("script"); s.src = "kyozai.js"; s.onload = res; s.onerror = rej; document.head.appendChild(s);
+      var s = document.createElement("script"); s.charset = "utf-8"; s.src = "kyozai.js"; s.onload = res; s.onerror = rej; document.head.appendChild(s);
     });
   }
   var db = {
