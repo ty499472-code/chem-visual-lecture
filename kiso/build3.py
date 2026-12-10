@@ -37,13 +37,13 @@ def parts_m():return sorted(glob.glob(d+'part_m[0-9]*.js'))
 def vidline_m():
     items=[]
     for f in parts_m():
-        m=re.match(r'part_m(\d+)\.js',os.path.basename(f))
-        if int(m.group(1))>0:items.append((int(m.group(1)),'%s:M%s'%(m.group(1),m.group(1))))
+        m=re.match(r'part_m(\d+)(s?)\.js',os.path.basename(f))
+        if int(m.group(1))>0:items.append((int(m.group(1)),1 if m.group(2) else 0,('"補%s":M%sS'%(m.group(1),m.group(1))) if m.group(2) else '%s:M%s'%(m.group(1),m.group(1))))
     items.sort()
-    return 'BOOKS[2].vid={'+','.join(i[1] for i in items)+'};'
+    return 'BOOKS[2].vid={'+','.join(i[2] for i in items)+'};'
 mles=''.join(open(f,encoding='utf8').read() for f in parts_m())
 mkw=open(d+'part_mkw.js',encoding='utf8').read()
-msh=open(d+'part_msh.js',encoding='utf8').read()+'\n'+open(d+'part_mind.js',encoding='utf8').read()
+msh=open(d+'part_msh.js',encoding='utf8').read()+'\n'+open(d+'part_mind.js',encoding='utf8').read()+'\n'+open(d+'part_mcx.js',encoding='utf8').read()
 open(W+'muki.js','w',encoding='utf8').write(mles+'\n'+mkw+'\n'+vidline_m()+'\n'+msh+'\n')
 
 # 有機化学(yuki): part_y0=共通部品, part_y1.. = 各回, part_ykw=用語
