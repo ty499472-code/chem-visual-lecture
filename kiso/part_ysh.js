@@ -21,7 +21,7 @@ var FG=[["ヒドロキシ基","#D0453A","アルコール・フェノール",[["R
  ["アミド結合","#6D5BD0","アミド",[["R",0,0],["C",34,0,1],["O",34,-30,1],["N",68,0,1],["H",68,30,1],["R'",102,0]],[[0,1],[1,2,2],[1,3],[3,4],[3,5]]],
  ["スルホ基","#5A6B7A","スルホン酸",[["R",0,0],["S",34,0,1],["O",34,-30,1],["O",34,30,1],["O",68,0,1],["H",98,0,1]],[[0,1],[1,2,2],[1,3,2],[1,4],[4,5]]]];
 var fgFig=(function(){var s="";FG.forEach(function(f,i){var x=10+(i%5)*142,y=8+Math.floor(i/5)*150,A=f[3].map(function(a){return [a[0],x+22+a[1],y+78+a[2],a[3]];});s+=card(x,y,134,142,f[1],f[0],f[2],YS(A,f[4],f[1]));});return SF(720,308,s);})();
-var fgTab=SHT2("#C9A227",{},["官能基","化合物の分類","例(C をすべて書く)","見分け方・性質"],[
+var fgTab=SHT2("#C9A227",{},["官能基","化合物の分類","例","見分け方・性質"],[
  ["ヒドロキシ基 −OH","アルコール","CH₃−CH₂−OH(エタノール)","Na と反応して H₂。中性"],
  ["ヒドロキシ基 −OH(ベンゼン環に直結)","フェノール類","C₆H₅−OH(フェノール)","FeCl₃ で青紫〜赤紫。弱い酸性"],
  ["エーテル結合 −O−","エーテル","CH₃−CH₂−O−CH₂−CH₃(ジエチルエーテル)","Na と反応しない"],
@@ -32,7 +32,8 @@ var fgTab=SHT2("#C9A227",{},["官能基","化合物の分類","例(C をすべ�
  ["ニトロ基 −NO₂","ニトロ化合物","C₆H₅−NO₂(ニトロベンゼン)","中性。還元するとアミノ基に"],
  ["アミノ基 −NH₂","アミン","C₆H₅−NH₂(アニリン)","塩基性。塩酸に溶ける"],
  ["アミド結合 −NH−CO−","アミド","C₆H₅−NH−CO−CH₃(アセトアニリド)","加水分解でアミンとカルボン酸に"],
- ["スルホ基 −SO₃H","スルホン酸","C₆H₅−SO₃H(ベンゼンスルホン酸)","強い酸性"]]);
+ ["スルホ基 −SO₃H","スルホン酸","C₆H₅−SO₃H(ベンゼンスルホン酸)","強い酸性"]],["yn","ya","yn","yn","yn","ya","yn","yn","yb","yn","ya"]);
+var fgLeg='<style>.shtb tr.yn>*{background:rgba(63,165,122,.13)!important}.shtb tr.ya>*{background:rgba(232,90,140,.13)!important}.shtb tr.yb>*{background:rgba(63,127,208,.13)!important}.ylg{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin:0 4px 0 12px}</style><p class="shn" style="margin:0 0 6px">水溶液の性質:<span class="ylg" style="background:rgba(63,165,122,.35)"></span>中性<span class="ylg" style="background:rgba(232,90,140,.35)"></span>酸性<span class="ylg" style="background:rgba(63,127,208,.35)"></span>塩基性</p>';
 
 /* ---------- 2 元素分析の方法 ---------- */
 var eaFig=(function(){var s="";
@@ -142,7 +143,7 @@ var kwTab=SHT2("#D0453A",{},["問題文のキーワード","わかること(構�
  ["キサントプロテイン反応(黄色)","<b style=\"color:#D0453A\">ベンゼン環をもつアミノ酸</b>","濃硝酸で加熱"]]);
 
 SH["有機化学のはじめに"]=[
- {t:"官能基まとめ",sub:"第2回で紹介",c:"#C9A227",html:fgFig+fgTab+'<p class="shn">R・R\' は炭素を含む原子団(炭化水素基)。官能基が同じなら、よく似た性質を示す。</p>'},
+ {t:"官能基まとめ",sub:"第2回で紹介",c:"#C9A227",html:fgFig+fgLeg+fgTab+'<p class="shn">R・R\' は炭素を含む原子団(炭化水素基)。官能基が同じなら、よく似た性質を示す。</p>'},
  {t:"元素分析の方法",sub:"第3回で紹介",c:"#3F7FD0",html:eaFig+eaHow},
  {t:"不飽和度",sub:"第3回で紹介",c:"#E8793B",html:unFig+unTab}];
 SH["酸素を含む化合物"]=[{t:"脂肪族の反応集",sub:"第4〜10回",c:"#D0453A",html:alTab}];
