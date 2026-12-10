@@ -461,7 +461,7 @@ function renderTabs(){
 /* 付録(便利ツール): 上のタブから開く */
 function showTools(){cancelAnimationFrame(S.raf);S.playing=false;S.view="tools";document.body.setAttribute("data-v","video");
   Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(x){x.setAttribute("aria-selected",x.hasAttribute("data-tools")?"true":"false");});
-  document.getElementById("app").innerHTML='<main class="wrap"><header class="mast tmast"><div><p class="eyebrow-h">大学受験 化学</p><h1>付録</h1><p class="lead">計算や構造式づくりに使える道具です。</p></div></header>'+toolsHTML()+'</main>';window.scrollTo(0,0);}
+  document.getElementById("app").innerHTML='<main class="wrap"><header class="mast tmast"><div><p class="eyebrow-h">大学受験 化学</p><h1>付録</h1><p class="lead">計算や構造式づくりに使える道具と、各分野のミニゲームです。</p></div></header>'+toolsHTML()+gamesHTML()+'</main>';window.scrollTo(0,0);}
 function showSoon(b){cancelAnimationFrame(S.raf);S.playing=false;document.documentElement.setAttribute("data-book",b.id);document.body.setAttribute("data-v","video");
   Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(x){x.setAttribute("aria-selected",x.getAttribute("data-book")===b.id?"true":"false");});
   document.getElementById("app").innerHTML='<main class="wrap"><header class="mast"><div><p class="eyebrow-h">大学受験 化学</p><h1>'+b.name+'</h1><p class="lead">準備中です。公開までしばらくお待ちください。</p></div></header></main>';window.scrollTo(0,0);}
@@ -1100,6 +1100,7 @@ function gmSplit(st){GSPLIT.forEach(function(g){var box=st.querySelector("#"+g[0
   if(only){kids.forEach(function(c){(c.classList.contains("emlr")?R:L).appendChild(c);});}
   else{var k=-1;kids.forEach(function(c,i){if(k<0&&c.matches&&c.matches(g[1]))k=i;});if(k<1)return;
    kids.forEach(function(c,i){(i<k?L:R).appendChild(c);});}box.appendChild(L);box.appendChild(R);box.classList.add("gsp");box.style.gridTemplateColumns=g[2];});}
+window.__gmo=function(d,x){gmOpen(d,x);};window.__gmc=function(){closeCh();};
 function gmOpen(d,x){
   d.innerHTML='<div class="chp shp gm" role="dialog" aria-label="ミニゲーム" style="border-top:5px solid '+(x.c||"#3F7FD0")+'"><div class="gmh"><b>'+x.t+'</b><button class="chx" data-chx>閉じる ✕</button></div><div class="gfit"><div class="gstage">'+x.html+'</div></div>'
    +'<div class="gport"><div><div style="font-size:44px">📱↻</div><b>スマホは横向きにしてね</b><br><span>横にすると、1 画面で遊べます</span><br><button class="chx" data-gport>このまま遊ぶ</button></div></div></div>';
@@ -1302,6 +1303,21 @@ function rowHTML(p){
   return '<button class="row" data-open="'+p.i+'"><span class="no'+(txt?' tg':'')+'">'+p.tag+'</span><span class="tt">'+esc(p.title)+'</span><span class="st'+(ready?' on':'')+'">'+(ready?'<i class="tri"></i>動画あり':'制作前')+'</span></button>';
 }
 /*TOOLS*/var TOOLS=[{"f": "mw", "t": "式量計算ツール", "sub": "化学式 → 式量 → 物質量・粒子の数・気体の体積", "c": "#E8793B", "note": "化学式を入れると式量(分子量)を計算。質量を入れると物質量に、物質量を入れると質量に換算します。"}, {"f": "org", "t": "有機物作成フィールド", "sub": "原子をつないで有機化合物をつくる → 分子式・分子量・官能基", "c": "#3F7FD0", "note": "手の数が書かれた箱で原子を選んで置き、つなげよう。水素は自分でつけるか「残りに水素をつける」で。結合を押すと 1 → 2 → 3 本、手の数をこえると + がつきます。"}, {"f": "gas", "t": "気体の状態方程式ツール", "sub": "PV = nRT → 圧力・体積・物質量・温度・分子量", "c": "#4FB3E8", "note": "求めたいものを選び、ほかの値を入れると計算します。容器の図は、粒子の数・速さ・体積の目安です。"}, {"f": "bp", "t": "溶液の温度ツール", "sub": "沸点上昇・凝固点降下(Δt = K × m × i)", "c": "#E86B8A", "note": "溶媒と溶質を選んで量を入れると、沸点と凝固点がどれだけ変わるかを計算します。Δt から分子量も求められます。"}, {"f": "eq", "t": "平衡状態観察ツール", "sub": "反応式・係数 → 平衡定数 K ⇄ 平衡の量を、容器の中の粒子で見る", "c": "#7BD389", "note": "反応式と量を入れると、平衡定数や平衡の量を計算し、容器の中で正反応と逆反応が進むようすを表示します。"}];/*TOOLSEND*/
+/* 付録のミニゲーム: 各本の資料にあるゲームを、ここからも開ける(本の中身はその場で読み込む) */
+var GAMES=[["kiso","物質の変化","中和カードバトル(CPU 対戦)","第15回 ・ 価数 × 濃度 × 体積 で勝負"],
+ ["riron","物質の変化とエネルギー","★電気分解マスター★","第13・14回 ・ 電極で何が起こる?"],
+ ["muki","金属元素","錯イオン名前ゲーム","名前 ⇄ 化学式 ・ 押して組み立てる"],
+ ["muki","金属イオンの分離と確認","沈殿分離ミニゲーム","Lv1〜7 ・ 金属イオンを分けよう"],
+ ["yuki","炭化水素","命名50選クイズ","補6 命名法 ・ 後ろから名前を組み立てる"],
+ ["yuki","酸素を含む化合物","反応経路ミニゲーム(脂肪族)","経路図の ? を当てよう"],
+ ["yuki","芳香族化合物","反応経路ミニゲーム(芳香族)","経路図の ? を当てよう"],
+ ["yuki","入試で差がつく整理","構造特定ミニゲーム","わかるものをすべて選ぼう"]];
+function gamesHTML(){var bn={};BOOKS.forEach(function(b){bn[b.id]=b.name;});
+  return '<section class="chap"><div><div class="roman">付録</div><h2>ミニゲーム</h2><p class="cnt2" style="color:var(--muted);font-size:13px">'+GAMES.length+'つ</p></div><div class="rows">'+GAMES.map(function(g,i){return '<button class="row" data-gm="'+i+'"><span class="no tg">'+esc((bn[g[0]]||"").replace("化学",""))+'</span><span class="tt">'+esc(g[2])+'<small style="display:block;color:var(--muted);font-size:12px;font-weight:500">'+esc(g[3])+'</small></span><span class="st on">あそぶ</span></button>';}).join("")+'</div></section>';}
+function openGame(i){var g=GAMES[i];if(!g)return;
+  GATE.book(g[0],function(){var a=typeof SHIRYO!=="undefined"&&SHIRYO[g[1]],x=a&&a.filter(function(y){return y.t===g[2];})[0];if(!x)return;
+    window.__gmc();var d=document.createElement("div");d.id="chal";window.__gmo(d,x);});}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-gm]");if(t){e.stopImmediatePropagation();e.preventDefault();openGame(+t.getAttribute("data-gm"));}},true);
 /* 便利ツール: どの本の目次にも、最後の章として出す */
 function toolItem(i){var x=TOOLS[i],it={t:x.t,sub:x.sub,c:x.c};Object.defineProperty(it,"html",{get:function(){var D=window.TOOL_DOC&&TOOL_DOC[x.f];
   return '<p class="shn" style="margin-top:0">'+x.note+'</p><iframe title="'+x.t+'" '+(D?'srcdoc="'+D.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'"':'src="tools/'+x.f+'.html"')+' style="width:100%;height:520px;border:0;border-radius:12px;display:block;background:#0b1322"></iframe>';}});return it;}
