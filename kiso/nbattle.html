@@ -42,6 +42,8 @@ h1{font-size:22px;margin:0 0 4px;text-align:center}
 .card.sel{transform:translateY(-6px);border-color:#FFD166;box-shadow:0 6px 16px rgba(0,0,0,.45)}
 .card.used{opacity:.22;cursor:default;filter:grayscale(.6)}
 .card.sm{width:78px;padding:3px;cursor:default}
+.card.back{width:40px;height:56px;padding:0;cursor:default;background:repeating-linear-gradient(45deg,#24375c 0 6px,#1b2a48 6px 12px);border:2px solid #3a5283;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#9fb0c8}
+.backs{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}.bgrp{text-align:center;font-size:12px;color:var(--mu);font-weight:700}.bgrp .hand{gap:3px}
 .card.sm .big{font-size:14px;padding:4px 0 2px}
 .card.sm .eq{display:none}
 .card.sm .st{font-size:11px;min-height:14px}
@@ -78,7 +80,7 @@ table.rec th{background:#0f1a2e;color:var(--mu)}
    <li>ポイント = <b>価数(☆の数) × 濃度 × 体積</b>。多いほうが勝ち。</li>
    <li>同じポイントなら、<b>強</b>酸・<b>強</b>塩基のほうが優勢。</li>
    <li>強弱も同じなら『中和!』で引き分け。</li>
-   <li>3 本先取。一度使ったカードは、もう使えない。</li>
+   <li>3 本先取。一度使ったカードは、もう使えない。相手の手札は伏せてあり、出したカードだけが見える。</li>
    <li>5 回戦っても勝ち数が同じなら、じゃんけんで決着。</li>
   </ol>
   <div class="formula">ポイント = 価数 × 濃度 [mol/L] × 体積 [mL] = H⁺(OH⁻)の物質量 [<b>mmol</b>]<br><span style="color:var(--mu);font-weight:400;font-size:13px">酸と塩基のポイントが同じとき、ちょうど中和する</span></div>
@@ -161,8 +163,8 @@ function draw(){var h=G.me,meA=G.meA;
  $("hC").innerHTML=h.C.map(function(x,i){return concCard(x,(x.u?"used":"")+(G.sel.C===i?" sel":""));}).join("");
  $("hV").innerHTML=h.V.map(function(x,i){return volCard(x,(x.u?"used":"")+(G.sel.V===i?" sel":""));}).join("");
  ["S","C","V"].forEach(function(k){var cs_=$("h"+k).children;Array.prototype.forEach.call(cs_,function(el,i){el.onclick=function(){if(G.phase!=="pick"||h[k][i].u)return;G.sel[k]=i;draw();};});});
- var c=G.cpu,o='<div class="hand">';
- c.S.forEach(function(x){if(!x.u)o+=subCard(x,!meA,"sm");});c.C.forEach(function(x){if(!x.u)o+=concCard(x,"sm");});c.V.forEach(function(x){if(!x.u)o+=volCard(x,"sm");});
+ var c=G.cpu,o='<div class="backs">';
+ [["S","物質"],["C","濃度"],["V","体積"]].forEach(function(k){var n=c[k[0]].filter(function(x){return !x.u;}).length,g='';for(var i=0;i<n;i++)g+='<div class="card back">?</div>';o+='<div class="bgrp"><div class="hand">'+g+'</div>'+k[1]+'カード 残り '+n+' 枚</div>';});
  $("cpuHand").innerHTML=o+'</div>';
  var w=function(n){return "●".repeat(n)+"○".repeat(3-n);};$("wMe").textContent=w(G.wm);$("wCpu").textContent=w(G.wc);
  var ready=G.sel.S>=0&&G.sel.C>=0&&G.sel.V>=0;$("bGo").disabled=!ready||G.phase!=="pick";
@@ -172,7 +174,8 @@ function avail(h){var r={S:[],C:[],V:[]};["S","C","V"].forEach(function(k){h[k].
 function cpuChoose(){var c=G.cpu,a=avail(c),p=G.me,b=avail(p),cand=[],best=null;
  a.S.forEach(function(i){a.C.forEach(function(j){a.V.forEach(function(k){cand.push([i,j,k]);});});});
  if(cfg.lv===0)return cand[Math.floor(Math.random()*cand.length)];
- var opp=[];b.S.forEach(function(i){b.C.forEach(function(j){b.V.forEach(function(k){opp.push({p:pts(p.S[i],p.C[j].c,p.V[k].v),s:p.S[i].s});});});});
+ var played=p.S.filter(function(x){return x.u;}).map(function(x){return x.f;}),pool=(G.meA?ACIDS:BASES).filter(function(x){return played.indexOf(x.f)<0;}),opp=[];
+ pool.forEach(function(sx){b.C.forEach(function(j){b.V.forEach(function(k){opp.push({p:pts(sx,p.C[j].c,p.V[k].v),s:sx.s});});});});
  var mx=0;cand.forEach(function(t){mx=Math.max(mx,pts(c.S[t[0]],c.C[t[1]].c,c.V[t[2]].v));});
  var lam=cfg.lv===1?.5:.25,jit=cfg.lv===1?.08:.02;if(cfg.lv===2&&(G.wc===2||G.wm===2))lam=.05;
  if(cfg.lv===2&&cand.length===1)lam=0;
