@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>有機物作成フィールド</title>
+<style>
+:root{--bg:#0b1322;--card:#14213a;--line:#2a3b5e;--ink:#eef2f7;--mu:#9fb0c8;--ac:#E8793B}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;font-size:14px;line-height:1.45}
+.wrap{max-width:860px;margin:0 auto;padding:8px 10px;display:grid;grid-template-columns:118px 1fr 210px;gap:8px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.tl{display:flex;flex-direction:column;gap:5px}
+.tl .h{font-size:11px;color:var(--mu);font-weight:800;margin-top:4px}
+.btn{font:inherit;font-weight:800;border-radius:9px;border:1px solid var(--line);background:#1b2a48;color:var(--ink);padding:5px 6px;cursor:pointer;font-size:14px}
+.btn.on{background:var(--ac);border-color:var(--ac)}
+.els{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+svg{width:100%;height:auto;display:block;background:#0f1a2e;border-radius:10px;touch-action:manipulation;cursor:crosshair}
+.hint{font-size:12px;color:var(--mu);margin-top:5px;min-height:18px}
+.hint.ng{color:#FF7B6E;font-weight:700}
+.info .k{font-size:11px;color:var(--mu);font-weight:800;margin-top:6px}
+.info .v{font-size:20px;font-weight:800}
+.info .v b{color:#FFD166}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.chip{border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800;background:#24375c;border:1px solid #3a5283}
+.ex{display:flex;flex-wrap:wrap;gap:4px}
+.ex .btn{font-size:11.5px;padding:3px 6px}
+@media (max-width:620px){.wrap{grid-template-columns:1fr}.tl{flex-direction:row;flex-wrap:wrap}}
+</style></head><body><div class="wrap">
+<div class="panel tl">
+ <div class="h">原子</div>
+ <div class="els" id="els"></div>
+ <button class="btn" data-m="ring">ベンゼン環</button>
+ <button class="btn" data-m="erase">消しゴム</button>
+ <div class="h">操作</div>
+ <button class="btn" id="undo">ひとつ戻す</button>
+ <button class="btn" id="clear">全部消す</button>
+</div>
+<div>
+ <svg id="sv" viewBox="0 0 600 380"></svg>
+ <div class="hint" id="hint">何もない所を押すと原子が置ける。選んだ原子(黄色)からつながる。結合を押すと 二重 → 三重 → 単 と変わる。</div>
+ <div class="panel" style="margin-top:6px"><div class="ex" id="ex"></div></div>
+</div>
+<div class="panel info">
+ <div class="k">分子式</div><div class="v" id="mf">—</div>
+ <div class="k">分子量</div><div class="v" id="mw">—</div>
+ <div class="k">不飽和度</div><div class="v" id="du">—</div>
+ <div class="k">官能基・結合</div><div class="chips" id="fg"></div>
+ <div class="k">分類</div><div class="chips" id="cl"></div>
+ <div class="hint" id="warn"></div>
+</div>
+</div>
+<script>
+(function(){
+var VAL={C:4,N:3,O:2,Cl:1,Br:1},AW={C:12,H:1,N:14,O:16,Cl:35.5,Br:80},COL={C:"#EEF2F7",N:"#7FB0FF",O:"#FF8A7A",Cl:"#7EE08A",Br:"#E0A060"};
+var SUB={"0":"₀","1":"₁","2":"₂","3":"₃","4":"₄","5":"₅","6":"₆","7":"₇","8":"₈","9":"₉"};
+var $=function(i){return document.getElementById(i);},NS="http://www.w3.org/2000/svg";
+var A=[],B=[],sel=-1,E="C",mode="atom",hist=[],uid=1,BL=54;
+function sub(n){return String(n).replace(/\d/g,function(z){return SUB[z];});}
+function snap(){hist.push(JSON.stringify({A:A,B:B,sel:sel}));if(hist.length>60)hist.shift();}
+function atom(id){for(var i=0;i<A.length;i++)if(A[i].id===id)return A[i];return null;}
+function bonds(id){return B.filter(function(b){return b.a===id||b.b===id;});}
+function used(id){return bonds(id).reduce(function(t,b){return t+b.o;},0);}
+function hN(a){return Math.max(0,VAL[a.el]-used(a.id));}
+function bond(i,j){for(var k=0;k<B.length;k++){var b=B[k];if((b.a===i&&b.b===j)||(b.a===j&&b.b===i))return b;}return null;}
+function msg(t,ng){$("hint").textContent=t;$("hint").className="hint"+(ng?" ng":"");}
+function addAtom(el,x,y,ar){var a={id:uid++,el:el,x:Math.round(x),y:Math.round(y),ar:!!ar};A.push(a);return a;}
+function near(x,y){for(var i=A.length-1;i>=0;i--){var a=A[i];if(Math.hypot(a.x-x,a.y-y)<18)return a;}return null;}
+function free(a,o){return VAL[a.el]-used(a.id)>=o;}
+/* 選んだ原子から、押した方向に 30° きざみ・一定の長さで新しい原子を置く(ジグザグの炭素鎖が描きやすい) */
+function place(from,x,y){var ang=Math.atan2(y-from.y,x-from.x),st=Math.PI/6;ang=Math.round(ang/st)*st;return [from.x+BL*Math.cos(ang),from.y+BL*Math.sin(ang)];}
+function ring(cx,cy,rot){var V=[],R=BL,k;for(k=0;k<6;k++){var t=rot+k*Math.PI/3;V.push(addAtom("C",cx+R*Math.cos(t),cy+R*Math.sin(t),1));}
+ for(k=0;k<6;k++)B.push({a:V[k].id,b:V[(k+1)%6].id,o:k%2?1:2,ar:1,cx:cx,cy:cy});return V;}
+function clickField(x,y){var a=near(x,y);
+ if(mode==="erase"){if(a){snap();A=A.filter(function(q){return q!==a;});B=B.filter(function(b){return b.a!==a.id&&b.b!==a.id;});if(sel===a.id)sel=-1;draw();}return;}
+ if(mode==="ring"){var s=atom(sel);snap();
+  if(s){if(!free(s,1)){hist.pop();return msg(s.el+" はもう結合できません",1);}var d=Math.atan2(y-s.y,x-s.x),st=Math.PI/6;d=Math.round(d/st)*st;var cx=s.x+2*BL*Math.cos(d),cy=s.y+2*BL*Math.sin(d),V=ring(cx,cy,d+Math.PI);B.push({a:s.id,b:V[0].id,o:1});sel=V[3].id;}
+  else{var V2=ring(x,y,-Math.PI/2);sel=V2[0].id;}
+  draw();return;}
+ if(a){if(sel===a.id){sel=-1;draw();return;}
+  var s2=atom(sel);if(s2){var b0=bond(s2.id,a.id);snap();if(b0){cycle(b0);}else{if(!free(s2,1)||!free(a,1)){hist.pop();msg("どちらかの原子は、もう結合できません(手の数をこえる)",1);}else B.push({a:s2.id,b:a.id,o:1});}}
+  sel=a.id;draw();return;}
+ var s3=atom(sel);snap();
+ if(s3){if(!free(s3,1)){hist.pop();return msg(s3.el+" はもう結合できません(原子価 "+VAL[s3.el]+")",1);}var p=place(s3,x,y),ex=near(p[0],p[1]);
+  if(ex&&ex!==s3){if(!bond(s3.id,ex.id)&&free(ex,1))B.push({a:s3.id,b:ex.id,o:1});sel=ex.id;}
+  else{var n=addAtom(E,p[0],p[1]);B.push({a:s3.id,b:n.id,o:1});sel=n.id;}}
+ else{var n2=addAtom(E,Math.round(x/BL*2)*BL/2,Math.round(y/BL*2)*BL/2);sel=n2.id;}
+ draw();}
+function cycle(b){var a1=atom(b.a),a2=atom(b.b),nx=b.o%3+1;if(nx>b.o){var ex=nx-b.o;if(!(free(a1,ex)&&free(a2,ex)))nx=1;}if(nx===b.o)return msg("これ以上の多重結合はできません(手の数をこえる)",1);b.o=nx;msg(["","単結合","二重結合","三重結合"][nx]+"にしました");}
+function clickBond(b){snap();if(mode==="erase"){B=B.filter(function(q){return q!==b;});draw();return;}var o0=b.o;cycle(b);if(b.o===o0)hist.pop();draw();}
+/* ---------- 描く(炭素はすべて C と書く。H は省略せず CH₃ のようにまとめて書く。ベンゼン環は略図の六角形) ---------- */
+function label(a){var h=hN(a);if(a.ar&&a.el==="C")return "";return a.el+(h?"H"+(h>1?sub(h):""):"");}
+function draw(){var sv=$("sv"),o="";
+ for(var gx=0;gx<=600;gx+=BL/2)for(var gy=0;gy<=380;gy+=BL/2)o+='<circle cx="'+gx+'" cy="'+gy+'" r="1" fill="#24375c"/>';
+ B.forEach(function(b,i){var p=atom(b.a),q=atom(b.b);if(!p||!q)return;var dx=q.x-p.x,dy=q.y-p.y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,g1=label(p)?(label(p).length>2?20:15):0,g2=label(q)?(label(q).length>2?20:15):0;
+  var x1=p.x+ux*g1,y1=p.y+uy*g1,x2=q.x-ux*g2,y2=q.y-uy*g2,nx=-uy,ny=ux,ln=function(a,b2,c,d,w){return '<line x1="'+a.toFixed(1)+'" y1="'+b2.toFixed(1)+'" x2="'+c.toFixed(1)+'" y2="'+d.toFixed(1)+'" stroke="#DDE5F0" stroke-width="'+(w||2.4)+'" stroke-linecap="round"/>';};
+  var s="";if(b.o===1)s=ln(x1,y1,x2,y2);
+  else if(b.o===2){if(b.cx!=null){/* 環の内側に二重線 */var mx=(p.x+q.x)/2,my=(p.y+q.y)/2,sg=((b.cx-mx)*nx+(b.cy-my)*ny)>0?1:-1;
+    s=ln(x1,y1,x2,y2)+ln(x1+nx*6*sg+ux*5,y1+ny*6*sg+uy*5,x2+nx*6*sg-ux*5,y2+ny*6*sg-uy*5);}
+   else s=ln(x1+nx*3.2,y1+ny*3.2,x2+nx*3.2,y2+ny*3.2)+ln(x1-nx*3.2,y1-ny*3.2,x2-nx*3.2,y2-ny*3.2);}
+  else s=ln(x1,y1,x2,y2,2)+ln(x1+nx*5,y1+ny*5,x2+nx*5,y2+ny*5,2)+ln(x1-nx*5,y1-ny*5,x2-nx*5,y2-ny*5,2);
+  o+='<g data-b="'+i+'" style="cursor:pointer"><line x1="'+p.x+'" y1="'+p.y+'" x2="'+q.x+'" y2="'+q.y+'" stroke="transparent" stroke-width="14"/>'+s+'</g>';});
+ A.forEach(function(a){var l=label(a),on=a.id===sel,over=used(a.id)>VAL[a.el];
+  if(on)o+='<circle cx="'+a.x+'" cy="'+a.y+'" r="19" fill="none" stroke="#FFD166" stroke-width="2.5"/>';
+  if(l){var w=l.length*10+8;o+='<rect x="'+(a.x-w/2)+'" y="'+(a.y-12)+'" width="'+w+'" height="24" rx="7" fill="#0f1a2e"/><text x="'+a.x+'" y="'+(a.y+7)+'" text-anchor="middle" font-size="20" font-weight="800" fill="'+(over?"#FF7B6E":COL[a.el])+'" style="pointer-events:none">'+l+'</text>';}
+  else o+='<circle cx="'+a.x+'" cy="'+a.y+'" r="'+(on?5:3)+'" fill="'+(on?"#FFD166":"#DDE5F0")+'"/>';
+  o+='<circle data-a="'+a.id+'" cx="'+a.x+'" cy="'+a.y+'" r="17" fill="transparent" style="cursor:pointer"/>';});
+ if(!A.length)o+='<text x="300" y="190" text-anchor="middle" fill="#5f7394" font-size="15">ここを押して、炭素から置いてみよう</text>';
+ sv.innerHTML=o;analyze();}
+/* ---------- 調べる ---------- */
+function analyze(){var n={C:0,H:0,N:0,O:0,Cl:0,Br:0};A.forEach(function(a){n[a.el]++;n.H+=hN(a);});
+ if(!A.length){["mf","mw","du"].forEach(function(k){$(k).textContent="—";});$("fg").innerHTML="";$("cl").innerHTML="";$("warn").textContent="";return;}
+ var f="";["C","H"].concat(["Br","Cl","N","O"]).forEach(function(e){if(n[e])f+=e+(n[e]>1?sub(n[e]):"");});$("mf").textContent=f;
+ var mw=0;Object.keys(n).forEach(function(e){mw+=n[e]*AW[e];});$("mw").textContent=Math.round(mw*10)/10;
+ var du=(2*n.C+2+n.N-n.H-n.Cl-n.Br)/2;$("du").textContent=du;
+ var G=[],C=[];function add(a,x){if(a.indexOf(x)<0)a.push(x);}
+ var nb=function(a){return bonds(a.id).map(function(b){return {o:b.o,ar:b.ar,t:atom(b.a===a.id?b.b:b.a)};});};
+ var carbonyl=function(c){return nb(c).some(function(x){return x.t.el==="O"&&x.o===2;});};
+ if(A.some(function(a){return a.ar;}))add(G,"ベンゼン環"),add(C,"芳香族化合物");
+ A.forEach(function(a){var N=nb(a);
+  if(a.el==="C"&&!a.ar){N.forEach(function(x){if(x.t.el==="C"&&!x.t.ar&&x.o===2)add(G,"C=C 二重結合"),add(C,"アルケン(不飽和)");if(x.t.el==="C"&&x.o===3)add(G,"C≡C 三重結合"),add(C,"アルキン(不飽和)");});
+   if(carbonyl(a)){var oh=N.filter(function(x){return x.t.el==="O"&&x.o===1;}),cs=N.filter(function(x){return x.t.el==="C";}).length,nh=N.some(function(x){return x.t.el==="N";});
+    if(oh.some(function(x){return hN(x.t)===1;}))add(G,"カルボキシ基 −COOH"),add(C,"カルボン酸");
+    else if(oh.some(function(x){return nb(x.t).length===2;}))add(G,"エステル結合 −COO−"),add(C,"エステル");
+    else if(nh)add(G,"アミド結合 −CONH−"),add(C,"アミド");
+    else if(hN(a)>=1)add(G,"ホルミル基 −CHO"),add(C,"アルデヒド");
+    else if(cs===2)add(G,"カルボニル基 >C=O"),add(C,"ケトン");}}
+  if(a.el==="O"&&N.length===1&&N[0].o===1&&hN(a)===1&&N[0].t.el==="C"&&!carbonyl(N[0].t)){var c=N[0].t;
+   if(c.ar)add(G,"ヒドロキシ基 −OH"),add(C,"フェノール類");
+   else{var k=nb(c).filter(function(x){return x.t.el==="C";}).length;add(G,"ヒドロキシ基 −OH");add(C,(k<=1?"第一級":k===2?"第二級":"第三級")+"アルコール");}}
+  if(a.el==="O"&&N.length===2&&N.every(function(x){return x.t.el==="C"&&x.o===1&&!carbonyl(x.t);}))add(G,"エーテル結合 −O−"),add(C,"エーテル");
+  if(a.el==="N"&&hN(a)===2&&N.length===1&&N[0].t.el==="C"&&!carbonyl(N[0].t))add(G,"アミノ基 −NH₂"),add(C,N[0].t.ar?"芳香族アミン":"アミン");
+  if(a.el==="Cl"||a.el==="Br")add(G,"ハロゲン(−"+a.el+")");});
+ if(!C.length&&n.C&&!n.O&&!n.N&&!n.Cl&&!n.Br)add(C,du===0?"アルカン(飽和)":"炭化水素");
+ $("fg").innerHTML=G.map(function(x){return '<span class="chip">'+x+'</span>';}).join("")||'<span class="hint">なし</span>';
+ $("cl").innerHTML=C.map(function(x){return '<span class="chip" style="background:#3a2a18;border-color:#E8793B">'+x+'</span>';}).join("");
+ /* つながっていない部分 */
+ var seen={},st=[A[0].id];seen[A[0].id]=1;while(st.length){var id=st.pop();bonds(id).forEach(function(b){var t=b.a===id?b.b:b.a;if(!seen[t]){seen[t]=1;st.push(t);}});}
+ $("warn").textContent=Object.keys(seen).length<A.length?"つながっていない部分があります":"";}
+/* ---------- 例 ---------- */
+function chain(list,x0,y0){/* list: [元素, 前の原子番号, 結合次数, 方向(度)] */var made=[];list.forEach(function(it,i){if(i===0){made.push(addAtom(it[0],x0,y0));return;}var p=made[it[1]],d=it[3]*Math.PI/180,a=addAtom(it[0],p.x+BL*Math.cos(d),p.y+BL*Math.sin(d));B.push({a:p.id,b:a.id,o:it[2]});made.push(a);});return made;}
+var EX={
+ "エタノール":function(){chain([["C"],["C",0,1,-30],["O",1,1,30]],230,200);},
+ "2-プロパノール":function(){chain([["C"],["C",0,1,-30],["C",1,1,30],["O",1,1,-90]],230,210);},
+ "ジエチルエーテル":function(){chain([["C"],["C",0,1,-30],["O",1,1,30],["C",2,1,-30],["C",3,1,30]],200,200);},
+ "アセトアルデヒド":function(){chain([["C"],["C",0,1,-30],["O",1,2,30]],230,200);},
+ "アセトン":function(){chain([["C"],["C",0,1,-30],["C",1,1,30],["O",1,2,-90]],230,210);},
+ "酢酸":function(){chain([["C"],["C",0,1,-30],["O",1,1,30],["O",1,2,-90]],230,210);},
+ "酢酸エチル":function(){chain([["C"],["C",0,1,-30],["O",1,1,30],["O",1,2,-90],["C",2,1,-30],["C",4,1,30]],190,210);},
+ "エチレン":function(){chain([["C"],["C",0,2,0]],260,190);},
+ "アセチレン":function(){chain([["C"],["C",0,3,0]],260,190);},
+ "フェノール":function(){var V=ring(300,235,-Math.PI/2);chain([["O"]],300,235-2*BL);B.push({a:V[0].id,b:A[A.length-1].id,o:1});},
+ "安息香酸":function(){var V=ring(300,255,-Math.PI/2),m=chain([["C"],["O",0,2,-150],["O",0,1,-30]],300,255-2*BL);B.push({a:V[0].id,b:m[0].id,o:1});},
+ "アニリン":function(){var V=ring(300,235,-Math.PI/2);chain([["N"]],300,235-2*BL);B.push({a:V[0].id,b:A[A.length-1].id,o:1});}};
+$("ex").innerHTML=Object.keys(EX).map(function(k){return '<button class="btn" data-ex="'+k+'">'+k+'</button>';}).join("");
+$("ex").onclick=function(e){var b=e.target.closest("button");if(!b)return;snap();A=[];B=[];sel=-1;EX[b.dataset.ex]();msg("例: "+b.dataset.ex+"。原子を選んで、つなげたり変えたりしてみよう");draw();};
+/* ---------- ボタン ---------- */
+$("els").innerHTML=["C","O","N","Cl","Br"].map(function(e){return '<button class="btn'+(e==="C"?" on":"")+'" data-el="'+e+'" style="color:'+COL[e]+'">'+e+'</button>';}).join("");
+function setMode(m){mode=m;document.querySelectorAll("[data-m],[data-el]").forEach(function(b){b.classList.remove("on");});
+ if(m==="atom")document.querySelector('[data-el="'+E+'"]').classList.add("on");else document.querySelector('[data-m="'+m+'"]').classList.add("on");
+ msg(m==="erase"?"消したい原子か結合を押す":m==="ring"?"置きたい所を押す(原子を選んでおくと、そこにつながる)":"何もない所を押すと "+E+" が置ける。選んだ原子(黄色)からつながる");}
+$("els").onclick=function(e){var b=e.target.closest("button");if(!b)return;E=b.dataset.el;var s=atom(sel);
+ if(s&&mode==="atom"&&s.el!==E){if(used(s.id)>VAL[E]){msg(E+" にすると手の数をこえます",1);}else{snap();s.el=E;s.ar=0;draw();}}setMode("atom");};
+document.querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){setMode(mode===b.dataset.m?"atom":b.dataset.m);};});
+$("undo").onclick=function(){var h=hist.pop();if(!h)return;var o=JSON.parse(h);A=o.A;B=o.B;sel=o.sel;draw();};
+$("clear").onclick=function(){if(!A.length)return;snap();A=[];B=[];sel=-1;draw();};
+$("sv").addEventListener("click",function(e){var t=e.target,sv=$("sv"),pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var p=pt.matrixTransform(sv.getScreenCTM().inverse());
+ if(t.dataset&&t.dataset.a){var a=atom(+t.dataset.a);return clickField(a.x,a.y);}
+ var g=t.closest&&t.closest("[data-b]");if(g)return clickBond(B[+g.dataset.b]);clickField(p.x,p.y);});
+EX["エタノール"]();sel=-1;draw();
+try{if(window.frameElement&&window.ResizeObserver){new ResizeObserver(function(){window.frameElement.style.height=(document.body.offsetHeight+6)+"px";}).observe(document.body);}}catch(e){}
+})();
+</script></body></html>

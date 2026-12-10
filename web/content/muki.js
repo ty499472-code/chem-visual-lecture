@@ -1083,6 +1083,17 @@ KW_M[17]=[
  ["例題3 白色粉末の推定",4,"水に溶けない→CaCO₃。塩酸で気体なし→NaCl。加熱で CO₂ → NaHCO₃、残りは Na₂CO₃。"],
  ["問いかけ",5,"BaCl₂ で白色沈殿、酸に不溶 → SO₄²⁻。"]
 ];
+KW_M["補12"]=[
+ ["単座配位子と多座配位子",1,"NH₃ は 1 か所で結合する単座配位子。エチレンジアミンは 2 か所でつかむ多座配位子。"],
+ ["キレート",1,"多座配位子が金属イオンを、はさむように何か所もでつかんでできた錯体。"],
+ ["EDTA",2,"エチレンジアミン四酢酸。N 2 個と、カルボキシ基の O 4 個の、6 か所で金属イオンを包みこむ。"],
+ ["キレートの安定性",3,"1 か所はずれても、ほかの結合が残るので離れにくい。単座配位子の錯体より安定。"],
+ ["キレート滴定",4,"EDTA の標準溶液で、Ca²⁺ や Mg²⁺ などの金属イオンの量を求める滴定。"],
+ ["EBT(エリオクロムブラック T)",4,"キレート滴定の指示薬。金属イオンと結びつくと赤、終点で離れて青。"],
+ ["1 : 1 で結合",5,"EDTA と金属イオンは価数によらず 1 : 1。滴下した EDTA の mol = 金属イオンの mol。"],
+ ["水の硬度",5,"Ca²⁺・Mg²⁺ の量を CaCO₃ の質量に換算し、1 L あたりの mg で表す。"],
+ ["ヘモグロビン・クロロフィル",6,"体の中や植物のキレート。ヘモグロビンは Fe²⁺、クロロフィルは Mg²⁺ をつかむ。"]
+];
 
 BOOKS[2].vid={1:M1,2:M2,3:M3,4:M4,5:M5,6:M6,7:M7,8:M8,9:M9,10:M10,11:M11,12:M12,"補12":M12S,13:M13,14:M14,15:M15,16:M16,17:M17};
 /* ========== 無機化学の資料(章の「この章を再生」の下) ========== */
@@ -1406,6 +1417,7 @@ if(!window.__ipTick)window.__ipTick=setInterval(function(){var w=document.queryS
 var order=["haber","ostwald","contact","solvay","membrane","blast","hall","copper","si"];
 SH["工業と材料"]=order.map(function(id){var d=IP[id],x={t:d.t+" ― "+d.sub,sub:"第16回で紹介 ・ 動く装置図",c:d.c};Object.defineProperty(x,"html",{get:function(){return ipHtml(id);},enumerable:true});return x;});
 })();
+
 /* ========== 無機化学の資料: 銅と亜鉛の錯イオン・いろいろな錯イオン(動く解説ページ) ========== */
 (function(){
 var SH=(typeof SHIRYO!=="undefined")?SHIRYO:(window.SHIRYO=window.SHIRYO||{});
@@ -1418,6 +1430,7 @@ SH["金属元素"]=(SH["金属元素"]||[]).concat([
  it("銅と亜鉛の錯イオンの形(d電子で考える)","第12回 ・ なぜ Cu は平面四角形?","#E8793B",0,"上の番号で場面を選べます。スライダーやボタンで動かして確かめよう。"),
  it("いろいろな錯イオンの形と色","第12回・補12 ・ キレートとビウレットも","#3F7FD0",7,"カードを押すと詳しい説明。⑨ ではキレート(EDTA)の着脱も試せます。")]);
 })();
+
 /* ========== 無機化学の資料: 錯イオン名前ゲーム(名前 ⇄ 化学式) ========== */
 (function(){
 var SH=(typeof SHIRYO!=="undefined")?SHIRYO:(window.SHIRYO=window.SHIRYO||{});
@@ -1482,28 +1495,6 @@ function cgHtml(){__cg.start(0);return CGCSS+'<p class="shn" style="margin-top:0
 var it={t:"錯イオン名前ゲーム",sub:"名前 ⇄ 化学式 ・ 押して組み立てる",c:"#D0453A"};Object.defineProperty(it,"html",{get:function(){return cgHtml();},enumerable:true});
 SH["金属元素"]=(SH["金属元素"]||[]).concat([it]);
 })();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

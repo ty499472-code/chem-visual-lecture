@@ -8,6 +8,7 @@ def put(k,tag,src,before):
     i=k.index(before);return k[:i]+a+'\n'+src+'\n'+b+'\n'+k[i:]
 k=put(k,'K15D',open(d+'part_k15d.js',encoding='utf8').read(),'BOOKS[0].vid={')
 if os.path.exists(d+'part_kbat.js'):k=put(k,'KBAT',open(d+'part_kbat.js',encoding='utf8').read(),'BOOKS[0].vid={')
+if os.path.exists(d+'part_ktool.js'):k=put(k,'KTOOL',open(d+'part_ktool.js',encoding='utf-8').read(),'BOOKS[0].vid={')
 if '"ド15":L15DR' not in k:k=k.replace('15:L15,','15:L15,"ド15":L15DR,',1)
 open(f,'w',encoding='utf8').write(k)
 h='/home/claude/chem-visual-lecture/web/public/index.html';s=open(h,encoding='utf8').read()
