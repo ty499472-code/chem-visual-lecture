@@ -3563,10 +3563,10 @@ var L8=[
   P.forEach(function(p,k){var x=24+k*240,t=p[1],sx=x+40;
     B+=cardR(x,52,232,240,t);
     B+=tt(x+116,80,p[0],t+.3,18,"hv");
-    B+=G(t+.5,'<rect x="'+(x+40)+'" y="200" width="152" height="60" rx="4" style="fill:'+(k===1?'#DCEBF6':(k===2?'#FCE7D2':'none'))+';stroke:var(--ink);stroke-width:2.4"/>');
-    B+=G(t+.5,'<line x1="'+(x+70)+'" y1="130" x2="'+(x+70)+'" y2="240" style="stroke:var(--ink);stroke-width:5"/><line x1="'+(x+162)+'" y1="130" x2="'+(x+162)+'" y2="240" style="stroke:var(--ink);stroke-width:5"/>')+tt(x+70,122,"+",t+.6,18,"hv")+tt(x+162,122,"−",t+.6,18,"hv");
+    B+=kBeaker(x+40,194,152,68,k===1?"#86BDE6":(k===2?"#F2A65A":"none"),t+.5,"",.1);
+    B+=G(t+.5,'<path d="M'+(x+70)+' 130 V112 H'+(x+98)+' M'+(x+162)+' 130 V112 H'+(x+134)+'" style="fill:none;stroke:rgb(200,90,60);stroke-width:2.4"/>')+kPlate(x+66,128,8,114,"#4A525C",t+.5)+kPlate(x+158,128,8,114,"#4A525C",t+.5)+tt(x+70,122,"+",t+.6,18,"hv")+tt(x+162,122,"−",t+.6,18,"hv");
     var on=(k>0),tl=t+2;
-    B+=G(t+.5,'<circle cx="'+(x+116)+'" cy="112" r="16" style="fill:#EEE;stroke:var(--ink);stroke-width:2"/>')+(on?G(tl+2.5,'<circle cx="'+(x+116)+'" cy="112" r="20" style="fill:#FFE27A;stroke:#E8A400;stroke-width:3"/><path d="M'+(x+116)+' 80 L'+(x+116)+' 86 M'+(x+88)+' 92 L'+(x+93)+' 97 M'+(x+144)+' 92 L'+(x+139)+' 97" style="stroke:#E8A400;stroke-width:3"/>'):'');
+    B+=G(t+.5,kX('<rect x="'+(x+108)+'" y="122" width="16" height="12" rx="2" style="fill:url(#kgSt);stroke:#000;stroke-opacity:.4"/><circle cx="'+(x+116)+'" cy="108" r="16" style="fill:#DDE6EE;fill-opacity:.35;stroke:#E6EEF6;stroke-width:1.6"/><path d="M'+(x+111)+' 122 L'+(x+112)+' 106 Q'+(x+116)+' 100 '+(x+120)+' 106 L'+(x+121)+' 122" style="fill:none;stroke:#8A8F96;stroke-width:1.4"/><circle cx="'+(x+110)+'" cy="102" r="4" style="fill:#fff;opacity:.6"/>'))+(on?G(tl+2.5,'<circle cx="'+(x+116)+'" cy="108" r="18" style="fill:#FFE27A;fill-opacity:.92;stroke:#FFD24A;stroke-width:2"/><circle cx="'+(x+116)+'" cy="108" r="30" style="fill:#FFE27A;opacity:.22"/><path d="M'+(x+116)+' 80 L'+(x+116)+' 86 M'+(x+88)+' 92 L'+(x+93)+' 97 M'+(x+144)+' 92 L'+(x+139)+' 97" style="stroke:#E8A400;stroke-width:3"/>'):'');
     var ions=[],c,r;for(r=0;r<3;r++)for(c=0;c<4;c++)ions.push({x:x+88+c*21,y:214+r*18,cat:((c+r)%2===0)});
     if(k===0){ions.forEach(function(q,n){B+=G(t+.7+n*.04,'<g class="jit" style="--ax:1.2px;--ay:1.2px;--dur:.3s;--d:'+(t+1)+'s"><circle cx="'+q.x+'" cy="'+q.y+'" r="'+(q.cat?5:7)+'" style="fill:'+(q.cat?C_CAT:C_AN)+';stroke:var(--ink);stroke-width:1"/></g>');});
       B+=tt(x+116,284,"動けない → 通さない",t+3,14,"cl");}
@@ -9186,6 +9186,8 @@ CHAL["yuki:24"]=[
 
 })();
 /*CHVID4END*/
+
+
 
 
 
