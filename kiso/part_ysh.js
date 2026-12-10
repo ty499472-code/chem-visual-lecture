@@ -81,8 +81,8 @@ var eaHow='<h4 style="--c:#3F7FD0">計算の流れ(例: 試料 4.6 mg → CO₂ 
 
 /* ---------- 3 不飽和度 ---------- */
 var unFig=(function(){var s="",bz=(function(){var A=[],B=[],k;for(k=0;k<6;k++){var a=Math.PI/2+k*Math.PI/3;A.push(["C",Math.round(34*Math.cos(a)),Math.round(-34*Math.sin(a))]);B.push([k,(k+1)%6,k%2?1:2]);}return [A,B];})(),
- E=[["C=C 1つ",1,"#E8793B",[["C",-20,0],["C",20,0]],[[0,1,2]]],["環 1つ",1,"#3FA57A",[["C",0,-24],["C",26,14],["C",-26,14]],[[0,1],[1,2],[2,0]]],["C=O 1つ",1,"#8A6FD0",[["C",-20,0],["O",20,0]],[[0,1,2]]],["C≡C 1つ",2,"#D0453A",[["C",-22,0],["C",22,0]],[[0,1,3]]],["ベンゼン環",4,"#3F7FD0",bz[0],bz[1]]];
- E.forEach(function(e,i){var x=10+i*142,A=e[3].map(function(a){return [a[0],x+67+a[1],80+a[2]];});s+=card(x,6,134,148,e[2],e[0],"不飽和度 "+e[1],YS(A,e[4],e[2]));});
+ E=[["C=C 1つ",1,"#E8793B",[["C",-20,0],["C",20,0]],[[0,1,2]]],["環 1つ",1,"#3FA57A",[["C",0,-24],["C",26,14],["C",-26,14]],[[0,1],[1,2],[2,0]]],["C=O 1つ",1,"#8A6FD0",[["C",-20,0],["O",20,0]],[[0,1,2]]],["C≡C 1つ",2,"#D0453A",[["C",-22,0],["C",22,0]],[[0,1,3]]],["ベンゼン環",4,"#3F7FD0",null,null]];
+ E.forEach(function(e,i){var x=10+i*142;if(!e[3]){s+=card(x,6,134,148,e[2],e[0],"不飽和度 "+e[1],BZ(x+67,80,30,[],1,e[2]));return;}var A=e[3].map(function(a){return [a[0],x+67+a[1],80+a[2]];});s+=card(x,6,134,148,e[2],e[0],"不飽和度 "+e[1],YS(A,e[4],e[2]));});
  s+=tx(360,176,"ベンゼン環 = 環 1つ + C=C 3つ → 不飽和度 4",14,0,"#3F7FD0",1);
  return SF(720,188,s);})();
 var unTab='<p class="shn" style="font-size:16px;margin-top:0"><b>不飽和度 = '+FR("2 × C の数 + 2 − H の数","2")+'</b>  (O は無視。ハロゲン X は H と同じに数え、N は 1 個につき +1)</p>'+SHT2("#E8793B",{},["分子式","計算","不飽和度","考えられる構造"],[
@@ -143,6 +143,14 @@ var arTab='<h4 style="--c:#3F7FD0">ベンゼン</h4>'+SHT2("#3F7FD0",{},["反応
  ["カップリング","C₆H₅−N₂Cl + C₆H₅−ONa → C₆H₅−N=N−C₆H₄−OH + NaCl","p-ヒドロキシアゾベンゼン(橙赤色の染料)"]]);
 
 /* ---------- 反応経路図(反応集)と ミニゲーム ---------- */
+/* ベンゼン環の略図(六角形・ケクレ構造)。sub=[[頂点番号,文字],...] 頂点0=上、時計回り。ring=0 ならシクロヘキサン */
+function BZ(cx,cy,r,sub,ring,col,rot){var o="",P=[],k,R0=-Math.PI/2+(rot||0);col=col||"currentColor";for(k=0;k<6;k++){var a=R0+k*Math.PI/3;P.push([cx+r*Math.cos(a),cy+r*Math.sin(a)]);}
+ for(k=0;k<6;k++){var p=P[k],q=P[(k+1)%6];o+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" stroke="'+col+'" stroke-width="1.6"/>';
+  if(ring!==0&&k%2===0){var mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,ix=(cx-mx)*.22,iy=(cy-my)*.22,dx=(q[0]-p[0])*.18,dy=(q[1]-p[1])*.18;o+='<line x1="'+(p[0]+ix+dx).toFixed(1)+'" y1="'+(p[1]+iy+dy).toFixed(1)+'" x2="'+(q[0]+ix-dx).toFixed(1)+'" y2="'+(q[1]+iy-dy).toFixed(1)+'" stroke="'+col+'" stroke-width="1.6"/>';}}
+ (sub||[]).forEach(function(u){var a=R0+u[0]*Math.PI/3,p=P[u[0]],ex=p[0]+Math.cos(a)*7,ey=p[1]+Math.sin(a)*7,c=Math.cos(a),anc=c>.3?"start":(c<-.3?"end":"middle"),tx2=ex+(anc==="start"?1:(anc==="end"?-1:0)),ty2=ey+(Math.sin(a)<-.5?-2:(Math.sin(a)>.5?10:4));
+  o+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="'+col+'" stroke-width="1.6"/><text x="'+tx2.toFixed(1)+'" y="'+ty2.toFixed(1)+'" font-size="10.5" font-weight="700" text-anchor="'+anc+'" fill="'+col+'">'+u[1]+'</text>';});
+ return o;}
+
 var RMAP={
  ali:{w:900,h:420,X:[64,256,448,640,834],Y:[40,150,260,370],
   N:[["炭化カルシウム","CaC₂",0,0,"#8A94A0"],["アセチレン","CH≡CH",1,0,"#D0453A"],["エチレン","CH₂=CH₂",1,1,"#E8793B"],["エタン","CH₃−CH₃",0,1,"#8A94A0"],
@@ -152,14 +160,15 @@ var RMAP={
      ["メタン","CH₄",3,3,"#8A94A0"],["クロロメタン","CH₃Cl",4,3,"#8A94A0"]],
   E:[[0,1,"H₂O"],[1,2,"H₂(Ni)"],[2,3,"H₂(Ni)"],[2,4,"Br₂"],[2,5,"付加重合"],[2,6,"H₂O|(リン酸)",1],[6,2,"濃硫酸|160〜170 ℃",1],[6,7,"濃硫酸 130〜140 ℃"],[6,8,"Na"],
      [1,9,"H₂O(HgSO₄)"],[6,9,"酸化|(K₂Cr₂O₇)"],[9,10,"酸化"],[10,11,"脱水"],[10,12,"エタノール|濃硫酸"],[12,13,"NaOH|(けん化)"],[14,15,"Cl₂・光"]]},
- aro:{w:900,h:420,X:[64,256,448,640,834],Y:[40,150,260,370],
+ aro:{w:900,h:500,BH:84,X:[64,256,448,640,834],Y:[48,175,302,429],
+  S:[[[0,"COONa"],[1,"OH"]],[[0,"COOH"],[1,"OH"]],[[0,"COOH"],[1,"OCOCH₃"]],[[0,"CH₃"]],[[0,"COOH"]],[[0,"ONa"]],[[0,"COOCH₃"],[1,"OH"]],[[0,"Cl"]],[[0,"NH−CO−CH₃"]],[[0,"OH"]],[[0,"SO₃H"]],[],[[0,"NO₂"]],[[0,"NH₂"]],[[0,"CH(CH₃)₂"]],"cy","azo",[[0,"N₂Cl"]]],
   N:[["サリチル酸ナトリウム","C₆H₄(OH)COONa",0,0,"#3FA57A"],["サリチル酸","C₆H₄(OH)COOH",1,0,"#3FA57A"],["アセチルサリチル酸","C₆H₄(OCOCH₃)COOH",2,0,"#3FA57A"],["トルエン","C₆H₅−CH₃",3,0,"#8A94A0"],["安息香酸","C₆H₅−COOH",4,0,"#3FA57A"],
      ["ナトリウムフェノキシド","C₆H₅−ONa",0,1,"#D0453A"],["サリチル酸メチル","C₆H₄(OH)COOCH₃",1,1,"#2AA198"],["クロロベンゼン","C₆H₅−Cl",2,1,"#8A94A0"],["アセトアニリド","C₆H₅−NH−CO−CH₃",4,1,"#8A6FD0"],
      ["フェノール","C₆H₅−OH",0,2,"#D0453A"],["ベンゼンスルホン酸","C₆H₅−SO₃H",1,2,"#C9A227"],["ベンゼン","C₆H₆",2,2,"#3F7FD0"],["ニトロベンゼン","C₆H₅−NO₂",3,2,"#B03060"],["アニリン","C₆H₅−NH₂",4,2,"#8A6FD0"],
      ["クメン","C₆H₅−CH(CH₃)₂",1,3,"#8A94A0"],["シクロヘキサン","C₆H₁₂",2,3,"#8A94A0"],["p-ヒドロキシアゾベンゼン","C₆H₅−N=N−C₆H₄−OH",3,3,"#E8793B"],["塩化ベンゼンジアゾニウム","C₆H₅−N₂Cl",4,3,"#8A6FD0"]],
   E:[[11,7,"Cl₂(Fe)"],[11,12,"濃硝酸|濃硫酸"],[12,13,"Sn・HCl|→ NaOH"],[13,8,"無水酢酸"],[13,17,"NaNO₂・HCl|(5 ℃以下)"],[17,16,"ナトリウム|フェノキシド"],[11,10,"濃硫酸"],[10,5,"NaOH(融解)"],
      [11,14,"プロペン"],[14,9,"O₂ → 希硫酸"],[9,5,"NaOH",1],[5,9,"CO₂|H₂O",1],[5,0,"CO₂(高温高圧)"],[0,1,"希硫酸"],[1,2,"無水|酢酸"],[1,6,"メタノール|濃硫酸"],[3,4,"KMnO₄"],[11,15,"H₂(Ni)"]]}};
-function rmSvg(id,st){var M=RMAP[id],BW=118,BH=46,s="",hidN=st?st.hn:{},hidE=st?st.he:{},sel=st?st.sel:null,fill=st?st.ok:{};
+function rmSvg(id,st){var M=RMAP[id],BW=118,BH=M.BH||46,s="",hidN=st?st.hn:{},hidE=st?st.he:{},sel=st?st.sel:null,fill=st?st.ok:{};
  function P(n){return [M.X[n[2]],M.Y[n[3]]];}
  function edge(e,k){var a=P(M.N[e[0]]),b=P(M.N[e[1]]),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.sqrt(dx*dx+dy*dy),ux=dx/L,uy=dy/L;
   var cut=function(){var tx=Math.abs(ux)>1e-6?(BW/2+4)/Math.abs(ux):1e9,ty=Math.abs(uy)>1e-6?(BH/2+4)/Math.abs(uy):1e9;return Math.min(tx,ty);}(),off=e[3]?6:0;
@@ -176,7 +185,12 @@ function rmSvg(id,st){var M=RMAP[id],BW=118,BH=46,s="",hidN=st?st.hn:{},hidE=st?
  function node(n,k){var p=P(n),key="n"+k,h=hidN[k]&&!fill[key],on=sel===key,o="";
   if(h)return '<g style="cursor:pointer" onclick="__rg.sel(\''+id+'\',\''+key+'\')"><rect x="'+(p[0]-BW/2)+'" y="'+(p[1]-BH/2)+'" width="'+BW+'" height="'+BH+'" rx="10" fill="'+(on?"#FFE7A8":"#FFF7E0")+'" stroke="#E8793B" stroke-width="'+(on?2.6:1.6)+'" stroke-dasharray="5 3"/><text x="'+p[0]+'" y="'+(p[1]+6)+'" font-size="18" text-anchor="middle" font-weight="700" fill="#E8793B">?</text></g>';
   o+='<rect x="'+(p[0]-BW/2)+'" y="'+(p[1]-BH/2)+'" width="'+BW+'" height="'+BH+'" rx="10" fill="'+n[4]+'" fill-opacity=".14" stroke="'+(fill[key]?"#3FA57A":n[4])+'" stroke-width="'+(fill[key]?2.6:1.6)+'"/>';
-  o+='<text x="'+p[0]+'" y="'+(p[1]-4)+'" font-size="'+(n[0].length>10?10:(n[0].length>8?11:12.5))+'" text-anchor="middle" font-weight="700" fill="currentColor">'+n[0]+'</text><text x="'+p[0]+'" y="'+(p[1]+13)+'" font-size="'+(n[1].length>14?9.5:11)+'" text-anchor="middle" fill="#555">'+n[1]+'</text>';
+  var fsz=n[0].length>10?10:(n[0].length>8?11:12.5);
+  if(M.S){var sv=M.S[k],cy=p[1]+12;o+='<text x="'+p[0]+'" y="'+(p[1]-BH/2+15)+'" font-size="'+fsz+'" text-anchor="middle" font-weight="700" fill="currentColor">'+n[0]+'</text>';
+   if(sv==="cy")o+=BZ(p[0],cy+6,14,[],0,"#444");
+   else if(sv==="azo")o+=BZ(p[0]-38,cy+10,13,[],1,"#444",Math.PI/6)+'<line x1="'+(p[0]-25)+'" y1="'+(cy+10)+'" x2="'+(p[0]-16)+'" y2="'+(cy+10)+'" stroke="#444" stroke-width="1.6"/><text x="'+(p[0]-1)+'" y="'+(cy+14)+'" font-size="10.5" font-weight="700" text-anchor="middle" fill="#444">N=N</text><line x1="'+(p[0]+14)+'" y1="'+(cy+10)+'" x2="'+(p[0]+21)+'" y2="'+(cy+10)+'" stroke="#444" stroke-width="1.6"/>'+BZ(p[0]+34,cy+10,13,[[1,"OH"]],1,"#444",Math.PI/6);
+   else{var sh=sv.some(function(u){return u[0]===1;})?-12:0;o+=BZ(p[0]+sh,cy+(sv.length?10:4),16,sv,1,"#444");}}
+  else o+='<text x="'+p[0]+'" y="'+(p[1]-4)+'" font-size="'+fsz+'" text-anchor="middle" font-weight="700" fill="currentColor">'+n[0]+'</text><text x="'+p[0]+'" y="'+(p[1]+13)+'" font-size="'+(n[1].length>14?9.5:11)+'" text-anchor="middle" fill="#555">'+n[1]+'</text>';
   return o;}
  M.E.forEach(function(e,k){s+=edge(e,k);});M.N.forEach(function(n,k){s+=node(n,k);});
  return SF(M.w,M.h,s);}
