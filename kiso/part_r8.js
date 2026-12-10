@@ -55,9 +55,9 @@ var R8=[
 {d:60,caps:[[0,"硝酸カリウムの、60℃の飽和溶液 210グラムを、20℃まで冷やすと、結晶は何グラム出るでしょう。"],[10,"60℃の飽和溶液 210グラムは、水 100グラムと、硝酸カリウム 110グラムです。"],[20,"20℃では、水 100グラムに、32グラムしか溶けません。"],[28,"溶けきれない、110 引く 32 で、78グラムが、結晶として出ます。"],[38,"では、飽和溶液が 420グラムなら、どうでしょう。溶液の量が、2倍なので、析出量も 2倍の、156グラムです。"],[50,"式で書くと、析出量 x と、飽和溶液の質量の比は、78 対 210 と、同じです。"]],
  svg:function(){var o="",sc=1.35,x0=40;
   o+=tt(40,70,"60 ℃",.6,15,"nm","start");
-  o+=G(10,'<rect x="'+x0+'" y="78" width="'+100*sc+'" height="40" style="fill:#CFE6F5;stroke:var(--ink);stroke-width:1.8"/><rect x="'+(x0+100*sc)+'" y="78" width="'+110*sc+'" height="40" style="fill:'+OR13+';fill-opacity:.7;stroke:var(--ink);stroke-width:1.8"/>')+tt(x0+67,104,"水 100 g",10.2,14,"nm")+tt(x0+100*sc+74,104,"KNO₃ 110 g",10.4,14,"nm");
+  o+=G(10,'<rect x="'+x0+'" y="78" width="'+100*sc+'" height="40" style="fill:#2F6496;stroke:var(--ink);stroke-width:1.8"/><rect x="'+(x0+100*sc)+'" y="78" width="'+110*sc+'" height="40" style="fill:'+OR13+';fill-opacity:.7;stroke:var(--ink);stroke-width:1.8"/>')+tt(x0+67,104,"水 100 g",10.2,14,"nm")+tt(x0+100*sc+74,104,"KNO₃ 110 g",10.4,14,"nm");
   o+=tt(40,160,"20 ℃",.6,15,"nm","start");
-  o+=G(20,'<rect x="'+x0+'" y="168" width="'+100*sc+'" height="40" style="fill:#CFE6F5;stroke:var(--ink);stroke-width:1.8"/><rect x="'+(x0+100*sc)+'" y="168" width="'+32*sc+'" height="40" style="fill:'+OR13+';fill-opacity:.7;stroke:var(--ink);stroke-width:1.8"/>')+tt(x0+67,194,"水 100 g",20.2,14,"nm")+tt(x0+100*sc+22,194,"32",20.4,14,"nm");
+  o+=G(20,'<rect x="'+x0+'" y="168" width="'+100*sc+'" height="40" style="fill:#2F6496;stroke:var(--ink);stroke-width:1.8"/><rect x="'+(x0+100*sc)+'" y="168" width="'+32*sc+'" height="40" style="fill:'+OR13+';fill-opacity:.7;stroke:var(--ink);stroke-width:1.8"/>')+tt(x0+67,194,"水 100 g",20.2,14,"nm")+tt(x0+100*sc+22,194,"32",20.4,14,"nm");
   o+=G(28,'<rect x="'+(x0+132*sc)+'" y="168" width="'+78*sc+'" height="40" style="fill:'+RD13+';fill-opacity:.65;stroke:var(--ink);stroke-width:1.8"/>')+tt(x0+132*sc+53,194,"析出 78 g",28.2,14,"nm");
   o+=G(28,'<path d="M'+(x0+100*sc)+' 126 V160" style="stroke:'+RD13+';stroke-width:2;stroke-dasharray:4 3"/>');
   o+=G(10,'<path d="M'+x0+' 232 H'+(x0+210*sc)+'" style="stroke:var(--ink);stroke-width:2"/><path d="M'+x0+' 226 V238 M'+(x0+210*sc)+' 226 V238" style="stroke:var(--ink);stroke-width:2"/>')+tt(x0+105*sc,256,"飽和溶液 210 g",10.4,14,"nm");
@@ -69,11 +69,11 @@ var R8=[
 {d:50,caps:[[0,"硫酸銅(Ⅱ)五水和物は、結晶の中に、水を含んでいます。溶かすと、この水は、溶媒の一部になります。"],[10,"CuSO₄ の式量は 160、5H₂O は 90 で、五水和物の式量は 250 です。"],[20,"たとえば、五水和物 50グラムの中には、CuSO₄ が 32グラム、水が 18グラム、含まれています。"],[30,"20℃の溶解度を 20 として、この五水和物を、飽和にする、水の量を求めましょう。"],[38,"溶質 対 溶媒の比は、20 対 100。溶媒は、160グラムなので、加える水は、142グラムです。"]],
  svg:function(){var o="",sc=3.4,x0=40;
   o+=tt(40,68,"CuSO₄・5H₂O  50 g",.6,15,"nm","start");
-  o+=G(10,'<rect x="'+x0+'" y="78" width="'+32*sc+'" height="44" style="fill:'+OR13+';fill-opacity:.7;stroke:var(--ink);stroke-width:1.8"/><rect x="'+(x0+32*sc)+'" y="78" width="'+18*sc+'" height="44" style="fill:#CFE6F5;stroke:var(--ink);stroke-width:1.8"/>')+tt(x0+16*sc,106,"CuSO₄ 32 g",10.2,13.5,"nm")+tt(x0+41*sc,106,"H₂O 18 g",10.4,13,"nm");
+  o+=G(10,'<rect x="'+x0+'" y="78" width="'+32*sc+'" height="44" style="fill:'+OR13+';fill-opacity:.7;stroke:var(--ink);stroke-width:1.8"/><rect x="'+(x0+32*sc)+'" y="78" width="'+18*sc+'" height="44" style="fill:#2F6496;stroke:var(--ink);stroke-width:1.8"/>')+tt(x0+16*sc,106,"CuSO₄ 32 g",10.2,13.5,"nm")+tt(x0+41*sc,106,"H₂O 18 g",10.4,13,"nm");
   o+=tt(x0,150,"式量: 160 + 90 = 250",14,14,"cl","start");
   o+=G(20,'<rect x="24" y="168" width="400" height="150" rx="12" class="card"/>')+tt(40,196,"溶液の中身",20.2,15,"nm","start");
   o+=G(20.4,'<rect x="40" y="208" width="'+32*sc+'" height="44" style="fill:'+OR13+';fill-opacity:.7;stroke:var(--ink);stroke-width:1.8"/>')+tt(40+16*sc,236,"溶質 32 g",20.6,13.5,"nm");
-  o+=G(30,'<rect x="'+(40+32*sc)+'" y="208" width="'+160*sc*.45+'" height="44" style="fill:#CFE6F5;stroke:var(--ink);stroke-width:1.8"/>')+tt(40+32*sc+160*sc*.225,236,"溶媒 (18 + x) g",30.2,13.5,"nm")+tt(232,284,"20 : 100 = 32 : (18 + x)",38,15,"hv","start");
+  o+=G(30,'<rect x="'+(40+32*sc)+'" y="208" width="'+160*sc*.45+'" height="44" style="fill:#2F6496;stroke:var(--ink);stroke-width:1.8"/>')+tt(40+32*sc+160*sc*.225,236,"溶媒 (18 + x) g",30.2,13.5,"nm")+tt(232,284,"20 : 100 = 32 : (18 + x)",38,15,"hv","start");
   o+=G(10,'<rect x="460" y="62" width="316" height="58" rx="12" class="card"/>')+tt(476,98,"50 g 中の CuSO₄",10.2,16,"nm","start")+G(10.4,fe12(640,92,"=","160","250",10.4,15,"var(--ink)"))+tt(690,98,"× 50 = 32 g",12,15,"nm","start");
   o+=G(38,'<rect x="460" y="136" width="316" height="62" rx="12" class="card"/>')+tt(476,174,"18 + x = 160",38.2,18,"nm","start");
   o+=G(44,'<rect x="460" y="212" width="316" height="62" rx="12" style="fill:'+OR13+';fill-opacity:.14;stroke:'+OR13+';stroke-width:1.8"/>')+tt(618,252,"x = 142 g",44.2,22,"hv");
@@ -93,8 +93,8 @@ var R8=[
 /* 7 まとめ */
 {d:40,caps:[[0,"第8回のまとめです。"],[4,"イオンは、水和して溶けます。似たものは、似たものを溶かします。"],[14,"溶解度は、溶媒 100グラムに、溶ける溶質の最大の質量です。冷やすと、溶解度の差だけ、結晶が出ます。"],[26,"水和物は、結晶の水も、溶媒に数えます。"],[32,"気体の溶解度は、温度が高いほど小さく、圧力、または分圧に比例します。"]],
  svg:function(){var R=[["溶けるしくみ","水和・極性 / 似たものは似たものを溶かす",4],["溶解度","溶媒 100 g に溶ける溶質の最大質量",14],["析出量","溶解度の差 ・ 質量比で計算",20],["水和物","結晶中の水は 溶媒に数える",26],["気体","高温で減る ・ 分圧に比例(ヘンリー)",32]],o="";
-  R.forEach(function(r,i){var y=44+i*54;o+=cardR(24,y,752,46,r[2])+tt(40,y+30,r[0],r[2]+.2,16,"nm","start")+tt(230,y+29,r[1],r[2]+.5,13.5,"cl","start");});
-  o+=pill13(150,314,500,"溶けるしくみ → 量の計算",36,13.5,OR13);return o;}}
+  R.forEach(function(r,i){var y=42+i*50;o+=cardR(24,y,752,42,r[2])+tt(40,y+28,r[0],r[2]+.2,16,"nm","start")+tt(230,y+27,r[1],r[2]+.5,13.5,"cl","start");});
+  o+=pill13(150,298,500,"溶けるしくみ → 量の計算",36,13.5,OR13);return o;}}
 ];
 addHd2(R8,1,[[0,56,"溶解のしくみ"]]);addHd2(R8,2,[[0,42,"溶解度と飽和"]]);addHd2(R8,3,[[0,44,"溶解度曲線"]]);addHd2(R8,4,[[0,60,"析出量の計算"]]);addHd2(R8,5,[[0,50,"水和物の溶解"]]);addHd2(R8,6,[[0,60,"気体の溶解度"]]);addHd2(R8,7,[[0,40,"まとめ"]]);
 askAdd(R8,ask({ans:"1.1×10⁻³ mol",q:"20℃、1.0×10⁵ Pa で、N₂ は水 1 L に 0.70×10⁻³ mol 溶ける。|全圧 2.0×10⁵ Pa の空気(N₂ : O₂ = 4 : 1)では、水 1 L に N₂ が何 mol 溶けるか。",cap:"20℃、1.0×10の5乗 Pa で、窒素は、水 1リットルに、0.70×10のマイナス3乗 mol 溶けます。全圧 2.0×10の5乗 Pa の空気では、窒素は、何 mol 溶けるでしょうか。分圧に、注目しましょう。",

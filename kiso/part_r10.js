@@ -97,7 +97,7 @@ var R10=[
   o+=G(2,'<circle cx="110" cy="136" r="26" style="fill:#B9C4D6;stroke:var(--ink);stroke-width:1.6"/><circle cx="110" cy="136" r="44" style="fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 3"/>');
   for(i=0;i<8;i++)o+=sd8((110+44*Math.cos(i*Math.PI/4)).toFixed(1),(136+44*Math.sin(i*Math.PI/4)).toFixed(1),5,BL13,3+i*.1);
   o+=tt(110,198,"",3,12,"nm");o+=G(3,'<rect x="0" y="0" width="0" height="0"/>');
-  o+=G(18,'<path d="M170 136 H206 M198 128 L208 136 L198 144" style="fill:none;stroke:var(--ink);stroke-width:2.6"/>')+tt(158,168,"多量の電解質",18,12.5,"hv","start");
+  o+=G(18,'<path d="M170 136 H206 M198 128 L208 136 L198 144" style="fill:none;stroke:var(--ink);stroke-width:2.6"/>')+tt(186,112,"多量の電解質",18,12,"hv");
   [[250,150],[290,150],[270,128],[270,172]].forEach(function(p,k){o+=sg10(p[0],p[1],14,"",19+k*.1);});
   [[236,118],[308,120],[236,176],[310,176],[272,100]].forEach(function(p,k){o+=ion(p[0],p[1],8,k%2?"+":"−",k%2?OR13:BL13,20+k*.1,10);});
   o+=tt(350,150,"沈殿",22,14,"hv","end");

@@ -2,7 +2,7 @@
 function drp14s(x1,x2,top,y,t){var m=(x1+x2)/2;return G(t,'<path d="M'+x1+' '+y+' Q'+x1+' '+top+' '+m+' '+top+' Q'+x2+' '+top+' '+x2+' '+y+' Z" style="fill:#BFE0F5;fill-opacity:.65;stroke:#4A90C8;stroke-width:1.8"/>');}
 function ea14s(x1,x2,y,t){var d=x2>x1?1:-1;return G(t,'<path d="M'+x1+' '+y+' H'+x2+' M'+(x2-d*8)+' '+(y-6)+' L'+x2+' '+y+' L'+(x2-d*8)+' '+(y+6)+'" style="fill:none;stroke:'+OR13+';stroke-width:2.4"/>');}
 function pn14s(x0,lc,ln,rc,rn,ion1,t,msgA,msgB){var o="";
-  o+=G(t,'<rect x="'+(x0+30)+'" y="190" width="155" height="40" style="fill:'+lc+';stroke:var(--ink);stroke-width:1.8"/><rect x="'+(x0+185)+'" y="190" width="155" height="40" style="fill:'+rc+';stroke:var(--ink);stroke-width:1.8"/>')+tt(x0+107,208,ln,t+.2,14,"nm")+tt(x0+263,208,rn,t+.2,14,"nm");
+  o+=G(t,'<rect x="'+(x0+30)+'" y="190" width="155" height="40" style="fill:'+lc+';stroke:var(--ink);stroke-width:1.8"/><rect x="'+(x0+185)+'" y="190" width="155" height="40" style="fill:'+rc+';stroke:var(--ink);stroke-width:1.8"/>')+tc12(x0+107,214,ln,t+.2,15,"#202226")+tc12(x0+263,214,rn,t+.2,15,"#202226");
   o+=drp14s(x0+85,x0+285,132,190,t+.4);
   o+=ion(x0+130,168,13,ion1,OR13,t+1,8.5);
   o+=ion(x0+240,168,13,"OH⁻",TL13,t+1.4,9);
@@ -15,7 +15,7 @@ var R14S=[
 /* 1 鉄の腐食 */
 {d:52,caps:[[0,"鉄が、さびることを、腐食といいます。水と酸素があると、鉄の表面で、小さな電池ができて、腐食が進みます。"],[10,"水滴の中心は、酸素が少なく、鉄が、電子を放出して、鉄(Ⅱ)イオンになります。ここが、負極です。"],[22,"電子は、鉄の中を移動して、水滴の縁へ行きます。縁は、酸素が多く、酸素が、電子を受け取ります。ここが、正極です。"],[34,"できた鉄(Ⅱ)イオンと、水酸化物イオンが結びついて、さらに酸化されて、赤さびになります。"]],
  svg:function(){var o="";
-  o+=G(.6,'<rect x="40" y="210" width="400" height="46" style="fill:#C9CED6;stroke:var(--ink);stroke-width:1.8"/>')+tt(70,246,"鉄",.8,14,"nm");
+  o+=G(.6,'<rect x="40" y="210" width="400" height="46" style="fill:#C9CED6;stroke:var(--ink);stroke-width:1.8"/>')+tc12(70,240,"鉄",.8,15,"#202226");
   o+=drp14s(100,380,128,210,1);
   o+=G(22,'<path d="M125 98 V170 M118 160 L125 170 L132 160 M355 98 V170 M348 160 L355 170 L362 160" style="fill:none;stroke:'+TL13+';stroke-width:2.4"/>')+tt(125,92,"O₂",22.2,13,"hv")+tt(355,92,"O₂",22.2,13,"hv");
   o+=ion(240,188,13,"Fe²⁺",OR13,10,8.5)+ion(150,192,12,"OH⁻",TL13,24,9)+ion(330,192,12,"OH⁻",TL13,24.4,9);
@@ -37,8 +37,8 @@ var R14S=[
 {d:48,caps:[[0,"鉄の表面を、別の金属で、おおったものが、めっきです。傷がついたとき、違いが出ます。"],[8,"トタンは、鉄に、亜鉛をめっきしたものです。傷がついても、亜鉛のほうが、先に溶けるので、鉄は、さびにくいです。"],[26,"ブリキは、鉄に、スズをめっきしたものです。スズは、鉄より、イオン化傾向が小さいので、傷がつくと、鉄が先に溶けて、かえって、さびやすくなります。"],[42,"傷がつくまでは、どちらも、水と酸素を、さえぎるので、さびにくいです。"]],
  svg:function(){var o="";
   function sec(x0,coat,cn,t,metalIon,ionX,dir,m1,m2,msg){var q="";
-    q+=G(t,'<rect x="'+(x0+20)+'" y="198" width="330" height="40" style="fill:#C9CED6;stroke:var(--ink);stroke-width:1.8"/>')+tt(x0+185,226,"Fe",t+.2,13,"nm");
-    q+=G(t,'<rect x="'+(x0+20)+'" y="170" width="140" height="28" style="fill:'+coat+';stroke:var(--ink);stroke-width:1.8"/><rect x="'+(x0+210)+'" y="170" width="140" height="28" style="fill:'+coat+';stroke:var(--ink);stroke-width:1.8"/>')+tt(x0+90,189,cn,t+.2,13,"nm")+tt(x0+280,189,cn,t+.2,13,"nm");
+    q+=G(t,'<rect x="'+(x0+20)+'" y="198" width="330" height="40" style="fill:#C9CED6;stroke:var(--ink);stroke-width:1.8"/>')+tc12(x0+185,224,"Fe",t+.2,14,"#202226");
+    q+=G(t,'<rect x="'+(x0+20)+'" y="170" width="140" height="28" style="fill:'+coat+';stroke:var(--ink);stroke-width:1.8"/><rect x="'+(x0+210)+'" y="170" width="140" height="28" style="fill:'+coat+';stroke:var(--ink);stroke-width:1.8"/>')+tc12(x0+90,190,cn,t+.2,14,"#202226")+tc12(x0+280,190,cn,t+.2,14,"#202226");
     q+=drp14s(x0+80,x0+290,116,170,t+.6);
     q+=ion(x0+ionX,146,12,metalIon,OR13,t+1.4,8.5);
     q+=tt(x0+185,189,"傷",t+.8,11,"cl");

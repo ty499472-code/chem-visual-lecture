@@ -60,7 +60,7 @@ var R17=[
  svg:function(){var o="";
   o+=G(.4,'<path d="M80 54 V300 H500" style="fill:none;stroke:var(--ink);stroke-width:2"/>')+tt(48,178,"生成物",.6,13,"cl")+tt(500,322,"時間",.6,13,"cl","end");
   o+=G(8,'<path d="M80 300 C240 290,380 170,490 150" style="fill:none;stroke:'+BL13+';stroke-width:3.4;stroke-linecap:round"/>')+tt(300,260,"触媒なし",8.4,14,"hv","start");
-  o+=G(14,'<path d="M80 300 C120 210,200 154,490 150" style="fill:none;stroke:'+OR13+';stroke-width:3.4;stroke-linecap:round"/>')+tt(150,200,"触媒あり",14.4,14,"hv","start");
+  o+=G(14,'<path d="M80 300 C120 210,200 154,490 150" style="fill:none;stroke:'+OR13+';stroke-width:3.4;stroke-linecap:round"/>')+tt(146,174,"触媒あり",14.4,14,"hv","end");
   o+=G(26,'<path d="M80 150 H496" style="fill:none;stroke:'+RD13+';stroke-width:2;stroke-dasharray:6 5"/>')+tt(300,138,"到達する量は同じ",26.4,14,"hv");
   o+=cd10(530,70,246,110,12)+tt(653,102,"到達する時間",12.2,14,"nm")+tt(653,136,"短くなる",12.6,22,"hv");
   o+=cd10(530,196,246,110,26)+tt(653,228,"平衡の位置",26.2,14,"nm")+tt(653,262,"変わらない",26.6,22,"hv");

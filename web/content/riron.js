@@ -26,7 +26,7 @@ var R1=[
   o+=G(14.4,tc12(228,246,"大気圧",14.4,14,RD13)+tc12(228,264,"が押す",14.6,12,RD13));
   o+=G(28,tc12(170,52,"重さ = 大気圧",28,14,BL13));
   o+=G(38,'<rect x="330" y="56" width="450" height="130" rx="12" class="card"/>')+tc12(555,86,"1 atm =",38.2,18,INK13)+tc12(555,118,"760 mmHg",39,22,OR13)+tc12(555,150,"= 1.013 × 10⁵ Pa",40,22,OR13)+tc12(555,176,"≒ 1.0 × 10⁵ Pa",41,15,"var(--muted)");
-  o+=G(48,'<rect x="330" y="204" width="450" height="102" rx="12" style="fill:'+OR13+';fill-opacity:.12;stroke:'+OR13+';stroke-width:1.6"/>')+G(48.4,fe12(360,252,"380 mmHg =","380","760",48.4,22,"var(--ink)"))+tt(588,258,"atm = 0.50 atm",50,20,"hv","start");
+  o+=G(48,'<rect x="330" y="204" width="450" height="102" rx="12" style="fill:'+OR13+';fill-opacity:.12;stroke:'+OR13+';stroke-width:1.6"/>')+G(48.4,fe12(360,252,"380 mmHg =","380","760",48.4,22,"var(--ink)"))+tt(546,258,"atm = 0.50 atm",50,20,"hv","start");
   return o;}},
 /* 3 ボイルの法則 */
 {d:72,caps:[[0,"温度が一定のとき、気体の体積と圧力の関係を、見てみましょう。右のグラフの縦軸は、壁に当たる分子の、衝突の回数です。"],[8,"ピストンを押して、体積を、半分にします。同じ数の分子が、半分の空間に、集まるので、壁への衝突が増えて、圧力は、2倍になります。"],[26,"さらに、体積を、4分の1にすると、圧力は、4倍です。"],[38,"壁への衝突の回数が、圧力の大きさです。そこで、縦軸を、圧力 P に、書き換えます。このように、一定量の気体では、温度が一定のとき、圧力 P は、体積 V に、反比例します。これを、ボイルの法則といいます。"],[54,"式で書くと、P × V = 一定。変化の前後では、P₁ × V₁ = P₂ × V₂ です。"],[64,"グラフは、反比例の曲線になります。"]],
@@ -46,7 +46,7 @@ var R1=[
 /* 4(→5) シャルルの法則 */
 {d:68,caps:[[0,"次は、圧力が一定のとき、体積と温度の関係です。"],[8,"気体を、温めると、分子の熱運動が、激しくなります。分子が、壁を強く押すので、ピストンが、持ち上がり、体積が、増えます。"],[24,"0 ℃ の気体は、温度が 1 ℃ 上がるごとに、0 ℃ のときの体積の、273 分の 1 ずつ、増えます。"],[38,"グラフにすると、直線です。この直線を、左へ延ばすと、−273 ℃ で、体積が 0 になります。"],[52,"このように、圧力一定のとき、一定量の気体の体積は、温度が 1 ℃ 上がるごとに、一定の割合で、増えます。これを、シャルルの法則といいます。"]],
  svg:function(){var o="";
-  o+=cyl1(30,120,296,80,.6,6,50,GB1)+tc12(90,318,"0 ℃",.8,15,BL13)+G(10,cyl1(190,120,296,160,10,6,130,GC1))+G(10.4,tc12(250,318,"273 ℃",10.4,15,RD13))+G(14,tc12(250,100,"体積 2倍",14,14,RD13))+tc12(90,184,"体積 V₀",.8,14,INK13);
+  o+=cyl1(30,120,296,80,.6,6,50,GB1)+tc12(90,318,"0 ℃",.8,15,BL13)+G(10,cyl1(190,120,296,160,10,6,130,GC1))+G(10.4,tc12(250,318,"273 ℃",10.4,15,RD13))+G(14,tc12(250,100,"体積 2倍",14,14,RD13))+tc12(90,146,"体積 V₀",.8,14,INK13);
   o+=G(24,a10(160,200,186,200,24,OR13,3));
   o+=G(30,'<rect x="350" y="46" width="430" height="270" rx="12" class="card"/><path d="M370 276 H760 M574 276 V70" style="stroke:var(--ink);stroke-width:2;fill:none"/>')+tc12(565,64,"体積 V と温度 t",30.2,14,INK13)+tc12(748,296,"t [℃]",30.4,12,"var(--muted)")+tc12(592,80,"V",30.6,13,"var(--muted)");
   o+=G(38,'<path d="M404 276 L744 118" style="stroke:'+OR13+';stroke-width:3.4;fill:none"/>');
@@ -193,7 +193,7 @@ var R10=[
   o+=G(2,'<circle cx="110" cy="136" r="26" style="fill:#B9C4D6;stroke:var(--ink);stroke-width:1.6"/><circle cx="110" cy="136" r="44" style="fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 3"/>');
   for(i=0;i<8;i++)o+=sd8((110+44*Math.cos(i*Math.PI/4)).toFixed(1),(136+44*Math.sin(i*Math.PI/4)).toFixed(1),5,BL13,3+i*.1);
   o+=tt(110,198,"",3,12,"nm");o+=G(3,'<rect x="0" y="0" width="0" height="0"/>');
-  o+=G(18,'<path d="M170 136 H206 M198 128 L208 136 L198 144" style="fill:none;stroke:var(--ink);stroke-width:2.6"/>')+tt(158,168,"多量の電解質",18,12.5,"hv","start");
+  o+=G(18,'<path d="M170 136 H206 M198 128 L208 136 L198 144" style="fill:none;stroke:var(--ink);stroke-width:2.6"/>')+tt(186,112,"多量の電解質",18,12,"hv");
   [[250,150],[290,150],[270,128],[270,172]].forEach(function(p,k){o+=sg10(p[0],p[1],14,"",19+k*.1);});
   [[236,118],[308,120],[236,176],[310,176],[272,100]].forEach(function(p,k){o+=ion(p[0],p[1],8,k%2?"+":"−",k%2?OR13:BL13,20+k*.1,10);});
   o+=tt(350,150,"沈殿",22,14,"hv","end");
@@ -405,7 +405,7 @@ var R13=[
 /* 5 ファラデーの法則 */
 {d:40,caps:[[0,"電気分解で、変化する物質の量は、流れた電気量に、比例します。これを、ファラデーの法則といいます。"],[10,"電気量は、電流 かける 時間です。単位は、クーロンです。"],[18,"電子 1 mol あたりの、電気量を、ファラデー定数といい、およそ 9.65×10の4乗 クーロン毎モルです。"],[28,"電気量を、ファラデー定数で割ると、流れた電子の、物質量がわかります。あとは、反応式の係数比で、物質量を求めます。"]],
  svg:function(){var o="",B=[["Q = I × t","電気量 [C]",10],["÷ F","F = 9.65×10⁴ C/mol",18],["電子の物質量","n(e⁻) [mol]",28],["係数比","反応式で決まる",32],["物質の量","mol → g・L",36]];
-  B.forEach(function(a,k){var x=24+k*152;o+=G(a[2],'<rect x="'+x+'" y="96" width="136" height="92" rx="12" class="card"/>')+tt(x+68,132,a[0],a[2]+.2,k==2?16:17,"hv")+tt(x+68,164,a[1],a[2]+.5,12,"cl");if(k<4)o+=G(a[2]+.8,'<path d="M'+(x+138)+' 142 H'+(x+148)+'" style="stroke:var(--ink);stroke-width:2.4"/>');});
+  B.forEach(function(a,k){var x=24+k*152;o+=G(a[2],'<rect x="'+x+'" y="96" width="128" height="92" rx="12" class="card"/>')+tt(x+64,132,a[0],a[2]+.2,k==2?16:17,"hv")+tt(x+64,164,a[1],a[2]+.5,12,"cl");if(k<4)o+=G(a[2]+.8,'<path d="M'+(x+131)+' 142 H'+(x+144)+'" style="stroke:'+OR13+';stroke-width:2.6"/><path d="M'+(x+149)+' 142 L'+(x+141)+' 137 L'+(x+141)+' 147 Z" style="fill:'+OR13+'"/>');});
   o+=G(18,'<rect x="24" y="214" width="752" height="96" rx="12" style="fill:'+OR13+';fill-opacity:.14;stroke:'+OR13+';stroke-width:1.8"/>')+tt(400,252,"ファラデー定数 F = 9.65×10⁴ C/mol",18.2,19,"hv")+tt(400,286,"電子 1 mol あたりの電気量",18.5,14,"nm");
   return o;}},
 /* 6 計算 */
@@ -503,7 +503,7 @@ askAdd(R14,ask({ans:"1.93×10⁴ C",q:"銅の電解精錬で、陰極に銅が 6
 function drp14s(x1,x2,top,y,t){var m=(x1+x2)/2;return G(t,'<path d="M'+x1+' '+y+' Q'+x1+' '+top+' '+m+' '+top+' Q'+x2+' '+top+' '+x2+' '+y+' Z" style="fill:#BFE0F5;fill-opacity:.65;stroke:#4A90C8;stroke-width:1.8"/>');}
 function ea14s(x1,x2,y,t){var d=x2>x1?1:-1;return G(t,'<path d="M'+x1+' '+y+' H'+x2+' M'+(x2-d*8)+' '+(y-6)+' L'+x2+' '+y+' L'+(x2-d*8)+' '+(y+6)+'" style="fill:none;stroke:'+OR13+';stroke-width:2.4"/>');}
 function pn14s(x0,lc,ln,rc,rn,ion1,t,msgA,msgB){var o="";
-  o+=G(t,'<rect x="'+(x0+30)+'" y="190" width="155" height="40" style="fill:'+lc+';stroke:var(--ink);stroke-width:1.8"/><rect x="'+(x0+185)+'" y="190" width="155" height="40" style="fill:'+rc+';stroke:var(--ink);stroke-width:1.8"/>')+tt(x0+107,208,ln,t+.2,14,"nm")+tt(x0+263,208,rn,t+.2,14,"nm");
+  o+=G(t,'<rect x="'+(x0+30)+'" y="190" width="155" height="40" style="fill:'+lc+';stroke:var(--ink);stroke-width:1.8"/><rect x="'+(x0+185)+'" y="190" width="155" height="40" style="fill:'+rc+';stroke:var(--ink);stroke-width:1.8"/>')+tc12(x0+107,214,ln,t+.2,15,"#202226")+tc12(x0+263,214,rn,t+.2,15,"#202226");
   o+=drp14s(x0+85,x0+285,132,190,t+.4);
   o+=ion(x0+130,168,13,ion1,OR13,t+1,8.5);
   o+=ion(x0+240,168,13,"OH⁻",TL13,t+1.4,9);
@@ -516,7 +516,7 @@ var R14S=[
 /* 1 鉄の腐食 */
 {d:52,caps:[[0,"鉄が、さびることを、腐食といいます。水と酸素があると、鉄の表面で、小さな電池ができて、腐食が進みます。"],[10,"水滴の中心は、酸素が少なく、鉄が、電子を放出して、鉄(Ⅱ)イオンになります。ここが、負極です。"],[22,"電子は、鉄の中を移動して、水滴の縁へ行きます。縁は、酸素が多く、酸素が、電子を受け取ります。ここが、正極です。"],[34,"できた鉄(Ⅱ)イオンと、水酸化物イオンが結びついて、さらに酸化されて、赤さびになります。"]],
  svg:function(){var o="";
-  o+=G(.6,'<rect x="40" y="210" width="400" height="46" style="fill:#C9CED6;stroke:var(--ink);stroke-width:1.8"/>')+tt(70,246,"鉄",.8,14,"nm");
+  o+=G(.6,'<rect x="40" y="210" width="400" height="46" style="fill:#C9CED6;stroke:var(--ink);stroke-width:1.8"/>')+tc12(70,240,"鉄",.8,15,"#202226");
   o+=drp14s(100,380,128,210,1);
   o+=G(22,'<path d="M125 98 V170 M118 160 L125 170 L132 160 M355 98 V170 M348 160 L355 170 L362 160" style="fill:none;stroke:'+TL13+';stroke-width:2.4"/>')+tt(125,92,"O₂",22.2,13,"hv")+tt(355,92,"O₂",22.2,13,"hv");
   o+=ion(240,188,13,"Fe²⁺",OR13,10,8.5)+ion(150,192,12,"OH⁻",TL13,24,9)+ion(330,192,12,"OH⁻",TL13,24.4,9);
@@ -538,8 +538,8 @@ var R14S=[
 {d:48,caps:[[0,"鉄の表面を、別の金属で、おおったものが、めっきです。傷がついたとき、違いが出ます。"],[8,"トタンは、鉄に、亜鉛をめっきしたものです。傷がついても、亜鉛のほうが、先に溶けるので、鉄は、さびにくいです。"],[26,"ブリキは、鉄に、スズをめっきしたものです。スズは、鉄より、イオン化傾向が小さいので、傷がつくと、鉄が先に溶けて、かえって、さびやすくなります。"],[42,"傷がつくまでは、どちらも、水と酸素を、さえぎるので、さびにくいです。"]],
  svg:function(){var o="";
   function sec(x0,coat,cn,t,metalIon,ionX,dir,m1,m2,msg){var q="";
-    q+=G(t,'<rect x="'+(x0+20)+'" y="198" width="330" height="40" style="fill:#C9CED6;stroke:var(--ink);stroke-width:1.8"/>')+tt(x0+185,226,"Fe",t+.2,13,"nm");
-    q+=G(t,'<rect x="'+(x0+20)+'" y="170" width="140" height="28" style="fill:'+coat+';stroke:var(--ink);stroke-width:1.8"/><rect x="'+(x0+210)+'" y="170" width="140" height="28" style="fill:'+coat+';stroke:var(--ink);stroke-width:1.8"/>')+tt(x0+90,189,cn,t+.2,13,"nm")+tt(x0+280,189,cn,t+.2,13,"nm");
+    q+=G(t,'<rect x="'+(x0+20)+'" y="198" width="330" height="40" style="fill:#C9CED6;stroke:var(--ink);stroke-width:1.8"/>')+tc12(x0+185,224,"Fe",t+.2,14,"#202226");
+    q+=G(t,'<rect x="'+(x0+20)+'" y="170" width="140" height="28" style="fill:'+coat+';stroke:var(--ink);stroke-width:1.8"/><rect x="'+(x0+210)+'" y="170" width="140" height="28" style="fill:'+coat+';stroke:var(--ink);stroke-width:1.8"/>')+tc12(x0+90,190,cn,t+.2,14,"#202226")+tc12(x0+280,190,cn,t+.2,14,"#202226");
     q+=drp14s(x0+80,x0+290,116,170,t+.6);
     q+=ion(x0+ionX,146,12,metalIon,OR13,t+1.4,8.5);
     q+=tt(x0+185,189,"傷",t+.8,11,"cl");
@@ -806,7 +806,7 @@ var R17=[
  svg:function(){var o="";
   o+=G(.4,'<path d="M80 54 V300 H500" style="fill:none;stroke:var(--ink);stroke-width:2"/>')+tt(48,178,"生成物",.6,13,"cl")+tt(500,322,"時間",.6,13,"cl","end");
   o+=G(8,'<path d="M80 300 C240 290,380 170,490 150" style="fill:none;stroke:'+BL13+';stroke-width:3.4;stroke-linecap:round"/>')+tt(300,260,"触媒なし",8.4,14,"hv","start");
-  o+=G(14,'<path d="M80 300 C120 210,200 154,490 150" style="fill:none;stroke:'+OR13+';stroke-width:3.4;stroke-linecap:round"/>')+tt(150,200,"触媒あり",14.4,14,"hv","start");
+  o+=G(14,'<path d="M80 300 C120 210,200 154,490 150" style="fill:none;stroke:'+OR13+';stroke-width:3.4;stroke-linecap:round"/>')+tt(146,174,"触媒あり",14.4,14,"hv","end");
   o+=G(26,'<path d="M80 150 H496" style="fill:none;stroke:'+RD13+';stroke-width:2;stroke-dasharray:6 5"/>')+tt(300,138,"到達する量は同じ",26.4,14,"hv");
   o+=cd10(530,70,246,110,12)+tt(653,102,"到達する時間",12.2,14,"nm")+tt(653,136,"短くなる",12.6,22,"hv");
   o+=cd10(530,196,246,110,26)+tt(653,228,"平衡の位置",26.2,14,"nm")+tt(653,262,"変わらない",26.6,22,"hv");
@@ -1633,9 +1633,9 @@ var R8=[
 {d:60,caps:[[0,"硝酸カリウムの、60℃の飽和溶液 210グラムを、20℃まで冷やすと、結晶は何グラム出るでしょう。"],[10,"60℃の飽和溶液 210グラムは、水 100グラムと、硝酸カリウム 110グラムです。"],[20,"20℃では、水 100グラムに、32グラムしか溶けません。"],[28,"溶けきれない、110 引く 32 で、78グラムが、結晶として出ます。"],[38,"では、飽和溶液が 420グラムなら、どうでしょう。溶液の量が、2倍なので、析出量も 2倍の、156グラムです。"],[50,"式で書くと、析出量 x と、飽和溶液の質量の比は、78 対 210 と、同じです。"]],
  svg:function(){var o="",sc=1.35,x0=40;
   o+=tt(40,70,"60 ℃",.6,15,"nm","start");
-  o+=G(10,'<rect x="'+x0+'" y="78" width="'+100*sc+'" height="40" style="fill:#CFE6F5;stroke:var(--ink);stroke-width:1.8"/><rect x="'+(x0+100*sc)+'" y="78" width="'+110*sc+'" height="40" style="fill:'+OR13+';fill-opacity:.7;stroke:var(--ink);stroke-width:1.8"/>')+tt(x0+67,104,"水 100 g",10.2,14,"nm")+tt(x0+100*sc+74,104,"KNO₃ 110 g",10.4,14,"nm");
+  o+=G(10,'<rect x="'+x0+'" y="78" width="'+100*sc+'" height="40" style="fill:#2F6496;stroke:var(--ink);stroke-width:1.8"/><rect x="'+(x0+100*sc)+'" y="78" width="'+110*sc+'" height="40" style="fill:'+OR13+';fill-opacity:.7;stroke:var(--ink);stroke-width:1.8"/>')+tt(x0+67,104,"水 100 g",10.2,14,"nm")+tt(x0+100*sc+74,104,"KNO₃ 110 g",10.4,14,"nm");
   o+=tt(40,160,"20 ℃",.6,15,"nm","start");
-  o+=G(20,'<rect x="'+x0+'" y="168" width="'+100*sc+'" height="40" style="fill:#CFE6F5;stroke:var(--ink);stroke-width:1.8"/><rect x="'+(x0+100*sc)+'" y="168" width="'+32*sc+'" height="40" style="fill:'+OR13+';fill-opacity:.7;stroke:var(--ink);stroke-width:1.8"/>')+tt(x0+67,194,"水 100 g",20.2,14,"nm")+tt(x0+100*sc+22,194,"32",20.4,14,"nm");
+  o+=G(20,'<rect x="'+x0+'" y="168" width="'+100*sc+'" height="40" style="fill:#2F6496;stroke:var(--ink);stroke-width:1.8"/><rect x="'+(x0+100*sc)+'" y="168" width="'+32*sc+'" height="40" style="fill:'+OR13+';fill-opacity:.7;stroke:var(--ink);stroke-width:1.8"/>')+tt(x0+67,194,"水 100 g",20.2,14,"nm")+tt(x0+100*sc+22,194,"32",20.4,14,"nm");
   o+=G(28,'<rect x="'+(x0+132*sc)+'" y="168" width="'+78*sc+'" height="40" style="fill:'+RD13+';fill-opacity:.65;stroke:var(--ink);stroke-width:1.8"/>')+tt(x0+132*sc+53,194,"析出 78 g",28.2,14,"nm");
   o+=G(28,'<path d="M'+(x0+100*sc)+' 126 V160" style="stroke:'+RD13+';stroke-width:2;stroke-dasharray:4 3"/>');
   o+=G(10,'<path d="M'+x0+' 232 H'+(x0+210*sc)+'" style="stroke:var(--ink);stroke-width:2"/><path d="M'+x0+' 226 V238 M'+(x0+210*sc)+' 226 V238" style="stroke:var(--ink);stroke-width:2"/>')+tt(x0+105*sc,256,"飽和溶液 210 g",10.4,14,"nm");
@@ -1647,11 +1647,11 @@ var R8=[
 {d:50,caps:[[0,"硫酸銅(Ⅱ)五水和物は、結晶の中に、水を含んでいます。溶かすと、この水は、溶媒の一部になります。"],[10,"CuSO₄ の式量は 160、5H₂O は 90 で、五水和物の式量は 250 です。"],[20,"たとえば、五水和物 50グラムの中には、CuSO₄ が 32グラム、水が 18グラム、含まれています。"],[30,"20℃の溶解度を 20 として、この五水和物を、飽和にする、水の量を求めましょう。"],[38,"溶質 対 溶媒の比は、20 対 100。溶媒は、160グラムなので、加える水は、142グラムです。"]],
  svg:function(){var o="",sc=3.4,x0=40;
   o+=tt(40,68,"CuSO₄・5H₂O  50 g",.6,15,"nm","start");
-  o+=G(10,'<rect x="'+x0+'" y="78" width="'+32*sc+'" height="44" style="fill:'+OR13+';fill-opacity:.7;stroke:var(--ink);stroke-width:1.8"/><rect x="'+(x0+32*sc)+'" y="78" width="'+18*sc+'" height="44" style="fill:#CFE6F5;stroke:var(--ink);stroke-width:1.8"/>')+tt(x0+16*sc,106,"CuSO₄ 32 g",10.2,13.5,"nm")+tt(x0+41*sc,106,"H₂O 18 g",10.4,13,"nm");
+  o+=G(10,'<rect x="'+x0+'" y="78" width="'+32*sc+'" height="44" style="fill:'+OR13+';fill-opacity:.7;stroke:var(--ink);stroke-width:1.8"/><rect x="'+(x0+32*sc)+'" y="78" width="'+18*sc+'" height="44" style="fill:#2F6496;stroke:var(--ink);stroke-width:1.8"/>')+tt(x0+16*sc,106,"CuSO₄ 32 g",10.2,13.5,"nm")+tt(x0+41*sc,106,"H₂O 18 g",10.4,13,"nm");
   o+=tt(x0,150,"式量: 160 + 90 = 250",14,14,"cl","start");
   o+=G(20,'<rect x="24" y="168" width="400" height="150" rx="12" class="card"/>')+tt(40,196,"溶液の中身",20.2,15,"nm","start");
   o+=G(20.4,'<rect x="40" y="208" width="'+32*sc+'" height="44" style="fill:'+OR13+';fill-opacity:.7;stroke:var(--ink);stroke-width:1.8"/>')+tt(40+16*sc,236,"溶質 32 g",20.6,13.5,"nm");
-  o+=G(30,'<rect x="'+(40+32*sc)+'" y="208" width="'+160*sc*.45+'" height="44" style="fill:#CFE6F5;stroke:var(--ink);stroke-width:1.8"/>')+tt(40+32*sc+160*sc*.225,236,"溶媒 (18 + x) g",30.2,13.5,"nm")+tt(232,284,"20 : 100 = 32 : (18 + x)",38,15,"hv","start");
+  o+=G(30,'<rect x="'+(40+32*sc)+'" y="208" width="'+160*sc*.45+'" height="44" style="fill:#2F6496;stroke:var(--ink);stroke-width:1.8"/>')+tt(40+32*sc+160*sc*.225,236,"溶媒 (18 + x) g",30.2,13.5,"nm")+tt(232,284,"20 : 100 = 32 : (18 + x)",38,15,"hv","start");
   o+=G(10,'<rect x="460" y="62" width="316" height="58" rx="12" class="card"/>')+tt(476,98,"50 g 中の CuSO₄",10.2,16,"nm","start")+G(10.4,fe12(640,92,"=","160","250",10.4,15,"var(--ink)"))+tt(690,98,"× 50 = 32 g",12,15,"nm","start");
   o+=G(38,'<rect x="460" y="136" width="316" height="62" rx="12" class="card"/>')+tt(476,174,"18 + x = 160",38.2,18,"nm","start");
   o+=G(44,'<rect x="460" y="212" width="316" height="62" rx="12" style="fill:'+OR13+';fill-opacity:.14;stroke:'+OR13+';stroke-width:1.8"/>')+tt(618,252,"x = 142 g",44.2,22,"hv");
@@ -1671,8 +1671,8 @@ var R8=[
 /* 7 まとめ */
 {d:40,caps:[[0,"第8回のまとめです。"],[4,"イオンは、水和して溶けます。似たものは、似たものを溶かします。"],[14,"溶解度は、溶媒 100グラムに、溶ける溶質の最大の質量です。冷やすと、溶解度の差だけ、結晶が出ます。"],[26,"水和物は、結晶の水も、溶媒に数えます。"],[32,"気体の溶解度は、温度が高いほど小さく、圧力、または分圧に比例します。"]],
  svg:function(){var R=[["溶けるしくみ","水和・極性 / 似たものは似たものを溶かす",4],["溶解度","溶媒 100 g に溶ける溶質の最大質量",14],["析出量","溶解度の差 ・ 質量比で計算",20],["水和物","結晶中の水は 溶媒に数える",26],["気体","高温で減る ・ 分圧に比例(ヘンリー)",32]],o="";
-  R.forEach(function(r,i){var y=44+i*54;o+=cardR(24,y,752,46,r[2])+tt(40,y+30,r[0],r[2]+.2,16,"nm","start")+tt(230,y+29,r[1],r[2]+.5,13.5,"cl","start");});
-  o+=pill13(150,314,500,"溶けるしくみ → 量の計算",36,13.5,OR13);return o;}}
+  R.forEach(function(r,i){var y=42+i*50;o+=cardR(24,y,752,42,r[2])+tt(40,y+28,r[0],r[2]+.2,16,"nm","start")+tt(230,y+27,r[1],r[2]+.5,13.5,"cl","start");});
+  o+=pill13(150,298,500,"溶けるしくみ → 量の計算",36,13.5,OR13);return o;}}
 ];
 addHd2(R8,1,[[0,56,"溶解のしくみ"]]);addHd2(R8,2,[[0,42,"溶解度と飽和"]]);addHd2(R8,3,[[0,44,"溶解度曲線"]]);addHd2(R8,4,[[0,60,"析出量の計算"]]);addHd2(R8,5,[[0,50,"水和物の溶解"]]);addHd2(R8,6,[[0,60,"気体の溶解度"]]);addHd2(R8,7,[[0,40,"まとめ"]]);
 askAdd(R8,ask({ans:"1.1×10⁻³ mol",q:"20℃、1.0×10⁵ Pa で、N₂ は水 1 L に 0.70×10⁻³ mol 溶ける。|全圧 2.0×10⁵ Pa の空気(N₂ : O₂ = 4 : 1)では、水 1 L に N₂ が何 mol 溶けるか。",cap:"20℃、1.0×10の5乗 Pa で、窒素は、水 1リットルに、0.70×10のマイナス3乗 mol 溶けます。全圧 2.0×10の5乗 Pa の空気では、窒素は、何 mol 溶けるでしょうか。分圧に、注目しましょう。",
@@ -1772,6 +1772,20 @@ askAdd(R9,ask({ans:"−1.11 ℃",q:"CaCl₂ 0.10 mol を水 500 g に溶かし�
  figA:function(r){var o="";o+=tt(40,148,"粒子 3 個",r,16,"nm","start")+G(r+.4,fe12(130,144,"m =","0.10 × 3","0.500",r+.4,16,"var(--ink)"))+tt(300,150,"= 0.60 mol/kg",r+1,16,"nm","start")+tt(40,200,"Δt_f = 1.85 × 0.60 = 1.11 K",r+3,16,"nm","start")+pill13(40,236,330,"凝固点 = −1.11 ℃",r+5,17,OR13);return o;}}),7);
 
 BOOKS[1].vid={1:R1,2:R2,3:R3,4:R4,5:R5,6:R6,7:R7,8:R8,9:R9,10:R10,11:R11,12:R12,13:R13,14:R14,"補14":R14S,15:R15,16:R16,17:R17,18:R18,19:R19,20:R20,21:R21};
+/* ========== 理論化学: 表示の仕上げ(小文字の添字・上付きの 0) ========== */
+(function(){if(typeof BOOKS==="undefined"||!BOOKS[1]||!BOOKS[1].vid)return;
+ var SUP={"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"−","⁺":"+"};
+ var reSub=/(Δt|K)_(b|f)/g,reSup=/[⁻⁺]?[¹²³⁴⁵⁶⁷⁸⁹]*⁰[⁰¹²³⁴⁵⁶⁷⁸⁹]*/g;
+ function dig(m){return m.split("").map(function(c){return SUP[c]||c;}).join("");}
+ function fixSvg(h){return h.replace(reSub,function(m,a,b){return a+'<tspan dy="0.26em" font-size="68%">'+b+'</tspan><tspan dy="-0.26em">​</tspan>';})
+  .replace(/>([^<]*)</g,function(m,t){return t.indexOf("⁰")<0?m:">"+t.replace(reSup,function(x){return '<tspan dy="-0.42em" font-size="66%">'+dig(x)+'</tspan><tspan dy="0.42em">​</tspan>';})+"<";});}
+ function fixCap(t){return t.replace(reSub,"$1<sub>$2</sub>").replace(reSup,function(x){return "<sup>"+dig(x)+"</sup>";});}
+ Object.keys(BOOKS[1].vid).forEach(function(k){var v=BOOKS[1].vid[k];(v.sc||v).forEach(function(s){
+  if(s.__fx)return;s.__fx=1;
+  if(typeof s.svg==="function"){var f=s.svg;s.svg=function(p,e){var h=f.apply(this,arguments);return typeof h==="string"?fixSvg(h):h;};}
+  if(s.caps)s.caps=s.caps.map(function(c){return typeof c[1]==="string"?[c[0],fixCap(c[1])].concat(c.slice(2)):c;});});});
+})();
+
 /* ========== 理論化学: ★電気分解マスター★(章「物質の変化とエネルギー」の資料) ========== */
 (function(){
 var SH=window.SHIRYO||(window.SHIRYO={});
