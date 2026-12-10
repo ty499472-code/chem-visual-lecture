@@ -14,3 +14,7 @@ PDEFS=PDEFS.replace('<linearGradient id="pgM" x1="0" x2="1" y1="0" y2="0"><stop 
 (function(){var f=GW.base;GW.base=function(){return PDEFS+f.apply(null,arguments).replace('fill:#C9D0D4','fill:#8E98A3').replace('fill:#8B949A','fill:#4E5864');};})();
 /* ガラスの線を、白ではなく淡い青みのガラス色に */
 ["beaker","flaskE","flaskR","tube","funnel","sep"].forEach(function(k){var f=GW[k];GW[k]=function(){return f.apply(null,arguments).replace(/fill:none;stroke:var\(--ink\);stroke-opacity:\.88/g,'fill:none;stroke:#D6E6F4;stroke-opacity:.9');};});
+/* ビーカー: 太い白い反射と強い縁のつやを外し、右寄りの細い反射に(左の内壁にふれる足の先が見えるように) */
+(function(){var f=GW.beaker;GW.beaker=function(cx,by,w,h,o){var s=f.apply(null,arguments),l=cx-w/2,r=cx+w/2,t=by-h;
+ s=s.replace(/<rect x="[\d.\-]+" y="[\d.\-]+" width="[\d.]+" height="[\d.\-]+" rx="3" style="fill:#fff;fill-opacity:\.55"\/>/,'').replace(/<rect [^>]*style="fill:url\(#pgG\);opacity:\.55;pointer-events:none"\/>/,'');
+ return s+'<path d="M'+(r-w*.24)+' '+(t+8)+' V'+(by-10)+'" style="stroke:#fff;stroke-opacity:.38;stroke-width:3;stroke-linecap:round;pointer-events:none"/><path d="M'+(r-w*.16)+' '+(t+12)+' V'+(t+h*.45)+'" style="stroke:#fff;stroke-opacity:.18;stroke-width:1.6;stroke-linecap:round;pointer-events:none"/>';};})();

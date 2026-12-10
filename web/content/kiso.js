@@ -126,6 +126,10 @@ PDEFS=PDEFS.replace('<linearGradient id="pgM" x1="0" x2="1" y1="0" y2="0"><stop 
 (function(){var f=GW.base;GW.base=function(){return PDEFS+f.apply(null,arguments).replace('fill:#C9D0D4','fill:#8E98A3').replace('fill:#8B949A','fill:#4E5864');};})();
 /* ガラスの線を、白ではなく淡い青みのガラス色に */
 ["beaker","flaskE","flaskR","tube","funnel","sep"].forEach(function(k){var f=GW[k];GW[k]=function(){return f.apply(null,arguments).replace(/fill:none;stroke:var\(--ink\);stroke-opacity:\.88/g,'fill:none;stroke:#D6E6F4;stroke-opacity:.9');};});
+/* ビーカー: 太い白い反射と強い縁のつやを外し、右寄りの細い反射に(左の内壁にふれる足の先が見えるように) */
+(function(){var f=GW.beaker;GW.beaker=function(cx,by,w,h,o){var s=f.apply(null,arguments),l=cx-w/2,r=cx+w/2,t=by-h;
+ s=s.replace(/<rect x="[\d.\-]+" y="[\d.\-]+" width="[\d.]+" height="[\d.\-]+" rx="3" style="fill:#fff;fill-opacity:\.55"\/>/,'').replace(/<rect [^>]*style="fill:url\(#pgG\);opacity:\.55;pointer-events:none"\/>/,'');
+ return s+'<path d="M'+(r-w*.24)+' '+(t+8)+' V'+(by-10)+'" style="stroke:#fff;stroke-opacity:.38;stroke-width:3;stroke-linecap:round;pointer-events:none"/><path d="M'+(r-w*.16)+' '+(t+12)+' V'+(t+h*.45)+'" style="stroke:#fff;stroke-opacity:.18;stroke-width:1.6;stroke-linecap:round;pointer-events:none"/>';};})();
 
 /*L0REALend*/
 /* ========== 問題ページ共通(選択 → 解説動画) ==========
@@ -1354,22 +1358,22 @@ var HAT='<defs><pattern id="spHt" width="6" height="6" patternUnits="userSpaceOn
 /* 精巧なビーカー(縁の楕円・厚い底・目盛と数字・注ぎ口・ガラスの反射)。o.lv=液の高さ(0〜1) o.liq=液の色 */
 function spBkL(cx,by,w,h,lv,col){var l=cx-w/2,r=cx+w/2,hw=w/2,ry=Math.max(5,w*.045),ly=by-h*lv;
   return '<path d="M'+(l+2)+' '+ly+' L'+(l+2)+' '+by+' A'+(hw-2)+' '+ry+' 0 0 0 '+(r-2)+' '+by+' L'+(r-2)+' '+ly+' Z" style="fill:'+col+';fill-opacity:.9;stroke:none"/>'
-   +'<ellipse cx="'+cx+'" cy="'+ly+'" rx="'+(hw-2)+'" ry="'+(ry-.5)+'" style="fill:#fff;fill-opacity:.45;stroke:'+col+';stroke-width:1"/>'
-   +'<rect x="'+(l+9)+'" y="'+(ly+5)+'" width="4" height="'+Math.max(4,by-ly-16)+'" rx="2" style="fill:#fff;fill-opacity:.35"/>';}
+   +'<path d="M'+(l+2)+' '+ly+' L'+(l+2)+' '+by+' A'+(hw-2)+' '+ry+' 0 0 0 '+(r-2)+' '+by+' L'+(r-2)+' '+ly+' Z" style="fill:url(#rgSh)"/>'
+   +'<ellipse cx="'+cx+'" cy="'+ly+'" rx="'+(hw-2)+'" ry="'+(ry-.5)+'" style="fill:'+col+';stroke:#fff;stroke-opacity:.6;stroke-width:1.2"/><ellipse cx="'+cx+'" cy="'+ly+'" rx="'+(hw-2)+'" ry="'+(ry-.5)+'" style="fill:#fff;fill-opacity:.18"/>'
+   +'';}
 function spBk(cx,by,w,h,o){o=o||{};var l=cx-w/2,r=cx+w/2,hw=w/2,t=by-h,ry=Math.max(5,w*.045),s='';
-  s+='<ellipse cx="'+cx+'" cy="'+t+'" rx="'+hw+'" ry="'+ry+'" style="fill:#E6F1F6;fill-opacity:.45;stroke:var(--ink);stroke-width:1.6"/>';
+  s+='<ellipse cx="'+cx+'" cy="'+t+'" rx="'+hw+'" ry="'+ry+'" style="fill:#CFE3F5;fill-opacity:.12;stroke:#D6E6F4;stroke-opacity:.9;stroke-width:1.6"/>';
   if(o.lv)s+=(o.liqRaw?o.liqRaw:spBkL(cx,by,w,h,o.lv,o.liq||"#BFE0F0"));
   s+=(o.inner||'');
   var body='M'+l+' '+t+' L'+l+' '+by+' A'+hw+' '+ry+' 0 0 0 '+r+' '+by+' L'+r+' '+t;
-  s+='<path d="'+body+' Z" style="fill:#DCEFF4;fill-opacity:.16;stroke:none"/>';
+  s=RDEF+s+'<path d="'+body+' Z" style="fill:url(#rgGl);stroke:none"/>';
   s+='<path d="M'+(l+3.5)+' '+(by-2.5)+' A'+(hw-3.5)+' '+(ry-.8)+' 0 0 0 '+(r-3.5)+' '+(by-2.5)+'" style="fill:none;stroke:var(--ink);stroke-width:1.2;stroke-opacity:.4"/>';
-  s+='<path d="'+body+'" style="fill:none;stroke:var(--ink);stroke-width:2.3;stroke-linejoin:round"/>';
-  s+='<path d="M'+l+' '+t+' A'+hw+' '+ry+' 0 0 0 '+r+' '+t+'" style="fill:none;stroke:var(--ink);stroke-width:2.2"/>';
+  s+='<path d="'+body+'" style="fill:none;stroke:#D6E6F4;stroke-opacity:.92;stroke-width:2.3;stroke-linejoin:round"/>';
+  s+='<path d="M'+l+' '+t+' A'+hw+' '+ry+' 0 0 0 '+r+' '+t+'" style="fill:none;stroke:#D6E6F4;stroke-opacity:.92;stroke-width:2.2"/>';
   s+='<path d="M'+(l+1.5)+' '+(t+3.4)+' A'+(hw-1.5)+' '+(ry-.6)+' 0 0 0 '+(r-1.5)+' '+(t+3.4)+'" style="fill:none;stroke:var(--ink);stroke-width:1;stroke-opacity:.35"/>';
   s+='<path d="M'+(l-1)+' '+(t-1)+' Q'+(l-8)+' '+(t-2)+' '+(l-11)+' '+(t-7)+'" style="fill:none;stroke:var(--ink);stroke-width:2"/>';
   if(!o.nograd){var gl=o.grad||["100","200","300"];gl.forEach(function(g,i){var yy=by-h*(i+1)/(gl.length+1);s+='<path d="M'+(r-2)+' '+yy+' L'+(r-(i%2?10:15))+' '+yy+'" style="stroke:var(--ink);stroke-width:1.3;opacity:.7"/>';if(w>=100)s+='<text x="'+(r-19)+'" y="'+(yy+3.4)+'" text-anchor="end" style="font:600 9px var(--sans);fill:var(--ink);opacity:.62">'+g+'</text>';});}
-  s+='<rect x="'+(l+5)+'" y="'+(t+8)+'" width="'+Math.max(4,w*.05)+'" height="'+(h-22)+'" rx="3" style="fill:#fff;fill-opacity:.55"/>';
-  s+='<rect x="'+(r-9)+'" y="'+(t+14)+'" width="2.6" height="'+(h-34)+'" rx="1.3" style="fill:#fff;fill-opacity:.4"/>';
+  s+='<path d="M'+(r-w*.24)+' '+(t+12)+' V'+(by-12)+'" style="stroke:#fff;stroke-opacity:.38;stroke-width:3;stroke-linecap:round"/><path d="M'+(l+w*.1)+' '+(t+16)+' V'+(t+h*.45)+'" style="stroke:#fff;stroke-opacity:.18;stroke-width:2;stroke-linecap:round"/>';
   return s;}
 function spChip(x,y,w,txt,d,col){return G(d,'<rect x="'+x+'" y="'+(y-16)+'" width="'+w+'" height="24" rx="12" style="fill:'+col+';stroke:none"/><text x="'+(x+w/2)+'" y="'+(y+1)+'" text-anchor="middle" style="font:700 14px var(--sans);fill:#fff">'+txt+'</text>');}
 function spBlX(x,y,k,s){s=s||1;var r=(k*53)%70-35;return '<g transform="translate('+x+' '+y+') rotate('+r+') scale('+s+')"><polygon points="-7,2 -3,-7 7,-4 8,3 0,7" style="fill:#3F86D6;stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round"/><line x1="-3" y1="-6" x2="1" y2="4" style="stroke:#BBD8F4;stroke-width:1.2"/></g>';}
@@ -1522,7 +1526,7 @@ var SOLS=[
   var beaker=spBk(CX,B0,BW,BH,{lv:.8,liq:BL,grad:["100","200","300"]});
   o+='<g class="trv" style="--d:17s;--dur:3s;--mx:0px;--my:34px">'+G(.5,beaker)+'</g>';
   o+=G(16,'<path d="M86 220 L86 306 Q86 320 100 320 L340 320 Q354 320 354 306 L354 220 Z" style="fill:#CFE8F6;fill-opacity:.55;stroke:none"/><rect x="88" y="236" width="264" height="82" style="fill:#9CCDEB;fill-opacity:.35"/><path d="M86 220 L86 306 Q86 320 100 320 L340 320 Q354 320 354 306 L354 220" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round"/><ellipse cx="220" cy="220" rx="134" ry="5" style="fill:none;stroke:var(--ink);stroke-width:1.6"/><rect x="94" y="226" width="5" height="78" rx="2.5" style="fill:#fff;opacity:.55"/>');
-  [[112,246,-14],[150,252,10],[300,248,16],[330,254,-8],[128,282,24],[316,286,-20],[96,262,6]].forEach(function(c,k){o+=G(16.4+k*.25,'<g transform="translate('+c[0]+' '+c[1]+') rotate('+c[2]+')"><rect x="-13" y="-12" width="26" height="24" rx="5" style="fill:#F0F9FE;fill-opacity:.9;stroke:#8FB8D8;stroke-width:1.6"/><path d="M-8 -6 L-2 -9" style="stroke:#fff;stroke-width:2.6;stroke-linecap:round"/></g>');});
+  [[112,246,-14],[150,252,10],[300,248,16],[330,254,-8],[128,282,24],[316,286,-20],[96,262,6]].forEach(function(c,k){o+=G(16.4+k*.25,'<g transform="translate('+c[0]+' '+c[1]+') rotate('+c[2]+')"><rect x="-13" y="-12" width="26" height="24" rx="5" style="fill:rgb(226,242,252);fill-opacity:.78;stroke:rgb(160,200,228);stroke-width:1.4"/><rect x="-13" y="-12" width="26" height="24" rx="5" style="fill:url(#rgSh);opacity:.6"/><path d="M-8 -6 L-2 -9" style="stroke:#fff;stroke-width:2.6;stroke-linecap:round"/></g>');});
   o+=lab(104,212,"氷水",16.6,"start",14);
   for(i=0;i<14;i++){o+=G(30+i*.5,spBlX(178+(i*17)%80,293-((i*5)%3)*6,i+1));}
   o+=G(1,'<rect x="372" y="86" width="10" height="150" rx="5" style="fill:#F2F6F8;stroke:var(--ink);stroke-width:1.8"/><circle cx="377" cy="244" r="10" style="fill:#F2F6F8;stroke:var(--ink);stroke-width:1.8"/><circle cx="377" cy="244" r="7" style="fill:#D8453A"/>');
@@ -1542,9 +1546,9 @@ var SOLS=[
  svg:function(){
   var o=SPD,i;
   o+=cardR(20,44,360,286,.3)+tt(200,72,"CuSO₄・5H₂O の組成(1組)",.5,16,"hv");
-  o+=G(2,'<circle cx="150" cy="146" r="28" style="fill:#B87333;stroke:var(--ink);stroke-width:2"/><text x="150" y="152" text-anchor="middle" style="font:700 16px var(--sans);fill:#fff">Cu²⁺</text><rect x="190" y="118" width="58" height="56" rx="10" style="fill:#F2D45C;stroke:var(--ink);stroke-width:2"/><text x="219" y="152" text-anchor="middle" style="font:700 15px var(--sans);fill:var(--ink)">SO₄²⁻</text>');
+  o+=G(2,'<circle cx="150" cy="146" r="28" style="fill:#B87333;stroke:var(--ink);stroke-width:2"/><text x="150" y="152" text-anchor="middle" style="font:700 16px var(--sans);fill:#fff">Cu²⁺</text><rect x="190" y="118" width="58" height="56" rx="10" style="fill:rgb(242,212,92);stroke:var(--ink);stroke-width:2"/><text x="219" y="152" text-anchor="middle" style="font:700 15px var(--sans);fill:rgb(40,32,8)">SO₄²⁻</text>');
   o+=tt(200,206,"CuSO₄ 1組",2.4,15,"hv");
-  for(i=0;i<5;i++){o+=G(6+i*.9,'<circle cx="'+(68+i*66)+'" cy="250" r="19" style="fill:#fff;stroke:var(--ink);stroke-width:1.8"/><text x="'+(68+i*66)+'" y="255" text-anchor="middle" style="font:700 13px var(--sans);fill:var(--ink)">H₂O</text>');}
+  for(i=0;i<5;i++){o+=G(6+i*.9,'<circle cx="'+(68+i*66)+'" cy="250" r="19" style="fill:#fff;stroke:var(--ink);stroke-width:1.8"/><text x="'+(68+i*66)+'" y="255" text-anchor="middle" style="font:700 13px var(--sans);fill:rgb(24,34,56)">H₂O</text>');}
   o+=tt(200,296,"結晶水 5個",11,15,"hv")+tt(200,320,"CuSO₄ 1組につき H₂O 5個",11.4,13,"cl");
   o+=cardR(400,44,380,286,.3);
   o+=tt(590,76,"結晶 250 g の中身",12.4,16,"hv");
@@ -9006,6 +9010,10 @@ CHAL["yuki:24"]=[
 
 })();
 /*CHVID4END*/
+
+
+
+
 
 
 
