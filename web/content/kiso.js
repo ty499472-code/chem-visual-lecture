@@ -3713,9 +3713,13 @@ function cell82(cx,cy,sz,kind,t){var P=function(x,y,z){return [cx+sz*(x+.4*y-.7)
   if(kind==="cscl")C.push([.5,.5,.5]);
   if(kind==="nacl"){[[.5,0,0],[.5,1,0],[.5,0,1],[.5,1,1],[0,.5,0],[1,.5,0],[0,.5,1],[1,.5,1],[0,0,.5],[1,0,.5],[0,1,.5],[1,1,.5],[.5,.5,.5]].forEach(function(q){C.push(q);});}
   if(kind==="zns"){[[.25,.25,.25],[.75,.75,.25],[.75,.25,.75],[.25,.75,.75]].forEach(function(q){C.push(q);});}
+  /* 陽イオンと、いちばん近い陰イオンを結ぶ線(結合) */
+  var dmin=kind==="zns"?.44:(kind==="nacl"?.51:.87);
+  C.forEach(function(c){A.forEach(function(a){var dx=a[0]-c[0],dy=a[1]-c[1],dz=a[2]-c[2];if(Math.sqrt(dx*dx+dy*dy+dz*dz)<dmin){var p=P(c[0],c[1],c[2]),q=P(a[0],a[1],a[2]);
+    o+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" style="stroke:rgb(111,122,128);stroke-width:3;stroke-linecap:round"/><line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" style="stroke:rgb(226,232,234);stroke-width:1.1;stroke-linecap:round"/>';}});});
   var L=A.map(function(q){return [q,1];}).concat(C.map(function(q){return [q,0];}));
   L.sort(function(a,b){return b[0][1]-a[0][1];});
-  L.forEach(function(m){var q=m[0],p=P(q[0],q[1],q[2]);o+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(m[1]?sz*.1:sz*.07).toFixed(1)+'" style="fill:'+(m[1]?"#7FCB8E":"#F4C95D")+';stroke:var(--ink);stroke-width:1"/>';});
+  L.forEach(function(m){var q=m[0],p=P(q[0],q[1],q[2]),r=(m[1]?sz*.1:sz*.07).toFixed(1);o+=kX('<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+r+'" style="fill:'+(m[1]?"#7FCB8E":"#F4C95D")+'"/><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+r+'" style="fill:url(#kgBl);stroke:#000;stroke-opacity:.35;stroke-width:.8"/>');});
   return G(t,o);}
 var L8S2=[
 {d:6,caps:[[0,"第8回の補足、その2です。イオン結晶の構造が何で決まるのかを、考えます。"]],svg:title1("限界半径比 イオンの大きさと結晶構造")},
@@ -3756,7 +3760,7 @@ var L8S2=[
   o+=tt(40,174,"r⁺/r⁻",.6,14,"cl");
   o+=tt(40,258,"単位格子",.6,13,"cl","start");
   [[.40,"ZnS","約0.40","zns",6.6],[.52,"NaCl","約0.52","nacl",16.6],[.93,"CsCl","約0.93","cscl",26.6]].forEach(function(m,i){var cx=[178.6,388,630][i],t=36+i*2;
-    o+=cell82(cx,248,62,m[3],m[4])+tt(cx,306,m[1]+"(実際 "+m[2]+")",t,14,"hv");});
+    o+=cell82(cx,252,62,m[3],m[4])+tt(cx,318,m[1]+"(実際 "+m[2]+")",t,14,"hv");});
   o+=G(44,'<line x1="100" y1="42" x2="730" y2="42" style="stroke:#E8793B;stroke-width:3"/><path d="M742 42 L728 35 L728 49Z" style="fill:#E8793B"/>')+tt(420,30,"陽イオンが大きい(r⁺/r⁻が大きい)ほど、配位数の大きい型になりやすい",44.4,15,"hv");
   return o;}},
 /* 5 まとめ */
@@ -3783,7 +3787,7 @@ var L8S=[
 {d:50,caps:[[0,"イオン結晶の融点が高いのはイオンどうしを結ぶ、静電気力が強いからです。この力の大きさは何で決まるのでしょうか。"],[10,"静電気力は2つの電気の量の積に比例し、距離の2乗に反比例します。これをクーロンの法則といいます。"],[20,"まず、基準です。プラス1とマイナス1のイオンが距離 r だけ離れているときの力を、1とします。"],[28,"電気の量を2倍ずつにすると積は4倍。力は4倍になります。"],[38,"距離を2倍にすると距離の2乗は4倍。力は4分の1になります。"],[46,"電荷が大きく、距離が小さいほど、静電気力は強くなります。"]],
  svg:function(){var o="";
   o+=tt(300,70,"静電気力 F = k ×",.8,24,"nm","end")+fr12(386,62,"q₁ × q₂","r²",.8,24,"var(--ink)");
-  o+=G(10.5,tt(386,88,"電荷の積",10.5,14,"cl")+tt(512,88,"距離の2乗",10.8,14,"cl"));
+  o+=G(10.5,tt(470,58,"← 電荷の積",10.5,14,"cl","start")+tt(470,94,"← 距離の2乗",10.8,14,"cl","start"));
   var R=[[20.5,118,"基準",[200,320,14,18,"+","−",3],"r","力 = 1",1,20],[28.5,184,"電荷 ×2",[200,320,17,21,"2+","2−",9],"r","力 = 4倍",4,28],[38.5,250,"距離 ×2",[130,370,14,18,"+","−",1.3],"2r","力 = 1/4",.25,38]];
   R.forEach(function(r){var t=r[0],y=r[1],q=r[3],cx=q[0],ax=q[1];
     o+=tt(36,y+6,r[2],t,16,"nm","start");
@@ -9663,6 +9667,12 @@ CHAL["yuki:24"]=[
 
 
 
+
+
+
+
+
+
 /* ========== 第20回 身近な化学(合金と高分子) ========== */
 var CN19={C:"#9AA0A6",O:"#F0875A",H:"#F4F4F0"};
 function at19(x,y,lab,t,r,col){r=r||10;col=col||CN19[lab]||"#fff";return G(t,'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.4"/><text x="'+x+'" y="'+(y+r*.38)+'" text-anchor="middle" style="font:700 '+Math.round(r*1.1)+'px var(--sans);fill:var(--ink)">'+lab+'</text>');}
@@ -9897,8 +9907,8 @@ var L21=[
 {d:66,caps:[[0,"3つ目は、倍数比例の法則です。1803年、ドルトンが、見つけました。"],[8,"2種類の元素 A と B が、結びついて、いくつかの化合物ができるとき、A の一定質量と結びつく B の質量は、簡単な整数比になります。"],[24,"炭素 12 g と結びつく酸素は、一酸化炭素 CO では 16 g、二酸化炭素 CO₂ では 32 g。比は、1 : 2 です。"],[40,"銅 64 g と結びつく酸素は、酸化銅(Ⅰ) Cu₂O では 8 g、酸化銅(Ⅱ) CuO では 16 g。やはり、1 : 2 です。"],[54,"水 H₂O と過酸化水素 H₂O₂ でも、水素 2 g と結びつく酸素は、16 g と 32 g で、1 : 2 です。"]],
  svg:function(){var R=[["C 12 g と結びつく O","CO",16,"CO₂",32,24,"#8A6FD0"],["Cu 64 g と結びつく O","Cu₂O",8,"CuO",16,40,"#E8793B"],["H 2 g と結びつく O","H₂O",16,"H₂O₂",32,54,"#3F7FD0"]],o="";
   R.forEach(function(r,i){var y=50+i*90,t=r[5],k=r[2]==8?10:5;o+=cardR(20,y,760,82,t)+tt(36,y+24,r[0],t+.2,14,"cl","start");
-   o+=tt(120,y+50,r[1],t+.3,14,"nm","end")+G(t+.4,'<rect x="130" y="'+(y+36)+'" width="'+(r[2]*k)+'" height="18" rx="4" style="fill:'+r[6]+';fill-opacity:.7;stroke:var(--ink);stroke-width:1.2"/>')+tt(130+r[2]*k+10,y+50,r[2]+" g",t+.5,13,"hv","start");
-   o+=tt(120,y+72,r[3],t+1,14,"nm","end")+G(t+1,'<rect x="130" y="'+(y+58)+'" width="'+(r[4]*k)+'" height="18" rx="4" style="fill:'+r[6]+';stroke:var(--ink);stroke-width:1.2"/>')+tt(130+r[4]*k+10,y+72,r[4]+" g",t+1.2,13,"hv","start");
+   o+=tt(120,y+50,r[1],t+.3,14,"nm","end")+G(t+.4,'<rect x="130" y="'+(y+36)+'" width="'+(r[2]*k)+'" height="18" rx="4" style="fill:'+r[6]+';fill-opacity:.7"/>')+tt(130+r[2]*k+10,y+50,r[2]+" g",t+.5,13,"hv","start");
+   o+=tt(120,y+72,r[3],t+1,14,"nm","end")+G(t+1,'<rect x="130" y="'+(y+58)+'" width="'+(r[4]*k)+'" height="18" rx="4" style="fill:'+r[6]+'"/>')+tt(130+r[4]*k+10,y+72,r[4]+" g",t+1.2,13,"hv","start");
    o+=tt(660,y+54,"1 : 2",t+1.6,26,"hv","middle");});
   return o;}},
 /* 5(→6) 気体反応の法則 */

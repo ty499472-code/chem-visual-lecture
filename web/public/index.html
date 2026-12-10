@@ -1328,6 +1328,8 @@ function kReal(s){
       var c=f[1];if(c.length===4)c="#"+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];
       var L=(parseInt(c.substr(1,2),16)*.299+parseInt(c.substr(3,2),16)*.587+parseInt(c.substr(5,2),16)*.114)/255;
       if(L<.42||(m.indexOf(' rx="')<0&&L<.8))return m;
+      /* 線のない、色のはっきりした四角(グラフの棒など)はそのままの色で出す */
+      if(m.indexOf("stroke")<0){var R0=parseInt(c.substr(1,2),16),G0=parseInt(c.substr(3,2),16),B0=parseInt(c.substr(5,2),16),M0=Math.max(R0,G0,B0),N0=Math.min(R0,G0,B0);if(M0&&(M0-N0)/M0>=.35)return m;}
       return m.replace(f[0],"fill:color-mix(in srgb,"+c+" 24%,#0F1B33)"+f[0].slice(-1)).replace("stroke:var(--ink)","stroke:"+c);});
   }
   s=s.replace(/((?:fill|stroke|stop-color)(?::|="))(#[0-9A-Fa-f]{6})(?![0-9A-Fa-f])/g,function(m,p,c){
