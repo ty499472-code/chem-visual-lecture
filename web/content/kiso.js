@@ -9508,6 +9508,8 @@ CHAL["yuki:24"]=[
 
 
 
+
+
 /* ========== 第20回 身近な化学(合金と高分子) ========== */
 var CN19={C:"#9AA0A6",O:"#F0875A",H:"#F4F4F0"};
 function at19(x,y,lab,t,r,col){r=r||10;col=col||CN19[lab]||"#fff";return G(t,'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.4"/><text x="'+x+'" y="'+(y+r*.38)+'" text-anchor="middle" style="font:700 '+Math.round(r*1.1)+'px var(--sans);fill:var(--ink)">'+lab+'</text>');}
@@ -9626,7 +9628,7 @@ var L20=[
   o+=G(2,'<g transform="translate(260,'+y+')"><path d="M14 -64 Q2 0 14 64" style="fill:none;stroke:var(--ink);stroke-width:3"/><path d="M266 -64 Q278 0 266 64" style="fill:none;stroke:var(--ink);stroke-width:3"/>'+u+'<text x="290" y="72" style="font:700 18px var(--sans);fill:'+OR13+'">n</text></g>');
   o+=G(14,'<rect x="140" y="188" width="320" height="34" rx="17" style="fill:'+OR13+';fill-opacity:.15;stroke:'+OR13+';stroke-width:1.6"/>')+tc12(300,211,"繰り返し単位 C₁₀H₈O₄ = 192",14.2,16,OR13)+G(15,tc12(300,248,"分子量 = 192n",15,18,INK13));
   o+=G(26,'<rect x="40" y="262" width="340" height="50" rx="12" class="card"/>')+tc12(210,284,"ペットボトル",26.2,16,INK13)+tc12(210,304,"透明・軽い・丈夫",26.4,12.5,"var(--muted)")+G(38,'<rect x="420" y="262" width="340" height="50" rx="12" class="card"/>')+tc12(590,284,"繊維(ポリエステル)",38.2,16,INK13)+tc12(590,304,"衣類・フリース",38.4,12.5,"var(--muted)");
-  o+=G(26,'<rect x="640" y="62" width="54" height="130" rx="14" style="fill:#CFE8F7;fill-opacity:.7;stroke:var(--ink);stroke-width:2"/><rect x="654" y="48" width="26" height="16" rx="3" style="fill:#3F7FD0;stroke:var(--ink);stroke-width:1.6"/>')+tc12(667,212,"PET",26.2,13,INK13);
+  o+=G(26,(function(){var d='M657 64 V72 Q657 80 648 90 Q640 98 640 112 V180 Q640 192 652 192 H682 Q694 192 694 180 V112 Q694 98 686 90 Q677 80 677 72 V64 Z';return kX('<path d="'+d+'" style="fill:#BFE0F2;fill-opacity:.35"/><path d="M641 120 H693 V180 Q693 191 682 191 H652 Q641 191 641 180 Z" style="fill:#7FC0E6;fill-opacity:.45"/><path d="'+d+'" style="fill:url(#kgGl);stroke:#DCEAF6;stroke-width:1.8"/><path d="M641 132 H693 M641 160 H693" style="stroke:#DCEAF6;stroke-opacity:.6;stroke-width:1.4"/><rect x="644" y="138" width="46" height="18" rx="2" style="fill:#3F7FD0;fill-opacity:.85"/><path d="M647 100 Q646 140 648 182" style="fill:none;stroke:#fff;stroke-opacity:.6;stroke-width:3;stroke-linecap:round"/><rect x="655" y="46" width="24" height="18" rx="3" style="fill:#3F7FD0"/><rect x="655" y="46" width="24" height="18" rx="3" style="fill:url(#kgSh);stroke:#000;stroke-opacity:.35"/><path d="M658 50 V60 M663 50 V60 M668 50 V60 M673 50 V60" style="stroke:#fff;stroke-opacity:.35;stroke-width:1"/>');})())+tc12(667,212,"PET",26.2,13,INK13);
   return o;}},
 /* 9 熱可塑性と熱硬化性 */
 {d:58,caps:[[0,"プラスチックは、熱に対する性質で、2つに分けられます。"],[8,"鎖状の分子が、からみ合っているだけのものは、加熱すると、やわらかくなり、冷やすと、また固まります。これを、熱可塑性樹脂といいます。"],[26,"ポリエチレン、ポリ塩化ビニル、PET などが、あてはまります。"],[34,"鎖どうしが、網目状に、つながっているものは、加熱しても、やわらかくならず、さらに加熱すると、分解します。これを、熱硬化性樹脂といいます。"],[50,"フェノール樹脂などが、あてはまります。"]],
