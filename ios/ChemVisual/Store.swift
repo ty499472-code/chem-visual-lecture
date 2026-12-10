@@ -1,12 +1,21 @@
 import StoreKit
 
-/// 買い切り(非消耗型)1商品。章ごとに増やすときは productIDs に追加する。
+/// 理論・無機・有機を、1冊ずつ買い切り(非消耗型)。化学基礎の動画は無料。
 @MainActor
 final class Store: ObservableObject {
-    static let productIDs = ["com.kagakubansyou.chemvisual.full"]
+    struct Item: Identifiable {
+        let id: String      // 商品ID
+        let book: String    // 教材側の本のID
+        let name: String
+    }
+    static let items = [
+        Item(id: "com.kagakubansyou.chemvisual.riron", book: "riron", name: "理論化学"),
+        Item(id: "com.kagakubansyou.chemvisual.muki", book: "muki", name: "無機化学"),
+        Item(id: "com.kagakubansyou.chemvisual.yuki", book: "yuki", name: "有機化学"),
+    ]
 
-    @Published var product: Product?
-    @Published var purchased = false
+    @Published var products: [String: Product] = [:]
+    @Published var owned: Set<String> = []      // 購入済みの本のID
     @Published var message = ""
 
     private var updates: Task<Void, Never>?
@@ -20,20 +29,24 @@ final class Store: ObservableObject {
     deinit { updates?.cancel() }
 
     func load() async {
-        do { product = try await Product.products(for: Self.productIDs).first } catch { message = "商品を取得できません" }
+        do {
+            let list = try await Product.products(for: Self.items.map(\.id))
+            products = Dictionary(uniqueKeysWithValues: list.map { ($0.id, $0) })
+        } catch { message = "商品を取得できません" }
         await refreshEntitlements()
     }
 
     func refreshEntitlements() async {
+        var now: Set<String> = []
         for await result in Transaction.currentEntitlements {
-            if case .verified(let t) = result, Self.productIDs.contains(t.productID), t.revocationDate == nil {
-                purchased = true
-            }
+            if case .verified(let t) = result, t.revocationDate == nil,
+               let item = Self.items.first(where: { $0.id == t.productID }) { now.insert(item.book) }
         }
+        owned = now
     }
 
-    func buy() async {
-        guard let product else { return }
+    func buy(_ item: Item) async {
+        guard let product = products[item.id] else { return }
         do {
             switch try await product.purchase() {
             case .success(let r): await handle(r)
@@ -46,12 +59,12 @@ final class Store: ObservableObject {
     func restore() async {
         try? await AppStore.sync()
         await refreshEntitlements()
-        if !purchased { message = "復元できる購入がありません" }
+        if owned.isEmpty { message = "復元できる購入がありません" }
     }
 
     private func handle(_ r: VerificationResult<Transaction>) async {
         guard case .verified(let t) = r else { message = "購入を確認できません"; return }
-        purchased = true
+        if let item = Self.items.first(where: { $0.id == t.productID }) { owned.insert(item.book) }
         await t.finish()
     }
 }

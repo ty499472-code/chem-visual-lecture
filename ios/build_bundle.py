@@ -10,15 +10,15 @@ h = (W / "public" / "index.html").read_text(encoding="utf8")
 h = re.sub(r'<script src="https://www\.gstatic\.com/firebasejs/[^"]+"></script>', "", h)
 h = h.replace('<script src="config.js"></script>', '<script src="shim.js"></script><script src="packs.js"></script>')
 h = re.sub(r'https://cdn\.jsdelivr\.net/npm/pdf-lib@1\.17\.1/dist/pdf-lib\.min\.js', "pdf-lib.min.js", h)
-# 無料は「化学基礎 第1回」だけ。それ以外の回・教材・挑戦問題は、購入前なら購入画面(アプリ側)を出す
+# 化学基礎の動画は無料。理論・無機・有機は、その本を買った人だけ。教材PDF・挑戦問題は、化学基礎はどれか1冊の購入者、各本はその本の購入者
 def patch(old, new):
     global h
     assert h.count(old) == 1, old
     h = h.replace(old, new)
-PAY = 'if(!window.__PAID){window.__paywall();return;}'
-patch('function openPage(i,auto){', 'function openPage(i,auto){if(!window.__PAID&&!(BK&&BK.id==="kiso"&&PAGES[i]&&PAGES[i].tag===1)){window.__paywall();return;}')
-patch('function showKyozai(){', 'function showKyozai(){' + PAY)
-patch('function openCh(i){', 'function openCh(i){' + PAY)
+patch('function openPage(i,auto){', 'function openPage(i,auto){if(!(BK&&window.__canBook(BK.id))){window.__paywall(BK&&BK.id);return;}')
+patch('function openCh(i){', 'function openCh(i){if(!(BK&&window.__canExtra(BK.id))){window.__paywall(BK&&BK.id);return;}')
+patch('if(t.hasAttribute("data-kz"))kzDownload(t.getAttribute("data-kz"),t);',
+      'if(t.hasAttribute("data-kz")){var kk=String(t.getAttribute("data-kz")),kb=/^r/.test(kk)?"riron":"kiso";if(!window.__canExtra(kb)){window.__paywall(kb);return;}kzDownload(kk,t);}')
 assert "shim.js" in h, "config.js のタグが見つかりません"
 h = '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n' + h   # 文字コードの指定(WebView が file で読むと推測を誤り文字化けする)
 (OUT / "index.html").write_text(h, encoding="utf8")

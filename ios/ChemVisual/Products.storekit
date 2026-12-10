@@ -3,18 +3,48 @@
   "nonRenewingSubscriptions": [],
   "products": [
     {
-      "displayPrice": "1500",
+      "displayPrice": "500",
       "familyShareable": false,
-      "internalID": "A1B2C3D4",
+      "internalID": "A1B2C3D1",
       "localizations": [
         {
-          "description": "全回の動画を買い切りで",
-          "displayName": "動画で見る参考書 全回",
+          "description": "理論化学の全回(動画・教材)を買い切りで",
+          "displayName": "動画で見る参考書 理論化学",
           "locale": "ja"
         }
       ],
-      "productID": "com.kagakubansyou.chemvisual.full",
-      "referenceName": "全回 買い切り",
+      "productID": "com.kagakubansyou.chemvisual.riron",
+      "referenceName": "理論化学 買い切り",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "500",
+      "familyShareable": false,
+      "internalID": "A1B2C3D2",
+      "localizations": [
+        {
+          "description": "無機化学の全回(動画・教材)を買い切りで",
+          "displayName": "動画で見る参考書 無機化学",
+          "locale": "ja"
+        }
+      ],
+      "productID": "com.kagakubansyou.chemvisual.muki",
+      "referenceName": "無機化学 買い切り",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "500",
+      "familyShareable": false,
+      "internalID": "A1B2C3D3",
+      "localizations": [
+        {
+          "description": "有機化学の全回(動画・教材)を買い切りで",
+          "displayName": "動画で見る参考書 有機化学",
+          "locale": "ja"
+        }
+      ],
+      "productID": "com.kagakubansyou.chemvisual.yuki",
+      "referenceName": "有機化学 買い切り",
       "type": "NonConsumable"
     }
   ],

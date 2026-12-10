@@ -1,8 +1,11 @@
 /* Firebase の代わり。ログイン済み・会員として扱い、教材は同梱ファイルから返す。購入の判定はアプリ(StoreKit)側。 */
 (function () {
   window.FIREBASE_CONFIG = {};
-  window.__PAID = !!window.__PAID;
-  window.__paywall = function () { try { window.webkit.messageHandlers.paywall.postMessage(1); } catch (e) { alert('全回の購入が必要です'); } };
+  /* 購入した本の一覧(アプリが入れる)。化学基礎の動画は無料 */
+  window.__OWNED = window.__OWNED || [];
+  window.__canBook = function (id) { return id === "kiso" || window.__OWNED.indexOf(id) >= 0; };
+  window.__canExtra = function (id) { return id === "kiso" ? window.__OWNED.length > 0 : window.__OWNED.indexOf(id) >= 0; };
+  window.__paywall = function (id) { try { window.webkit.messageHandlers.paywall.postMessage(id || ""); } catch (e) { alert("購入が必要です"); } };
   var user = { email: "app@local" };
   var st = document.createElement("style");
   st.textContent = "#gLogout{display:none!important}";
