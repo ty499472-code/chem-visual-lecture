@@ -212,11 +212,15 @@ h1.logo{margin:6px auto 0;width:min(100%,500px);aspect-ratio:1000/410;background
 .mast.hm{grid-template-columns:1fr;text-align:center}.mast.hm .lead{margin-inline:auto}
 .news{max-width:640px;margin:34px auto 0;background:#fff;border:1px solid #CBD6D0;border-radius:16px;padding:16px 20px;box-shadow:0 2px 10px rgba(0,0,0,.05)}.news h2{margin:0 0 8px;font-size:15px;letter-spacing:.1em;color:#1F7A66}.news .ni{border-top:1px solid #E1E7E3;padding:9px 0}.news .ni:first-of-type{border-top:0}.news .nd{font-size:12px;color:#7C8B90;margin-right:8px}.news .nt{font-weight:700;font-size:15px;color:#16262B}.news .nb{margin:4px 0 0;font-size:13.5px;line-height:1.75;color:#34464B;white-space:pre-wrap}.news details summary{cursor:pointer;font-size:13px;color:#1F7A66;padding-top:8px}
 .pearls{display:flex;gap:44px;justify-content:center;flex-wrap:wrap;margin:44px 0 30px}
-.pearl{width:230px;height:230px;border-radius:50%;border:9px solid transparent;cursor:pointer;font:inherit;color:#4A3A1E;display:flex;align-items:center;justify-content:center;
- background:radial-gradient(circle at 34% 28%,#FFFFFF 0%,#FBF7F1 38%,#EFE8DD 72%,#DDD3C4 100%) padding-box,linear-gradient(135deg,#F7E39A 0%,#C9A02F 32%,#F3DC8B 55%,#A87F1C 80%,#E9CF76 100%) border-box;
- box-shadow:0 10px 26px rgba(120,90,20,.25),inset 0 0 0 3px rgba(255,255,255,.7),inset 0 -10px 22px rgba(160,130,70,.18);transition:transform .15s,box-shadow .15s}
-.pearl:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(120,90,20,.32),inset 0 0 0 3px rgba(255,255,255,.7),inset 0 -10px 22px rgba(160,130,70,.18)}
-.pearl span{font-family:var(--serif);font-size:32px;font-weight:700;letter-spacing:.08em}
+.pearl{position:relative;overflow:hidden;isolation:isolate;width:230px;height:230px;border-radius:50%;border:7px solid transparent;cursor:pointer;font:inherit;color:#4A4038;display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle at 32% 26%,#FFFFFF 0%,#FBF9F7 16%,#F2EEEC 42%,#E4DEDD 70%,#CFC7C8 92%,#BDB4B6 100%) padding-box,linear-gradient(140deg,#FFFFFF 0%,#E9E3E6 22%,#C9C1C6 45%,#F4F0F2 62%,#B9B0B6 82%,#EEE8EB 100%) border-box;
+ box-shadow:0 14px 30px rgba(70,60,70,.22),0 3px 8px rgba(70,60,70,.12),inset 0 -14px 26px rgba(120,105,120,.22),inset 0 8px 18px rgba(255,255,255,.9);transition:transform .2s,box-shadow .2s}
+.pearl::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;opacity:.32;mix-blend-mode:multiply;
+ background:conic-gradient(from 210deg at 55% 60%,#FFD6E4,#E3D9FF,#CDEFF2,#E8F7D9,#FFF0CF,#FFD6E4);filter:blur(6px)}
+.pearl::after{content:"";position:absolute;left:18%;top:10%;width:46%;height:30%;border-radius:50%;z-index:-1;
+ background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.55) 40%,rgba(255,255,255,0) 72%);transform:rotate(-22deg)}
+.pearl:hover{transform:translateY(-4px);box-shadow:0 20px 36px rgba(70,60,70,.26),0 4px 10px rgba(70,60,70,.14),inset 0 -14px 26px rgba(120,105,120,.22),inset 0 8px 18px rgba(255,255,255,.9)}
+.pearl span{font-family:var(--serif);font-size:32px;font-weight:700;letter-spacing:.08em;text-shadow:0 1px 0 rgba(255,255,255,.8)}
 .orn{display:none!important}
 body[data-v=video] .mast{position:relative}
 body[data-v=video] .mast::after{content:var(--bt);grid-area:1/1/2/-1;align-self:center;justify-self:start;margin-left:clamp(14px,3vw,28px);z-index:2;padding:.12em .55em .12em .77em;border-radius:14px;background:rgba(10,16,20,.52);font-family:var(--serif);font-weight:900;font-size:clamp(28px,7vw,46px);letter-spacing:.22em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none}
@@ -762,11 +766,30 @@ document.head.appendChild(st);
 var tw=document.querySelector(".top .wrap");
 if(tw&&!tw.querySelector(".homebtn"))tw.insertAdjacentHTML("beforeend",'<button class="homebtn" data-go="home">ホーム</button>');
 })();
+/* アカウント(左上): 人のマーク → ログイン中のアドレスとログアウト */
+(function(){
+ var st=document.createElement("style");
+ st.textContent=".acct{position:relative;margin-right:2px;flex:0 0 auto}.top .wrap .brand{margin-right:auto}"+
+  ".acbtn{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--accent);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}"+
+  ".acbtn:hover{border-color:var(--accent)}.acbtn svg{width:20px;height:20px}"+
+  ".acpop{position:absolute;left:0;top:42px;z-index:10000;min-width:240px;max-width:86vw;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:0 10px 28px rgba(0,0,0,.18);font-size:13px;text-align:left}"+
+  ".acpop[hidden]{display:none}.acl{color:var(--muted);font-size:12px;margin-bottom:4px}.acm{font-weight:700;word-break:break-all;margin-bottom:12px}"+
+  ".aclo{font:inherit;font-weight:700;font-size:13px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}";
+ document.head.appendChild(st);
+ var tw=document.querySelector(".top .wrap");if(!tw||tw.querySelector(".acct"))return;
+ tw.insertAdjacentHTML("afterbegin",'<div class="acct"><button class="acbtn" type="button" aria-label="アカウント" title="アカウント"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.6 20.4c.8-4.2 4.2-6.6 8.4-6.6s7.6 2.4 8.4 6.6c.1.5-.3.9-.8.9H4.4c-.5 0-.9-.4-.8-.9z"/></svg></button><div class="acpop" hidden><div class="acl">ログイン中のアドレス</div><div class="acm"></div><button class="aclo" type="button">ログアウト</button></div></div>');
+ var box=tw.querySelector(".acct"),pop=box.querySelector(".acpop");
+ function mail(){var e="";try{e=(typeof GATE!=="undefined"&&GATE.email&&GATE.email())||"";}catch(x){}return e;}
+ box.querySelector(".acbtn").addEventListener("click",function(ev){ev.stopPropagation();var e=mail();
+  pop.querySelector(".acm").textContent=e||"(ログインしていません)";pop.querySelector(".aclo").style.display=e?"":"none";pop.hidden=!pop.hidden;});
+ box.querySelector(".aclo").addEventListener("click",function(){var g=document.getElementById("gLogout");if(g)g.click();});
+ document.addEventListener("click",function(ev){if(!box.contains(ev.target))pop.hidden=true;});
+})();
 var _sc0=showCover;
 showCover=function(){document.body.setAttribute("data-v","video");_sc0();};
 function showHome(){
   cancelAnimationFrame(S.raf);S.playing=false;S.view="home";document.body.setAttribute("data-v","home");document.documentElement.removeAttribute("data-book");
-  $("#app").innerHTML='<main class="wrap"><section class="hero">'+HERO_SVG+'<h1 class="logo">化学 ビジュアル講義</h1></section><header class="mast hm"><div><p class="eyebrow-h">大学受験 化学</p><p class="lead">動く図で学ぶ「動画学習」と、動画に沿った解説・演習のPDF「教材」が使えます。</p></div></header>'+
+  $("#app").innerHTML='<main class="wrap"><section class="hero">'+HERO_SVG+'<h1 class="logo">化学 ビジュアル講義</h1></section>'+
    '<section class="news" id="news" style="display:none"></section>'+'<div class="pearls"><button class="pearl" data-go="video"><span>動画学習</span></button><button class="pearl" data-go="kyozai"><span>教材</span></button></div></main>';
   window.scrollTo(0,0);
   try{GATE.news(function(items){var n=document.getElementById("news");if(!n||S.view!=="home")return;
