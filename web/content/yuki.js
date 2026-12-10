@@ -1024,6 +1024,72 @@ var arTab='<h4 style="--c:#3F7FD0">ベンゼン</h4>'+SHT2("#3F7FD0",{},["反応
  ["ジアゾ化","C₆H₅−NH₂ + NaNO₂ + 2HCl → C₆H₅−N₂Cl + NaCl + 2H₂O","5 ℃ 以下(高温では分解して N₂ とフェノール)"],
  ["カップリング","C₆H₅−N₂Cl + C₆H₅−ONa → C₆H₅−N=N−C₆H₄−OH + NaCl","p-ヒドロキシアゾベンゼン(橙赤色の染料)"]]);
 
+/* ---------- 反応経路図(反応集)と ミニゲーム ---------- */
+var RMAP={
+ ali:{w:900,h:420,X:[64,256,448,640,834],Y:[40,150,260,370],
+  N:[["炭化カルシウム","CaC₂",0,0,"#8A94A0"],["アセチレン","CH≡CH",1,0,"#D0453A"],["エチレン","CH₂=CH₂",1,1,"#E8793B"],["エタン","CH₃−CH₃",0,1,"#8A94A0"],
+     ["1,2-ジブロモエタン","CH₂Br−CH₂Br",0,2,"#8A94A0"],["ポリエチレン","[−CH₂−CH₂−]ₙ",0,3,"#8A94A0"],["エタノール","CH₃−CH₂−OH",2,1,"#3F7FD0"],
+     ["ジエチルエーテル","CH₃−CH₂−O−CH₂−CH₃",2,2,"#3F7FD0"],["ナトリウムエトキシド","CH₃−CH₂−ONa",1,2,"#3F7FD0"],["アセトアルデヒド","CH₃−CHO",3,1,"#C9A227"],
+     ["酢酸","CH₃−COOH",4,1,"#3FA57A"],["無水酢酸","(CH₃−CO)₂O",4,0,"#3FA57A"],["酢酸エチル","CH₃−COO−CH₂−CH₃",3,2,"#2AA198"],["酢酸ナトリウム","CH₃−COONa",4,2,"#2AA198"],
+     ["メタン","CH₄",3,3,"#8A94A0"],["クロロメタン","CH₃Cl",4,3,"#8A94A0"]],
+  E:[[0,1,"H₂O"],[1,2,"H₂(Ni)"],[2,3,"H₂(Ni)"],[2,4,"Br₂"],[2,5,"付加重合"],[2,6,"H₂O|(リン酸)",1],[6,2,"濃硫酸|160〜170 ℃",1],[6,7,"濃硫酸 130〜140 ℃"],[6,8,"Na"],
+     [1,9,"H₂O(HgSO₄)"],[6,9,"酸化|(K₂Cr₂O₇)"],[9,10,"酸化"],[10,11,"脱水"],[10,12,"エタノール|濃硫酸"],[12,13,"NaOH|(けん化)"],[14,15,"Cl₂・光"]]},
+ aro:{w:900,h:420,X:[64,256,448,640,834],Y:[40,150,260,370],
+  N:[["サリチル酸ナトリウム","C₆H₄(OH)COONa",0,0,"#3FA57A"],["サリチル酸","C₆H₄(OH)COOH",1,0,"#3FA57A"],["アセチルサリチル酸","C₆H₄(OCOCH₃)COOH",2,0,"#3FA57A"],["トルエン","C₆H₅−CH₃",3,0,"#8A94A0"],["安息香酸","C₆H₅−COOH",4,0,"#3FA57A"],
+     ["ナトリウムフェノキシド","C₆H₅−ONa",0,1,"#D0453A"],["サリチル酸メチル","C₆H₄(OH)COOCH₃",1,1,"#2AA198"],["クロロベンゼン","C₆H₅−Cl",2,1,"#8A94A0"],["アセトアニリド","C₆H₅−NH−CO−CH₃",4,1,"#8A6FD0"],
+     ["フェノール","C₆H₅−OH",0,2,"#D0453A"],["ベンゼンスルホン酸","C₆H₅−SO₃H",1,2,"#C9A227"],["ベンゼン","C₆H₆",2,2,"#3F7FD0"],["ニトロベンゼン","C₆H₅−NO₂",3,2,"#B03060"],["アニリン","C₆H₅−NH₂",4,2,"#8A6FD0"],
+     ["クメン","C₆H₅−CH(CH₃)₂",1,3,"#8A94A0"],["シクロヘキサン","C₆H₁₂",2,3,"#8A94A0"],["p-ヒドロキシアゾベンゼン","C₆H₅−N=N−C₆H₄−OH",3,3,"#E8793B"],["塩化ベンゼンジアゾニウム","C₆H₅−N₂Cl",4,3,"#8A6FD0"]],
+  E:[[11,7,"Cl₂(Fe)"],[11,12,"濃硝酸|濃硫酸"],[12,13,"Sn・HCl|→ NaOH"],[13,8,"無水酢酸"],[13,17,"NaNO₂・HCl|(5 ℃以下)"],[17,16,"ナトリウム|フェノキシド"],[11,10,"濃硫酸"],[10,5,"NaOH(融解)"],
+     [11,14,"プロペン"],[14,9,"O₂ → 希硫酸"],[9,5,"NaOH",1],[5,9,"CO₂|H₂O",1],[5,0,"CO₂(高温高圧)"],[0,1,"希硫酸"],[1,2,"無水|酢酸"],[1,6,"メタノール|濃硫酸"],[3,4,"KMnO₄"],[11,15,"H₂(Ni)"]]}};
+function rmSvg(id,st){var M=RMAP[id],BW=118,BH=46,s="",hidN=st?st.hn:{},hidE=st?st.he:{},sel=st?st.sel:null,fill=st?st.ok:{};
+ function P(n){return [M.X[n[2]],M.Y[n[3]]];}
+ function edge(e,k){var a=P(M.N[e[0]]),b=P(M.N[e[1]]),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.sqrt(dx*dx+dy*dy),ux=dx/L,uy=dy/L;
+  var cut=function(){var tx=Math.abs(ux)>1e-6?(BW/2+4)/Math.abs(ux):1e9,ty=Math.abs(uy)>1e-6?(BH/2+4)/Math.abs(uy):1e9;return Math.min(tx,ty);}(),off=e[3]?6:0;
+  var x1=a[0]+ux*cut-uy*off,y1=a[1]+uy*cut+ux*off,x2=b[0]-ux*(cut+2)-uy*off,y2=b[1]-uy*(cut+2)+ux*off;
+  var o='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#555" stroke-width="1.8" marker-end="url(#shar)"/>';
+  var mx=(x1+x2)/2,my=(y1+y2)/2,t=e[2],key="e"+k,h=hidE[k]&&!fill[key],L2=t.split("|"),hor=Math.abs(uy)<.01,ver=Math.abs(ux)<.01;
+  var side=e[3]?((hor?ux*off:-uy*off)>0?1:-1):-1;
+  if(h){var on=sel===key;o+='<g style="cursor:pointer" onclick="__rg.sel(\''+id+'\',\''+key+'\')"><rect x="'+(mx-26)+'" y="'+(my-10)+'" width="52" height="20" rx="10" fill="'+(on?"#FFE7A8":"#FFF7E0")+'" stroke="#E8793B" stroke-width="'+(on?2.4:1.4)+'" stroke-dasharray="3 2"/><text x="'+mx+'" y="'+(my+4.5)+'" font-size="12" text-anchor="middle" font-weight="700" fill="#E8793B">?</text></g>';}
+  else{var col=fill[key]?"#2E8B57":"#333",fw=fill[key]?' font-weight="700"':'',i2;
+   if(hor){for(i2=0;i2<L2.length;i2++){var yy=side<0?my-8-(L2.length-1-i2)*12:my+16+i2*12;o+='<text x="'+mx.toFixed(1)+'" y="'+yy.toFixed(1)+'" font-size="10.5" text-anchor="middle" fill="'+col+'"'+fw+'>'+L2[i2]+'</text>';}}
+   else if(ver){var sx=e[3]?(off*(-uy)>0?1:-1):(mx>M.w-130?-1:1);for(i2=0;i2<L2.length;i2++)o+='<text x="'+(mx+sx*7).toFixed(1)+'" y="'+(my+4-(L2.length-1)*6+i2*12).toFixed(1)+'" font-size="10.5" text-anchor="'+(sx>0?"start":"end")+'" fill="'+col+'"'+fw+'>'+L2[i2]+'</text>';}
+   else{var tw=Math.max.apply(null,L2.map(function(z){return z.length;}))*10.4+10,th=L2.length*12+6;o+='<rect x="'+(mx-tw/2).toFixed(1)+'" y="'+(my-th/2).toFixed(1)+'" width="'+tw.toFixed(1)+'" height="'+th+'" rx="8" fill="#fff" stroke="'+(fill[key]?"#3FA57A":"#ccc")+'"/>';for(i2=0;i2<L2.length;i2++)o+='<text x="'+mx.toFixed(1)+'" y="'+(my+4-(L2.length-1)*6+i2*12).toFixed(1)+'" font-size="10.5" text-anchor="middle" fill="'+col+'"'+fw+'>'+L2[i2]+'</text>';}}
+  return o;}
+ function node(n,k){var p=P(n),key="n"+k,h=hidN[k]&&!fill[key],on=sel===key,o="";
+  if(h)return '<g style="cursor:pointer" onclick="__rg.sel(\''+id+'\',\''+key+'\')"><rect x="'+(p[0]-BW/2)+'" y="'+(p[1]-BH/2)+'" width="'+BW+'" height="'+BH+'" rx="10" fill="'+(on?"#FFE7A8":"#FFF7E0")+'" stroke="#E8793B" stroke-width="'+(on?2.6:1.6)+'" stroke-dasharray="5 3"/><text x="'+p[0]+'" y="'+(p[1]+6)+'" font-size="18" text-anchor="middle" font-weight="700" fill="#E8793B">?</text></g>';
+  o+='<rect x="'+(p[0]-BW/2)+'" y="'+(p[1]-BH/2)+'" width="'+BW+'" height="'+BH+'" rx="10" fill="'+n[4]+'" fill-opacity=".14" stroke="'+(fill[key]?"#3FA57A":n[4])+'" stroke-width="'+(fill[key]?2.6:1.6)+'"/>';
+  o+='<text x="'+p[0]+'" y="'+(p[1]-4)+'" font-size="'+(n[0].length>10?10:(n[0].length>8?11:12.5))+'" text-anchor="middle" font-weight="700" fill="currentColor">'+n[0]+'</text><text x="'+p[0]+'" y="'+(p[1]+13)+'" font-size="'+(n[1].length>14?9.5:11)+'" text-anchor="middle" fill="#555">'+n[1]+'</text>';
+  return o;}
+ M.E.forEach(function(e,k){s+=edge(e,k);});M.N.forEach(function(n,k){s+=node(n,k);});
+ return SF(M.w,M.h,s);}
+/* 反応集: 経路図 */
+var alMap='<p class="shn" style="margin-top:0">矢印の上が、反応に使うもの・条件。色: <b style="color:#D0453A">炭化水素</b> → <b style="color:#3F7FD0">アルコール</b> → <b style="color:#C9A227">アルデヒド</b> → <b style="color:#3FA57A">カルボン酸</b> → <b style="color:#2AA198">エステル</b></p>'+rmSvg("ali")+'<p class="shn">エタノール・アセトアルデヒドはヨードホルム反応、アセトアルデヒドは銀鏡反応・フェーリング液の還元を示す。</p>';
+var arMap='<p class="shn" style="margin-top:0">矢印の上が、反応に使うもの・条件。ベンゼンを中心に、置換・付加でつながる。</p>'+rmSvg("aro")+'<p class="shn">クメン法ではフェノールと同時にアセトンができる。フェノールは炭酸より弱い酸なので、ナトリウムフェノキシドに CO₂ と水を加えるとフェノールが遊離する。</p>';
+/* ミニゲーム */
+window.__rg={st:{},
+ nw:function(id,mode){var M=RMAP[id],st={mode:mode||"n",hn:{},he:{},ok:{},sel:null,miss:0,msg:""},pool=mode==="e"?M.E.map(function(e,k){return k;}):M.N.map(function(n,k){return k;}),i;
+  for(i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=pool[i];pool[i]=pool[j];pool[j]=t;}
+  var pick=pool.slice(0,6);pick.forEach(function(k){(mode==="e"?st.he:st.hn)[k]=1;});
+  var lb=function(k){return mode==="e"?M.E[k][2].replace("|"," "):M.N[k][0];},ans=pick.map(lb),dec=pool.slice(6).map(lb).filter(function(x){return ans.indexOf(x)<0;}).slice(0,2);
+  var ch=ans.concat(dec);for(i=ch.length-1;i>0;i--){var j2=Math.floor(Math.random()*(i+1)),t2=ch[i];ch[i]=ch[j2];ch[j2]=t2;}
+  st.ch=ch.filter(function(x,i){return ch.indexOf(x)===i;});st.sel=(mode==="e"?"e":"n")+pick[0];this.st[id]=st;return st;},
+ box:function(id){var st=this.st[id],M=RMAP[id],left=0,k;for(k in st.hn)if(!st.ok["n"+k])left++;for(k in st.he)if(!st.ok["e"+k])left++;
+  var h='<div class="rgbar"><button class="rgm'+(st.mode==="n"?" on":"")+'" onclick="__rg.go(\''+id+'\',\'n\')">物質を当てる</button><button class="rgm'+(st.mode==="e"?" on":"")+'" onclick="__rg.go(\''+id+'\',\'e\')">条件を当てる</button><span class="rgs">残り <b>'+left+'</b> ・ ミス <b>'+st.miss+'</b></span></div>';
+  h+=rmSvg(id,st);
+  if(left){h+='<p class="rgq">'+(st.msg||'オレンジの「?」を押して選び、下から答えを選ぼう。')+'</p><div class="rgch">'+st.ch.map(function(c){return '<button class="rgc" onclick="__rg.ans(\''+id+'\',this)" data-a="'+c+'">'+c+'</button>';}).join("")+'</div>';}
+  else h+='<p class="rgq" style="color:#2E8B57;font-weight:700;font-size:17px">クリア! ミス '+st.miss+' 回'+(st.miss===0?' ・ パーフェクト!':'')+'</p><div class="rgch"><button class="rgc rgn" onclick="__rg.go(\''+id+'\',\''+st.mode+'\')">次の問題</button></div>';
+  return h;},
+ draw:function(id){var el=document.getElementById("rg_"+id);if(el)el.innerHTML=this.box(id);},
+ go:function(id,mode){this.nw(id,mode);this.draw(id);},
+ sel:function(id,key){var st=this.st[id];st.sel=key;st.msg="";this.draw(id);},
+ ans:function(id,btn){var st=this.st[id],M=RMAP[id],a=btn.getAttribute("data-a");if(!st.sel){st.msg="先に「?」を選んでね。";this.draw(id);return;}
+  var k=+st.sel.slice(1),right=st.sel[0]==="n"?M.N[k][0]:M.E[k][2].replace("|"," ");
+  if(a===right){st.ok[st.sel]=1;st.msg="正解! "+a;var nx=null,q;for(q in st.hn)if(!st.ok["n"+q]&&!nx)nx="n"+q;for(q in st.he)if(!st.ok["e"+q]&&!nx)nx="e"+q;st.sel=nx;}
+  else{st.miss++;st.msg="ちがうよ。もう一度。";}
+  this.draw(id);}};
+var RGCSS='<style>.rgbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 6px}.rgm{font:inherit;font-weight:700;font-size:13px;padding:6px 14px;border-radius:99px;border:1.5px solid #E8793B;background:#fff;color:#E8793B;cursor:pointer}.rgm.on{background:#E8793B;color:#fff}.rgs{margin-left:auto;font-size:14px}.rgq{text-align:center;margin:4px 0 8px;font-size:15px}.rgch{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.rgc{font:inherit;font-size:14px;padding:8px 14px;border-radius:10px;border:1.5px solid #8A94A0;background:#fff;cursor:pointer}.rgc:hover{border-color:#E8793B;background:#FFF7E0}.rgn{border-color:#3FA57A;color:#2E8B57;font-weight:700}</style>';
+function rgHtml(id){__rg.nw(id,"n");return RGCSS+'<p class="shn" style="margin-top:0">経路図の「?」に入る物質(または条件)を当てよう。6問ずつ、毎回ちがう場所が出ます。</p><div id="rg_'+id+'">'+__rg.box(id)+'</div>';}
+
 /* ---------- 6 必見★構造特定キーワード ---------- */
 var kwTab=SHT2("#D0453A",{},["問題文のキーワード","わかること(構造)","注意"],[
  ["銀鏡反応・フェーリング液を還元","<b style=\"color:#D0453A\">ホルミル基 −CHO</b>","ギ酸 HCOOH・ギ酸エステル HCOOR もあてはまる"],
@@ -1051,8 +1117,10 @@ SH["有機化学のはじめに"]=[
  {t:"官能基まとめ",sub:"第2回で紹介",c:"#C9A227",html:fgFig+fgLeg+fgTab+'<p class="shn">R・R\' は炭素を含む原子団(炭化水素基)。官能基が同じなら、よく似た性質を示す。</p>'},
  {t:"元素分析の方法",sub:"第3回で紹介",c:"#3F7FD0",html:eaFig+eaHow},
  {t:"不飽和度",sub:"第3回で紹介",c:"#E8793B",html:unFig+unTab}];
-SH["酸素を含む化合物"]=[{t:"脂肪族の反応集",sub:"第4〜10回",c:"#D0453A",html:alTab}];
-SH["芳香族化合物"]=[{t:"芳香族の反応集",sub:"第11〜14回",c:"#3FA57A",html:arTab}];
+SH["酸素を含む化合物"]=[{t:"脂肪族の反応集(経路図)",sub:"第4〜10回",c:"#D0453A",html:alMap},{t:"反応経路ミニゲーム(脂肪族)",sub:"経路図の ? を当てよう",c:"#E8793B",html:"",gm:"ali"}];
+SH["芳香族化合物"]=[{t:"芳香族の反応集(経路図)",sub:"第11〜14回",c:"#3FA57A",html:arMap},{t:"反応経路ミニゲーム(芳香族)",sub:"経路図の ? を当てよう",c:"#E8793B",html:"",gm:"aro"}];
+/* ゲームは開くたびに新しい問題(html を getter にする) */
+["酸素を含む化合物","芳香族化合物"].forEach(function(c){SH[c].forEach(function(x){if(x.gm){var g=x.gm;delete x.html;Object.defineProperty(x,"html",{get:function(){return rgHtml(g);},enumerable:true});}});});
 SH["入試で差がつく整理"]=[{t:"必見★構造特定キーワード",sub:"第24回 構造決定の演習",c:"#D0453A",html:'<p class="shn" style="margin-top:0">問題文にこの言葉が出たら、すぐに構造が決まる。</p>'+kwTab}];
 })();
 
