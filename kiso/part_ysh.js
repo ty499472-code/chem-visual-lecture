@@ -36,19 +36,41 @@ var fgTab=SHT2("#C9A227",{},["官能基","化合物の分類","例","見分け�
 var fgLeg='<style>.shtb tr.yn>*{background:rgba(63,165,122,.13)!important}.shtb tr.ya>*{background:rgba(232,90,140,.12)!important}.shtb tr.ya2>*{background:rgba(232,90,140,.24)!important}.shtb tr.ya3>*{background:rgba(232,90,140,.4)!important}.shtb tr.yb>*{background:rgba(63,127,208,.26)!important}.ylg{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin:0 4px 0 12px}</style><p class="shn" style="margin:0 0 6px">水溶液の性質:<span class="ylg" style="background:rgba(63,165,122,.35)"></span>中性<span class="ylg" style="background:linear-gradient(90deg,rgba(232,90,140,.2),rgba(232,90,140,.6))"></span>酸性(濃いほど強い)<span class="ylg" style="background:rgba(63,127,208,.45)"></span>塩基性</p>';
 
 /* ---------- 2 元素分析の方法 ---------- */
-var eaFig=(function(){var s="";
- s+=tx(360,20,"試料を完全に燃やし、出てきた H₂O と CO₂ を順に吸収させて、質量の増加をはかる",13,0,0,1);
- s+='<rect x="40" y="62" width="250" height="34" rx="16" fill="#DDEBF4" fill-opacity=".5" stroke="#7FA6C9" stroke-width="2"/>';
- s+='<rect x="70" y="70" width="34" height="18" rx="4" fill="#FFFFFF" stroke="#888"/>'+tx(87,118,"試料",12)+'<g fill="#3A3A3A">'+[0,1,2,3,4,5,6,7].map(function(i){return '<circle cx="'+(140+i*16)+'" cy="'+(79+(i%2?4:-3))+'" r="5"/>';}).join("")+'</g>'+tx(196,118,"酸化銅(Ⅱ) CuO(酸化剤)",12);
- s+='<path d="M20 79 H40" stroke="#3F7FD0" stroke-width="3" marker-end="url(#shar)"/>'+tx(22,58,"O₂",12,"start","#3F7FD0",1);
- s+='<path d="M110 132 q10 -14 20 0 q10 -14 20 0 q10 -14 20 0" fill="none" stroke="#E8793B" stroke-width="3"/>'+tx(140,152,"加熱",12,0,"#E8793B",1);
- s+='<path d="M290 79 H330" stroke="#555" stroke-width="2.4"/>';
- s+='<path d="M330 66 h110 a13 13 0 0 1 0 26 h-110 a13 13 0 0 1 0 -26z" fill="#F4F1EA" stroke="#C9A227" stroke-width="2.4"/>'+tx(385,84,"CaCl₂",13,0,0,1)+tx(385,118,"① 塩化カルシウム管",12,0,"#C9A227",1)+tx(385,136,"H₂O だけを吸収",12);
- s+='<path d="M453 79 H490" stroke="#555" stroke-width="2.4"/>';
- s+='<path d="M490 66 h110 a13 13 0 0 1 0 26 h-110 a13 13 0 0 1 0 -26z" fill="#EDEFF2" stroke="#3FA57A" stroke-width="2.4"/>'+tx(545,84,"ソーダ石灰",13,0,0,1)+tx(545,118,"② ソーダ石灰管",12,0,"#3FA57A",1)+tx(545,136,"CO₂ を吸収",12);
- s+='<path d="M613 79 H660" stroke="#555" stroke-width="2.4" marker-end="url(#shar)"/>';
- s+=tx(360,176,"順番が逆だと、ソーダ石灰が H₂O と CO₂ の両方を吸収してしまい、分けてはかれない",13,0,"#D0453A",1);
- return SF(720,190,s);})();
+var eaFig=(function(){var s='<defs><linearGradient id="eaGl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".25" stop-color="#EAF3FA"/><stop offset=".7" stop-color="#D3E3F0"/><stop offset="1" stop-color="#B9CFE2"/></linearGradient><linearGradient id="eaRb" x1="0" x2="1"><stop offset="0" stop-color="#6E4A2E"/><stop offset=".45" stop-color="#A9754A"/><stop offset="1" stop-color="#5C3C24"/></linearGradient><linearGradient id="eaMt" x1="0" x2="1"><stop offset="0" stop-color="#5E6976"/><stop offset=".35" stop-color="#D5DCE3"/><stop offset=".65" stop-color="#9AA6B2"/><stop offset="1" stop-color="#4A535E"/></linearGradient><radialGradient id="eaBl" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>',k;
+ s+=tx(360,18,"試料を完全に燃やし、できた H₂O と CO₂ を順に吸収させて、管の質量の増加をはかる",13,0,0,1);
+ /* 乾燥した O₂ を送る */
+ s+='<path d="M8 96 H44" stroke="#3F7FD0" stroke-width="3" marker-end="url(#shar)"/>'+tx(8,122,"乾燥した O₂",12,"start","#3F7FD0",1);
+ /* 燃焼管(石英ガラス) */
+ s+='<rect x="52" y="80" width="300" height="32" rx="6" fill="url(#eaGl)" stroke="#7F98AD" stroke-width="1.8"/>';
+ /* 白金ボートと試料 */
+ s+='<path d="M80 103 L86 112 H118 L124 103 Z" fill="#F4F2EC" stroke="#9A9486" stroke-width="1.2"/><ellipse cx="102" cy="104" rx="15" ry="3" fill="#E8C36A"/>';
+ /* 酸化銅(Ⅱ)の粒(黒) */
+ for(k=0;k<52;k++){var cx=158+(k%13)*12+(Math.floor(k/13)%2?6:0),cy=88+Math.floor(k/13)*6.5+((k*7)%3);s+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="3.6" fill="#2B2B2E" stroke="#000" stroke-width=".5"/><circle cx="'+(cx-1.2).toFixed(1)+'" cy="'+(cy-1.3).toFixed(1)+'" r="1.1" fill="#fff" fill-opacity=".35"/>';}
+ s+='<line x1="58" y1="85" x2="346" y2="85" stroke="#fff" stroke-width="2.2" stroke-opacity=".9"/>';
+ /* ゴム栓 */
+ s+='<rect x="44" y="82" width="12" height="28" rx="2" fill="url(#eaRb)"/><rect x="348" y="82" width="12" height="28" rx="2" fill="url(#eaRb)"/>';
+ /* ガスバーナー 2本 */
+ [102,232].forEach(function(x){s+='<path d="M'+x+' 116 C'+(x-12)+' 128 '+(x-11)+' 146 '+x+' 160 C'+(x+11)+' 146 '+(x+12)+' 128 '+x+' 116 Z" transform="rotate(180 '+x+' 138)" fill="#7FA8FF" fill-opacity=".55" stroke="#5B8CE6" stroke-opacity=".6"/><path d="M'+x+' 128 C'+(x-6)+' 136 '+(x-5)+' 146 '+x+' 154 C'+(x+5)+' 146 '+(x+6)+' 136 '+x+' 128 Z" transform="rotate(180 '+x+' 141)" fill="#2F7FE0" fill-opacity=".85"/>';
+  s+='<rect x="'+(x-7)+'" y="160" width="14" height="44" fill="url(#eaMt)" stroke="#333" stroke-opacity=".5"/><rect x="'+(x-9)+'" y="186" width="18" height="7" rx="2" fill="#6B7480"/><path d="M'+(x-24)+' 214 L'+(x-17)+' 204 H'+(x+17)+' L'+(x+24)+' 214 Z" fill="url(#eaMt)" stroke="#333" stroke-opacity=".5"/>';});
+ s+=tx(102,232,"試料を燃やす",11,0,"#E8793B",1)+tx(232,232,"CuO を熱する",11,0,"#E8793B",1);
+ s+=tx(102,64,"試料(白金ボート)",11,0,0,1)+tx(256,64,"酸化銅(Ⅱ) CuO(燃え残りを酸化)",11,0,0,1)+'<line x1="102" y1="68" x2="102" y2="98" stroke="#888" stroke-width="1"/><line x1="256" y1="68" x2="256" y2="86" stroke="#888" stroke-width="1"/>';
+ /* U字管 */
+ function U(x,col,gr,lab1,lab2){var o='',p='M'+x+' 70 V168 A25 25 0 0 0 '+(x+50)+' 168 V70';
+  o+='<path d="'+p+'" fill="none" stroke="#7F98AD" stroke-width="20" stroke-linecap="butt"/><path d="'+p+'" fill="none" stroke="#EEF5FA" stroke-width="16"/>';
+  var pts=[],y,a;for(y=84;y<=168;y+=6){pts.push([x-3.5,y]);pts.push([x+3.5,y+3]);pts.push([x+46.5,y]);pts.push([x+53.5,y+3]);}
+  for(a=0;a<=180;a+=14){var r=a*Math.PI/180;pts.push([x+25-25*Math.cos(r),168+25*Math.sin(r)]);}
+  pts.forEach(function(q){o+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="3.3" fill="'+gr+'" stroke="#8A8A8A" stroke-width=".5"/>';});
+  o+='<path d="M'+(x-5)+' 80 V168" stroke="#fff" stroke-width="2" stroke-opacity=".8"/><path d="M'+(x+45)+' 80 V168" stroke="#fff" stroke-width="2" stroke-opacity=".8"/>';
+  o+='<rect x="'+(x-11)+'" y="58" width="22" height="16" rx="2" fill="url(#eaRb)"/><rect x="'+(x+39)+'" y="58" width="22" height="16" rx="2" fill="url(#eaRb)"/>';
+  o+=tx(x+25,216,lab1,12,0,col,1)+tx(x+25,232,lab2,11);return o;}
+ s+=U(392,"#C9A227","#FFFFFF","① 塩化カルシウム管","H₂O だけを吸収");
+ s+=U(522,"#3FA57A","#F2EEE6","② ソーダ石灰管","CO₂ を吸収");
+ /* 連結(ゴム管) */
+ s+='<path d="M360 96 H372 Q380 96 380 88 V48 Q380 42 386 42 H386 Q392 42 392 48 V58" fill="none" stroke="#3A3A3A" stroke-width="6" stroke-linejoin="round"/>';
+ s+='<path d="M442 58 V48 Q442 42 448 42 H516 Q522 42 522 48 V58" fill="none" stroke="#3A3A3A" stroke-width="6"/>';
+ s+='<path d="M572 58 V48 Q572 42 578 42 H640" fill="none" stroke="#3A3A3A" stroke-width="6"/><path d="M644 42 H690" stroke="#555" stroke-width="2.4" marker-end="url(#shar)"/>'+tx(690,30,"外へ",11,"end");
+ s+=tx(360,256,"順番が逆だと、ソーダ石灰が H₂O と CO₂ の両方を吸収してしまい、分けてはかれない",13,0,"#D0453A",1);
+ return SF(720,266,s);})();
 var eaHow='<h4 style="--c:#3F7FD0">計算の流れ(例: 試料 4.6 mg → CO₂ 8.8 mg、H₂O 5.4 mg)</h4>'+SHT2("#3F7FD0",{},["手順","考え方","例"],[
  ["① C の質量","CO₂ の質量 × "+FR("12","44"),"8.8 × "+FR("12","44")+" = 2.4 mg"],
  ["② H の質量","H₂O の質量 × "+FR("2","18"),"5.4 × "+FR("2","18")+" = 0.6 mg"],
