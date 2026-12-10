@@ -3635,7 +3635,7 @@ var L8=[
   for(z=0;z<3;z++)for(y=0;y<3;y++)for(x=0;x<3;x++){var i0=ix[x+","+y+","+z];
     if(x<2)bd.push([i0,ix[(x+1)+","+y+","+z]]);if(y<2)bd.push([i0,ix[x+","+(y+1)+","+z]]);if(z<2)bd.push([i0,ix[x+","+y+","+(z+1)]]);}
   bd.forEach(function(b){var c0=ix["1,1,1"];NB.forEach(function(n,q){var k2=ix[n.join(",")];if((b[0]===c0&&b[1]===k2)||(b[1]===c0&&b[0]===k2)){b[2]=1;b[3]=36+q*1.4;}});});
-  M3D=[{cx:200,cy:166,s:66,atoms:at,bonds:bd,bw:2.2,rs:-.22,t0:22.4,hold:[34,52],hv:.6,nodim:1,ph:.52,ease:.75}];
+  M3D=[{cx:200,cy:166,s:66,atoms:at,bonds:bd,bw:2.2,rs:-.22,t0:22.4,hold:[34,52],hv:.32,nodim:1,ph:-.45,ease:.75,shrink:.45}];
   o+=m3dDefs().replace('</defs>','<radialGradient id="gNa" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFE6A6"/><stop offset="1" stop-color="#C98A1E"/></radialGradient></defs>')+'<g class="fadein" style="--d:22.4s"><g id="m3d"></g></g>';
   o+=G(.8,'<circle cx="400" cy="296" r="8" style="fill:'+C_CAT+';stroke:var(--ink);stroke-width:1.4"/><circle cx="480" cy="296" r="12" style="fill:'+C_AN+';stroke:var(--ink);stroke-width:1.4"/>')+tt(414,302,"Na⁺",.8,15,"nm","start")+tt(497,302,"Cl⁻",.8,15,"nm","start");
   o+=ko(52,cardR(470,100,300,100,40)+tt(620,140,"配位数 = 6",40.4,30,"hv")+tt(620,176,"(まわりの反対の符号のイオン)",41,14,"cl"));
@@ -3936,7 +3936,8 @@ function spin3d(t){
     var P=m.atoms.map(function(a){
       var x=a[1]*ct+a[3]*st,z=-a[1]*st+a[3]*ct,y=a[2]*cp-z*sp,z2=a[2]*sp+z*cp,f=m.D?m.D/(m.D-z2):1+z2*0.1;
       var op=m.fog?Math.max(.62,Math.min(1,.84+z2*.12)):1;if(dim&&!(a[5]!=null&&t>=a[5]))op*=.6;
-      return {k:a[0],x:m.cx+m.s*x*(m.D?f:1),y:m.cy+m.s*y*(m.D?f:1),z:z2,f:f,r:a[4]*f,hl:a[5],op:op};
+      var sh=(m.shrink&&m.hold&&t>=m.hold[0]&&t<m.hold[1]&&!(a[5]!=null&&t>=a[5]))?Math.max(m.shrink,1-(t-m.hold[0])*1.2):1;
+      return {k:a[0],x:m.cx+m.s*x*(m.D?f:1),y:m.cy+m.s*y*(m.D?f:1),z:z2,f:f,r:a[4]*f*sh,hl:a[5],op:op};
     }),it=[];
     m.bonds.forEach(function(b){var p=P[b[0]],q=P[b[1]],n=b[2]||1,w=(p.f+q.f)/2,dx=q.x-p.x,dy=q.y-p.y,L=Math.sqrt(dx*dx+dy*dy)||1,k,s="",off=(n>1?7:0)*w;
       for(k=0;k<n;k++){var o=(k-(n-1)/2)*off,ox=-dy/L*o,oy=dx/L*o,a1=(p.x+ox).toFixed(1),b1=(p.y+oy).toFixed(1),a2=(q.x+ox).toFixed(1),b2=(q.y+oy).toFixed(1),bw=b[3]&&t>=b[3]?5:(m.bw||(n>1?4.6:9));
@@ -9294,6 +9295,12 @@ CHAL["yuki:24"]=[
 
 })();
 /*CHVID4END*/
+
+
+
+
+
+
 
 
 
