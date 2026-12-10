@@ -3635,7 +3635,7 @@ var L8=[
   for(z=0;z<3;z++)for(y=0;y<3;y++)for(x=0;x<3;x++){var i0=ix[x+","+y+","+z];
     if(x<2)bd.push([i0,ix[(x+1)+","+y+","+z]]);if(y<2)bd.push([i0,ix[x+","+(y+1)+","+z]]);if(z<2)bd.push([i0,ix[x+","+y+","+(z+1)]]);}
   bd.forEach(function(b){var c0=ix["1,1,1"];NB.forEach(function(n,q){var k2=ix[n.join(",")];if((b[0]===c0&&b[1]===k2)||(b[1]===c0&&b[0]===k2)){b[2]=1;b[3]=36+q*1.4;}});});
-  M3D=[{cx:200,cy:166,s:66,atoms:at,bonds:bd,bw:2.2,rs:.25,t0:22.4,hold:[34,52],hv:.52,fog:1,ph:.36}];
+  M3D=[{cx:200,cy:166,s:66,atoms:at,bonds:bd,bw:2.2,rs:.25,t0:22.4,hold:[34,52],hv:.52,nodim:1,ph:.36}];
   o+=m3dDefs().replace('</defs>','<radialGradient id="gNa" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFE6A6"/><stop offset="1" stop-color="#C98A1E"/></radialGradient></defs>')+'<g class="fadein" style="--d:22.4s"><g id="m3d"></g></g>';
   o+=G(.8,'<circle cx="400" cy="296" r="8" style="fill:'+C_CAT+';stroke:var(--ink);stroke-width:1.4"/><circle cx="480" cy="296" r="12" style="fill:'+C_AN+';stroke:var(--ink);stroke-width:1.4"/>')+tt(414,302,"Na⁺",.8,15,"nm","start")+tt(497,302,"Cl⁻",.8,15,"nm","start");
   o+=ko(52,cardR(470,100,300,100,40)+tt(620,140,"配位数 = 6",40.4,30,"hv")+tt(620,176,"(まわりの反対の符号のイオン)",41,14,"cl"));
@@ -3932,7 +3932,7 @@ function spin3d(t){
     if(m.sw){th=0.45+m.sw*Math.sin(t*0.8);ct=Math.cos(th);st=Math.sin(th);}
     if(m.rs!=null){var te=Math.max(0,t-(m.t0||0));if(m.hold){var h0=m.hold[0]-(m.t0||0),h1=m.hold[1]-(m.t0||0);te=te<h0?te-h0:(te<h1?0:te-h1);}th=(m.hv!=null?m.hv:0.5)+(rm?0:te*m.rs);ct=Math.cos(th);st=Math.sin(th);}
     if(m.ph!=null){cp=Math.cos(m.ph);sp=Math.sin(m.ph);}
-    var dim=m.hold&&t>=m.hold[0]&&t<m.hold[1];
+    var dim=!m.nodim&&m.hold&&t>=m.hold[0]&&t<m.hold[1];
     var P=m.atoms.map(function(a){
       var x=a[1]*ct+a[3]*st,z=-a[1]*st+a[3]*ct,y=a[2]*cp-z*sp,z2=a[2]*sp+z*cp,f=m.D?m.D/(m.D-z2):1+z2*0.1;
       var op=m.fog?Math.max(.62,Math.min(1,.84+z2*.12)):1;if(dim&&!(a[5]!=null&&t>=a[5]))op*=.6;
@@ -9294,6 +9294,8 @@ CHAL["yuki:24"]=[
 
 })();
 /*CHVID4END*/
+
+
 
 
 
