@@ -47,6 +47,8 @@ h1{font-size:18px;margin:0;text-align:center}
 .order{font-size:17px;font-weight:900;color:#FFD166}
 .tm{display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:16px}.tm .b{width:120px;height:8px;border-radius:4px;background:#0f1a2e;overflow:hidden}.tm .b i{display:block;height:100%;background:#5ED39A}.tm.hurry{color:#FF7B6E}.tm.hurry .b i{background:#FF7B6E}
 .card.sm{width:68px;cursor:default}
+.card.xs{width:52px}.card.xs .big{font-size:11px}.card.xs .big.lg{font-size:9px}.card.xs .nm{font-size:8.5px}.card.xs .hd{font-size:8.5px}
+.plus{color:#FFD166;font-weight:900;font-size:18px;margin:0 2px}
 .card.solid{background:linear-gradient(160deg,#B98A55,#6E4A22)}.card.gas{background:linear-gradient(160deg,#7FA7B8,#3E6577)}.card .mw{font-size:9.5px;font-weight:800;color:#8a5a2b}
 .card.sm .big{font-size:13px}.card.sm .big.lg{font-size:10.5px}
 .field{display:grid;grid-template-columns:1fr 34px 1fr;gap:6px;align-items:stretch}
@@ -86,7 +88,7 @@ table.rec th{background:#0f1a2e;color:var(--mu)}
   </ol>
   <div class="formula">ポイント = 価数 × 濃度 [mol/L] × 体積 [mL] = H⁺(OH⁻)の物質量 [<b>mmol</b>] → 同じなら、ちょうど中和</div>
   <div class="formula" style="font-weight:400;color:var(--mu)">物質カードは酸も塩基も同じ組み合わせ:1 価の強・2 価の強・1 価の弱・2 価の弱・3 価の弱</div>
-  <div class="formula" style="font-weight:400"><b>指令モード</b>:CPU のカードと、あなたのカード 2 枚が場に出ている。残り 1 枚を選んで <b>pH 7 で中和</b>させよう(5 指令)。<br>よわい = 15 秒・相手の計算あり / ふつう = 10 秒・計算なし / つよい = 7 秒・計算なし<br>さいきょう = 12 秒・計算なし。相手が<b>固体の g</b>(式量つき)や<b>気体の mL</b>(標準状態)で出してくる</div>
+  <div class="formula" style="font-weight:400"><b>指令モード</b>:CPU のカードと、あなたのカード 2 枚が場に出ている。残り 1 枚を選んで <b>pH 7 で中和</b>させよう(5 指令)。<br>よわい = 15 秒・相手の計算あり / ふつう = 10 秒・計算なし / つよい = 7 秒・計算なし<br>さいきょう = 12 秒・計算なし。相手が<b>固体の g</b>(式量つき)や<b>気体の mL</b>(標準状態)で出してくる。2 種類を「+」でつなぐことも</div>
  </div>
  <div class="panel opt">
   <div class="l">あなたのチーム</div><div class="seg" id="sSide"><button class="btn on" data-v="acid">酸 side</button><button class="btn" data-v="base">塩基 side</button></div>
@@ -227,30 +229,37 @@ function janken(){G.phase="jk";$("jk").classList.remove("hide");$("ban").textCon
    CPU のカード 3 枚(物質は強酸・強塩基)と、あなたのカード 2 枚が場に出ている。足りない 1 枚を選ぶ。
    pH 7 になるのは、強酸と強塩基がちょうど中和したとき(弱いほうを選ぶと、量が合っても pH 7 にならない) */
 /* さいきょう: 相手が固体(g)・気体(mL)で出してくる。最初の指令は通常、残り 4 つのうち 3 つで使う */
-var SOLID=[{f:"NaOH",n:"水酸化ナトリウム",v:1,s:1,M:40,e:"NaOH → Na⁺ + OH⁻"},{f:"KOH",n:"水酸化カリウム",v:1,s:1,M:56,e:"KOH → K⁺ + OH⁻"},{f:"Ca(OH)₂",n:"水酸化カルシウム",v:2,s:1,M:74,e:"Ca(OH)₂ → Ca²⁺ + 2OH⁻"},{f:"Ba(OH)₂",n:"水酸化バリウム",v:2,s:1,M:171,e:"Ba(OH)₂ → Ba²⁺ + 2OH⁻"}],
- GASA={f:"HCl",n:"塩化水素",v:1,s:1,e:"HCl → H⁺ + Cl⁻"};
-function amtTxt(a){if(a.t==="g")return a.val.toPrecision(3)+" g";return a.val>=1000?(a.val/1000).toPrecision(3)+" L":a.val.toPrecision(3)+" mL";}
-function amtCard(a){return a.t==="g"?'<div class="card sm solid"><div class="hd"><span>固体</span></div><div class="in"><div class="big">'+a.val.toPrecision(3)+'</div><div class="u">g</div><div class="mw">式量 '+a.M+'</div></div></div>'
- :'<div class="card sm gas"><div class="hd"><span>気体</span></div><div class="in"><div class="big">'+(a.val>=1000?(a.val/1000).toPrecision(3):a.val.toPrecision(3))+'</div><div class="u">'+(a.val>=1000?"L":"mL")+'</div><div class="mw" style="color:#3E6577">標準状態</div></div></div>';}
-function oppTrio(ms){var o=ms.o;return ms.a?subCard(o[0],!G.meA,"sm")+'<span class="x">×</span>'+amtCard(ms.a):trio(o[0],o[1],o[2],!G.meA);}
-function oppCalc(ms){var o=ms.o,a=ms.a,ot=G.meA?"OH⁻":"H⁺";
- if(!a)return '☆'+o[0].v+' × '+cs(o[1].c)+' × '+o[2].v+' = <span class="pt">'+fp(ms.P)+'</span> mmol '+ot;
- var n=ms.P/o[0].v;return (a.t==="g"?amtTxt(a)+' ÷ '+a.M+' g/mol':amtTxt(a)+' ÷ 22.4 L/mol')+' = '+fp(n)+' mmol → ☆'+o[0].v+' × '+fp(n)+' = <span class="pt">'+fp(ms.P)+'</span> mmol '+ot;}
-function oppStr(ms){var o=ms.o;return ms.a?o[0].f+" "+amtTxt(ms.a)+(ms.a.t==="g"?"(式量 "+ms.a.M+")":"(標準状態)"):o[0].f+" "+o[0].v+" × "+cs(o[1].c)+" × "+o[2].v;}
+/* さいきょう: 相手が固体(g)・気体(mL)で出してくる。物質量は 5 mmol 単位で割り切れる量だけ。
+   2 種類を「+」でつないで出すこともある。最初の指令は通常、残り 4 つのうち 3 つで使う */
+var SOLID=[{f:"NaOH",n:"水酸化ナトリウム",v:1,s:1,M:40,ns:[5,10,15,20],e:"NaOH → Na⁺ + OH⁻"},{f:"KOH",n:"水酸化カリウム",v:1,s:1,M:56,ns:[5,10],e:"KOH → K⁺ + OH⁻"},
+ {f:"Ca(OH)₂",n:"水酸化カルシウム",v:2,s:1,M:74,ns:[5,10],e:"Ca(OH)₂ → Ca²⁺ + 2OH⁻"},{f:"Ba(OH)₂",n:"水酸化バリウム",v:2,s:1,M:171,ns:[10],e:"Ba(OH)₂ → Ba²⁺ + 2OH⁻"}],
+ GASA={f:"HCl",n:"塩化水素",v:1,s:1,ns:[5,10,15,20],e:"HCl → H⁺ + Cl⁻"};
+function pP(p){return p.t==="sol"?pts(p.s,p.c.c,p.v.v):p.s.v*p.n;}
+function amtTxt(p){return p.t==="g"?(p.n*p.M/1000).toFixed(2)+" g":Math.round(p.n*22.4)+" mL";}
+function amtCard(p,cl){return p.t==="g"?'<div class="card '+cl+' solid"><div class="hd"><span>固体</span></div><div class="in"><div class="big">'+(p.n*p.M/1000).toFixed(2)+'</div><div class="u">g</div><div class="mw">式量 '+p.M+'</div></div></div>'
+ :'<div class="card '+cl+' gas"><div class="hd"><span>気体</span></div><div class="in"><div class="big">'+Math.round(p.n*22.4)+'</div><div class="u">mL</div><div class="mw" style="color:#3E6577">標準状態</div></div></div>';}
+function partCards(p,cl){var x='<span class="x">×</span>';return p.t==="sol"?subCard(p.s,!G.meA,cl)+x+concCard(p.c,cl)+x+volCard(p.v,cl):subCard(p.s,!G.meA,cl)+x+amtCard(p,cl);}
+function oppTrio(ms){var cl=ms.parts.length>1?"sm xs":"sm";return ms.parts.map(function(p){return partCards(p,cl);}).join('<span class="plus">+</span>');}
+function partCalc(p,last){var v=fp(pP(p)),V=last?'<span class="pt">'+v+'</span>':v;
+ if(p.t==="sol")return '☆'+p.s.v+' × '+cs(p.c.c)+' × '+p.v.v+' = '+V;
+ var a=amtTxt(p)+' ÷ '+(p.t==="g"?p.M+' g/mol':'22.4 L/mol')+' = ';
+ return p.s.v>1?a+p.n+' mmol → ☆'+p.s.v+' × '+p.n+' = '+V:a+V;}
+function oppCalc(ms){var ot=G.meA?"OH⁻":"H⁺",ps=ms.parts;
+ if(ps.length===1)return partCalc(ps[0],1)+' mmol '+ot;
+ return '<div style="font-size:12px">'+ps.map(function(p){return partCalc(p)+' mmol';}).join('<br>')+'</div>'+ps.map(function(p){return fp(pP(p));}).join(' + ')+' = <span class="pt">'+fp(ms.P)+'</span> mmol '+ot;}
+function oppStr(ms){return ms.parts.map(function(p){return p.t==="sol"?p.s.f+" "+p.s.v+" × "+cs(p.c.c)+" × "+p.v.v:p.s.f+" "+amtTxt(p)+(p.t==="g"?"(式量 "+p.M+")":"(標準状態)");}).join(" + ");}
+function specPart(){if(G.meA){var o=pick(SOLID);return {t:"g",s:o,n:pick(o.ns),M:o.M};}return {t:"mL",s:GASA,n:pick(GASA.ns)};}
+function solPart(c){return {t:"sol",s:pick(c.S.filter(function(x){return x.s;})),c:pick(c.C),v:pick(c.V)};}
 function newMission(){var me=G.me,c=G.cpu,tries=0,ms=null,last=G.ms?G.ms.key:"";
  if(G.r===1)G.spec=shuffle([2,3,4,5]).slice(0,3);
  var sp=cfg.lv===3&&G.spec.indexOf(G.r)>=0;
- if(sp){var all=[];me.S.forEach(function(s,i){if(!s.s)return;me.C.forEach(function(cc,j){me.V.forEach(function(vv,k){all.push({P:pts(s,cc.c,vv.v),t:[i,j,k]});});});});
-  while(!ms&&tries++<500){var x=pick(all),P=x.P,os,a;
-   if(G.meA){os=pick(SOLID);var n=P/os.v;if(n!==Math.round(n*10)/10)continue;a={t:"g",val:n*os.M/1000,M:os.M};}
-   else{os=GASA;a={t:"mL",val:P*22.4};}
-   if(Math.abs(Number(a.val.toPrecision(3))-a.val)>1e-9)continue;
-   var sols=all.filter(function(y){return y.P===P;}).map(function(y){return y.t;}),sol=pick(sols),m=pick(["S","C","V"]),key=os.f+P+m;
-   if(key===last)continue;ms={o:[os],a:a,sol:sol,m:m,P:P,key:key};}}
- while(!ms&&tries++<1000){var os=pick(c.S.filter(function(x){return x.s;})),oc=pick(c.C),ov=pick(c.V),P=pts(os,oc.c,ov.v),sols=[];
-  me.S.forEach(function(s,i){if(!s.s)return;me.C.forEach(function(cc,j){me.V.forEach(function(vv,k){if(pts(s,cc.c,vv.v)===P)sols.push([i,j,k]);});});});
-  if(!sols.length)continue;var sol=pick(sols),m=pick(["S","C","V"]),key=os.f+oc.c+ov.v+m;
-  if(key===last)continue;ms={o:[os,oc,ov],sol:sol,m:m,P:P,key:key};}
+ var all=[];me.S.forEach(function(s,i){if(!s.s)return;me.C.forEach(function(cc,j){me.V.forEach(function(vv,k){all.push({P:pts(s,cc.c,vv.v),t:[i,j,k]});});});});
+ while(!ms&&tries++<2000){var parts;
+  if(sp&&tries<1500){var two=Math.random()<.6;parts=[specPart()];if(two)parts.push(Math.random()<.5?specPart():solPart(c));}
+  else parts=[solPart(c)];
+  var P=parts.reduce(function(t,p){return t+pP(p);},0),sols=all.filter(function(y){return y.P===P;}).map(function(y){return y.t;});
+  if(!sols.length)continue;var m=pick(["S","C","V"]),key=oppStr({parts:parts})+m;if(key===last)continue;
+  ms={parts:parts,sol:pick(sols),m:m,P:P,key:key};}
  G.ms=ms;G.sel={S:-1,C:-1,V:-1};G.phase="pick";
  ["S","C","V"].forEach(function(k,n){if(k!==ms.m)G.sel[k]=ms.sol[n];});
  $("rnd").textContent="指令 "+G.r+" / "+NM;$("fCpu").innerHTML=oppTrio(ms);
