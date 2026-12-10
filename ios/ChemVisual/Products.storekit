@@ -3,7 +3,7 @@
   "nonRenewingSubscriptions": [],
   "products": [
     {
-      "displayPrice": "500",
+      "displayPrice": "700",
       "familyShareable": false,
       "internalID": "A1B2C3D1",
       "localizations": [
@@ -18,7 +18,7 @@
       "type": "NonConsumable"
     },
     {
-      "displayPrice": "500",
+      "displayPrice": "700",
       "familyShareable": false,
       "internalID": "A1B2C3D2",
       "localizations": [
@@ -33,7 +33,7 @@
       "type": "NonConsumable"
     },
     {
-      "displayPrice": "500",
+      "displayPrice": "700",
       "familyShareable": false,
       "internalID": "A1B2C3D3",
       "localizations": [
@@ -45,6 +45,21 @@
       ],
       "productID": "com.kagakubansyou.chemvisual.yuki",
       "referenceName": "有機化学 買い切り",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1500",
+      "familyShareable": false,
+      "internalID": "A1B2C3D4",
+      "localizations": [
+        {
+          "description": "理論化学・無機化学・有機化学の3冊を買い切りで",
+          "displayName": "動画で見る参考書 3冊セット",
+          "locale": "ja"
+        }
+      ],
+      "productID": "com.kagakubansyou.chemvisual.all",
+      "referenceName": "3冊セット 買い切り",
       "type": "NonConsumable"
     }
   ],

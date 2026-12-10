@@ -1,12 +1,12 @@
 # iOS版(Xcode)— 端末保存・買い切り・Firebase なし
 
-構成: 教材を同梱した WKWebView(通信なし)+ StoreKit 2 の買い切り3商品(理論・無機・有機、各500円)。購入状態は Apple の購入情報(端末+Apple ID、再インストール後は「購入を復元」)で判定。ログイン・サーバーは不要。
+構成: 教材を同梱した WKWebView(通信なし)+ StoreKit 2 の買い切り4商品(理論・無機・有機は各700円、3冊セット1,500円)。購入状態は Apple の購入情報(端末+Apple ID、再インストール後は「購入を復元」)で判定。ログイン・サーバーは不要。
 
 ## 手順
 1. 教材を更新したら: `python3 build_bundle.py <pdf-lib.min.js のパス>`(web/public/index.html と web/content/*.pack から ChemVisual/Web/ を作る。pdf-lib は初回だけ `npm pack pdf-lib@1.17.1` で取得)
 2. Mac で `brew install xcodegen`、`ios/` で `xcodegen` → `ChemVisual.xcodeproj`
 3. `project.yml` の `DEVELOPMENT_TEAM` に Team ID を入れ、Xcode で実行(`Products.storekit` のテスト商品で、購入を端末なしで試せる)
-4. App Store Connect: App 作成 → 「有料App契約」・銀行・税務 → アプリ内課金(非消耗型)ID `com.kagakubansyou.chemvisual.riron` / `.muki` / `.yuki` の3つを登録し、各500円に設定
+4. App Store Connect: App 作成 → 「有料App契約」・銀行・税務 → アプリ内課金(非消耗型)ID `com.kagakubansyou.chemvisual.riron` / `.muki` / `.yuki` を各700円、`.all`(3冊セット)を1,500円で登録
 5. TestFlight で確認 → 審査へ
 
 ## 注意

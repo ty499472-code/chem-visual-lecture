@@ -1,17 +1,18 @@
 import StoreKit
 
-/// 理論・無機・有機を、1冊ずつ買い切り(非消耗型)。化学基礎の動画は無料。
+/// 理論・無機・有機を、1冊ずつ700円、3冊セット1,500円の買い切り(非消耗型)。化学基礎の動画は無料。
 @MainActor
 final class Store: ObservableObject {
     struct Item: Identifiable {
         let id: String      // 商品ID
-        let book: String    // 教材側の本のID
+        let books: [String] // 解放される本(教材側のID)
         let name: String
     }
     static let items = [
-        Item(id: "com.kagakubansyou.chemvisual.riron", book: "riron", name: "理論化学"),
-        Item(id: "com.kagakubansyou.chemvisual.muki", book: "muki", name: "無機化学"),
-        Item(id: "com.kagakubansyou.chemvisual.yuki", book: "yuki", name: "有機化学"),
+        Item(id: "com.kagakubansyou.chemvisual.riron", books: ["riron"], name: "理論化学"),
+        Item(id: "com.kagakubansyou.chemvisual.muki", books: ["muki"], name: "無機化学"),
+        Item(id: "com.kagakubansyou.chemvisual.yuki", books: ["yuki"], name: "有機化学"),
+        Item(id: "com.kagakubansyou.chemvisual.all", books: ["riron", "muki", "yuki"], name: "3冊セット(理論・無機・有機)"),
     ]
 
     @Published var products: [String: Product] = [:]
@@ -40,7 +41,7 @@ final class Store: ObservableObject {
         var now: Set<String> = []
         for await result in Transaction.currentEntitlements {
             if case .verified(let t) = result, t.revocationDate == nil,
-               let item = Self.items.first(where: { $0.id == t.productID }) { now.insert(item.book) }
+               let item = Self.items.first(where: { $0.id == t.productID }) { now.formUnion(item.books) }
         }
         owned = now
     }
@@ -64,7 +65,7 @@ final class Store: ObservableObject {
 
     private func handle(_ r: VerificationResult<Transaction>) async {
         guard case .verified(let t) = r else { message = "購入を確認できません"; return }
-        if let item = Self.items.first(where: { $0.id == t.productID }) { owned.insert(item.book) }
+        if let item = Self.items.first(where: { $0.id == t.productID }) { owned.formUnion(item.books) }
         await t.finish()
     }
 }

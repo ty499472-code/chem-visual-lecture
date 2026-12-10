@@ -23,9 +23,9 @@ struct ContentView: View {
                 .multilineTextAlignment(.center).foregroundStyle(.secondary).font(.subheadline)
             ForEach(Store.items) { item in
                 HStack {
-                    Text(item.name).font(.headline)
+                    Text(item.name).font(.headline).fixedSize(horizontal: false, vertical: true)
                     Spacer()
-                    if store.owned.contains(item.book) {
+                    if item.books.allSatisfy { store.owned.contains($0) } {
                         Label("購入済み", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
                     } else {
                         Button(store.products[item.id]?.displayPrice ?? "…") { Task { await store.buy(item) } }
