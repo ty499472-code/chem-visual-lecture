@@ -155,7 +155,7 @@ function kBeaker(x,y,w,h,col,t,lab,f,sz,op){op=op||{};f=f===undefined?.3:f;var o
  var body='M'+(x-6)+' '+(y-5)+' Q'+x+' '+(y-2)+' '+x+' '+(y+6)+' V'+(y+h-r)+' Q'+x+' '+(y+h)+' '+(x+r)+' '+(y+h)+' H'+(x+w-r)+' Q'+(x+w)+' '+(y+h)+' '+(x+w)+' '+(y+h-r)+' V'+y;
  o+=kGlass(body,t);
  if(col&&col!=="none"&&f<1){var liq='M'+(x+1.5)+' '+ly+' H'+(x+w-1.5)+' V'+(y+h-r)+' Q'+(x+w-1.5)+' '+(y+h-1.5)+' '+(x+w-r)+' '+(y+h-1.5)+' H'+(x+r)+' Q'+(x+1.5)+' '+(y+h-1.5)+' '+(x+1.5)+' '+(y+h-r)+' Z';
-  o+=G(t,'<path d="'+liq+'" style="fill:'+col+';fill-opacity:.78"/><path d="'+liq+'" style="fill:url(#kgSh)"/><ellipse cx="'+(x+w/2)+'" cy="'+ly+'" rx="'+(w/2-1.5)+'" ry="'+Math.max(3,w*.045).toFixed(1)+'" style="fill:'+col+';fill-opacity:.9;stroke:#fff;stroke-opacity:.4;stroke-width:1.2"/>');
+  o+=G(t,'<path d="'+liq+'" style="fill:'+col+';fill-opacity:.78"/><path d="'+liq+'" style="fill:url(#kgSh)"/><ellipse cx="'+(x+w/2)+'" cy="'+ly+'" rx="'+(w/2-1.5)+'" ry="'+Math.min(6,Math.max(3,w*.045)).toFixed(1)+'" style="fill:'+col+';fill-opacity:.9;stroke:#fff;stroke-opacity:.4;stroke-width:1.2"/>');
   if(op.ppt)o+=G(t+.3,kPptL(x+2,y+h-2,w-4,op.ph||Math.min(18,h*.16),op.ppt,t,op.pk||"pow",Math.round(x)))+(op.sus!==0?G(t+.3,kSusp(x+2,ly+8,w-4,(y+h)-(ly+8)-14,op.ppt,t+.3,op.sus||8,Math.round(x))):'');
   if(op.bub)o+=kBub(x+8,y+h-8,w-16,(y+h-8)-ly,t+.2,op.bub);}
  var g='',i;for(i=1;i<=3;i++){var gy=y+h-h*i/4.2;g+='<path d="M'+(x+w-4)+' '+gy.toFixed(1)+' H'+(x+w-(i%2?16:11))+'" style="stroke:'+KGLS+';stroke-opacity:.5;stroke-width:1.4"/>';}
@@ -2587,7 +2587,7 @@ pq({k:"発展問 3/3",q:"−300℃という温度は存在するか。理由と�
 (function(){[L4D,L4B,L4A].forEach(function(A){A.forEach(function(sc,i){if(i>0)addHd2(A,i,[[0,sc.r,"問題"],[sc.r,sc.d,"解説"]]);});});})();
 /* ===== 第4回 補足: 水の体積変化 ===== */
 function hexV(cx,cy,r){var a=[],k;for(k=0;k<6;k++){var t=(30+60*k)*Math.PI/180;a.push([cx+r*Math.cos(t),cy+r*Math.sin(t)]);}return a;}
-function bkr(x,y,w,h,d){return G(d,'<path d="M'+x+' '+y+' L'+x+' '+(y+h)+' L'+(x+w)+' '+(y+h)+' L'+(x+w)+' '+y+'" style="fill:none;stroke:var(--ink);stroke-width:3"/>');}
+function bkr(x,y,w,h,d){return kBeaker(x,y,w,h,"none",d,"",1);}
 var L4S=[
 {d:6,caps:[[0,"第4回の補足です。水の体積の変化をくわしく見ていきます。"]],svg:title1("氷が水に浮くわけ・4℃で体積が最小になるわけ")},
 /* 1 氷と水の体積 */
@@ -4026,10 +4026,10 @@ addHd2(L9,10,[[0,999,"まとめ"]]);
 /* 第4回 */
 askAdd(L4,ask({ans:"上がらない",q:"氷と水が混ざった状態で加熱し続けます。|氷が残っているあいだ、温度は上がるでしょうか。",cap:"氷と水が混ざった状態で加熱し続けます。氷が残っているあいだ、温度は上がるでしょうか。",
  ac:"答えは上がりません。氷がとけきるまで温度は0℃のまま、一定です。加えた熱は分子間の引力を切るために使われるからです。",
- figQ:function(){var s=bkr(90,150,230,130,.6)+G(.6,'<rect x="91" y="176" width="228" height="103" style="fill:#CFE6F5"/>');
-  [[118,160],[188,166],[246,158]].forEach(function(p,i){s+=G(.8+i*.2,'<rect x="'+p[0]+'" y="'+p[1]+'" width="42" height="38" rx="6" style="fill:#EEF6FB;stroke:#3F7FD0;stroke-width:2"/>');});
+ figQ:function(){var s=kBeaker(86,146,238,136,"#86BDE6",.6,"",.2);
+  [[116,164,-8],[186,170,6],[246,162,-4]].forEach(function(p,i){s+=G(.8+i*.2,'<g transform="rotate('+p[2]+' '+(p[0]+21)+' '+(p[1]+19)+')"><rect x="'+p[0]+'" y="'+p[1]+'" width="42" height="38" rx="7" style="fill:rgb(226,240,250);fill-opacity:.78;stroke:rgb(250,253,255);stroke-opacity:.9;stroke-width:1.6"/><path d="M'+(p[0]+6)+' '+(p[1]+8)+' L'+(p[0]+20)+' '+(p[1]+6)+'" style="stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:.85"/><rect x="'+(p[0]+4)+'" y="'+(p[1]+24)+'" width="34" height="10" rx="4" style="fill:rgb(150,200,235);opacity:.45"/></g>');});
   s+=tt(205,134,"氷 + 水",.8,17,"nm")+flameIc(170,300,.7,"#F0A040",1,1)+flameIc(240,300,.7,"#F0A040",1.2,1);
-  s+=G(.8,'<rect x="352" y="150" width="14" height="116" rx="7" style="fill:#fff;stroke:var(--ink);stroke-width:2"/><rect x="355" y="236" width="8" height="28" rx="4" style="fill:#C8203F"/>')+tt(359,290,"0℃",.9,17,"hv");return s;},
+  s+=G(.8,'<rect x="352" y="150" width="14" height="116" rx="7" style="fill:rgb(236,244,250);fill-opacity:.85;stroke:#D6E6F4;stroke-width:1.6"/><circle cx="359" cy="262" r="9" style="fill:rgb(200,32,63)"/><circle cx="359" cy="262" r="9" style="fill:url(#kgBl)"/><rect x="356" y="226" width="6" height="34" rx="3" style="fill:rgb(200,32,63)"/><line x1="355" y1="160" x2="355" y2="240" style="stroke:#fff;stroke-width:1.6;opacity:.7"/>')+tt(359,290,"0℃",.9,17,"hv");return s;},
  figA:function(r){var s=G(r,'<line x1="470" y1="170" x2="470" y2="290" style="stroke:var(--ink);stroke-width:2.5"/><line x1="470" y1="290" x2="760" y2="290" style="stroke:var(--ink);stroke-width:2.5"/><path d="M480 274 L530 250" style="stroke:var(--ink);stroke-width:4;fill:none"/><path d="M650 250 L720 196" style="stroke:var(--ink);stroke-width:4;fill:none"/>')+tt(500,162,"温度",r,14,"mut")+tt(740,310,"時間",r,14,"mut");
   s+=G(r+1,'<path d="M530 250 L650 250" style="stroke:#2E9E6B;stroke-width:8;fill:none;stroke-linecap:round"/>')+tt(590,236,"0℃ のまま 一定",r+1.4,17,"hv")+tt(590,272,"熱 → 引力を切る",r+3,15,"cl");
   s+=tt(608,184,"",r,1,"cl");return s;}}),-1);
@@ -4544,8 +4544,8 @@ function pan12(cx,W,html,tl,dur,a){return '<g style="transform-origin:'+cx+'px 1
 function bal12(t0,tl,dur,L,R){var W=62,a=8;
   return G(t0,'<path d="M400 120 L372 262 L428 262 Z" style="fill:#C9D1D5;stroke:var(--ink);stroke-width:1.4"/><line x1="340" y1="262" x2="460" y2="262" style="stroke:var(--ink);stroke-width:4;stroke-linecap:round"/><g style="transform-origin:400px 120px;transform:rotate(-'+a+'deg)"><g class="tilt" style="--d:'+tl+'s;--dur:'+dur+'s;--a:'+a+'deg;transform-origin:400px 120px"><line x1="250" y1="120" x2="550" y2="120" style="stroke:var(--ink);stroke-width:5;stroke-linecap:round"/>'+pan12(250,W,L,tl,dur,a)+pan12(550,W,R,tl,dur,a)+'</g></g><circle cx="400" cy="120" r="7" style="fill:var(--ink)"/>');}
 /* 箱・雲・はかり */
-function box12(cx,cy,w,h,t,n,col){var cols=Math.max(1,Math.floor((w-12)/12)),rows=Math.max(1,Math.floor((h-12)/12)),m=Math.min(n,cols*rows),k,o='<rect x="'+(cx-w/2)+'" y="'+(cy-h/2)+'" width="'+w+'" height="'+h+'" rx="8" style="fill:#FBF3DC;stroke:var(--ink);stroke-width:2"/><line x1="'+(cx-w/2)+'" y1="'+(cy-h/2+7)+'" x2="'+(cx+w/2)+'" y2="'+(cy-h/2+7)+'" style="stroke:var(--ink);stroke-width:1.2;opacity:.5"/>';
-  for(k=0;k<m;k++){var row=rows-1-Math.floor(k/cols),c=k%cols;o+='<circle cx="'+(cx-w/2+6+(w-12)/cols*(c+.5)).toFixed(1)+'" cy="'+(cy-h/2+10+(h-16)/rows*(row+.5)).toFixed(1)+'" r="'+Math.min(4.6,(w-12)/cols/2.6).toFixed(1)+'" style="fill:'+(col||"#7FB6E0")+';stroke:var(--ink);stroke-width:.9"/>';}
+function box12(cx,cy,w,h,t,n,col){var cols=Math.max(1,Math.floor((w-12)/12)),rows=Math.max(1,Math.floor((h-12)/12)),m=Math.min(n,cols*rows),k,o='<rect x="'+(cx-w/2)+'" y="'+(cy-h/2)+'" width="'+w+'" height="'+h+'" rx="6" style="fill:rgb(30,48,78)"/><rect x="'+(cx-w/2)+'" y="'+(cy-h/2)+'" width="'+w+'" height="'+h+'" rx="6" style="fill:url(#kgGl);stroke:#D6E6F4;stroke-opacity:.9;stroke-width:2"/><rect x="'+(cx-w/2-2)+'" y="'+(cy-h/2-2)+'" width="'+(w+4)+'" height="8" rx="3" style="fill:url(#kgSt);stroke:#000;stroke-opacity:.35;stroke-width:.8"/><line x1="'+(cx-w/2+5)+'" y1="'+(cy-h/2+10)+'" x2="'+(cx-w/2+5)+'" y2="'+(cy+h/2-5)+'" style="stroke:#fff;stroke-opacity:.35;stroke-width:2;stroke-linecap:round"/>';
+  for(k=0;k<m;k++){var row=rows-1-Math.floor(k/cols),c=k%cols;o+='<circle cx="'+(cx-w/2+6+(w-12)/cols*(c+.5)).toFixed(1)+'" cy="'+(cy-h/2+10+(h-16)/rows*(row+.5)).toFixed(1)+'" r="'+Math.min(4.6,(w-12)/cols/2.6).toFixed(1)+'" style="fill:'+(col||"#7FB6E0")+'"/><circle cx="'+(cx-w/2+6+(w-12)/cols*(c+.5)).toFixed(1)+'" cy="'+(cy-h/2+10+(h-16)/rows*(row+.5)).toFixed(1)+'" r="'+Math.min(4.6,(w-12)/cols/2.6).toFixed(1)+'" style="fill:url(#kgBl);stroke:#000;stroke-opacity:.35;stroke-width:.7"/>';}
   return G(t,o);}
 function cloud12(cx,cy,s,t){var d=[[-22,2],[-6,-8],[12,0],[24,8],[-10,10],[4,12],[-24,12],[16,-6]],o='<rect x="-52" y="-40" width="108" height="80" rx="6" style="fill:#F4F9FD;stroke:var(--ink);stroke-width:2.2"/><path d="M-34 16 a14 14 0 0 1 2 -27 a20 20 0 0 1 38 -8 a17 17 0 0 1 28 14 a13 13 0 0 1 -6 21 Z" style="fill:#E3F0FA;stroke:var(--ink);stroke-width:2.2"/>';
   d.forEach(function(q,i){o+='<g class="jit" style="--d:'+t+'s;--dur:'+(.5+i*.07).toFixed(2)+'s;--mx:'+(4+i%3*2)+'px;--my:'+(3+i%2*3)+'px"><circle cx="'+q[0]+'" cy="'+q[1]+'" r="3.2" style="fill:#7FB6E0;stroke:var(--ink);stroke-width:.8"/></g>';});
@@ -4910,14 +4910,14 @@ addHd2(L12S,0,[[0,999,"発展・補足"]]);
 /* ========== 補12-2 水和物と物質量【発展・補足】 ========== */
 function wat12(cx,cy,t){return G(t,'<circle cx="'+cx+'" cy="'+cy+'" r="16" style="fill:#9CC9EE;stroke:var(--ink);stroke-width:1.6"/><text x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle" style="font-size:10px;font-weight:700;fill:var(--ink)">H₂O</text>');}
 
-function beak12(cx,yb,w,h,lv,t,col){var x=cx-w/2;return G(t,(lv>0?'<rect x="'+x+'" y="'+(yb-lv)+'" width="'+w+'" height="'+lv+'" style="fill:'+(col||'#D6EAF8')+'"/>':'')+'<polyline points="'+x+','+(yb-h)+' '+x+','+yb+' '+(x+w)+','+yb+' '+(x+w)+','+(yb-h)+'" style="fill:none;stroke:var(--ink);stroke-width:2.6"/>');}
+function beak12(cx,yb,w,h,lv,t,col){return kBeaker(cx-w/2,yb-h,w,h,lv>0?(col||"#D6EAF8"):"none",t,"",lv>0?Math.max(0,1-lv/h):1);}
 function cry12(cx,yb,n,t,s){s=s||9;var o='',i;for(i=0;i<n;i++){o+='<rect x="'+(cx-n*(s+2)/2+i*(s+2))+'" y="'+(yb-s-2)+'" width="'+s+'" height="'+s+'" rx="1.5" style="fill:#4A8FD6;stroke:var(--ink);stroke-width:1.2"/>';}return G(t,o);}
 function flk12(cx,t,lv){var C=' C'+(cx+38)+' 204 '+(cx+40)+' 272 '+cx+' 272 C'+(cx-40)+' 272 '+(cx-38)+' 204 '+(cx-8)+' 196',o='';
  if(lv==='top')o+='<path d="M'+(cx-8)+' 140 L'+(cx+8)+' 140 L'+(cx+8)+' 196'+C+' Z" style="fill:#BBD9F0"/>';
  if(lv==='mid')o+='<path d="M'+(cx-34)+' 225 L'+(cx+34)+' 225 C'+(cx+40)+' 250 '+(cx+30)+' 272 '+cx+' 272 C'+(cx-30)+' 272 '+(cx-40)+' 250 '+(cx-34)+' 225 Z" style="fill:#BBD9F0"/>';
  o+='<path d="M'+(cx-8)+' 105 L'+(cx-8)+' 196 C'+(cx-38)+' 204 '+(cx-40)+' 272 '+cx+' 272 C'+(cx+40)+' 272 '+(cx+38)+' 204 '+(cx+8)+' 196 L'+(cx+8)+' 105" style="fill:none;stroke:var(--ink);stroke-width:2.6"/><line x1="'+(cx-12)+'" y1="140" x2="'+(cx+12)+'" y2="140" style="stroke:#E8793B;stroke-width:2.6"/>';
  return G(t,o);}
-function bal12(cx,t){return G(t,'<rect x="'+(cx-100)+'" y="272" width="200" height="38" rx="8" style="fill:#ECEBE6;stroke:var(--ink);stroke-width:2.2"/><rect x="'+(cx-60)+'" y="264" width="120" height="8" rx="3" style="fill:#9A9A94;stroke:var(--ink);stroke-width:1.6"/><rect x="'+(cx+34)+'" y="280" width="58" height="22" rx="4" style="fill:var(--ink)"/>');}
+function bal12s(cx,t){return G(t,'<rect x="'+(cx-100)+'" y="272" width="200" height="38" rx="8" style="fill:#ECEBE6;stroke:var(--ink);stroke-width:2.2"/><rect x="'+(cx-60)+'" y="264" width="120" height="8" rx="3" style="fill:#9A9A94;stroke:var(--ink);stroke-width:1.6"/><rect x="'+(cx+34)+'" y="280" width="58" height="22" rx="4" style="fill:var(--ink)"/>');}
 function dsp12(cx,txt,t1,t2){var e='<text x="'+(cx+63)+'" y="296" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#fff">'+txt+'</text>';return G(t1,t2?ko(t2,e):e);}
 var L12S2=[
 {d:8,caps:[[0,"ここは発展・補足です。水和物を物質量で考えます。"]],svg:title1("水和物と物質量")},
@@ -4950,7 +4950,7 @@ var L12S2=[
 {d:70,caps:[[0,"水和物から溶液をつくる問題を、実験のようすで考えます。まず、質量で決める場合です。CuSO₄・5H₂O 25 g を水 75 g に溶かした水溶液の濃さを求めます。"],[8,"秤にビーカーをのせて、水和物を 25 g 量りとります。"],[16,"そこへ水を 75 g 加えます。秤の表示は 100 g です。量り入れた物の合計が、溶液の質量になります。"],[28,"よくかき混ぜると、結晶は溶けます。溶質は CuSO₄ だけで、結晶水の分は、水の側に加わります。"],[40,"25 g のうち CuSO₄ は 16 g、結晶水は 9 g です。溶媒の水は、75 g + 9 g = 84 g になります。"],[50,"質量パーセント濃度は、"+FR("16 g","100 g")+" × 100 = 16 % です。"],[58,"無水物の粉末なら、CuSO₄ 16 g と水 84 g で同じ溶液になります。質量で決める溶液は、ビーカーに直接量り入れてかまいません。"]],
  svg:function(){var o="",cx=150,yb=264,i,xe;
   o+=tt(400,28,"溶液をつくる ① 質量で決める",.4,17,"hv")+tt(400,50,"CuSO₄・5H₂O 25 g + 水 75 g",.8,14,"cl");
-  o+=bal12(cx,1)+dsp12(cx,"0.0 g",1.2,8)+dsp12(cx,"25.0 g",8,16)+dsp12(cx,"100.0 g",16,0);
+  o+=bal12s(cx,1)+dsp12(cx,"0.0 g",1.2,8)+dsp12(cx,"25.0 g",8,16)+dsp12(cx,"100.0 g",16,0);
   o+=beak12(cx,yb,76,84,0,1.4);
   o+=G(16,'<rect x="'+(cx-38)+'" y="'+(yb-60)+'" width="76" height="60" style="fill:#D6EAF8"/>')+G(28,'<rect x="'+(cx-38)+'" y="'+(yb-60)+'" width="76" height="60" style="fill:#9CC9EE"/>');
   o+=G(1.4,'<polyline points="'+(cx-38)+','+(yb-84)+' '+(cx-38)+','+yb+' '+(cx+38)+','+yb+' '+(cx+38)+','+(yb-84)+'" style="fill:none;stroke:var(--ink);stroke-width:2.6"/>');
@@ -4970,7 +4970,7 @@ var L12S2=[
  svg:function(){var o="",c1=106,c2=292,c3=470,c4=640;
   o+=tt(400,28,"溶液をつくる ② 体積で決める",.4,17,"hv")+tt(400,50,"0.20 mol/L  500 mL",.8,14,"cl");
   /* ① */
-  o+=tc12(c1,84,"① 水和物 25 g を量る",10,14,"#2F6FB5","middle")+bal12(c1,10.4).replace('x="0"','x="0"')+dsp12(c1,"25.0 g",10.8,0);
+  o+=tc12(c1,84,"① 水和物 25 g を量る",10,14,"#2F6FB5","middle")+bal12s(c1,10.4).replace('x="0"','x="0"')+dsp12(c1,"25.0 g",10.8,0);
   o+=cry12(c1,264,5,10.6,10)+cry12(c1,254,3,10.7,10);
   o+=a10(214,200,246,200,20,"#2E9E8F",3);
   /* ② */
@@ -6224,7 +6224,7 @@ var L16S=[
 {d:58,caps:[[0,"第16回では、酸性の水溶液中での半反応式を書きました。水溶液が中性や塩基性のときは、どうなるでしょうか。"],[14,"過マンガン酸イオン MnO₄⁻ は、硫酸酸性では Mn²⁺ になり、赤紫色が消えます。"],[28,"しかし、中性や塩基性では、MnO₂ になり、褐色の沈殿ができます。"],[42,"塩基性の水溶液には、H⁺ がほとんどなく、OH⁻ が多くあります。そこで、まず酸性の式を書き、あとから、H⁺ を OH⁻ に置きかえる手順で、書きます。"]],
  svg:function(){var o="",X=[30,290,550],T=[["硫酸酸性",RD13],["中性",TL13],["塩基性",BL13]];
   T.forEach(function(t,i){o+=chip15(X[i]+20,48,160,t[0],t[1],.6+i*.2,18);
-   o+=beaker17(X[i],110,200,150,1,"#F4B8D6")+G(14,'<rect x="'+X[i]+'" y="110" width="200" height="150" rx="10" style="fill:'+(i==0?"#F2F6F7":"#D9C3A5")+';fill-opacity:'+(i==0?.9:.85)+';stroke:var(--ink);stroke-width:2"/>')+tc12(X[i]+100,100,"",1,1,INK13);});
+   o+=beaker17(X[i],110,200,150,1,"#F4B8D6")+beaker17(X[i],110,200,150,14,i==0?"#EEF3F6":"#D9C3A5")+tc12(X[i]+100,100,"",1,1,INK13);});
   o+=ko(14,tc12(130,134,"MnO₄⁻(赤紫色)",1.4,13,PK16)+tc12(390,134,"MnO₄⁻(赤紫色)",1.6,13,PK16)+tc12(650,134,"MnO₄⁻(赤紫色)",1.8,13,PK16));
   o+=dots16([[575,236],[610,244],[648,236],[686,244],[722,236]],18,"#6B4A2B",8)+dots16([[315,236],[350,244],[390,236],[428,244],[462,236]],20,"#6B4A2B",8);
   o+=tc12(130,200,"Mn²⁺",16,18,INK13)+tc12(130,222,"(ほぼ無色)",16.2,14,INK13)+tc12(390,196,"MnO₂",20,18,INK13)+tc12(650,196,"MnO₂",20.4,18,INK13)+tc12(390,214,"(褐色の沈殿)",20.2,13,"#6B4A2B")+tc12(650,214,"(褐色の沈殿)",20.6,13,"#6B4A2B");
@@ -6336,9 +6336,11 @@ var CA17="#E8793B",CB17="#C9A227",CC17="#3F7FD0",ZN17="#9AA7B5",CUI17="#5BA4E6";
 function chip17(x,y,w,h,txt,t,col,sz,dash){return G(t,'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" style="fill:'+col+';fill-opacity:.2;stroke:'+col+';stroke-width:1.8'+(dash?';stroke-dasharray:4 3':'')+'"/>')+tc12(x+w/2,y+h*.62,txt,t+.1,sz||16,INK13);}
 var IL17=[["Li",0],["K",0],["Ca",0],["Na",0],["Mg",1],["Al",1],["Zn",1],["Fe",1],["Ni",1],["Sn",1],["Pb",1],["H₂",3],["Cu",2],["Hg",2],["Ag",2],["Pt",2],["Au",2]],GC17=[CA17,CB17,CC17,"#888"];
 function row17(y,t0,gap,w,h,sz){var o="",x0=(800-17*w-16*(gap||4))/2;IL17.forEach(function(m,i){o+=chip17(x0+i*(w+(gap||4)),y,w,h||44,m[0],t0+i*.45,GC17[m[1]],sz||16,m[1]==3);});return o;}
-function beaker17(x,y,w,h,t,liq){return G(t,'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" style="fill:'+(liq||"#DCEBF6")+';fill-opacity:.7;stroke:var(--ink);stroke-width:2"/>');}
+function beaker17(x,y,w,h,t,liq){var c=liq||"#DCEBF6";if(/^#[0-9A-Fa-f]{6}$/.test(c)){var R=parseInt(c.substr(1,2),16),Gc=parseInt(c.substr(3,2),16),B=parseInt(c.substr(5,2),16);if(R>205&&Gc>215&&B>215)c="#B4D0E6";}return kBeaker(x,y,w,h,c,t,"",.05);}
 function tr17(x,y,dx,dy,t0,dur,inner){return G(t0,'<g class="tr1" style="--mx:'+dx+'px;--my:'+dy+'px;--dur:'+dur+'s;--d:'+t0+'s">'+inner+'</g>');}
-function metal17(x,y,w,h,t,col,lab){return G(t,'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5" style="fill:'+(col||ZN17)+';stroke:var(--ink);stroke-width:1.6"/>')+(lab?tc12(x+w/2,y+h/2+5,lab,t+.1,15,INK13):"");}
+function kPlate(x,y,w,h,col,t){var r=Math.min(4,w/4),d='M'+(x+r)+' '+y+' H'+(x+w-r)+' Q'+(x+w)+' '+y+' '+(x+w)+' '+(y+r)+' V'+(y+h-r)+' Q'+(x+w)+' '+(y+h)+' '+(x+w-r)+' '+(y+h)+' H'+(x+r)+' Q'+x+' '+(y+h)+' '+x+' '+(y+h-r)+' V'+(y+r)+' Q'+x+' '+y+' '+(x+r)+' '+y+' Z';
+ return G(t,kX('<path d="'+d+'" style="fill:'+col+'"/><path d="'+d+'" style="fill:url(#kgMt);stroke:#000;stroke-opacity:.45;stroke-width:1.2"/>'+(w<h?'<line x1="'+(x+w*.3)+'" y1="'+(y+4)+'" x2="'+(x+w*.3)+'" y2="'+(y+h-4)+'" style="stroke:#fff;stroke-opacity:.35;stroke-width:'+Math.max(1.5,w*.12)+'"/>':'<line x1="'+(x+4)+'" y1="'+(y+h*.3)+'" x2="'+(x+w-4)+'" y2="'+(y+h*.3)+'" style="stroke:#fff;stroke-opacity:.3;stroke-width:'+Math.max(1.5,h*.1)+'"/>')));}
+function metal17(x,y,w,h,t,col,lab){return kPlate(x,y,w,h,col||ZN17,t)+(lab?tc12(x+w/2,y+h/2+5,lab,t+.1,15,"rgb(16,24,42)"):"");}
 function ci17(x,y,r,lab,col,t){return G(t,'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.4"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" style="font:700 '+(r>13?11.5:10.5)+'px var(--sans);fill:var(--ink)">'+lab+'</text>');}
 var L17=[
 {d:6,caps:[[0,"第17回は金属のイオン化傾向です。金属の反応のしやすさを、電子を放して陽イオンになる傾向で、整理しましょう。"]],svg:title1("イオン化傾向・金属と水・酸の反応・金属の析出")},
@@ -6402,7 +6404,7 @@ var L17=[
 /* 6 金属の析出 */
 {d:76,caps:[[0,"イオン化傾向の差を使うと、水溶液中での金属どうしの反応も、予想できます。"],[8,"硫酸銅(Ⅱ)水溶液に、亜鉛板を入れます。イオン化傾向の大きい亜鉛が、電子を放して Zn²⁺ になり、水溶液に溶けだします。"],[26,"その電子を、水溶液中の Cu²⁺ が受け取って、銅 Cu になり、亜鉛板の表面に析出します。"],[40,"Cu²⁺ が減るので、水溶液の青色は、うすくなります。"],[50,"このように、イオン化傾向の大きい金属は、小さい金属の陽イオンに電子を渡して、その金属を析出させます。"],[66,"逆に、銅板を硫酸亜鉛水溶液に入れても、何も起こりません。"]],
  svg:function(){var o="",ionS=function(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="13" style="fill:'+CUI17+';stroke:var(--ink);stroke-width:1.4"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" style="font:700 10px var(--sans)">Cu²⁺</text>';};
-  o+=beaker17(30,80,380,200,.6,"#BFD9F2")+G(40,'<rect x="30" y="80" width="380" height="200" rx="10" style="fill:#fff;fill-opacity:.5"/>')+metal17(200,76,30,196,1,ZN17,"")+tc12(215,300,"Zn 板",1,13,INK13)+tc12(220,64,"硫酸銅(Ⅱ)水溶液(青色)",.6,14,CC17);
+  o+=beaker17(30,80,380,200,.6,"#BFD9F2")+beaker17(30,80,380,200,40,"#DDE8F0")+metal17(200,76,30,196,1,ZN17,"")+tc12(215,300,"Zn 板",1,13,INK13)+tc12(220,64,"硫酸銅(Ⅱ)水溶液(青色)",.6,14,CC17);
   [[90,140,1,16],[90,230,1,21],[350,150,-1,26],[350,240,-1,31]].forEach(function(p){var t=p[3],dx=p[2]>0?92:-108;
     o+=G(.8,ko(t,ionS(p[0],p[1])))+G(t,ko(t+2.8,'<g class="tr1" style="--mx:'+dx+'px;--my:0px;--dur:2.6s;--d:'+t+'s">'+ionS(p[0],p[1])+'</g>'))+G(t+2.6,'<circle cx="'+(p[2]>0?196:234)+'" cy="'+p[1]+'" r="9" style="fill:'+CU16+';stroke:var(--ink);stroke-width:1.3"/>');
     o+=G(t-4,'<g class="tr1" style="--mx:'+(p[2]>0?-48:48)+'px;--my:0px;--dur:3s;--d:'+(t-4)+'s"><circle cx="'+(p[2]>0?190:240)+'" cy="'+(p[1]-34)+'" r="12" style="fill:'+ZN17+';stroke:var(--ink);stroke-width:1.4"/><text x="'+(p[2]>0?190:240)+'" y="'+(p[1]-30)+'" text-anchor="middle" style="font:700 9.5px var(--sans)">Zn²⁺</text></g>');});
@@ -6507,7 +6509,7 @@ var L17S=[
 addHd2(L17S,1,[[0,54,"標準電極電位とは"]]);addHd2(L17S,2,[[0,56,"標準水素電極"]]);addHd2(L17S,3,[[0,70,"標準電極電位の一覧"]]);addHd2(L17S,4,[[0,64,"反応が起こるか"]]);addHd2(L17S,5,[[0,64,"酸化剤の強さ"]]);addHd2(L17S,6,[[0,68,"例外と注意"]]);
 /* ========== 第18回 電池 ========== */
 var PB18="#6E7681",PO18="#7A4A2B",PS18="#F2F2F2";
-function pl18(x,y,w,h,col,t){return G(t,'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" style="fill:'+col+';stroke:var(--ink);stroke-width:1.8"/>');}
+function pl18(x,y,w,h,col,t){return kPlate(x,y,w,h,col,t);}
 /* 導線(板の上端 yp から ytop まで立ち上げて x1→x2)と、流れる e⁻。te=e⁻ 開始時刻 */
 function wr18(t,x1,x2,ytop,yp,te){var o=G(t,'<path d="M'+x1+' '+yp+' V'+ytop+' H'+x2+' V'+yp+'" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>');
   if(te!==undefined){o+=e18(x1,yp-6,te,0,-(yp-ytop-6),2)+e18(x1+10,ytop,te+1.4,(x2-x1-20),0,3)+e18(x2,ytop+6,te+3.4,0,(yp-ytop-6),2)+e18(x1,yp-6,te+3.2,0,-(yp-ytop-6),2)+e18(x1+10,ytop,te+4.6,(x2-x1-20),0,3);}
@@ -6553,7 +6555,7 @@ var L18=[
 /* 4 ダニエル電池 */
 {d:84,caps:[[0,"分極を防ぐ電池が、ダニエル電池です。"],[6,"左は、硫酸亜鉛水溶液に、亜鉛板、右は、硫酸銅水溶液に、銅板を入れ、間を、素焼き板で仕切ります。"],[20,"負極の亜鉛は、電子を出して、Zn²⁺ になって溶けます。"],[30,"電子は、導線を通って、銅板へ行き、正極では、Cu²⁺ が、電子を受け取って、銅 Cu になって、析出します。"],[46,"水素が発生しないので、分極が起こりません。"],[54,"反応が進むと、左は、Zn²⁺ が増えて、プラスに、右は、Cu²⁺ が減って、マイナスに、かたよります。"],[68,"そこで、素焼き板を通って、イオンが移動して、かたよりを打ち消します。そのため、電流が、流れ続けます。起電力は、約 1.1 V です。"]],
  svg:function(){var o="";
-  o+=beaker17(40,136,340,164,.6,"#EDEFF2")+beaker17(380,136,340,164,.6,"#BFE3F7")+G(.8,'<rect x="372" y="132" width="16" height="170" style="fill:#D9C7A8;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 3"/>')+tc12(380,322,"素焼き板",1,12.5,"var(--muted)");
+  o+=beaker17(40,136,340,164,.6,"#EDEFF2")+beaker17(380,136,340,164,.6,"#5FA6DD")+G(.8,'<rect x="372" y="132" width="16" height="170" style="fill:#D9C7A8;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 3"/>')+tc12(380,322,"素焼き板",1,12.5,"var(--muted)");
   o+=pl18(150,92,26,170,ZN17,1.2)+pl18(560,92,26,170,CU16,1.2)+tc12(110,288,"ZnSO₄ aq",1.6,13,INK13)+tc12(650,288,"CuSO₄ aq",1.6,13,INK13);
   o+=wr18(8,163,573,56,92,32)+G(14,chip17(50,304,110,24,"負極 Zn",14,BL13,13)+chip17(600,304,110,24,"正極 Cu",14.2,RD13,13));
   o+=G(20,tc12(188,126,"Zn → Zn²⁺ + 2e⁻",20,14,INK13,"start"))+G(30,tc12(400,126,"Cu²⁺ + 2e⁻ → Cu",30,14,INK13,"start"));
@@ -6561,7 +6563,7 @@ var L18=[
   [[500,190],[520,236],[640,214]].forEach(function(p,i){o+=G(31+i*.8,'<g class="mv" style="--mx:'+(p[0]>600?-60:-30)+'px;--my:0px;--dur:3.4s;--d:'+(32+i*.8)+'s">'+ci17(p[0],p[1],12,"Cu²⁺",CUI17,0)+'</g>');});
   o+=G(54,tc12(290,162,"+ にかたよる",54,13,RD13)+tc12(660,162,"− にかたよる",54.2,13,BL13));
   [[420,196],[430,238]].forEach(function(p,i){o+=G(68+i,'<g class="mv" style="--mx:-70px;--my:0px;--dur:3.6s;--d:'+(68+i*1.2)+'s">'+ci17(p[0],p[1],12,"SO₄²⁻","#F5E6A8",0)+'</g>');});
-  o+=G(70,tc12(380,126,"← SO₄²⁻ が移動",70,12.5,OR13));
+  o+=G(70,tc12(380,104,"← SO₄²⁻ が移動",70,12.5,OR13));
   return o;}},
 /* 5 問いかけは askAdd で index 5 に挿入 */
 /* 5(→6) 電池式と質量変化 */
@@ -9184,6 +9186,20 @@ CHAL["yuki:24"]=[
 
 })();
 /*CHVID4END*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
