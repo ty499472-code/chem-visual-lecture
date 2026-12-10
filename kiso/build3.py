@@ -43,7 +43,8 @@ def vidline_m():
     return 'BOOKS[2].vid={'+','.join(i[1] for i in items)+'};'
 mles=''.join(open(f,encoding='utf8').read() for f in parts_m())
 mkw=open(d+'part_mkw.js',encoding='utf8').read()
-open(W+'muki.js','w',encoding='utf8').write(mles+'\n'+mkw+'\n'+vidline_m()+'\n')
+msh=open(d+'part_msh.js',encoding='utf8').read()
+open(W+'muki.js','w',encoding='utf8').write(mles+'\n'+mkw+'\n'+vidline_m()+'\n'+msh+'\n')
 
 # 有機化学(yuki): part_y0=共通部品, part_y1.. = 各回, part_ykw=用語
 def parts_y():return sorted(glob.glob(d+'part_y[0-9]*.js'))
