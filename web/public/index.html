@@ -799,22 +799,24 @@ function showHome(){
     n.style.display="block";});}catch(e){}
 }
 function kzM(n){return (BOOKS[0].kz&&BOOKS[0].kz[n])||(BOOKS[1].kz&&BOOKS[1].kz[n])||{};}
-function kzSec(CH,kz,pre,all){
+function kzSec(CH,kz,pre,all,bk){
   return CH.map(function(c){
-    var rows=c.pages.filter(function(p){return all?true:typeof p[0]==="number";});
-    return '<section class="chap" style="display:block"><div class="roman">第'+c.roman+'章</div><h2 style="margin:2px 0 12px">'+esc(c.title)+'</h2>'+rows.map(function(p){
-      var id=String(p[0]).replace("補","s"),m=pre?null:kz[p[0]],w=kz[pre+"w"+id],an=kz[pre+"a"+id],bt="";
-      if(m)bt+='<button class="kzbtn" data-kz="'+p[0]+'">解説PDF</button>';
-      if(w)bt+='<button class="kzbtn" data-kz="'+pre+'w'+id+'">ワーク(表裏1枚)</button>';
-      if(an)bt+='<button class="kzbtn" data-kz="'+pre+'a'+id+'">解答</button>';
-      return '<div class="kzrow"><span class="no">'+p[0]+'</span><span class="tl">'+esc(p[1])+((m||w)?'<small>'+(m?'解説('+m.p+'ページ)':'')+(m&&w?' ／ ':'')+(w?'ワーク(A4 表裏1枚 表:穴埋め 裏:類題)・解答は別紙':'')+'</small>':'')+'</span><span class="kzbts">'+(bt||'<span class="kzsoon">準備中</span>')+'</span></div>';}).join("")+'</section>';
+    var rows=c.pages.filter(function(p){return all?true:typeof p[0]==="number";}),W=[],A=[];
+    var body=rows.map(function(p){
+      var id=String(p[0]).replace("補","s"),w=kz[pre+"w"+id],an=kz[pre+"a"+id],bt="";
+      if(w){W.push(pre+"w"+id);bt+='<button class="kzbtn" data-kz="'+pre+'w'+id+'">ワーク</button>';}
+      if(an){A.push(pre+"a"+id);bt+='<button class="kzbtn kzsub" data-kz="'+pre+'a'+id+'">解答</button>';}
+      return '<div class="kzrow"><span class="no">'+p[0]+'</span><span class="tl">'+esc(p[1])+(w?'<small>ワーク(A4 表裏1枚 表:穴埋め 裏:類題)・解答は別紙</small>':'')+'</span><span class="kzbts">'+(bt||'<span class="kzsoon">準備中</span>')+'</span></div>';}).join("");
+    var nm=bk+"_第"+c.roman+"章";
+    var all2=(W.length?'<button class="kzbtn kzall" data-kzc="'+W.join(",")+'" data-kzn="'+esc(nm)+'_ワーク">この章のワークをまとめて</button>':'')+(A.length?'<button class="kzbtn kzall kzsub" data-kzc="'+A.join(",")+'" data-kzn="'+esc(nm)+'_解答">この章の解答をまとめて</button>':'');
+    return '<section class="chap" style="display:block"><div class="roman">第'+c.roman+'章</div><div class="kzch"><h2 style="margin:2px 0 12px">'+esc(c.title)+'</h2>'+(all2?'<span class="kzbts">'+all2+'</span>':'')+'</div>'+body+'</section>';
   }).join("");
 }
 function showKyozai(){
   cancelAnimationFrame(S.raf);S.playing=false;S.view="kyozai";document.body.setAttribute("data-v","kyozai");
-  var h='<main class="wrap"><header class="mast"><div><p class="eyebrow-h">大学受験 化学 ・ 化学基礎 / 理論化学</p><h1>教材</h1><p class="lead">各回のPDF教材です。「ワーク」は、表が穴埋めプリント、裏が類題の、A4 表裏1枚です。「解答」は別のPDFになっています。</p></div></header><div id="kzmsg" class="kzmsg"></div>';
-  h+='<h2 class="kzbook" style="margin:18px 0 6px;font-size:22px">化学基礎</h2>'+kzSec(CH_K,BOOKS[0].kz||{},"",false);
-  h+='<h2 class="kzbook" style="margin:28px 0 6px;font-size:22px">理論化学</h2>'+kzSec(CH_R,BOOKS[1].kz||{},"r",true);
+  var h='<main class="wrap"><header class="mast"><div><p class="eyebrow-h">大学受験 化学 ・ 化学基礎 / 理論化学</p><h1>教材</h1><p class="lead">各回のPDF教材です。「ワーク」は、表が穴埋めプリント、裏が類題の、A4 表裏1枚です。「解答」は別のPDFです。ボタンを押すと中身を表示します。確かめてからダウンロードしてください。章ごとにまとめてダウンロードもできます。</p></div></header><div id="kzmsg" class="kzmsg"></div>';
+  h+='<h2 class="kzbook" style="margin:18px 0 6px;font-size:22px">化学基礎</h2>'+kzSec(CH_K,BOOKS[0].kz||{},"",false,"化学基礎");
+  h+='<h2 class="kzbook" style="margin:28px 0 6px;font-size:22px">理論化学</h2>'+kzSec(CH_R,BOOKS[1].kz||{},"r",true,"理論化学");
   $("#app").innerHTML=h+'<p class="foot">ダウンロードしたPDFには、ご購入者のメールアドレスが透かしで入ります。無断での転載・再配布はご遠慮ください。</p></main>';
   window.scrollTo(0,0);
 }
@@ -840,16 +842,55 @@ function kzStamp(P,bytes,email){
     doc.setSubject("Licensed to "+asc);doc.setKeywords([asc]);doc.setProducer("chem-visual-lecture");
     return doc.save();});});
 }
-function kzDownload(n,btn){
-  var m=kzM(n),msg=document.getElementById("kzmsg"),old=btn.textContent;
-  btn.disabled=true;btn.textContent="準備中…";msg.textContent="";
-  Promise.all([kzFetch(n),kzLib()]).then(function(r){return kzStamp(r[1],kzB64(r[0]),kzEmail());}).then(function(out){
-    var url=URL.createObjectURL(new Blob([out],{type:"application/pdf"})),a=document.createElement("a");
-    a.href=url;a.download=m.f||("化学基礎_第"+n+"回_"+m.t+".pdf");document.body.appendChild(a);a.click();a.remove();
-    setTimeout(function(){URL.revokeObjectURL(url);},60000);
-    btn.disabled=false;btn.textContent=old;
-  }).catch(function(e){btn.disabled=false;btn.textContent=old;msg.textContent="ダウンロードできませんでした。通信を確認して、もう一度お試しください。";try{console.error("kz:",e&&e.message);}catch(x){}});
+function kzName(n){var m=kzM(n);return m.f||((m.t||n)+".pdf");}
+/* 1つ、または複数(章まとめ)のPDFを、透かしを入れて1つにする */
+function kzMake(list){
+  return Promise.all([kzLib()].concat(list.map(kzFetch))).then(function(r){var P=r[0],parts=r.slice(1);
+    if(parts.length===1)return kzStamp(P,kzB64(parts[0]),kzEmail());
+    return P.PDFDocument.create().then(function(out){var ch=Promise.resolve();
+      parts.forEach(function(b){ch=ch.then(function(){return P.PDFDocument.load(kzB64(b)).then(function(d){return out.copyPages(d,d.getPageIndices()).then(function(pg){pg.forEach(function(x){out.addPage(x);});});});});});
+      return ch.then(function(){return out.save();});}).then(function(bytes){return kzStamp(P,bytes,kzEmail());});});
 }
+function kzPdfjs(){
+  if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);
+  return new Promise(function(res,rej){var s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+    s.onload=function(){if(!window.pdfjsLib)return rej();pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";res(window.pdfjsLib);};s.onerror=rej;document.head.appendChild(s);});
+}
+function kzSave(bytes,name){var url=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"})),a=document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},60000);}
+function kzClose(){var v=document.getElementById("kzv");if(v)v.remove();document.documentElement.style.overflow="";}
+/* 中身を表示してから、ダウンロードできる画面 */
+function kzView(list,name,title,btn){
+  var msg=document.getElementById("kzmsg"),old=btn.textContent;btn.disabled=true;btn.textContent="準備中…";if(msg)msg.textContent="";
+  kzClose();
+  var v=document.createElement("div");v.id="kzv";v.className="kzv";
+  v.innerHTML='<div class="kzvbar"><div class="kzvt">'+esc(title)+'<small>'+esc(name)+'</small></div><button class="kzbtn kzvdl" disabled>ダウンロード</button><button class="kzvx" aria-label="閉じる">×</button></div><div class="kzvpg"><p class="kzvld">読み込み中…</p></div>';
+  document.body.appendChild(v);document.documentElement.style.overflow="hidden";
+  v.querySelector(".kzvx").onclick=kzClose;v.addEventListener("click",function(e){if(e.target===v)kzClose();});
+  var pg=v.querySelector(".kzvpg");
+  kzMake(list).then(function(bytes){
+    btn.disabled=false;btn.textContent=old;
+    var dl=v.querySelector(".kzvdl");dl.disabled=false;dl.onclick=function(){kzSave(bytes,name);};
+    return kzPdfjs().then(function(L){return L.getDocument({data:bytes.slice(0)}).promise;}).then(function(doc){
+      pg.innerHTML='<p class="kzvld">全 '+doc.numPages+' ページ</p>';var ch=Promise.resolve(),k;
+      for(k=1;k<=doc.numPages;k++)(function(k){ch=ch.then(function(){if(!document.getElementById("kzv"))return;return doc.getPage(k).then(function(p){
+        var W=Math.min(pg.clientWidth-24,880),vp0=p.getViewport({scale:1}),sc=W/vp0.width,dpr=Math.min(2,window.devicePixelRatio||1),vp=p.getViewport({scale:sc*dpr});
+        var c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;c.style.width=W+"px";c.style.height=(vp.height/dpr)+"px";c.className="kzvc";pg.appendChild(c);
+        return p.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;});});})(k);
+      return ch;}).catch(function(){pg.innerHTML='<p class="kzvld">この端末では中身を表示できませんでした。「ダウンロード」から保存して開いてください。</p>';});
+  }).catch(function(e){btn.disabled=false;btn.textContent=old;kzClose();if(msg)msg.textContent="読み込めませんでした。通信を確認して、もう一度お試しください。";try{console.error("kz:",e&&e.message);}catch(x){}});
+}
+(function(){var st=document.createElement("style");
+ st.textContent=".kzch{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}.kzch .kzbts{margin-bottom:12px}"+
+ ".kzbtn.kzsub{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}.kzbtn.kzall{font-size:13px;padding:7px 14px}"+
+ ".kzv{position:fixed;inset:0;z-index:10050;background:rgba(10,16,28,.72);display:flex;flex-direction:column;align-items:center;padding:16px}"+
+ ".kzvbar{width:100%;max-width:920px;display:flex;align-items:center;gap:10px;background:var(--surface);color:var(--ink);border-radius:12px 12px 0 0;padding:10px 14px;box-sizing:border-box}"+
+ ".kzvt{flex:1;font-weight:700;font-size:15px;min-width:0}.kzvt small{display:block;color:var(--muted);font-weight:400;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"+
+ ".kzvx{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}"+
+ ".kzvpg{width:100%;max-width:920px;flex:1;overflow:auto;background:#5B6470;border-radius:0 0 12px 12px;padding:12px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:12px}"+
+ ".kzvc{background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.35)}.kzvld{color:#fff;font-size:13px;margin:6px 0}";
+ document.head.appendChild(st);})();
+document.addEventListener("keydown",function(e){if(e.key==="Escape")kzClose();});
 document.addEventListener("click",function(e){
   var t=e.target.closest("button");if(!t)return;
   if(t.hasAttribute("data-go")){var g=t.getAttribute("data-go");
@@ -857,7 +898,8 @@ document.addEventListener("click",function(e){
     else if(g==="kyozai")showKyozai();
     else if(g==="video"){try{if(true)document.documentElement.setAttribute("data-theme","light");}catch(e){document.documentElement.setAttribute("data-theme","light");}var sv=null;try{sv=localStorage.getItem("chem-book");}catch(x){}var _b0=sv||"kiso";GATE.book(_b0,function(){setBook(_b0);});}
     return;}
-  if(t.hasAttribute("data-kz"))kzDownload(t.getAttribute("data-kz"),t);
+  if(t.hasAttribute("data-kz")){var n=t.getAttribute("data-kz");kzView([n],kzName(n),(kzM(n).t||"")+" "+(kzM(n).k||""),t);}
+  if(t.hasAttribute("data-kzc")){kzView(t.getAttribute("data-kzc").split(","),t.getAttribute("data-kzn")+".pdf",t.getAttribute("data-kzn").replace(/_/g," "),t);}
 });
 
 /* ---- タグ・キーワード検索 ---- */
