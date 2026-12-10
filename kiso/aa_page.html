@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アミノ酸20種の立体構造</title>
+<style>
+:root{--bg:#0b1322;--card:#14213a;--line:#2a3b5e;--ink:#eef2f7;--mu:#9fb0c8;--ac:#F0A04B}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;font-size:14px;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:8px 10px;display:grid;grid-template-columns:300px 1fr;gap:10px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.aa{font:inherit;border-radius:9px;border:1px solid var(--line);background:#1b2a48;color:var(--ink);padding:4px 2px 3px;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.2;border-top:4px solid var(--c);position:relative}
+.aa b{font-size:15px}.aa small{font-size:10px;color:var(--mu);white-space:nowrap}
+.aa.on{background:#2b4170;box-shadow:0 0 0 2px var(--ac)}
+.aa i{position:absolute;top:1px;right:4px;font-style:normal;color:#FFD166;font-size:10px}
+.leg{display:flex;flex-wrap:wrap;gap:8px;font-size:11.5px;color:var(--mu);margin-top:7px}
+.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:4px;vertical-align:-1px}
+canvas{width:100%;display:block;border-radius:10px;background:radial-gradient(circle at 50% 40%,#18284a,#0d1629);touch-action:none;cursor:grab}
+.bar{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.bt{font:inherit;font-size:12px;font-weight:700;border-radius:8px;border:1px solid var(--line);background:#1b2a48;color:var(--ink);padding:3px 9px;cursor:pointer}
+.bt.on{background:#2f6fd0;border-color:#2f6fd0}
+.atl{font-size:11.5px;color:var(--mu);margin-left:auto}
+.atl b{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 3px 0 7px;vertical-align:-1px}
+.info{margin-top:6px;background:#0f1a2e;border-radius:10px;padding:7px 10px}
+.info h3{margin:0;font-size:19px}.info h3 small{font-size:13px;color:var(--mu);margin-left:8px}
+.kv{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:2px 10px;font-size:13.5px;margin-top:3px}
+.kv span{color:var(--mu)}.kv b{color:#FFD166}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.chip{border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800;background:#24375c;border:1px solid #3a5283}
+@media (max-width:640px){.wrap{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<div class="panel">
+ <div class="grid" id="grid"></div>
+ <div class="leg"><span style="--c:#7BC47F">中性</span><span style="--c:#E8615A">酸性</span><span style="--c:#5B8FEA">塩基性</span><span style="--c:transparent">★ 必須アミノ酸</span></div>
+ <div class="info" style="margin-top:10px;font-size:13.5px;line-height:1.8">α-アミノ酸の共通部分<br><b style="font-size:17px;color:#FFD166">H₂N − C*H(R) − COOH</b><br>同じ炭素にアミノ基とカルボキシ基がつく。20 種で違うのは側鎖 R だけ。<br><span style="color:#9fb0c8;font-size:12.5px">水溶液中では H₃N⁺−CH(R)−COO⁻(双性イオン)。図は分子の形を見やすくするため −NH₂・−COOH で表示。</span></div>
+</div>
+<div class="panel">
+ <canvas id="cv" width="560" height="380"></canvas>
+ <div class="bar"><button class="bt on" id="bR">側鎖 R を強調</button><button class="bt on" id="bH">H を表示</button><button class="bt" id="bS">⏸ 止める</button>
+  <span class="atl"><b style="background:#6b6f78"></b>C<b style="background:#f2f2f2"></b>H<b style="background:#e03a3a"></b>O<b style="background:#3a6fe0"></b>N<b style="background:#f0c419"></b>S</span></div>
+ <div class="info" id="info"></div>
+</div>
+</div>
+<script>
+(function(){
+var AA=/*DATA*/;
+var CC={"中性":"#7BC47F","酸性":"#E8615A","塩基性":"#5B8FEA"},COL={C:"#6b6f78",H:"#f2f2f2",O:"#e03a3a",N:"#3a6fe0",S:"#f0c419"},RAD={C:.36,H:.22,O:.34,N:.35,S:.46};
+var $=function(i){return document.getElementById(i);};
+var cur=0,showR=true,showH=true,spin=true,ry=0,rx=-.35,drag=null;
+$("grid").innerHTML=AA.map(function(a,i){return '<button class="aa" data-i="'+i+'" style="--c:'+CC[a.cl]+'">'+(a.ess?'<i>★</i>':'')+'<b>'+a.ab+'</b><small>'+a.nm+'</small></button>';}).join("");
+$("grid").onclick=function(e){var b=e.target.closest(".aa");if(b)sel(+b.dataset.i);};
+function sub(s){return s.replace(/(\d+)/g,function(d){return d.replace(/\d/g,function(z){return "₀₁₂₃₄₅₆₇₈₉"[z];});});}
+function sel(i){cur=i;[].forEach.call(document.querySelectorAll(".aa"),function(b,k){b.classList.toggle("on",k===i);});var a=AA[i],ch=[];
+ ch.push(a.cl+"アミノ酸");if(a.ess)ch.push("必須アミノ酸");if(a.ab==="Gly")ch.push("不斉炭素なし(鏡像異性体がない)");else ch.push("L 体(不斉炭素 C* が 1 つ"+(a.ab==="Ile"||a.ab==="Thr"?"+ 側鎖にもう 1 つ":"")+")");
+ if(/S/.test(a.f))ch.push("硫黄を含む(NaOH と加熱後、酢酸鉛(Ⅱ)で黒色沈殿)");if(/Phe|Tyr|Trp/.test(a.ab))ch.push("ベンゼン環(キサントプロテイン反応)");if(/Ser|Thr|Tyr/.test(a.ab))ch.push("−OH をもつ");if(a.ab==="Pro")ch.push("環状(第二級アミン)");
+ $("info").innerHTML='<h3>'+a.nm+'<small>'+a.ab+'</small></h3><div class="kv"><span>分子式</span><b>'+sub(a.f)+'</b><span>分子量</span><b>'+a.mw+'</b><span>側鎖 R</span><b style="grid-column:span 3">'+a.r+'</b><span>等電点</span><b>約 '+a.pi.toFixed(1)+'</b></div><div class="chips">'+ch.map(function(c){return '<span class="chip">'+c+'</span>';}).join("")+'</div>';}
+var cv=$("cv"),cx=cv.getContext("2d"),W=560,H=380;
+function draw(){var a=AA[cur],A=a.a,cy=Math.cos(ry),sy=Math.sin(ry),cxr=Math.cos(rx),sxr=Math.sin(rx),R=0;
+ A.forEach(function(p){R=Math.max(R,Math.hypot(p[1],p[2],p[3]));});var sc=Math.min(80,188/R);
+ var P=A.map(function(p){var x=p[1]*cy+p[3]*sy,z=-p[1]*sy+p[3]*cy,y=p[2]*cxr-z*sxr,z2=p[2]*sxr+z*cxr,f=9/(9-z2*.25);return {x:W/2+x*sc*f,y:H/2-y*sc*f,z:z2,f:f,el:p[0],r:p[4],ca:p[5]};});
+ var it=[];A.forEach(function(p,i){if(!showH&&p[0]==="H")return;it.push({t:0,i:i,z:P[i].z});});
+ a.b.forEach(function(b){if(!showH&&(A[b[0]][0]==="H"||A[b[1]][0]==="H"))return;it.push({t:1,b:b,z:(P[b[0]].z+P[b[1]].z)/2-.05});});
+ it.sort(function(u,v){return u.z-v.z;});cx.clearRect(0,0,W,H);
+ it.forEach(function(o){if(o.t===1){var p=P[o.b[0]],q=P[o.b[1]],dx=q.x-p.x,dy=q.y-p.y,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,side=showR&&(A[o.b[0]][4]&&A[o.b[1]][4]);
+   var col=side?"#F0A04B":"#B9C3D3",w=4*sc/46*p.f,off=o.b[2]===2?[-3.2,3.2]:o.b[2]===3?[-4.5,0,4.5]:[0];
+   cx.strokeStyle=col;cx.lineWidth=o.b[2]>1?w*.7:w;cx.lineCap="round";off.forEach(function(k){cx.beginPath();cx.moveTo(p.x+nx*k,p.y+ny*k);cx.lineTo(q.x+nx*k,q.y+ny*k);cx.stroke();});}
+  else{var p2=P[o.i],r=RAD[p2.el]*sc*p2.f,g=cx.createRadialGradient(p2.x-r*.35,p2.y-r*.4,r*.1,p2.x,p2.y,r);g.addColorStop(0,"#fff");g.addColorStop(.25,COL[p2.el]);g.addColorStop(1,shade(COL[p2.el]));
+   if(showR&&p2.r&&p2.el!=="H"){cx.beginPath();cx.arc(p2.x,p2.y,r+4,0,6.283);cx.fillStyle="rgba(240,160,75,.45)";cx.fill();}
+   cx.beginPath();cx.arc(p2.x,p2.y,r,0,6.283);cx.fillStyle=g;cx.fill();
+   if(p2.el!=="C"&&p2.el!=="H"){cx.fillStyle=p2.el==="S"?"#3a2c00":"#fff";cx.font="bold "+Math.round(r*.95)+"px sans-serif";cx.textAlign="center";cx.textBaseline="middle";cx.fillText(p2.el,p2.x,p2.y+1);}
+   if(p2.ca&&a.ab!=="Gly"){cx.fillStyle="#FFD166";cx.font="bold 14px sans-serif";cx.textAlign="left";cx.textBaseline="alphabetic";cx.fillText("C*",p2.x+r+2,p2.y-r);}}});
+ cx.textAlign="left";cx.textBaseline="alphabetic";cx.font="bold 12px sans-serif";cx.fillStyle="#9fb0c8";cx.fillText("ドラッグで回せる",10,20);
+ if(showR){cx.fillStyle="#F0A04B";cx.fillText("オレンジ = 側鎖 R",10,38);}cx.fillStyle="#FFD166";if(a.ab!=="Gly")cx.fillText("C* = 不斉炭素",10,56);}
+function shade(h){var n=parseInt(h.slice(1),16),r=(n>>16)*.45,g=(n>>8&255)*.45,b=(n&255)*.45;return "rgb("+(r|0)+","+(g|0)+","+(b|0)+")";}
+function loop(){if(spin&&!drag)ry+=.012;draw();requestAnimationFrame(loop);}
+function pt(e){var r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
+cv.addEventListener("pointerdown",function(e){drag=pt(e);cv.setPointerCapture(e.pointerId);cv.style.cursor="grabbing";});
+cv.addEventListener("pointermove",function(e){if(!drag)return;var p=pt(e);ry+=(p[0]-drag[0])*.012;rx=Math.max(-1.5,Math.min(1.5,rx+(p[1]-drag[1])*.012));drag=p;});
+cv.addEventListener("pointerup",function(){drag=null;cv.style.cursor="grab";});
+$("bR").onclick=function(){showR=!showR;this.classList.toggle("on",showR);};
+$("bH").onclick=function(){showH=!showH;this.classList.toggle("on",showH);};
+$("bS").onclick=function(){spin=!spin;this.textContent=spin?"⏸ 止める":"▶ 回す";};
+sel(0);loop();
+try{if(window.frameElement&&window.ResizeObserver){new ResizeObserver(function(){window.frameElement.style.height=(document.body.offsetHeight+6)+"px";}).observe(document.body);}}catch(e){}
+})();
+</script></body></html>
