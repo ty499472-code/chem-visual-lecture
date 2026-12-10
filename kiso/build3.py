@@ -51,13 +51,13 @@ def parts_y():return sorted(glob.glob(d+'part_y[0-9]*.js'))
 def vidline_y():
     items=[]
     for f in parts_y():
-        m=re.match(r'part_y(\d+)\.js',os.path.basename(f))
-        if int(m.group(1))>0:items.append((int(m.group(1)),'%s:Y%s'%(m.group(1),m.group(1))))
+        m=re.match(r'part_y(\d+)(s?)\.js',os.path.basename(f))
+        if int(m.group(1))>0:items.append((int(m.group(1)),1 if m.group(2) else 0,('"補%s":Y%sS'%(m.group(1),m.group(1))) if m.group(2) else '%s:Y%s'%(m.group(1),m.group(1))))
     items.sort()
-    return 'BOOKS[3].vid={'+','.join(i[1] for i in items)+'};'
+    return 'BOOKS[3].vid={'+','.join(i[2] for i in items)+'};'
 yles=''.join(open(f,encoding='utf8').read() for f in parts_y())
 ykw=open(d+'part_ykw.js',encoding='utf8').read()
-ysh=open(d+'part_ysh.js',encoding='utf8').read()
+ysh=open(d+'part_ysh.js',encoding='utf8').read()+'\n'+open(d+'part_ynm.js',encoding='utf8').read()
 open(W+'yuki.js','w',encoding='utf8').write(yles+'\n'+ykw+'\n'+vidline_y()+'\n'+ysh+'\n')
 import subprocess;print(subprocess.check_output(['python3',d+'theme2.py']).decode());print(subprocess.check_output(['python3',d+'kzr.py']).decode())
 print('BUILD ok',len(out),len(lessons_r))

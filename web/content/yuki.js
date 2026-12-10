@@ -620,6 +620,48 @@ askAdd(Y6,ask({ans:"乳酸",q:"不斉炭素原子をもつ化合物はどれか�
  figA:function(r){return tt(40,150,"乳酸 CH₃CH(OH)COOH",r,28,"hv","start")+tt(40,198,"中心の C に CH₃ ・ H ・ OH ・ COOH",r+1,20,"nm","start")+tt(40,244,"= 4 つとも異なる",r+2,20,"hv","start");}}),6);
 Y6.push(MS("まとめ",["第 6 回、異性体のまとめです。","構造異性体は、炭素骨格、位置、官能基の違いです。立体異性体は、シス-トランス異性体と、鏡像異性体です。","二重結合は回転できないので、シスとトランスができ、不斉炭素原子があると、鏡像異性体ができます。"],function(c){var o="",R=[["構造異性体","骨格 ・ 位置 ・ 官能基が違う",c[1]],["シス-トランス","二重結合は回転できない → 配置が固定",c[2]],["鏡像異性体","不斉炭素原子 (4 つの異なる基)",c[2]+1.4],["C₄H₁₀O","アルコール 4 種 + エーテル 3 種 = 7 種",c[2]+2.6]];
  R.forEach(function(r,i){var y=44+i*62;o+=cardR(24,y,752,52,r[2])+tt(40,y+33,r[0],r[2]+.2,17,"nm","start")+tt(190,y+32,r[1],r[2]+.5,15,"hv","start");});return o;}));
+/* ========== 有機化学 補6 有機化合物の命名法【発展・補足】 ========== */
+function nmT(x,y,s,t,z,col,a){return G(t,'<text x="'+x+'" y="'+y+'" text-anchor="'+(a||"middle")+'" style="font-size:'+z+'px;font-weight:800;fill:'+col+'">'+s+'</text>');}
+function nmNum(L,cx,cy,list,t,col){var o="";list.forEach(function(n,i){if(n===null)return;var x=cx+n[0]*L,y=cy+n[1]*L;o+=G(t+i*.15,'<circle cx="'+(x-19)+'" cy="'+(y-21)+'" r="9" style="fill:'+col+';stroke:none"/><text x="'+(x-19)+'" y="'+(y-17)+'" text-anchor="middle" style="font-size:11px;font-weight:800;fill:#fff">'+n[2]+'</text>');});return o;}
+var Y6S=[
+{d:6,caps:[[0,"有機化合物の名前は、決まったルールでつけられています。"]],svg:title1("有機化合物の命名法")},
+MS("名前は 3 つの部品",["有機化合物の名前は、3 つの部品でできています。主鎖の炭素の数を表す部分、化合物の種類を表す語尾、そして、位置の番号と置換基です。","3-メチル-2-ブタノールを、後ろから読んでみます。ノールはアルコール、ブタは炭素 4 個の主鎖、2 は OH がつく炭素の番号、3-メチルは、3 番の炭素にメチル基がついていることを表します。"],function(c){var o="",B=[["3-メチル","#3F7FD0","3 番に CH₃"],["-","#8A93A8",""],["2-","#E8793B","OH の位置"],["ブタ","#3FA57A","主鎖 C 4 個"],["ノール","#D0453A","アルコール"]],W=[160,24,86,104,124],x=400-(160+24+86+104+124)/2,P=[];
+ B.forEach(function(b,i){P.push(x+W[i]/2);x+=W[i];});
+ B.forEach(function(b,i){var k=B.length-1-i,t=i===1?c[1]+3.2:c[1]+.3+k*.9;o+=nmT(P[i],104,b[0],t,38,b[1]);if(b[2])o+=G(t+.2,'<path d="M'+(P[i]-W[i]/2+6)+' 116 H'+(P[i]+W[i]/2-6)+'" style="stroke:'+b[1]+';stroke-width:4"/>')+nmT(P[i],140,b[2],t+.3,13,b[1]);});
+ o+=G(c[0]+.3,'<text x="400" y="60" text-anchor="middle" style="font-size:15px;fill:var(--ink)">後ろから読む ←</text>');
+ var A=[[-1.5,0,"C"],[-.5,0,"C"],[.5,0,"C"],[1.5,0,"C"],[-.5,-1,"OH"],[.5,1,"C"]],Bd=[[0,1],[1,2],[2,3],[1,4],[2,5]];
+ o+=ymol(400,226,A,Bd,c[0]+.8,{L:50,sq:true})+nmNum(50,400,226,[[-1.5,0,1],[-.5,0,2],[.5,0,3],[1.5,0,4]],c[1]+1.8,"#3FA57A");return o;}),
+MS("炭素の数を表す部分",["主鎖の炭素の数は、決まった言葉で表します。1 個から順に、メタ、エタ、プロパ、ブタ、ペンタ、ヘキサ、ヘプタ、オクタです。","これに、単結合だけを表すアンをつけると、アルカンの名前になります。メタン、エタン、プロパン、ブタンです。5 個からは、ギリシャ語の数を表す言葉が使われます。"],function(c){var o="",R=[["1","メタ","メタン"],["2","エタ","エタン"],["3","プロパ","プロパン"],["4","ブタ","ブタン"],["5","ペンタ","ペンタン"],["6","ヘキサ","ヘキサン"],["7","ヘプタ","ヘプタン"],["8","オクタ","オクタン"]];
+ o+=tt(70,112,"C の数",c[0]+.2,15,"hv","end")+tt(70,170,"主鎖名",c[0]+.2,15,"hv","end")+tt(70,232,"アルカン",c[0]+.2,15,"hv","end");
+ R.forEach(function(r,i){var x=90+i*86,t=c[0]+.4+i*.45;o+=cardR(x,80,78,180,t)+tt(x+39,114,r[0],t+.1,24,"hv")+nmT(x+39,172,r[1],t+.2,19,"#3FA57A")+tt(x+39,232,r[2],c[1]+.3+i*.3,16,"nm");});
+ o+=tt(400,296,"主鎖名 + アン = アルカン",c[1]+.4,17,"hv");return o;}),
+MS("語尾で種類が決まる",["化合物の種類は、語尾で表します。炭素 3 個のプロパを例にします。単結合だけならプロパン、二重結合があればプロペン、三重結合があればプロピンです。","OH をもつアルコールはオール、アルデヒドはアール、ケトンはオン、カルボン酸は酸をつけます。プロパノール、プロパナール、プロパノン、プロパン酸です。"],function(c){var o="",R=[["アルカン","−アン","プロパン","C−C のみ",c[0]],["アルケン","−エン","プロペン","C=C",c[0]+1],["アルキン","−イン","プロピン","C≡C",c[0]+2],["アルコール","−オール","プロパノール","−OH",c[1]],["アルデヒド","−アール","プロパナール","−CHO",c[1]+.8],["ケトン","−オン","プロパノン","−CO−",c[1]+1.6],["カルボン酸","−酸","プロパン酸","−COOH",c[1]+2.4]];
+ o+=tt(110,62,"種類",c[0],14,"nm")+tt(290,62,"語尾",c[0],14,"nm")+tt(500,62,"例(C 3 個)",c[0],14,"nm")+tt(690,62,"目じるし",c[0],14,"nm");
+ R.forEach(function(r,i){var y=72+i*34,t=r[4]+.2;o+=cardR(24,y,752,30,t)+tt(110,y+21,r[0],t+.1,15,"nm")+nmT(290,y+22,r[1],t+.2,17,"#D0453A")+tt(500,y+21,r[2],t+.3,16,"hv")+tt(690,y+21,r[3],t+.3,15,"nm");});return o;}),
+MS("番号のつけ方",["名前をつける手順です。まず、いちばん長い炭素鎖を主鎖にします。官能基があるときは、官能基を含む鎖を選びます。","次に、主鎖の端から番号をつけます。官能基や二重結合の番号が、できるだけ小さくなる端から数えます。","枝分かれした置換基は、番号とつなげて、名前の前に書きます。同じものが 2 つならジ、3 つならトリをつけ、番号はカンマで区切ります。違う置換基が 2 種類あるときは、エチル、メチルのように、アルファベット順に並べます。"],function(c){var o="",R=[["①","主鎖を決める","いちばん長い炭素鎖(官能基を含む鎖)",c[0]],["②","番号をつける","官能基・二重結合の番号が小さくなる端から",c[1]],["③","置換基を前に","番号-名前 (例 2-メチル) ・ 同じものは ジ・トリ (2,3-ジメチル)",c[2]],["④","違う置換基","アルファベット順 (3-エチル-2-メチル…)",c[2]+3]];
+ R.forEach(function(r,i){var y=48+i*64,t=r[3]+.2;o+=cardR(24,y,752,56,t)+nmT(52,y+38,r[0],t+.1,26,"#E8793B")+tt(84,y+36,r[1],t+.2,18,"hv","start")+tt(250,y+35,r[2],t+.4,15,"nm","start");});return o;}),
+MS("例 1: 2-メチルブタン",["例を見ます。この化合物のいちばん長い炭素鎖は、炭素 4 個です。主鎖はブタンです。","メチル基に近い左の端から番号をつけると、メチル基は 2 番の炭素につきます。右から数えると 3 番になるので、小さい方の 2 を使います。名前は、2-メチルブタンです。"],function(c){var o="",A=[[-1.5,0,"C"],[-.5,0,"C"],[.5,0,"C"],[1.5,0,"C"],[-.5,-1,"C"]],Bd=[[0,1],[1,2],[2,3],[1,4]];
+ o+=cd10(24,48,400,236,c[0]+.2)+ymol(224,180,A,Bd,c[0]+.4,{L:56,sq:true})+tt(224,276,"主鎖 = C 4 個 → ブタン",c[0]+1.4,15,"hv");
+ o+=nmNum(56,224,180,[[-1.5,0,1],[-.5,0,2],[.5,0,3],[1.5,0,4]],c[1]+.2,"#3FA57A");
+ o+=cd10(440,48,336,236,c[1]+.2)+nmT(608,110,"2-メチルブタン ○",c[1]+.6,24,"#3FA57A")+tt(608,140,"左から数える (2 番)",c[1]+.8,15,"nm")+nmT(608,200,"3-メチルブタン ×",c[1]+1.6,22,"#C0392B")+tt(608,230,"右から数えると 3 番 → 大きい",c[1]+1.8,15,"nm")+tt(608,268,"番号はできるだけ小さく",c[1]+2.4,16,"hv");return o;}),
+MS("例 2: 3-メチル-1-ブテン",["二重結合があるときは、二重結合の番号を小さくすることが、置換基より優先されます。","左の端から数えると、二重結合は 1 番と 2 番の間なので 1-ブテン、メチル基は 3 番につきます。名前は、3-メチル-1-ブテンです。2-メチル-3-ブテンとはしません。"],function(c){var o="",A=[[-1.5,0,"C"],[-.5,0,"C"],[.5,0,"C"],[1.5,0,"C"],[.5,-1,"C"]],Bd=[[0,1,2],[1,2],[2,3],[2,4]];
+ o+=cd10(24,48,400,236,c[0]+.2)+ymol(224,180,A,Bd,c[0]+.4,{L:56,sq:true})+tt(224,276,"C=C を含む C 4 個 → ブテン",c[0]+1.4,15,"hv");
+ o+=nmNum(56,224,180,[[-1.5,0,1],[-.5,0,2],[.5,0,3],[1.5,0,4]],c[1]+.2,"#3FA57A");
+ o+=cd10(440,48,336,236,c[1]+.2)+nmT(608,110,"3-メチル-1-ブテン ○",c[1]+.8,22,"#3FA57A")+tt(608,140,"C=C が 1 番 ・ CH₃ が 3 番",c[1]+1,15,"nm")+nmT(608,200,"2-メチル-3-ブテン ×",c[1]+2,21,"#C0392B")+tt(608,230,"C=C の番号が大きくなる",c[1]+2.2,15,"nm")+tt(608,268,"官能基・二重結合が優先",c[1]+2.6,16,"hv");return o;}),
+MS("例 3: 2-メチル-2-プロパノール",["アルコールでは、OH がつく炭素の番号を小さくします。","この化合物は、OH がつく炭素を含む主鎖が炭素 3 個で、真ん中の 2 番の炭素に、OH とメチル基がついています。名前は、2-メチル-2-プロパノールです。"],function(c){var o="",A=[[-1,0,"C"],[0,0,"C"],[1,0,"C"],[0,-1,"OH"],[0,1,"C"]],Bd=[[0,1],[1,2],[1,3],[1,4]];
+ o+=cd10(24,48,400,236,c[0]+.2)+ymol(224,170,A,Bd,c[0]+.4,{L:56,sq:true})+tt(224,276,"主鎖 = C 3 個 → プロパノール",c[1]+.4,15,"hv");
+ o+=nmNum(56,224,170,[[-1,0,1],[0,0,2],[1,0,3]],c[1]+.2,"#3FA57A");
+ o+=cd10(440,48,336,236,c[1]+.2)+nmT(608,120,"2-メチル-2-プロパノール",c[1]+.8,21,"#3FA57A")+tt(608,160,"2 番に OH (2-プロパノール)",c[1]+1.2,15,"nm")+tt(608,188,"2 番に CH₃ (2-メチル)",c[1]+1.6,15,"nm")+tt(608,250,"置換基 → 番号 → 主鎖 + 語尾",c[1]+2.2,15,"hv");return o;}),
+MS("慣用名も覚えよう",["よく使われる物質には、昔からの名前、慣用名があります。入試では、どちらで出てもわかるようにしておきます。","エチレンはエテン、アセチレンはエチン、ホルムアルデヒドはメタナール、アセトアルデヒドはエタナール、アセトンはプロパノン、ギ酸はメタン酸、酢酸はエタン酸、クロロホルムはトリクロロメタンです。"],function(c){var o="",R=[["エチレン","エテン"],["アセチレン","エチン"],["ホルムアルデヒド","メタナール"],["アセトアルデヒド","エタナール"],["アセトン","プロパノン"],["ギ酸","メタン酸"],["酢酸","エタン酸"],["クロロホルム","トリクロロメタン"]];
+ o+=tt(200,62,"慣用名",c[0]+.2,15,"hv")+tt(600,62,"体系名(命名法)",c[0]+.2,15,"hv");
+ R.forEach(function(r,i){var col=i%2,row=Math.floor(i/2),x=24+col*380,y=74+row*56,t=c[1]+.2+i*.6;o+=cardR(x,y,372,48,t)+tt(x+110,y+31,r[0],t+.1,17,"nm")+tt(x+196,y+31,"=",t+.2,17,"nm")+nmT(x+284,y+32,r[1],t+.3,18,"#3FA57A");});return o;})
+];
+askAdd(Y6S,ask({ans:"2,3-ジメチルブタン",q:"次の化合物の名前を答えよ。|主鎖 C 4 個 ・ 2 番と 3 番に CH₃",cap:"次の化合物の名前は、何でしょうか。いちばん長い炭素鎖と、メチル基の位置に注目します。",
+ ac:"答えは、2,3-ジメチルブタンです。主鎖は炭素 4 個でブタン、メチル基が 2 番と 3 番に 2 つあるので、2,3-ジメチルです。",
+ figQ:function(r){return ko(r,ymol(400,170,[[-1.5,0,"C"],[-.5,0,"C"],[.5,0,"C"],[1.5,0,"C"],[-.5,-1,"C"],[.5,-1,"C"]],[[0,1],[1,2],[2,3],[1,4],[2,5]],1,{L:56,sq:true})+tt(400,262,"この化合物の名前は?",2.2,22,"nm"));},
+ figA:function(r){return ymol(260,170,[[-1.5,0,"C"],[-.5,0,"C"],[.5,0,"C"],[1.5,0,"C"],[-.5,-1,"C"],[.5,-1,"C"]],[[0,1],[1,2],[2,3],[1,4],[2,5]],r,{L:50,sq:true})+nmNum(50,260,170,[[-1.5,0,1],[-.5,0,2],[.5,0,3],[1.5,0,4]],r+.4,"#3FA57A")+tt(560,222,"2,3-ジメチルブタン",r+1,26,"hv")+tt(560,262,"CH₃ が 2 番と 3 番 → ジ",r+1.6,18,"nm");}}),Y6S.length);
+Y6S.push(MS("まとめ",["命名法のまとめです。","名前は、後ろから組み立てます。主鎖の炭素の数で、メタ、エタ、プロパ、ブタ。種類は語尾で、アン、エン、イン、オール、アール、オン、酸。","番号は、官能基や二重結合が小さくなる端から。置換基は、番号と名前を前につけ、同じものはジ、トリでまとめます。"],function(c){var o="",R=[["主鎖","C の数 → メタ・エタ・プロパ・ブタ・ペンタ・ヘキサ",c[1]],["語尾","アン・エン・イン・オール・アール・オン・酸",c[1]+1.6],["番号","官能基・二重結合が小さくなる端から",c[2]],["置換基","番号-名前を前に ・ 同じものは ジ・トリ",c[2]+1.6]];
+ R.forEach(function(r,i){var y=44+i*62;o+=cardR(24,y,752,52,r[2])+tt(40,y+33,r[0],r[2]+.2,17,"nm","start")+tt(150,y+32,r[1],r[2]+.5,15,"hv","start");});return o;}));
 /* ========== 有機化学 第7回 アルコールとエーテル ========== */
 var y7P1=function(){var z=yZig(3);z[0].push([2,.5,"OH"]);z[1].push([2,3,1]);return z;};
 var y7P2=[[[-1,-1,"C"],[0,0,"C"],[1,-1,"C"],[0,2,"OH"]],[[0,1],[1,2],[1,3]]];
@@ -879,7 +921,7 @@ KW_O[24]=[
  ["問いかけ",5,"C₃H₈Oでヨードホルム反応を示すのは2-プロパノール。"]
 ];
 
-BOOKS[3].vid={1:Y1,2:Y2,3:Y3,4:Y4,5:Y5,6:Y6,7:Y7,8:Y8,9:Y9,10:Y10,11:Y11,12:Y12,13:Y13,14:Y14,15:Y15,16:Y16,17:Y17,18:Y18,19:Y19,20:Y20,21:Y21,22:Y22,23:Y23,24:Y24};
+BOOKS[3].vid={1:Y1,2:Y2,3:Y3,4:Y4,5:Y5,6:Y6,"補6":Y6S,7:Y7,8:Y8,9:Y9,10:Y10,11:Y11,12:Y12,13:Y13,14:Y14,15:Y15,16:Y16,17:Y17,18:Y18,19:Y19,20:Y20,21:Y21,22:Y22,23:Y23,24:Y24};
 /* ========== 有機化学の資料(章の「この章を再生」の下) ========== */
 (function(){
 var SH=(typeof SHIRYO!=="undefined")?SHIRYO:(window.SHIRYO=window.SHIRYO||{});
@@ -1178,5 +1220,82 @@ SH["芳香族化合物"]=[{t:"芳香族の反応集(経路図)",sub:"第11〜14�
 ["酸素を含む化合物","芳香族化合物"].forEach(function(c){SH[c].forEach(function(x){if(x.gm){var g=x.gm;delete x.html;Object.defineProperty(x,"html",{get:function(){return rgHtml(g);},enumerable:true});}});});
 SH["入試で差がつく整理"]=[{t:"必見★構造特定キーワード",sub:"第24回 構造決定の演習",c:"#D0453A",html:'<p class="shn" style="margin-top:0">問題文にこの言葉が出たら、すぐに構造が決まる。</p>'+kwTab},{t:"構造特定ミニゲーム",sub:"わかるものをすべて選ぼう",c:"#E8793B",gk:1}];
 (function(){var x=SH["入試で差がつく整理"][1];Object.defineProperty(x,"html",{get:function(){return kgHtml();},enumerable:true});})();
+})();
+/* ========== 有機化学の資料: 命名50選クイズ(後ろから名前を組み立てる) ========== */
+(function(){
+var SH=(typeof SHIRYO!=="undefined")?SHIRYO:(window.SHIRYO=window.SHIRYO||{});
+/* 構造: c=主鎖の C の数(横一列), d=[[i,結合次数]] i と i+1 の結合, s=[[i,向き,元素,次数,さらに先の元素]], R=1 なら右端が 1 番 */
+var NM=[
+ ["メタン",{c:1}],["エタン",{c:2}],["プロパン",{c:3}],["ブタン",{c:4}],["ペンタン",{c:5}],["ヘキサン",{c:6}],
+ ["2-メチルプロパン",{c:3,s:[[1,"u","C"]]}],["2-メチルブタン",{c:4,s:[[1,"u","C"]]}],["2,2-ジメチルプロパン",{c:3,s:[[1,"u","C"],[1,"d","C"]]}],
+ ["2,3-ジメチルブタン",{c:4,s:[[1,"u","C"],[2,"u","C"]]}],["3-メチルペンタン",{c:5,s:[[2,"u","C"]]}],["3-エチルペンタン",{c:5,s:[[2,"u","C",1,"C"]]}],
+ ["3-エチル-2-メチルペンタン",{c:5,s:[[1,"u","C"],[2,"d","C",1,"C"]]},"違う置換基はアルファベット順(エチル → メチル)に並べる。"],
+ ["エテン",{c:2,d:[[0,2]]},"慣用名はエチレン。"],["プロペン",{c:3,d:[[0,2]]},"C 3 個の二重結合は位置が 1 つに決まるので番号は不要。"],["1-ブテン",{c:4,d:[[0,2]]}],["2-ブテン",{c:4,d:[[1,2]]}],
+ ["2-メチルプロペン",{c:3,d:[[0,2]],s:[[1,"u","C"]]}],["1-ペンテン",{c:5,d:[[0,2]]}],["2-ペンテン",{c:5,d:[[1,2]]}],
+ ["3-メチル-1-ブテン",{c:4,d:[[0,2]],s:[[2,"u","C"]]},"二重結合の番号を小さくする方が、置換基より優先。"],["2-メチル-2-ブテン",{c:4,d:[[1,2]],s:[[1,"u","C"]]}],
+ ["エチン",{c:2,d:[[0,3]]},"慣用名はアセチレン。"],["プロピン",{c:3,d:[[0,3]]}],["1-ブチン",{c:4,d:[[0,3]]}],["2-ブチン",{c:4,d:[[1,3]]}],
+ ["メタノール",{c:1,s:[[0,"r","O"]]}],["エタノール",{c:2,s:[[1,"r","O"]],R:1}],["1-プロパノール",{c:3,s:[[2,"r","O"]],R:1}],["2-プロパノール",{c:3,s:[[1,"u","O"]]}],
+ ["1-ブタノール",{c:4,s:[[3,"r","O"]],R:1}],["2-ブタノール",{c:4,s:[[1,"u","O"]]}],
+ ["2-メチル-1-プロパノール",{c:3,s:[[2,"r","O"],[1,"u","C"]],R:1},"OH のつく C を 1 番にする。"],["2-メチル-2-プロパノール",{c:3,s:[[1,"u","O"],[1,"d","C"]]}],
+ ["3-メチル-2-ブタノール",{c:4,s:[[1,"u","O"],[2,"d","C"]]},"OH の番号を小さくする端から数える。"],["3-ペンタノール",{c:5,s:[[2,"u","O"]]}],
+ ["メタナール",{c:1,s:[[0,"u","O",2],[0,"r","H"],[0,"l","H"]]},"慣用名はホルムアルデヒド。"],["エタナール",{c:2,s:[[1,"u","O",2],[1,"r","H"]],R:1},"慣用名はアセトアルデヒド。"],
+ ["プロパナール",{c:3,s:[[2,"u","O",2],[2,"r","H"]],R:1},"アルデヒドの −CHO はいつも 1 番なので番号は不要。"],["2-メチルプロパナール",{c:3,s:[[2,"u","O",2],[2,"r","H"],[1,"d","C"]],R:1}],
+ ["プロパノン",{c:3,s:[[1,"u","O",2]]},"慣用名はアセトン。"],["ブタノン",{c:4,s:[[1,"u","O",2]]},"C 4 個のケトンは位置が 1 つに決まるので番号は不要。"],["2-ペンタノン",{c:5,s:[[1,"u","O",2]]}],["3-ペンタノン",{c:5,s:[[2,"u","O",2]]}],
+ ["メタン酸",{c:1,s:[[0,"u","O",2],[0,"r","O"],[0,"l","H"]]},"慣用名はギ酸。"],["エタン酸",{c:2,s:[[1,"u","O",2],[1,"r","O"]],R:1},"慣用名は酢酸。"],["プロパン酸",{c:3,s:[[2,"u","O",2],[2,"r","O"]],R:1}],
+ ["2-メチルプロパン酸",{c:3,s:[[2,"u","O",2],[2,"r","O"],[1,"d","C"]],R:1},"−COOH の C が 1 番。"],
+ ["ジクロロメタン",{c:1,s:[[0,"r","Cl"],[0,"l","Cl"]]}],["1,2-ジクロロエタン",{c:2,s:[[0,"l","Cl"],[1,"r","Cl"]]}]];
+var STEM=["メタ","エタ","プロパ","ブタ","ペンタ","ヘキサ"],
+ SUF=[["an","アン","アルカン"],["en","エン","アルケン"],["in","イン","アルキン"],["ol","オール","アルコール"],["al","アール","アルデヒド"],["on","オン","ケトン"],["ac","酸","カルボン酸"]],
+ FORM={an:["メタン","エタン","プロパン","ブタン","ペンタン","ヘキサン"],en:["メテン","エテン","プロペン","ブテン","ペンテン","ヘキセン"],in:["メチン","エチン","プロピン","ブチン","ペンチン","ヘキシン"],
+  ol:["メタノール","エタノール","プロパノール","ブタノール","ペンタノール","ヘキサノール"],al:["メタナール","エタナール","プロパナール","ブタナール","ペンタナール","ヘキサナール"],
+  on:["メタノン","エタノン","プロパノン","ブタノン","ペンタノン","ヘキサノン"],ac:["メタン酸","エタン酸","プロパン酸","ブタン酸","ペンタン酸","ヘキサン酸"]},
+ SUB=["メチル","エチル","クロロ"],MUL=["","","ジ","トリ","テトラ"];
+var DV={u:[0,-1],d:[0,1],r:[1,0],l:[-1,0]},GAP=52;
+function nmSvg(m,num){var A=[],B=[],deg=[],i,c=m.c;
+ for(i=0;i<c;i++){A.push(["C",i*GAP,0]);deg.push(0);}
+ for(i=0;i<c-1;i++){var o=1;(m.d||[]).forEach(function(d){if(d[0]===i)o=d[1];});B.push([i,i+1,o]);}
+ (m.s||[]).forEach(function(s){var v=DV[s[1]],p=A[s[0]],k=A.length;A.push([s[2],p[1]+v[0]*GAP,p[2]+v[1]*GAP]);B.push([s[0],k,s[3]||1]);if(s[4]){A.push([s[4],p[1]+v[0]*GAP*2,p[2]+v[1]*GAP*2]);B.push([k,k+1,1]);}});
+ /* O の単結合 1 本は OH と書く */
+ A.forEach(function(a,j){if(a[0]!=="O")return;var n=0;B.forEach(function(b){if(b[0]===j||b[1]===j)n+=b[2];});if(n===1)a[0]="OH";});
+ var xs=A.map(function(a){return a[1];}),ys=A.map(function(a){return a[2];}),x0=Math.min.apply(null,xs)-34,x1=Math.max.apply(null,xs)+34,y0=Math.min.apply(null,ys)-34,y1=Math.max.apply(null,ys)+34,o="";
+ B.forEach(function(b){var p=A[b[0]],q=A[b[1]],dx=q[1]-p[1],dy=q[2]-p[2],L=Math.sqrt(dx*dx+dy*dy),ux=dx/L,uy=dy/L,sh=function(a){return a[0].length>1?15:10;},n=b[2],k;
+  for(k=0;k<n;k++){var off=(k-(n-1)/2)*5;o+='<line x1="'+(p[1]+ux*sh(p)-uy*off).toFixed(1)+'" y1="'+(p[2]+uy*sh(p)+ux*off).toFixed(1)+'" x2="'+(q[1]-ux*sh(q)-uy*off).toFixed(1)+'" y2="'+(q[2]-uy*sh(q)+ux*off).toFixed(1)+'" stroke="currentColor" stroke-width="2"/>';}});
+ A.forEach(function(a){var col=a[0]==="C"?"currentColor":(a[0]==="Cl"?"#3FA57A":(a[0]==="H"?"currentColor":"#D0453A"));o+='<text x="'+a[1]+'" y="'+(a[2]+6)+'" font-size="18" font-weight="800" text-anchor="middle" fill="'+col+'">'+a[0]+'</text>';});
+ if(num)for(i=0;i<c;i++){var n=m.R?c-i:i+1,x=i*GAP-15,y=-19;o+='<circle cx="'+x+'" cy="'+y+'" r="9" fill="#3FA57A"/><text x="'+x+'" y="'+(y+4)+'" font-size="11" font-weight="800" text-anchor="middle" fill="#fff">'+n+'</text>';}
+ return '<svg viewBox="'+x0+' '+y0+' '+(x1-x0)+' '+(y1-y0)+'" style="width:'+Math.min(100,(x1-x0)/3.4)+'%;max-height:230px;display:block;margin:0 auto">'+o+'</svg>';}
+function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x;}return a;}
+function LB(x){var z=x.l.every(function(n){return !n;});return (z?"":x.l.join(",")+"-")+MUL[x.l.length]+x.t;}
+window.__nm={
+ start:function(){this.ord=sh(NM.map(function(x,i){return i;}));this.k=0;this.ok=0;this.done=0;this.reset();},
+ reset:function(){this.st={stem:-1,suf:"",loc:"",subs:[],ty:"",ll:[],res:null};},
+ base:function(){var s=this.st;if(s.stem<0)return "";return FORM[s.suf||"an"][s.stem];},
+ name:function(){var s=this.st,b=this.base();if(!b)return "";var pre=s.subs.map(function(x){return LB(x);}).join("-");
+  var main=(s.loc?s.loc+"-":"")+b;return pre?(pre+(s.loc?"-":"")+main):main;},
+ box:function(){var s=this.st,m=NM[this.ord[this.k]],self=this,h='';
+  h+='<div class="nmtop"><span>第 <b>'+(this.k+1)+'</b> / 50 問</span><span>正解 <b>'+this.ok+'</b> / '+this.done+'</span></div>';
+  h+='<div class="nmfig">'+nmSvg(m[1],!!s.res)+'</div>';
+  var nm=this.name();h+='<div class="nmname'+(s.res?(s.res==="ok"?" ok":" ng"):"")+'">'+(nm||'<span style="opacity:.45">ここに名前ができていく</span>')+'</div>';
+  if(s.res){h+='<div class="nmres">'+(s.res==="ok"?"○ 正解!":"× 正しくは <b>"+m[0]+"</b>")+'</div>'+(m[2]?'<p class="nmexp">'+m[2]+'</p>':'')+'<p class="nmexp">緑の数字が主鎖の番号です。</p><div class="nmbt"><button class="nmb" onclick="__nm.nx()">'+(this.k<49?"次の問題":"もう一度 50 問")+'</button></div>';return h;}
+  h+='<div class="nmst"><span class="nmn">①</span><b>主鎖</b><small>いちばん長い炭素鎖の C の数</small></div><div class="nmrow">'+STEM.map(function(t,i){return '<button class="nmc'+(s.stem===i?" on":"")+'" onclick="__nm.set(\'stem\','+i+')">'+t+'<small>C'+(i+1)+'</small></button>';}).join("")+'</div>';
+  h+='<div class="nmst"><span class="nmn">②</span><b>官能基(語尾)</b><small>選ぶと名前が自動で変わる</small></div><div class="nmrow">'+SUF.map(function(t){return '<button class="nmc'+((s.suf||"an")===t[0]?" on":"")+'" onclick="__nm.set(\'suf\',\''+t[0]+'\')">−'+t[1]+'<small>'+t[2]+'</small></button>';}).join("")+'</div>';
+  h+='<div class="nmst"><span class="nmn">③</span><b>番地(官能基・二重結合の位置)</b><small>いらなければ「なし」</small></div><div class="nmrow">'+["","1","2","3"].map(function(t){return '<button class="nmc sm'+(s.loc===t?" on":"")+'" onclick="__nm.set(\'loc\',\''+t+'\')">'+(t||"なし")+'</button>';}).join("")+'</div>';
+  h+='<div class="nmst"><span class="nmn">④</span><b>置換基</b><small>種類 → 番号(同じものが 2 つなら 2 回押す。番号が要らないときは「番号なし」) → 追加</small></div><div class="nmrow">'+SUB.map(function(t){return '<button class="nmc sm'+(s.ty===t?" on":"")+'" onclick="__nm.ty(\''+t+'\')">'+t+'</button>';}).join("")+'<span class="nmsep"></span>'+[1,2,3,4,5,0].map(function(n){return '<button class="nmc sm" onclick="__nm.ll('+n+')">'+(n||"番号なし")+'</button>';}).join("")+'<span class="nmpend">'+(s.ty?(s.ll.length?LB({t:s.ty,l:s.ll}):"?-"+s.ty):"")+'</span><button class="nmc sm" onclick="__nm.add()">追加</button><button class="nmc sm" onclick="__nm.clr()">消す</button></div>';
+  if(s.subs.length)h+='<div class="nmrow">'+s.subs.map(function(x,i){return '<button class="nmchip" onclick="__nm.del('+i+')">'+LB(x)+' ✕</button>';}).join("")+'</div>';
+  h+='<div class="nmbt"><button class="nmb" onclick="__nm.jd()"'+(nm?'':' disabled')+'>⑤ 名前を決定</button></div>';
+  return h;},
+ draw:function(){var e=document.getElementById("nmbox");if(e)e.innerHTML=this.box();},
+ set:function(k,v){if(this.st.res)return;this.st[k]=v;this.draw();},
+ ty:function(t){this.st.ty=t;this.st.ll=[];this.draw();},
+ ll:function(n){if(!this.st.ty||this.st.ll.length>=4)return;this.st.ll.push(n);this.st.ll.sort();this.draw();},
+ add:function(){var s=this.st;if(!s.ty||!s.ll.length)return;s.subs.push({t:s.ty,l:s.ll.slice()});s.ty="";s.ll=[];this.draw();},
+ clr:function(){this.st.ty="";this.st.ll=[];this.draw();},
+ del:function(i){this.st.subs.splice(i,1);this.draw();},
+ jd:function(){var nm=this.name();if(!nm)return;var m=NM[this.ord[this.k]];this.st.res=nm===m[0]?"ok":"ng";this.done++;if(this.st.res==="ok")this.ok++;this.draw();},
+ nx:function(){if(this.k>=49)this.start();else{this.k++;this.reset();}this.draw();}};
+var NMCSS='<style>.nmtop{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}.nmfig{padding:10px;border-radius:12px;background:rgba(63,165,122,.07);border:2px solid #3FA57A;min-height:120px;display:flex;align-items:center;justify-content:center}.nmname{margin:12px 0 8px;text-align:center;font-size:26px;font-weight:800;padding:10px;border-radius:12px;border:2px dashed #C8CDD3;min-height:30px;letter-spacing:.02em}.nmname.ok{border:2px solid #3FA57A;background:rgba(63,165,122,.12)}.nmname.ng{border:2px solid #D0453A;background:rgba(208,69,58,.1)}.nmst{display:flex;align-items:baseline;gap:8px;margin:12px 0 6px;font-size:15px}.nmst small{font-size:12.5px;opacity:.75}.nmn{color:#E8793B;font-weight:800;font-size:18px}.nmrow{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.nmc{font:inherit;font-weight:800;font-size:16px;padding:7px 12px;border-radius:10px;border:2px solid #C8CDD3;background:#fff;color:#1A2030;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.2}.nmc small{font-size:11px;font-weight:600;color:#666}.nmc.sm{font-size:15px;padding:6px 11px}.nmc.on{border-color:#3FA57A;background:#E5F5EC}.nmsep{width:10px}.nmpend{min-width:90px;font-weight:800;color:#3F7FD0;font-size:16px}.nmchip{font:inherit;font-weight:800;padding:5px 11px;border-radius:999px;border:2px solid #3F7FD0;background:#EAF2FC;color:#1A2030;cursor:pointer}.nmbt{text-align:center;margin-top:14px}.nmb{font:inherit;font-weight:800;font-size:17px;padding:10px 28px;border-radius:12px;border:none;background:#3FA57A;color:#fff;cursor:pointer}.nmb[disabled]{opacity:.4;cursor:default}.nmres{text-align:center;font-size:20px;font-weight:800;margin:6px 0}.nmexp{text-align:center;margin:4px 0;font-size:15px}</style>';
+function nmHtml(){__nm.start();return NMCSS+'<p class="shn" style="margin-top:0">名前は<b>後ろから</b>組み立てる。① 主鎖 → ② 語尾 → ③ 番地 → ④ 置換基 → ⑤ 決定。H は省略して書いています。</p><div id="nmbox">'+__nm.box()+'</div>';}
+SH["炭化水素"]=SH["炭化水素"]||[];
+var it={t:"命名50選クイズ",sub:"補6 命名法 ・ 後ろから名前を組み立てる",c:"#3FA57A"};Object.defineProperty(it,"html",{get:function(){return nmHtml();},enumerable:true});
+SH["炭化水素"].push(it);
 })();
 
