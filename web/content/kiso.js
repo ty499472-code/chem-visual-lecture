@@ -3521,15 +3521,17 @@ addHd2(L7S,7,[[0,999,"まとめ"]]);
 var C_CAT="#F4C95D",C_AN="#7FCB8E";
 function ion(x,y,r,lab,col,d,sz){return G(d,'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.6"/><text x="'+x+'" y="'+(y+(sz||r*.62)*.36)+'" text-anchor="middle" style="font:700 '+(sz||Math.round(r*.62))+'px var(--sans);fill:#0B1322">'+lab+'</text>');}
 function dbar(x1,x2,y,d,col){return G(d,'<line x1="'+(x1+9)+'" y1="'+y+'" x2="'+(x2-9)+'" y2="'+y+'" style="stroke:'+(col||'var(--ink)')+';stroke-width:2.6"/><path d="M'+x2+' '+y+' L'+(x2-12)+' '+(y-6)+' L'+(x2-12)+' '+(y+6)+'Z" style="fill:'+(col||'var(--ink)')+'"/><path d="M'+x1+' '+y+' L'+(x1+12)+' '+(y-6)+' L'+(x1+12)+' '+(y+6)+'Z" style="fill:'+(col||'var(--ink)')+'"/>');}
-function pcl(x,y,k,d,s){/* 多原子イオンのかんたんな図(○の中に元素記号) */
-  s=s||1;var P={O:["#F0875A",11],N:["#7FA2E8",11],H:["#F4F4F0",8],C:["#9AA0A6",11],S:["#F4D35E",13],P:["#E0A040",12]},o="";
-  function a(t,dx,dy){var q=P[t],r=q[1]*s;o+='<circle cx="'+(x+dx*s).toFixed(1)+'" cy="'+(y+dy*s).toFixed(1)+'" r="'+r.toFixed(1)+'" style="fill:'+q[0]+';stroke:var(--ink);stroke-width:1.3"/><text x="'+(x+dx*s).toFixed(1)+'" y="'+(y+dy*s+r*.36).toFixed(1)+'" text-anchor="middle" style="font:700 '+(r*1.05).toFixed(1)+'px var(--sans);fill:#0B1322">'+t+'</text>';}
+function pcl(x,y,k,d,s){/* 多原子イオンの図(球と棒。中心の原子と結合で結ぶ) */
+  s=s||1;var P={O:["#F0875A",11],N:["#7FA2E8",11],H:["#F4F4F0",8],C:["#9AA0A6",11],S:["#F4D35E",13],P:["#E0A040",12]},A=[],o="";
+  function a(t,dx,dy){A.push([t,x+dx*s,y+dy*s]);}
   if(k==="NH4"){a("N",0,0);a("H",-22,-16);a("H",22,-16);a("H",-22,18);a("H",22,18);}
-  if(k==="OH"){a("O",-8,0);a("H",12,-9);}
+  if(k==="OH"){a("O",-10,2);a("H",14,-10);}
   if(k==="NO3"){a("N",0,0);a("O",0,-24);a("O",-21,14);a("O",21,14);}
   if(k==="SO4"){a("S",0,0);a("O",0,-26);a("O",-26,0);a("O",26,0);a("O",0,26);}
   if(k==="CO3"){a("C",0,0);a("O",0,-24);a("O",-21,14);a("O",21,14);}
   if(k==="PO4"){a("P",0,0);a("O",0,-26);a("O",-26,0);a("O",26,0);a("O",0,26);}
+  A.slice(1).forEach(function(q){o+='<line x1="'+A[0][1].toFixed(1)+'" y1="'+A[0][2].toFixed(1)+'" x2="'+q[1].toFixed(1)+'" y2="'+q[2].toFixed(1)+'" style="stroke:rgb(111,122,128);stroke-width:'+(4.4*s).toFixed(1)+';stroke-linecap:round"/><line x1="'+A[0][1].toFixed(1)+'" y1="'+A[0][2].toFixed(1)+'" x2="'+q[1].toFixed(1)+'" y2="'+q[2].toFixed(1)+'" style="stroke:rgb(226,232,234);stroke-width:'+(1.6*s).toFixed(1)+';stroke-linecap:round"/>';});
+  A.forEach(function(q){var c=P[q[0]],r=c[1]*s,cx=q[1].toFixed(1),cy=q[2].toFixed(1);o+=kX('<circle cx="'+cx+'" cy="'+cy+'" r="'+r.toFixed(1)+'" style="fill:'+c[0]+'"/><circle cx="'+cx+'" cy="'+cy+'" r="'+r.toFixed(1)+'" style="fill:url(#kgBl);stroke:#000;stroke-opacity:.35;stroke-width:1"/><text x="'+cx+'" y="'+(q[2]+r*.36).toFixed(1)+'" text-anchor="middle" style="font:700 '+(r*1.05).toFixed(1)+'px var(--sans);fill:rgb(11,19,34)">'+q[0]+'</text>');});
   return G(d,o);}
 var L8=[
 {d:6,caps:[[0,"第8回はイオンが引き合ってできる、イオン結合を学びます。"]],svg:title1("イオン結合・組成式・イオン結晶")},
@@ -3610,7 +3612,7 @@ var L8=[
   return o;}},
 /* 5 イオン結晶(奥の面から1面ずつ) */
 {d:66,caps:[[0,"塩化ナトリウムの結晶を一番奥の面から、1面ずつ、つくってみましょう。まず、奥の面です。ナトリウムイオンと塩化物イオンがたて・よこに交互にならびます。"],[8,"つぎに、真ん中の面です。奥の面でナトリウムイオンの真ん前には、塩化物イオンがくるようにならびます。"],[15,"最後に、手前の面です。奥の面と同じならび方になります。"],[22,"こうして、ナトリウムイオンと塩化物イオンが立体的に交互にならびます。塩化ナトリウムの固体はこのような結晶で、イオン結晶といいます。"],[34,"1個の塩化物イオンのまわりには6個のナトリウムイオンがとりかこんでいます。このようにあるイオンに接している反対の符号のイオンの数を配位数といいます。塩化ナトリウムの配位数は6です。"],[52,"イオン結晶では静電気力があらゆる方向にはたらいて、イオンを強く結びつけています。そのため、融点が高く、かたい物質です。塩化ナトリウムの融点は801℃です。"]],
- svg:function(){var o="",x,y,z,P=function(x,y,z){return [60+66*x+33*z,272-56*y-28*z];},T={2:2,1:8,0:15},NM={2:"奥の面",1:"真ん中の面",0:"手前の面"};
+ svg:function(){var o="",S0="",x,y,z,P=function(x,y,z){return [60+66*x+33*z,272-56*y-28*z];},T={2:2,1:8,0:15},NM={2:"奥の面",1:"真ん中の面",0:"手前の面"};
   /* 線(各面の時刻で出現) */
   [2,1,0].forEach(function(z){var ln="",pl="";
     for(y=0;y<3;y++)for(x=0;x<3;x++){var p=P(x,y,z);
@@ -3619,17 +3621,26 @@ var L8=[
       if(z<2){var q3=P(x,y,z+1);ln+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q3[0]+'" y2="'+q3[1]+'"/>';}}
     var a=P(0,0,z),b=P(2,0,z),c2=P(2,2,z),d2=P(0,2,z);
     pl='<polygon points="'+a+' '+b+' '+c2+' '+d2+'" style="fill:#4F86C6;fill-opacity:.10;stroke:none"/>';
-    o+=G(T[z],pl+'<g style="stroke:#9AA6AB;stroke-width:1.6">'+ln+'</g>');});
+    S0+=G(T[z],pl+'<g style="stroke:#9AA6AB;stroke-width:1.6">'+ln+'</g>');});
   /* イオン(奥の面から) */
-  [2,1,0].forEach(function(z){for(y=0;y<3;y++)for(x=0;x<3;x++){var na=((x+y+z)%2===0),p2=P(x,y,z);o+=ion(p2[0].toFixed(0),p2[1].toFixed(0),na?8:12.5,"",na?C_CAT:C_AN,T[z]+.3+(y*3+x)*.3);}
-    var lp=P(2,1,z);o+=ko(34,tt(300,lp[1]+5,NM[z],T[z]+.2,15,"hv","start"));});
+  [2,1,0].forEach(function(z){for(y=0;y<3;y++)for(x=0;x<3;x++){var na=((x+y+z)%2===0),p2=P(x,y,z);S0+=ion(p2[0].toFixed(0),p2[1].toFixed(0),na?8:12.5,"",na?C_CAT:C_AN,T[z]+.3+(y*3+x)*.3);}
+    var lp=P(2,1,z);S0+=ko(34,tt(300,lp[1]+5,NM[z],T[z]+.2,15,"hv","start"));});
   o+=G(22,tt(200,304,"NaCl の結晶(イオン結晶)",22.2,16,"nm"));
-  var c=P(1,1,1);o+=G(34,'<circle cx="'+c[0]+'" cy="'+c[1]+'" r="17" style="fill:none;stroke:#C8203F;stroke-width:3.5"/>');
-  [[0,1,1],[2,1,1],[1,0,1],[1,2,1],[1,1,0],[1,1,2]].forEach(function(n,i){var q=P(n[0],n[1],n[2]);o+=G(36+i*1.4,'<line x1="'+c[0]+'" y1="'+c[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" style="stroke:#C8203F;stroke-width:3.2"/><circle cx="'+q[0]+'" cy="'+q[1]+'" r="14" style="fill:none;stroke:#C8203F;stroke-width:3.2"/>');});
+  o+=ko(22.4,S0);
+  /* 22秒〜: 立体の結晶を回転させて一望する(34秒〜 配位数) */
+  var at=[],bd=[],ix={},NB=[[0,1,1],[2,1,1],[1,0,1],[1,2,1],[1,1,0],[1,1,2]];
+  for(z=0;z<3;z++)for(y=0;y<3;y++)for(x=0;x<3;x++){var na=((x+y+z)%2===0),hl=null;
+    if(x===1&&y===1&&z===1)hl=34;NB.forEach(function(n,q){if(n[0]===x&&n[1]===y&&n[2]===z)hl=36+q*1.4;});
+    ix[x+","+y+","+z]=at.length;at.push([na?"Na":"Cl",x-1,1-y,z-1,na?9:14,hl]);}
+  for(z=0;z<3;z++)for(y=0;y<3;y++)for(x=0;x<3;x++){var i0=ix[x+","+y+","+z];
+    if(x<2)bd.push([i0,ix[(x+1)+","+y+","+z]]);if(y<2)bd.push([i0,ix[x+","+(y+1)+","+z]]);if(z<2)bd.push([i0,ix[x+","+y+","+(z+1)]]);}
+  bd.forEach(function(b){var c0=ix["1,1,1"];NB.forEach(function(n,q){var k2=ix[n.join(",")];if((b[0]===c0&&b[1]===k2)||(b[1]===c0&&b[0]===k2)){b[2]=1;b[3]=36+q*1.4;}});});
+  M3D=[{cx:200,cy:166,s:72,atoms:at,bonds:bd,bw:2.2,rs:.35,t0:22.4}];
+  o+=m3dDefs().replace('</defs>','<radialGradient id="gNa" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFE6A6"/><stop offset="1" stop-color="#C98A1E"/></radialGradient></defs>')+'<g class="fadein" style="--d:22.4s"><g id="m3d"></g></g>';
   o+=G(.8,'<circle cx="400" cy="296" r="8" style="fill:'+C_CAT+';stroke:var(--ink);stroke-width:1.4"/><circle cx="480" cy="296" r="12" style="fill:'+C_AN+';stroke:var(--ink);stroke-width:1.4"/>')+tt(414,302,"Na⁺",.8,15,"nm","start")+tt(497,302,"Cl⁻",.8,15,"nm","start");
   o+=ko(52,cardR(470,100,300,100,40)+tt(620,140,"配位数 = 6",40.4,30,"hv")+tt(620,176,"(まわりの反対の符号のイオン)",41,14,"cl"));
   o+=G(52,tt(640,52,"融点 [℃]",52.2,15,"mut"));
-  [["NaCl",801,53],["CaCl₂",772,54.2],["Al₂O₃",2054,55.4],["MgO",2826,56.6]].forEach(function(q,i){var yy=76+i*52,w=q[1]*.07;o+=tt(530,yy+22,q[0],q[2],16,"nm","end")+G(q[2],'<rect x="540" y="'+yy+'" width="'+w.toFixed(0)+'" height="32" rx="4" style="fill:#E8793B"/>')+tt(540+w+8,yy+23,String(q[1]),q[2]+.3,15,"hv","start");});
+  [["NaCl",801,53],["CaCl₂",772,54.2],["Al₂O₃",2054,55.4],["MgO",2826,56.6]].forEach(function(q,i){var yy=76+i*52,w=q[1]*.07;o+=tt(530,yy+22,q[0],q[2],16,"nm","end")+G(q[2],'<rect x="540" y="'+yy+'" width="'+w.toFixed(0)+'" height="32" rx="4" style="fill:rgb(232,121,59)"/><rect x="540" y="'+yy+'" width="'+w.toFixed(0)+'" height="11" rx="4" style="fill:#fff;opacity:.22"/>')+tt(540+w+8,yy+23,String(q[1]),q[2]+.3,15,"hv","start");});
   return o;}},
 /* 6 イオン結晶の性質 */
 {d:80,caps:[[0,"イオン結晶の性質を見てみましょう。まず、力を加えたときです。"],[6,"イオン結晶はかたい物質ですが強い力を加えるとイオンの層が、ずれます。"],[14,"ずれると同じ符号のイオンどうしが向かい合います。すると、反発し合います。"],[22,"反発して、結晶はずれた面で割れて離れます。このような性質をもろい、といいます。"],[30,"割れた面はほぼ平らできれいです。結晶が特定の面にそって、きれいに割れる性質をへき開といいます。"],[42,"次に、電気の通しやすさです。固体の塩化ナトリウムではイオンが決まった位置にあって、動けません。そのため、電気を通しません。"],[54,"水に溶かすとイオンがばらばらになって、動けるようになります。電圧をかけるとプラスのイオンはマイナス極へマイナスのイオンは、プラス極へ引き寄せられて動きます。このイオンの移動が電気の流れです。水溶液は電気を通します。"],[68,"加熱して融解させても同じです。イオンが動けるので電気を通します。"]],
@@ -3910,22 +3921,25 @@ function ballM(kind,cx,cy,s,d){var HC="#BDE3F5",o="",P=function(x,y){return [cx+
   return G(d,o);}
 
 /* 3D 球モデル(回転) */
-if(typeof M3D==="undefined")var M3D=null;
+/* M3D と spin3d は、再生側(index.html)から見えるように window に置く */
+if(typeof window.M3D==="undefined")window.M3D=null;
+window.spin3d=spin3d;
 function spin3d(t){
   var g=document.getElementById("m3d");if(!g||!M3D)return;
   var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var th=0.6+(rm?0:t*0.75),ph=0.38,ct=Math.cos(th),st=Math.sin(th),cp=Math.cos(ph),sp=Math.sin(ph),out="";
   M3D.forEach(function(m){
     if(m.sw){th=0.45+m.sw*Math.sin(t*0.8);ct=Math.cos(th);st=Math.sin(th);}
+    if(m.rs!=null){th=0.5+(rm?0:Math.max(0,t-(m.t0||0))*m.rs);ct=Math.cos(th);st=Math.sin(th);}
     var P=m.atoms.map(function(a){
       var x=a[1]*ct+a[3]*st,z=-a[1]*st+a[3]*ct,y=a[2]*cp-z*sp,z2=a[2]*sp+z*cp,f=1+z2*0.1;
-      return {k:a[0],x:m.cx+m.s*x,y:m.cy+m.s*y,z:z2,f:f,r:a[4]*f};
+      return {k:a[0],x:m.cx+m.s*x,y:m.cy+m.s*y,z:z2,f:f,r:a[4]*f,hl:a[5]};
     }),it=[];
     m.bonds.forEach(function(b){var p=P[b[0]],q=P[b[1]],n=b[2]||1,w=(p.f+q.f)/2,dx=q.x-p.x,dy=q.y-p.y,L=Math.sqrt(dx*dx+dy*dy)||1,k,s="",off=(n>1?7:0)*w;
-      for(k=0;k<n;k++){var o=(k-(n-1)/2)*off,ox=-dy/L*o,oy=dx/L*o,a1=(p.x+ox).toFixed(1),b1=(p.y+oy).toFixed(1),a2=(q.x+ox).toFixed(1),b2=(q.y+oy).toFixed(1),bw=n>1?4.6:9;
-        s+='<line x1="'+a1+'" y1="'+b1+'" x2="'+a2+'" y2="'+b2+'" stroke="#6F7A80" stroke-width="'+(bw*w).toFixed(1)+'" stroke-linecap="round"/><line x1="'+a1+'" y1="'+b1+'" x2="'+a2+'" y2="'+b2+'" stroke="#E2E8EA" stroke-width="'+(bw*.4*w).toFixed(1)+'" stroke-linecap="round"/>';}
+      for(k=0;k<n;k++){var o=(k-(n-1)/2)*off,ox=-dy/L*o,oy=dx/L*o,a1=(p.x+ox).toFixed(1),b1=(p.y+oy).toFixed(1),a2=(q.x+ox).toFixed(1),b2=(q.y+oy).toFixed(1),bw=b[3]&&t>=b[3]?5:(m.bw||(n>1?4.6:9));
+        s+='<line x1="'+a1+'" y1="'+b1+'" x2="'+a2+'" y2="'+b2+'" stroke="'+(b[3]&&t>=b[3]?"#E0485E":"#6F7A80")+'" stroke-width="'+(bw*w).toFixed(1)+'" stroke-linecap="round"/><line x1="'+a1+'" y1="'+b1+'" x2="'+a2+'" y2="'+b2+'" stroke="#E2E8EA" stroke-width="'+(bw*.4*w).toFixed(1)+'" stroke-linecap="round"/>';}
       it.push({z:(p.z+q.z)/2,s:s});});
-    P.forEach(function(p){it.push({z:p.z,s:'<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+p.r.toFixed(1)+'" fill="url(#g'+p.k+')" stroke="rgba(0,0,0,.3)" stroke-width="1"/><circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+p.r.toFixed(1)+'" fill="url(#kSph)"/>'});});
+    P.forEach(function(p){it.push({z:p.z,s:'<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+p.r.toFixed(1)+'" fill="url(#g'+p.k+')" stroke="rgba(0,0,0,.3)" stroke-width="1"/><circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+p.r.toFixed(1)+'" fill="url(#kSph)"/>'+(p.hl!=null&&t>=p.hl?'<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+(p.r+4).toFixed(1)+'" fill="none" stroke="#E0485E" stroke-width="3"/>':'')});});
     it.sort(function(a,b){return a.z-b.z});
     it.forEach(function(e){out+=e.s;});
   });
@@ -9276,6 +9290,12 @@ CHAL["yuki:24"]=[
 
 })();
 /*CHVID4END*/
+
+
+
+
+
+
 
 
 
