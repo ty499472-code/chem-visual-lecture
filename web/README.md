@@ -46,3 +46,4 @@ Firebase コンソール → Firestore → `members` コレクション → 「�
 - 1書類は約1MBまで。各 .pack は `node tools/pack.cjs` が出すサイズで確認(1MB超なら警告)
 - 管理ページ「① 教材の中身を登録」で、.pack をまとめて選んで登録(ファイル名がそのまま書類名)
 - `content/yuki.pack` = 有機化学(同様)。無機を別配信にするときは、build2.py の `PK` に追加し、content/ に <id>.js を出す
+- 挑戦問題の動画は本ごとに分けて配信: 化学基礎分は kiso.js、理論・無機・有機の分は riron.js・muki.js・yuki.js の末尾(`kiso/chvid4.py` が差し込む。build3.py の後に必ず `bash /tmp/rb.sh` 相当= chvid4.py → mkprev.py を実行)
