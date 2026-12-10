@@ -1,10 +1,11 @@
 /* ========== 無機化学 第12回 錯イオンと配位結合 ========== */
-function mLg(cx,cy,r,s,t,col){return G(t,'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" style="fill:'+(col||"#6FA8D8")+';fill-opacity:.85;stroke:var(--ink);stroke-width:1.4"/>')+(s?tt(cx,cy+4,s,t,r>12?12:9,"nm"):"");}
-function mSp(cx,cy,pts,t){var o="";pts.forEach(function(p){o+=G(t,'<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+p[0])+'" y2="'+(cy+p[1])+'" style="stroke:var(--ink);stroke-width:2"/>');});pts.forEach(function(p){o+=mLg(cx+p[0],cy+p[1],8,"",t);});o+=mLg(cx,cy,12,"",t,"#E8793B");return o;}
+function mLg(cx,cy,r,s,t,col){return mBall(cx,cy,r,col||"#6FA8D8",t,s||"",r>12?12:9);}
+function mSp(cx,cy,pts,t){var o="";pts.forEach(function(p){o+=G(t,'<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+p[0])+'" y2="'+(cy+p[1])+'" style="stroke:#8E9AA6;stroke-width:5;stroke-linecap:round"/><line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+p[0])+'" y2="'+(cy+p[1])+'" style="stroke:#E6ECF2;stroke-width:1.6;stroke-linecap:round"/>');});pts.slice().sort(function(a,b){return a[1]-b[1];}).forEach(function(p){o+=mLg(cx+p[0],cy+p[1],9,"",t);});o+=mLg(cx,cy,13,"",t,"#E8793B");return o;}
 var M12=[
 {d:6,caps:[[0,"無機化学の第12回は、錯イオンと、配位結合です。"]],svg:title1("配位結合 ・ 配位数 ・ 錯イオンの名称")},
 MS("配位結合と錯イオン",["金属イオンに、アンモニアや水などの分子、または、シアン化物イオンなどの陰イオンが、非共有電子対を提供して、結合したイオンを、錯イオンといいます。","このとき、非共有電子対を提供する分子やイオンを、配位子、その結合を、配位結合といいます。結合した配位子の数を、配位数といいます。"],function(c){var o="",P=[[-86,0],[86,0],[0,-86],[0,86]],cx=200,cy=160;
- P.forEach(function(p){o+=G(c[0]+.4,'<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+p[0])+'" y2="'+(cy+p[1])+'" style="stroke:var(--ink);stroke-width:2.4"/>');});
+ P.forEach(function(p){o+=G(c[0]+.4,'<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+p[0])+'" y2="'+(cy+p[1])+'" style="stroke:#8E9AA6;stroke-width:6;stroke-linecap:round"/><line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+p[0])+'" y2="'+(cy+p[1])+'" style="stroke:#E6ECF2;stroke-width:2;stroke-linecap:round"/>');});
+ o+=mTube(40,96,"#1B3FA8",c[0]+1.6,"深青色",120,.25);
  P.forEach(function(p,i){o+=mLg(cx+p[0],cy+p[1],26,"NH₃",c[0]+.6+i*.25,"#6FA8D8");});o+=mLg(cx,cy,28,"Cu²⁺",c[0]+.3,"#E8793B");
  o+=tt(cx,304,"[Cu(NH₃)₄]²⁺",c[0]+1.4,17,"hv");
  o+=cd10(400,48,376,236,c[0]+.3)+tt(588,84,"配位結合",c[1]+.2,20,"hv")+tt(588,120,"配位子の 非共有電子対を",c[1]+.4,15,"nm")+tt(588,144,"金属イオンと 共有してできる結合",c[1]+.6,15,"nm")+tt(588,190,"中心の金属イオン : Cu²⁺",c[1]+1.2,15,"nm")+tt(588,218,"配位子 : NH₃ (4 個)",c[1]+1.5,15,"hv")+tt(588,252,"配位数 = 配位子の数 = 4",c[1]+1.8,16,"hv");return o;}),

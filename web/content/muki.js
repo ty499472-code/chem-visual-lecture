@@ -6,20 +6,169 @@ function MS(head,texts,fn){var c=[],t=0,i;for(i=0;i<texts.length;i++){c.push(+t.
  return {d:d,caps:caps,svg:function(p,e){return fn(c,d)+HDR([[0,d,head]]);}};}
 function cd10(x,y,w,h,t){return G(t,'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="12" class="card"/>');}
 function ar11(x1,y1,x2,y2,col,t,w){var a=Math.atan2(y2-y1,x2-x1),h=11,p1=[x2-h*Math.cos(a-.45),y2-h*Math.sin(a-.45)],p2=[x2-h*Math.cos(a+.45),y2-h*Math.sin(a+.45)];return G(t,'<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" style="stroke:'+col+';stroke-width:'+(w||3)+';stroke-linecap:round"/><path d="M'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+' L'+x2+' '+y2+' L'+p2[0].toFixed(1)+' '+p2[1].toFixed(1)+'" style="fill:none;stroke:'+col+';stroke-width:'+(w||3)+';stroke-linecap:round"/>');}
-/* 試験管(幅34): 上端 y、液の色 col、液面の位置 f(0〜1)、沈殿 ppt 色 */
-function mTube(x,y,col,t,lab,h,f,ppt,sz){h=h||110;f=f===undefined?.4:f;var w=34,b=y+h-17,o="";
- o+=G(t,'<path d="M'+x+' '+(y+h*f)+' V'+b+' A17 17 0 0 0 '+(x+w)+' '+b+' V'+(y+h*f)+' Z" style="fill:'+col+';fill-opacity:.8"/>');
- if(ppt){var i;for(i=0;i<9;i++)o+=G(t+.3+i*.05,'<circle cx="'+(x+7+(i*11)%21)+'" cy="'+(y+h-6-Math.floor(i/3)*5-(i%2)*2)+'" r="3.4" style="fill:'+ppt+';stroke:var(--ink);stroke-width:.6"/>');}
- o+=G(t,'<path d="M'+x+' '+y+' V'+b+' A17 17 0 0 0 '+(x+w)+' '+b+' V'+y+'" style="fill:none;stroke:var(--ink);stroke-width:2.6"/><path d="M'+(x-3)+' '+y+' H'+(x+w+3)+'" style="stroke:var(--ink);stroke-width:2.6;stroke-linecap:round"/>');
- return o+tt(x+17,y+h+22,lab,t+.3,sz||14,"hv");}
-/* ビーカー */
-function mBeaker(x,y,w,h,col,t,lab,f,sz){f=f===undefined?.3:f;var o=G(t,'<rect x="'+(x+1.5)+'" y="'+(y+h*f)+'" width="'+(w-3)+'" height="'+(h*(1-f)-1.5)+'" style="fill:'+col+';fill-opacity:.75"/>');
- o+=G(t,'<path d="M'+x+' '+y+' V'+(y+h)+' H'+(x+w)+' V'+y+'" style="fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round"/><path d="M'+(x-4)+' '+(y-3)+' L'+x+' '+y+' M'+(x+w+4)+' '+(y-3)+' L'+(x+w)+' '+y+'" style="stroke:var(--ink);stroke-width:2.6;stroke-linecap:round"/>');
+/* ---- 実物らしい器具と物質(グラデーションで立体感) ---- */
+var MDEF='<defs><linearGradient id="mgSh" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".22" stop-color="#fff" stop-opacity=".22"/><stop offset=".42" stop-color="#fff" stop-opacity=".04"/><stop offset=".78" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>'
++'<linearGradient id="mgGl" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#CFE3F5" stop-opacity=".22"/><stop offset=".3" stop-color="#CFE3F5" stop-opacity=".05"/><stop offset=".75" stop-color="#CFE3F5" stop-opacity=".03"/><stop offset="1" stop-color="#CFE3F5" stop-opacity=".18"/></linearGradient>'
++'<linearGradient id="mgMt" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset=".6" stop-color="#000" stop-opacity=".05"/><stop offset=".8" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>'
++'<radialGradient id="mgBl" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".35" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient>'
++'<radialGradient id="mgGs" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
++'<radialGradient id="mgGw" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
++'<linearGradient id="mgSt" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#5E6976"/><stop offset=".35" stop-color="#C9D1DA"/><stop offset=".6" stop-color="#8E9AA6"/><stop offset="1" stop-color="#4A535E"/></linearGradient></defs>';
+var GLS="var(--ink)";
+function mGlass(d,t,hl){return G(t,'<path d="'+d+'" style="fill:url(#mgGl);stroke:'+GLS+';stroke-width:2.3;stroke-opacity:.9;stroke-linejoin:round"/>'+(hl||''));}
+function mHL(x1,y1,x2,y2,op,w){return '<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" style="stroke:#fff;stroke-opacity:'+(op||.5)+';stroke-width:'+(w||2.4)+';stroke-linecap:round"/>';}
+function mRnd(i){var v=Math.sin(i*12.9898+78.233)*43758.5453;return v-Math.floor(v);}
+/* 沈殿の層: kind "pow"(細かい粉末) "gel"(水酸化物のゲル状) "cur"(AgCl などの凝乳状) */
+function mPptL(x,yb,w,hh,col,t,kind,seed){var o='',i,n,top=[],s=seed||1;kind=kind||"pow";
+ var d='M'+x+' '+(yb-hh);for(i=1;i<=6;i++){var px=x+w*i/6,py=yb-hh+(kind==="gel"?-4:-1)+mRnd(s+i)*(kind==="pow"?3:6);d+=' Q'+(px-w/12)+' '+(py-(kind==="gel"?5:2))+' '+px+' '+py;}
+ d+=' V'+yb+' H'+x+' Z';
+ o+='<path d="'+d+'" style="fill:'+col+';fill-opacity:'+(kind==="gel"?.78:.95)+';stroke:#000;stroke-opacity:.25;stroke-width:.8"/>';
+ n=kind==="pow"?16:kind==="gel"?7:10;
+ for(i=0;i<n;i++){var cx=x+3+mRnd(s*7+i)*(w-6),cy=yb-2-mRnd(s*3+i*5)*(hh-2),r=kind==="pow"?1.3:kind==="gel"?4.5:2.6;
+  o+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+r+'" style="fill:'+(i%3?'#fff':'#000')+';fill-opacity:'+(i%3?(kind==="gel"?.22:.35):.18)+'"/>';}
+ return o;}
+/* 液中に浮かぶ沈殿の粒(ゆっくり沈む) */
+function mSusp(x,y,w,h,col,t,n,seed){var o='',i;for(i=0;i<(n||7);i++){var cx=x+4+mRnd((seed||3)+i*3)*(w-8),cy=y+mRnd((seed||3)*5+i)*h*.7;
+ o+='<g class="mv" style="--d:'+(t+i*.35).toFixed(2)+'s;--dur:'+(3.2+(i%3)*.6)+'s;--mx:0px;--my:'+(h*.35).toFixed(0)+'px"><circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+(1.6+(i%3)*.6)+'" style="fill:'+col+';fill-opacity:.85"/></g>';}return o;}
+/* 立ちのぼる気泡 */
+function mBub(x,y,w,h,t,n,col){var o='',i;for(i=0;i<(n||6);i++){var cx=x+mRnd(i*7+2)*w,r=1.6+mRnd(i+9)*2.2;
+ o+='<g class="mv" style="--d:'+(t+i*.3).toFixed(2)+'s;--dur:'+(1.6+mRnd(i*3)*1.2).toFixed(2)+'s;--mx:'+((mRnd(i*5)-.5)*6).toFixed(1)+'px;--my:-'+h+'px"><circle cx="'+cx.toFixed(1)+'" cy="'+y+'" r="'+r.toFixed(1)+'" style="fill:'+(col||'#fff')+';fill-opacity:.18;stroke:#fff;stroke-opacity:.75;stroke-width:1"/></g>';}return G(t,o);}
+/* 試験管(幅34): 上端 y、液の色 col、液面の位置 f(0〜1)、沈殿 ppt 色。o={pk:沈殿の種類,bub:気泡数,sus:浮遊粒の数,ph:沈殿層の高さ} */
+function mTube(x,y,col,t,lab,h,f,ppt,sz,op){op=op||{};h=h||110;f=f===undefined?.4:f;var w=34,b=y+h-17,o=MDEF,ly=y+h*f;
+ var body='M'+x+' '+y+' V'+b+' A17 17 0 0 0 '+(x+w)+' '+b+' V'+y;
+ o+=mGlass(body,t);
+ if(col&&col!=="none"&&f<1){var liq='M'+x+' '+ly+' Q'+(x+w/2)+' '+(ly+5)+' '+(x+w)+' '+ly+' V'+b+' A17 17 0 0 1 '+x+' '+b+' Z';
+  o+=G(t,'<path d="'+liq+'" style="fill:'+col+';fill-opacity:.8"/><path d="'+liq+'" style="fill:url(#mgSh)"/><path d="M'+(x+1.5)+' '+ly+' Q'+(x+w/2)+' '+(ly+5)+' '+(x+w-1.5)+' '+ly+'" style="fill:none;stroke:#fff;stroke-opacity:.45;stroke-width:1.3"/>');}
+ if(ppt){var ph=op.ph||Math.min(26,h*.2),k=op.pk||"pow";
+  o+=G(t+.3,'<clipPath id="mcT'+Math.round(x)+'_'+Math.round(y)+'"><path d="M'+x+' '+(b-40)+' V'+b+' A17 17 0 0 0 '+(x+w)+' '+b+' V'+(b-40)+' Z"/></clipPath><g clip-path="url(#mcT'+Math.round(x)+'_'+Math.round(y)+')">'+mPptL(x,y+h,w,ph+6,ppt,t,k,Math.round(x))+'</g>');
+  if(op.sus!==0)o+=G(t+.3,mSusp(x,ly+8,w,(b-ph)-(ly+8),ppt,t+.3,op.sus||6,Math.round(x)));}
+ if(op.bub)o+=mBub(x+6,b-6,w-12,(b-6)-ly,t+.2,op.bub);
+ o+=G(t,mHL(x+6,y+8,x+6,b-6,.5,2.4)+mHL(x+w-5,y+12,x+w-5,y+h*.45,.18,1.6)+'<rect x="'+(x-3.5)+'" y="'+(y-3)+'" width="'+(w+7)+'" height="5" rx="2.5" style="fill:url(#mgGl);stroke:'+GLS+';stroke-width:2"/>');
+ return o+(lab?tt(x+17,y+h+22,lab,t+.3,sz||14,"hv"):"");}
+/* ビーカー: 注ぎ口・目盛り・液面のだ円つき */
+function mBeaker(x,y,w,h,col,t,lab,f,sz,op){op=op||{};f=f===undefined?.3:f;var o=MDEF,ly=y+h*f,r=7;
+ var body='M'+(x-6)+' '+(y-5)+' Q'+x+' '+(y-2)+' '+x+' '+(y+6)+' V'+(y+h-r)+' Q'+x+' '+(y+h)+' '+(x+r)+' '+(y+h)+' H'+(x+w-r)+' Q'+(x+w)+' '+(y+h)+' '+(x+w)+' '+(y+h-r)+' V'+y;
+ o+=mGlass(body,t);
+ if(col&&col!=="none"&&f<1){var liq='M'+(x+1.5)+' '+ly+' H'+(x+w-1.5)+' V'+(y+h-r)+' Q'+(x+w-1.5)+' '+(y+h-1.5)+' '+(x+w-r)+' '+(y+h-1.5)+' H'+(x+r)+' Q'+(x+1.5)+' '+(y+h-1.5)+' '+(x+1.5)+' '+(y+h-r)+' Z';
+  o+=G(t,'<path d="'+liq+'" style="fill:'+col+';fill-opacity:.78"/><path d="'+liq+'" style="fill:url(#mgSh)"/><ellipse cx="'+(x+w/2)+'" cy="'+ly+'" rx="'+(w/2-1.5)+'" ry="'+Math.max(3,w*.045).toFixed(1)+'" style="fill:'+col+';fill-opacity:.9;stroke:#fff;stroke-opacity:.4;stroke-width:1.2"/>');
+  if(op.ppt)o+=G(t+.3,mPptL(x+2,y+h-2,w-4,op.ph||Math.min(18,h*.16),op.ppt,t,op.pk||"pow",Math.round(x)))+(op.sus!==0?G(t+.3,mSusp(x+2,ly+8,w-4,(y+h)-(ly+8)-14,op.ppt,t+.3,op.sus||8,Math.round(x))):'');
+  if(op.bub)o+=mBub(x+8,y+h-8,w-16,(y+h-8)-ly,t+.2,op.bub);}
+ var g='',i;for(i=1;i<=3;i++){var gy=y+h-h*i/4.2;g+='<path d="M'+(x+w-4)+' '+gy.toFixed(1)+' H'+(x+w-(i%2?16:11))+'" style="stroke:'+GLS+';stroke-opacity:.5;stroke-width:1.4"/>';}
+ o+=G(t,g+mHL(x+7,y+8,x+7,y+h-9,.45,2.6)+mHL(x+w-7,y+10,x+w-7,y+h*.4,.15,1.8));
  return o+(lab?tt(x+w/2,y+h+22,lab,t+.3,sz||14,"hv"):"");}
-/* 気体の入ったびん: 気体の色 col、粒子 n 個が跳ね回る */
-function mJar(x,y,w,h,col,t,lab,sub,n){var o=G(t,'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" style="fill:'+col+';fill-opacity:.42;stroke:var(--ink);stroke-width:2.6"/><rect x="'+(x+w*.12)+'" y="'+(y-9)+'" width="'+(w*.76)+'" height="10" rx="3" style="fill:#8E9AA6;stroke:var(--ink);stroke-width:2"/>'),i;
- for(i=0;i<(n||6);i++)o+=bnc(x+3,y+3,x+w-3,y+h-3,4.5,col,t+.2,40+(i%3)*18,34+(i%2)*14,x+10+(i*23)%(w-20),y+10+(i*31)%(h-20));
+/* 集気びん(ガラス板でふた): 気体の色 col、粒子 n 個が跳ね回る */
+function mJar(x,y,w,h,col,t,lab,sub,n){var o=MDEF,i;
+ var body='M'+(x+4)+' '+y+' V'+(y+h-8)+' Q'+(x+4)+' '+(y+h)+' '+(x+12)+' '+(y+h)+' H'+(x+w-12)+' Q'+(x+w-4)+' '+(y+h)+' '+(x+w-4)+' '+(y+h-8)+' V'+y;
+ o+=G(t,'<rect x="'+(x+5)+'" y="'+(y+1)+'" width="'+(w-10)+'" height="'+(h-2)+'" rx="7" style="fill:'+col+';fill-opacity:.4"/><rect x="'+(x+5)+'" y="'+(y+1)+'" width="'+(w-10)+'" height="'+(h-2)+'" rx="7" style="fill:url(#mgGs)"/>');
+ o+=mGlass(body,t,'<rect x="'+(x+4)+'" y="'+(y+h-7)+'" width="'+(w-8)+'" height="6" rx="3" style="fill:#CFE3F5;fill-opacity:.18"/>');
+ for(i=0;i<(n||6);i++)o+=bnc(x+7,y+5,x+w-7,y+h-7,4.5,col,t+.2,40+(i%3)*18,34+(i%2)*14,x+12+(i*23)%(w-24),y+12+(i*31)%(h-24));
+ o+=G(t,'<rect x="'+(x-6)+'" y="'+(y-7)+'" width="'+(w+12)+'" height="7" rx="1.5" style="fill:#BFE0F0;fill-opacity:.35;stroke:'+GLS+';stroke-width:1.6"/>'+mHL(x-2,y-4,x+w*.45,y-4,.55,1.4)+mHL(x+10,y+10,x+10,y+h-12,.45,2.6)+mHL(x+w-10,y+14,x+w-10,y+h*.4,.18,1.8));
  return o+tt(x+w/2,y+h+22,lab,t+.3,16,"hv")+(sub?tt(x+w/2,y+h+42,sub,t+.5,13,"nm"):"");}
+/* 立体の玉(イオン・粒子) */
+function mBall(x,y,r,col,t,lab,fs,tc){return G(t,MDEF+'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+col+'"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:url(#mgBl);stroke:#000;stroke-opacity:.35;stroke-width:1"/>'+(lab?'<text x="'+x+'" y="'+(y+(fs||r*.8)*.36)+'" text-anchor="middle" style="font-size:'+(fs||Math.round(r*.8))+'px;font-weight:700;fill:'+(tc||'#10182A')+'">'+lab+'</text>':''));}
+/* 金属片: shape "blk"(かたまり) "rod"(棒) "foil"(はく) "shot"(粒) */
+function mMetal(x,y,w,h,col,t,shape){var d,o=MDEF;shape=shape||"blk";
+ if(shape==="rod")d='M'+x+' '+(y+4)+' Q'+x+' '+y+' '+(x+4)+' '+y+' H'+(x+w-4)+' Q'+(x+w)+' '+y+' '+(x+w)+' '+(y+4)+' V'+(y+h)+' H'+x+' Z';
+ else if(shape==="foil")d='M'+x+' '+(y+h*.3)+' L'+(x+w*.3)+' '+y+' L'+(x+w)+' '+(y+h*.15)+' L'+(x+w*.85)+' '+(y+h)+' L'+(x+w*.1)+' '+(y+h*.85)+' Z';
+ else if(shape==="shot"){var i,s='';for(i=0;i<6;i++){var cx=x+8+(i%3)*(w-16)/2+(i>2?6:0),cy=y+h-6-(i>2?8:0);s+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="7" ry="5.5" style="fill:'+col+'"/><ellipse cx="'+cx+'" cy="'+cy+'" rx="7" ry="5.5" style="fill:url(#mgBl);stroke:#000;stroke-opacity:.3"/>';}return G(t,o+s);}
+ else d='M'+x+' '+(y+h*.25)+' L'+(x+w*.22)+' '+y+' L'+(x+w*.8)+' '+(y+h*.08)+' L'+(x+w)+' '+(y+h*.4)+' L'+(x+w*.9)+' '+(y+h)+' L'+(x+w*.12)+' '+(y+h)+' Z';
+ return G(t,o+'<path d="'+d+'" style="fill:'+col+'"/><path d="'+d+'" style="fill:url(#mgMt);stroke:#000;stroke-opacity:.35;stroke-width:1.2;stroke-linejoin:round"/>');}
+/* 粉末の山(時計皿の上) */
+function mPowder(x,y,w,col,t,dish){var o=MDEF,i,h=w*.32;
+ if(dish!==false)o+='<path d="M'+(x-w*.62)+' '+(y-3)+' Q'+x+' '+(y+12)+' '+(x+w*.62)+' '+(y-3)+'" style="fill:url(#mgGl);stroke:'+GLS+';stroke-width:2"/>';
+ o+='<path d="M'+(x-w/2)+' '+y+' Q'+(x-w*.25)+' '+(y-h*.9)+' '+x+' '+(y-h)+' Q'+(x+w*.25)+' '+(y-h*.9)+' '+(x+w/2)+' '+y+' Z" style="fill:'+col+';stroke:#000;stroke-opacity:.25"/>';
+ for(i=0;i<14;i++){var px=x+(mRnd(i+w)-.5)*w*.8,py=y-mRnd(i*3+w)*h*.7;o+='<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="1.2" style="fill:'+(i%2?'#fff':'#000')+';fill-opacity:'+(i%2?.4:.2)+'"/>';}
+ return G(t,o);}
+/* 結晶: kind "cube"(立方体) "hex"(六角柱) "needle"(針状) "rhomb"(斜方) */
+function mCrys(x,y,s,col,t,kind){var o=MDEF,f1,f2,f3;kind=kind||"cube";
+ if(kind==="needle"){var i,g='';for(i=0;i<7;i++){var a=-70+i*22,l=s*(.8+mRnd(i)*.5),ex=x+l*Math.cos(a*Math.PI/180),ey=y-l*Math.abs(Math.sin(a*Math.PI/180));g+='<path d="M'+x+' '+y+' L'+ex.toFixed(1)+' '+ey.toFixed(1)+'" style="stroke:'+col+';stroke-width:3.2;stroke-linecap:round"/><path d="M'+x+' '+y+' L'+ex.toFixed(1)+' '+ey.toFixed(1)+'" style="stroke:#fff;stroke-opacity:.35;stroke-width:1"/>';}return G(t,g);}
+ if(kind==="hex"){f1='M'+(x-s*.5)+' '+(y-s*.2)+' L'+(x-s*.25)+' '+(y-s*.42)+' L'+(x+s*.25)+' '+(y-s*.42)+' L'+(x+s*.5)+' '+(y-s*.2)+' L'+(x+s*.25)+' '+(y+.02*s)+' L'+(x-s*.25)+' '+(y+.02*s)+' Z';
+  f2='M'+(x-s*.5)+' '+(y-s*.2)+' L'+(x-s*.25)+' '+(y+.02*s)+' V'+(y+s*.8)+' L'+(x-s*.5)+' '+(y+s*.58)+' Z';f3='M'+(x-s*.25)+' '+(y+.02*s)+' H'+(x+s*.25)+' V'+(y+s*.8)+' H'+(x-s*.25)+' Z M'+(x+s*.25)+' '+(y+.02*s)+' L'+(x+s*.5)+' '+(y-s*.2)+' V'+(y+s*.58)+' L'+(x+s*.25)+' '+(y+s*.8)+' Z';}
+ else if(kind==="rhomb"){f1='M'+x+' '+(y-s*.6)+' L'+(x+s*.45)+' '+(y-s*.1)+' L'+x+' '+(y+s*.1)+' L'+(x-s*.45)+' '+(y-s*.1)+' Z';f2='M'+(x-s*.45)+' '+(y-s*.1)+' L'+x+' '+(y+s*.1)+' L'+x+' '+(y+s*.6)+' Z';f3='M'+x+' '+(y+s*.1)+' L'+(x+s*.45)+' '+(y-s*.1)+' L'+x+' '+(y+s*.6)+' Z';}
+ else{var a=s*.5,k=s*.28;f1='M'+(x-a)+' '+(y-a+k)+' L'+(x-a+k)+' '+(y-a)+' H'+(x+a+k)+' L'+(x+a)+' '+(y-a+k)+' Z';f2='M'+(x-a)+' '+(y-a+k)+' H'+(x+a)+' V'+(y+a+k)+' H'+(x-a)+' Z';f3='M'+(x+a)+' '+(y-a+k)+' L'+(x+a+k)+' '+(y-a)+' V'+(y+a)+' L'+(x+a)+' '+(y+a+k)+' Z';}
+ var st=';stroke:#000;stroke-opacity:.3;stroke-width:1;stroke-linejoin:round';
+ return G(t,o+'<path d="'+f2+'" style="fill:'+col+st+'"/><path d="'+f3+'" style="fill:'+col+st+'"/><path d="'+f3+'" style="fill:#000;fill-opacity:.25"/><path d="'+f1+'" style="fill:'+col+st+'"/><path d="'+f1+'" style="fill:#fff;fill-opacity:.35"/>');}
+/* ガスバーナー: 炎 fl="blue"(青い炎)/色(炎色反応)/null */
+function mBurner(x,y,t,s,fl){s=s||1;var o=MDEF,u=function(v){return (v*s).toFixed(1);};
+ o+='<g transform="translate('+x+' '+y+')"><path d="M-'+u(22)+' 0 L-'+u(16)+' -'+u(8)+' H'+u(16)+' L'+u(22)+' 0 Z" style="fill:url(#mgSt);stroke:#000;stroke-opacity:.4"/><rect x="-'+u(7)+'" y="-'+u(52)+'" width="'+u(14)+'" height="'+u(46)+'" style="fill:url(#mgSt);stroke:#000;stroke-opacity:.4"/><rect x="-'+u(9)+'" y="-'+u(22)+'" width="'+u(18)+'" height="'+u(8)+'" rx="2" style="fill:#6B7480;stroke:#000;stroke-opacity:.4"/></g>';
+ if(fl)o+=mFlameB(x,y-52*s,t,s,fl==="blue"?null:fl);
+ return G(t,o);}
+function mFlameB(x,y,t,s,col){s=s||1;var o='<g transform="translate('+x+' '+y+') scale('+s+')">';
+ if(col)o+='<ellipse cx="0" cy="-26" rx="24" ry="36" style="fill:url(#mgGw);opacity:.6"/><path d="M0 2 C-15 -10 -13 -34 0 -60 C13 -34 15 -10 0 2 Z" style="fill:'+col+';fill-opacity:.85"/><path d="M0 1 C-7 -7 -6 -20 0 -34 C6 -20 7 -7 0 1 Z" style="fill:#fff;fill-opacity:.45"/>';
+ else o+='<path d="M0 2 C-12 -10 -11 -34 0 -56 C11 -34 12 -10 0 2 Z" style="fill:#7FA8FF;fill-opacity:.35;stroke:#9DBBFF;stroke-opacity:.6"/><path d="M0 1 C-6 -6 -5 -16 0 -26 C5 -16 6 -6 0 1 Z" style="fill:#4FD0FF;fill-opacity:.8"/>';
+ return o+'</g>';}
+/* スタンド(鉄製): 台・支柱・クランプ。cx,cy にクランプの先 */
+function mStand(x,yb,cx,cy,t){return G(t,MDEF+'<rect x="'+(x-30)+'" y="'+(yb-8)+'" width="70" height="8" rx="2" style="fill:url(#mgSt);stroke:#000;stroke-opacity:.4"/><rect x="'+(x-3)+'" y="'+(cy-30)+'" width="6" height="'+(yb-cy+22)+'" style="fill:url(#mgSt);stroke:#000;stroke-opacity:.4"/><rect x="'+Math.min(x,cx)+'" y="'+(cy-3)+'" width="'+Math.abs(cx-x)+'" height="6" style="fill:url(#mgSt);stroke:#000;stroke-opacity:.4"/><rect x="'+(cx-6)+'" y="'+(cy-9)+'" width="12" height="18" rx="3" style="fill:#6B7480;stroke:#000;stroke-opacity:.4"/>');}
+/* 試薬びん */
+function mBottle(x,y,col,t,lab,sz){var o=MDEF,w=46,h=70;
+ var d='M'+(x+14)+' '+y+' V'+(y+12)+' Q'+x+' '+(y+18)+' '+x+' '+(y+30)+' V'+(y+h-6)+' Q'+x+' '+(y+h)+' '+(x+6)+' '+(y+h)+' H'+(x+w-6)+' Q'+(x+w)+' '+(y+h)+' '+(x+w)+' '+(y+h-6)+' V'+(y+30)+' Q'+(x+w)+' '+(y+18)+' '+(x+w-14)+' '+(y+12)+' V'+y;
+ o+=G(t,'<rect x="'+(x+1.5)+'" y="'+(y+30)+'" width="'+(w-3)+'" height="'+(h-31.5)+'" rx="5" style="fill:'+col+';fill-opacity:.8"/><rect x="'+(x+1.5)+'" y="'+(y+30)+'" width="'+(w-3)+'" height="'+(h-31.5)+'" rx="5" style="fill:url(#mgSh)"/>');
+ o+=mGlass(d,t,'<rect x="'+(x+11)+'" y="'+(y-10)+'" width="24" height="12" rx="3" style="fill:#3B4250;stroke:'+GLS+';stroke-width:1.6"/><rect x="'+(x+8)+'" y="'+(y+38)+'" width="30" height="20" rx="2" style="fill:#F4F0E6;stroke:#000;stroke-opacity:.3"/>'+mHL(x+5,y+32,x+5,y+h-6,.45,2));
+ return o+(lab?tt(x+w/2,y+h+20,lab,t+.3,sz||13,"hv"):"");}
+/* 気体の雲(色のついた気体) */
+function mCloud(x,y,w,h,col,t,op){var o='',i;for(i=0;i<5;i++)o+='<ellipse cx="'+(x+w*(.2+i*.15)).toFixed(1)+'" cy="'+(y+h*(.5+(i%2?.12:-.1))).toFixed(1)+'" rx="'+(w*.22).toFixed(1)+'" ry="'+(h*.4).toFixed(1)+'" style="fill:'+col+';fill-opacity:'+(op||.28)+'"/>';return G(t,o);}
+/* ガラス管(パスに沿った細い管) */
+function mGT(d,t){return G(t,'<path d="'+d+'" style="fill:none;stroke:'+GLS+';stroke-opacity:.9;stroke-width:7;stroke-linejoin:round;stroke-linecap:round"/><path d="'+d+'" style="fill:none;stroke:#1B2A44;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round"/><path d="'+d+'" style="fill:none;stroke:#CFE3F5;stroke-opacity:.35;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round"/>');}
+/* 丸底フラスコ(中心 x,y 半径 r): 液色 col、液面 f(0=満杯 1=空) */
+function mFlask(x,y,r,col,t,f,op){op=op||{};var o=MDEF,nk=r*.32,nh=r*1.05,ly=y+r*(1-2*(f===undefined?.55:f));
+ var d='M'+(x-nk)+' '+(y-r-nh)+' V'+(y-r*.92)+' A'+r+' '+r+' 0 1 0 '+(x+nk)+' '+(y-r*.92)+' V'+(y-r-nh);
+ if(col&&col!=="none"){var hw=Math.sqrt(Math.max(0,r*r-(ly-y)*(ly-y)))-1.5;
+  o+=G(t,'<path d="M'+(x-hw)+' '+ly+' A'+(r-1.5)+' '+(r-1.5)+' 0 '+(ly<y?1:0)+' 0 '+(x+hw)+' '+ly+' Z" style="fill:'+col+';fill-opacity:.78"/><path d="M'+(x-hw)+' '+ly+' A'+(r-1.5)+' '+(r-1.5)+' 0 '+(ly<y?1:0)+' 0 '+(x+hw)+' '+ly+' Z" style="fill:url(#mgSh)"/><ellipse cx="'+x+'" cy="'+ly+'" rx="'+hw.toFixed(1)+'" ry="3" style="fill:'+col+';stroke:#fff;stroke-opacity:.4"/>');
+  if(op.solid)o+=G(t+.2,mPptL(x-r*.5,y+r-3,r,r*.22,op.solid,t,"pow",Math.round(x)));
+  if(op.bub)o+=mBub(x-r*.5,y+r*.7,r,y+r*.7-ly,t+.2,op.bub);}
+ o+=mGlass(d,t,mHL(x-r*.62,y-r*.35,x-r*.45,y+r*.45,.4,2.6)+mHL(x-nk+3,y-r-nh+6,x-nk+3,y-r*.95,.4,1.8));
+ return o;}
+/* 三角フラスコ */
+function mErl(x,y,w,h,col,t,f){var o=MDEF,nk=w*.16,ly=y+h*(f===undefined?.55:f),k=(ly-(y+h*.32))/(h*.68),hw=nk+(w/2-nk)*Math.max(0,k);
+ var d='M'+(x-nk)+' '+y+' V'+(y+h*.32)+' L'+(x-w/2)+' '+(y+h-5)+' Q'+(x-w/2)+' '+(y+h)+' '+(x-w/2+6)+' '+(y+h)+' H'+(x+w/2-6)+' Q'+(x+w/2)+' '+(y+h)+' '+(x+w/2)+' '+(y+h-5)+' L'+(x+nk)+' '+(y+h*.32)+' V'+y;
+ if(col&&col!=="none"&&ly<y+h){var lq='M'+(x-hw)+' '+ly+' H'+(x+hw)+' L'+(x+w/2-1.5)+' '+(y+h-5)+' Q'+(x+w/2-1.5)+' '+(y+h-1.5)+' '+(x+w/2-6)+' '+(y+h-1.5)+' H'+(x-w/2+6)+' Q'+(x-w/2+1.5)+' '+(y+h-1.5)+' '+(x-w/2+1.5)+' '+(y+h-5)+' Z';
+  o+=G(t,'<path d="'+lq+'" style="fill:'+col+';fill-opacity:.78"/><path d="'+lq+'" style="fill:url(#mgSh)"/><ellipse cx="'+x+'" cy="'+ly+'" rx="'+hw.toFixed(1)+'" ry="2.6" style="fill:'+col+';stroke:#fff;stroke-opacity:.4"/>');}
+ o+=mGlass(d,t,mHL(x-nk-6,y+h*.45,x-w/2+8,y+h-10,.4,2.4)+'<rect x="'+(x-nk-3)+'" y="'+(y-3)+'" width="'+(2*nk+6)+'" height="5" rx="2.5" style="fill:url(#mgGl);stroke:'+GLS+';stroke-width:1.8"/>');
+ return o;}
+/* こまごめピペット(先端 x,y)から液滴が落ちる */
+function mDrop(x,y,col,t,n){var o=MDEF,i;
+ o+=G(t,'<path d="M'+(x-7)+' '+(y-92)+' Q'+(x-7)+' '+(y-112)+' '+x+' '+(y-112)+' Q'+(x+7)+' '+(y-112)+' '+(x+7)+' '+(y-92)+' V'+(y-80)+' H'+(x-7)+' Z" style="fill:#C9493A;stroke:#000;stroke-opacity:.35"/><path d="M'+(x-5)+' '+(y-80)+' V'+(y-30)+' L'+(x-1.5)+' '+y+' H'+(x+1.5)+' L'+(x+5)+' '+(y-30)+' V'+(y-80)+' Z" style="fill:url(#mgGl);stroke:'+GLS+';stroke-width:1.6"/><path d="M'+(x-4)+' '+(y-56)+' V'+(y-30)+' L'+(x-1)+' '+(y-2)+' H'+(x+1)+' L'+(x+4)+' '+(y-30)+' V'+(y-56)+' Z" style="fill:'+col+';fill-opacity:.8"/>');
+ for(i=0;i<(n||3);i++)o+='<g class="mv" style="--d:'+(t+.4+i*.7).toFixed(2)+'s;--dur:2.1s;--mx:0px;--my:34px"><path d="M'+x+' '+(y+2)+' Q'+(x+3.5)+' '+(y+8)+' '+x+' '+(y+10)+' Q'+(x-3.5)+' '+(y+8)+' '+x+' '+(y+2)+' Z" style="fill:'+col+';fill-opacity:.9;stroke:#fff;stroke-opacity:.5;stroke-width:.8"/></g>';
+ return o;}
+/* 白金線の炎色反応: 先端 x,y、炎の色 col */
+function mWire(x,y,col,t,lab){var o=mBurner(x,y+150,t,1,col);o+=G(t+.2,'<path d="M'+(x-70)+' '+(y-30)+' L'+(x+2)+' '+(y+52)+'" style="stroke:#D8DEE6;stroke-width:2;stroke-linecap:round"/><rect x="'+(x-94)+'" y="'+(y-52)+'" width="34" height="10" rx="3" transform="rotate(48 '+(x-77)+' '+(y-47)+')" style="fill:#5A4636"/>');
+ return o+(lab?tt(x,y+178,lab,t+.3,15,"hv"):"");}
+/* 放電管(気体が光る) */
+function mDisc(x,y,w,col,t,lab){var o=MDEF;
+ o+=G(t,'<rect x="'+(x-6)+'" y="'+(y-14)+'" width="'+(w+12)+'" height="28" rx="14" style="fill:'+col+';fill-opacity:.25;filter:blur(4px)"/><rect x="'+x+'" y="'+(y-8)+'" width="'+w+'" height="16" rx="8" style="fill:'+col+';fill-opacity:.85"/><rect x="'+(x+4)+'" y="'+(y-4)+'" width="'+(w-8)+'" height="5" rx="2.5" style="fill:#fff;fill-opacity:.55"/><rect x="'+(x-10)+'" y="'+(y-6)+'" width="12" height="12" rx="2" style="fill:url(#mgSt)"/><rect x="'+(x+w-2)+'" y="'+(y-6)+'" width="12" height="12" rx="2" style="fill:url(#mgSt)"/>');
+ return o+(lab?tt(x+w/2,y+32,lab,t+.3,14,"hv"):"");}
+/* 蒸発皿 */
+function mDish(x,y,w,col,t){var o=MDEF;return G(t,o+(col?'<path d="M'+(x-w*.42)+' '+(y-w*.12)+' Q'+x+' '+(y+w*.05)+' '+(x+w*.42)+' '+(y-w*.12)+' Q'+x+' '+(y-w*.04)+' '+(x-w*.42)+' '+(y-w*.12)+' Z" style="fill:'+col+'"/>':'')+'<path d="M'+(x-w/2)+' '+(y-w*.2)+' Q'+x+' '+(y+w*.22)+' '+(x+w/2)+' '+(y-w*.2)+'" style="fill:none;stroke:#E8E4DA;stroke-width:4;stroke-linecap:round"/><path d="M'+(x-w/2)+' '+(y-w*.2)+' Q'+x+' '+(y+w*.22)+' '+(x+w/2)+' '+(y-w*.2)+'" style="fill:none;stroke:#000;stroke-opacity:.2;stroke-width:1"/>');}
+/* 保存びん(共栓つき): 液 liq を f の高さまで、上の空間に気体 vap(省略可)。sol=固体の色(底に固体) */
+function mVial(x,y,w,h,liq,f,vap,t,op){op=op||{};var o=MDEF,ly=y+h*f,sh=26;
+ var d='M'+(x+w*.3)+' '+y+' V'+(y+10)+' Q'+x+' '+(y+14)+' '+x+' '+(y+sh)+' V'+(y+h-7)+' Q'+x+' '+(y+h)+' '+(x+7)+' '+(y+h)+' H'+(x+w-7)+' Q'+(x+w)+' '+(y+h)+' '+(x+w)+' '+(y+h-7)+' V'+(y+sh)+' Q'+(x+w)+' '+(y+14)+' '+(x+w*.7)+' '+(y+10)+' V'+y;
+ if(vap)o+=G(t,'<path d="M'+(x+1.5)+' '+(y+sh)+' H'+(x+w-1.5)+' V'+ly+' H'+(x+1.5)+' Z" style="fill:'+vap+';fill-opacity:.38"/><path d="M'+(x+1.5)+' '+(y+sh)+' H'+(x+w-1.5)+' V'+ly+' H'+(x+1.5)+' Z" style="fill:url(#mgGs)"/>');
+ if(liq){var lq='M'+(x+1.5)+' '+ly+' H'+(x+w-1.5)+' V'+(y+h-7)+' Q'+(x+w-1.5)+' '+(y+h-1.5)+' '+(x+w-7)+' '+(y+h-1.5)+' H'+(x+7)+' Q'+(x+1.5)+' '+(y+h-1.5)+' '+(x+1.5)+' '+(y+h-7)+' Z';
+  o+=G(t,'<path d="'+lq+'" style="fill:'+liq+';fill-opacity:.85"/><path d="'+lq+'" style="fill:url(#mgSh)"/><ellipse cx="'+(x+w/2)+'" cy="'+ly+'" rx="'+(w/2-1.5)+'" ry="3.5" style="fill:'+liq+';stroke:#fff;stroke-opacity:.4"/>');}
+ if(op.inner)o+=op.inner;
+ o+=mGlass(d,t,'<path d="M'+(x+w*.27)+' '+(y-14)+' H'+(x+w*.73)+' L'+(x+w*.68)+' '+(y+4)+' H'+(x+w*.32)+' Z" style="fill:url(#mgGl);stroke:'+GLS+';stroke-width:1.8"/><ellipse cx="'+(x+w/2)+'" cy="'+(y-15)+'" rx="'+(w*.26)+'" ry="5" style="fill:#CFE3F5;fill-opacity:.3;stroke:'+GLS+';stroke-width:1.8"/>'+mHL(x+7,y+sh+4,x+7,y+h-10,.45,2.6)+mHL(x+w-7,y+sh+6,x+w-7,y+h*.5,.16,1.8));
+ return o;}
+/* 実物の色をそのまま出す(画面側の自動の明るさ調整を受けないよう rgb() で書く) */
+function mX(s){return s.replace(/((?:fill|stroke|stop-color)(?::|="))#([0-9A-Fa-f]{6})(?![0-9A-Fa-f])/g,function(m,p,c){return p+"rgb("+parseInt(c.substr(0,2),16)+","+parseInt(c.substr(2,2),16)+","+parseInt(c.substr(4,2),16)+")";});}
+mTube=(function(f){return function(){return mX(f.apply(null,arguments));};})(mTube);
+mBeaker=(function(f){return function(){return mX(f.apply(null,arguments));};})(mBeaker);
+mJar=(function(f){return function(){return mX(f.apply(null,arguments));};})(mJar);
+mBall=(function(f){return function(){return mX(f.apply(null,arguments));};})(mBall);
+mMetal=(function(f){return function(){return mX(f.apply(null,arguments));};})(mMetal);
+mPowder=(function(f){return function(){return mX(f.apply(null,arguments));};})(mPowder);
+mCrys=(function(f){return function(){return mX(f.apply(null,arguments));};})(mCrys);
+mBurner=(function(f){return function(){return mX(f.apply(null,arguments));};})(mBurner);
+mBottle=(function(f){return function(){return mX(f.apply(null,arguments));};})(mBottle);
+mCloud=(function(f){return function(){return mX(f.apply(null,arguments));};})(mCloud);
+mFlask=(function(f){return function(){return mX(f.apply(null,arguments));};})(mFlask);
+mErl=(function(f){return function(){return mX(f.apply(null,arguments));};})(mErl);
+mDrop=(function(f){return function(){return mX(f.apply(null,arguments));};})(mDrop);
+mWire=(function(f){return function(){return mX(f.apply(null,arguments));};})(mWire);
+mDisc=(function(f){return function(){return mX(f.apply(null,arguments));};})(mDisc);
+mDish=(function(f){return function(){return mX(f.apply(null,arguments));};})(mDish);
+mVial=(function(f){return function(){return mX(f.apply(null,arguments));};})(mVial);
+mStand=(function(f){return function(){return mX(f.apply(null,arguments));};})(mStand);
+mGT=(function(f){return function(){return mX(f.apply(null,arguments));};})(mGT);
 /* 角丸のラベルつきカード */
 function mCard(x,y,w,h,t,head,body,col){return cd10(x,y,w,h,t)+G(t,'<rect x="'+x+'" y="'+y+'" width="7" height="'+h+'" rx="3" style="fill:'+(col||OR13)+'"/>')+tt(x+20,y+27,head,t+.2,17,"hv","start")+(body?tt(x+20,y+h-14,body,t+.5,13,"nm","start"):"");}
 function mAr(x1,y1,x2,y2,t,col){return ar11(x1,y1,x2,y2,col||"var(--ink)",t,3);}
@@ -57,7 +206,7 @@ MS("金属と非金属の単体",["金属元素の単体は、金属結合でで
 MS("典型元素と遷移元素",["1・2 族と 12〜18 族の元素を、典型元素といいます。同じ族の元素は、価電子の数が同じで、性質がよく似ています。","3〜11 族の遷移元素は、最外殻電子が 1 個か 2 個で、隣り合う元素でも、性質が似ています。","また、イオンや化合物に、色のついたものが多いのも特徴です。Cu²⁺ は青色、Fe³⁺ は黄褐色、MnO₄⁻ は赤紫色です。","一方、Na⁺ や Zn²⁺ のように、典型元素のイオンは、ふつう無色です。"],function(c){var o="";
  o+=cd10(24,44,372,86,c[0]+.3)+tt(210,76,"典型元素",c[0]+.5,19,"hv")+tt(210,108,"1・2 族 ・ 12〜18 族",c[0]+.8,15,"nm");
  o+=cd10(404,44,372,86,c[1]-.5)+tt(590,76,"遷移元素",c[1]-.3,19,"hv")+tt(590,108,"3〜11 族 ・ 最外殻電子 1〜2 個",c[1],15,"nm");
- var T=[["Cu²⁺","青","#4DA3E0",c[2]],["Fe³⁺","黄褐","#C98A2E",c[2]+1.2],["MnO₄⁻","赤紫","#8E2A7A",c[2]+2.4],["Na⁺","無色","#E8F1F8",c[3]],["Zn²⁺","無色","#E8F1F8",c[3]+.8]];
+ var T=[["Cu²⁺","青","#3D8FE0",c[2]],["Fe³⁺","黄褐","#C8902A",c[2]+1.2],["MnO₄⁻","赤紫","#86206E",c[2]+2.4],["Na⁺","無色","#E8F1F8",c[3]],["Zn²⁺","無色","#E8F1F8",c[3]+.8]];
  T.forEach(function(e,i){var x=110+i*130;o+=mTube(x,138,e[2],e[3],e[0],100,.35)+tt(x+17,290,e[1],e[3]+.4,15,"nm");});
  o+=tt(300,296,"",0,1,"nm");return o;}),
 MS("気体の色",["気体の中には、色のついたものがあります。見た目が、見分けの手がかりになります。","フッ素 F₂ は淡黄色、塩素 Cl₂ は黄緑色、オゾン O₃ は淡青色です。","二酸化窒素 NO₂ は赤褐色、ヨウ素 I₂ の蒸気は紫色です。ほかの多くの気体は、無色です。"],function(c){var o="";
@@ -66,7 +215,11 @@ MS("気体の色",["気体の中には、色のついたものがあります。
  J.forEach(function(e,i){o+=mJar(40+i*150,92,100,130,e[2],e[3],e[0],e[1],7);});return o;}),
 MS("無機化学の学び方",["無機化学は、次の 4 つの視点で整理すると、見通しが立ちます。","1 つ目は、単体の性質と製法です。2 つ目は、化合物の性質です。","3 つ目は、酸化還元や酸塩基、沈殿などの反応です。4 つ目は、イオンや気体の検出と確認です。"],function(c){var o="";
  var K=[["① 単体","色 ・ 状態 ・ つくり方",c[1],MC.alk],["② 化合物","酸 ・ 塩基 ・ 塩 ・ 酸化物",c[1]+1.5,MC.tm],["③ 反応","酸化還元 ・ 酸塩基 ・ 沈殿 ・ 錯イオン",c[2],MC.nm],["④ 検出","色 ・ 沈殿 ・ 気体 ・ 炎色反応",c[2]+1.8,MC.hal]];
- K.forEach(function(e,i){o+=mCard(24+(i%2)*388,52+Math.floor(i/2)*118,364,102,e[2],e[0],e[1],e[3]);});return o;})
+ K.forEach(function(e,i){var x=24+(i%2)*388,y=52+Math.floor(i/2)*118,t=e[2]+.4;o+=mCard(x,y,364,102,e[2],e[0],e[1],e[3]);
+  if(i===0)o+=mMetal(x+262,y+30,36,30,"#C87533",t,"blk")+mMetal(x+306,y+44,32,26,"#B9C2CC",t+.2,"blk");
+  if(i===1)o+=mPowder(x+300,y+70,60,"#2F7FD0",t);
+  if(i===2)o+=mTube(x+300,y+12,"#E8F1F8",t,"",78,.3,"#F4F4F4",12,{pk:"cur",ph:12,sus:3});
+  if(i===3)o+=mBurner(x+300,y+98,t,.6,"#F2C230");});return o;})
 ];
 askAdd(M1,ask({ans:"Zn²⁺",q:"次のイオンのうち、水溶液が無色のものはどれか。|Cu²⁺ ・ Fe³⁺ ・ Zn²⁺ ・ MnO₄⁻",cap:"次のイオンのうち、水溶液が無色のものは、どれでしょうか。Cu²⁺、Fe³⁺、Zn²⁺、MnO₄⁻ です。",
  ac:"答えは、Zn²⁺ です。亜鉛は 12 族の典型元素で、Zn²⁺ は無色です。Cu²⁺ は青色、Fe³⁺ は黄褐色、MnO₄⁻ は赤紫色です。",
@@ -80,12 +233,12 @@ var M10=[
 MS("遷移元素の特徴",["周期表の 3 族から 11 族の元素を、遷移元素といいます。最外殻電子の数が、1 個か 2 個で、隣り合う元素どうしの性質が、よく似ています。","複数の酸化数をとり、イオンや化合物は、色がついたものが多く、錯イオンをつくりやすいことも、特徴です。"],function(c){var o="",R=[["最外殻電子","1 個か 2 個 → 隣の元素と性質が似る",c[0]+.3],["酸化数","複数の酸化数をとる (Fe²⁺ ・ Fe³⁺ など)",c[1]],["色","イオンや化合物に 色がついたものが多い",c[1]+1.4],["錯イオン","錯イオンをつくりやすい",c[1]+2.6]];
  R.forEach(function(r,i){var y=48+i*60;o+=cardR(24,y,752,50,r[2])+tt(44,y+32,r[0],r[2]+.2,17,"hv","start")+tt(220,y+32,r[1],r[2]+.5,16,"nm","start");});
  o+=pill13(150,296,500,"典型元素の 12 族 (Zn ・ Cd ・ Hg) は 遷移元素に含めないこともある",c[1]+3,13,OR13);return o;}),
-MS("鉄の単体と酸化物",["鉄は、銀白色の金属で、湿った空気中では、さびます。希硫酸や塩酸には、水素を発生して溶けますが、濃硝酸では、不動態になります。","鉄の酸化物には、赤褐色の酸化鉄(Ⅲ)と、黒色の四酸化三鉄があります。鉄は、鉄鉱石を、コークスから生じた一酸化炭素で、還元してつくります。"],function(c){var o="",R=[["Fe₂O₃","酸化鉄(Ⅲ)","赤褐色 (赤さび)","#B4492C",c[1]],["Fe₃O₄","四酸化三鉄","黒色 (黒さび)","#2A2E36",c[1]+1.2]];
- o+=cd10(24,48,376,236,c[0]+.3)+tt(212,80,"鉄 Fe",c[0]+.4,20,"hv")+tt(212,122,"Fe + 2HCl → FeCl₂ + H₂",c[0]+.7,16,"nm")+tt(212,160,"希硫酸 ・ 塩酸に溶ける",c[0]+1,15,"nm")+tt(212,206,"濃硝酸 → 不動態",c[0]+1.4,16,"hv")+tt(212,246,"湿った空気中でさびる",c[0]+1.8,15,"nm");
- R.forEach(function(r,i){var y=48+i*120;o+=cd10(408,y,368,112,r[4])+G(r[4]+.4,'<circle cx="448" cy="'+(y+56)+'" r="22" style="fill:'+r[3]+';stroke:var(--ink);stroke-width:1.6"/>')+tt(488,y+42,r[0]+"  "+r[1],r[4]+.4,17,"hv","start")+tt(488,y+80,r[2],r[4]+.7,16,"nm","start");});
+MS("鉄の単体と酸化物",["鉄は、銀白色の金属で、湿った空気中では、さびます。希硫酸や塩酸には、水素を発生して溶けますが、濃硝酸では、不動態になります。","鉄の酸化物には、赤褐色の酸化鉄(Ⅲ)と、黒色の四酸化三鉄があります。鉄は、鉄鉱石を、コークスから生じた一酸化炭素で、還元してつくります。"],function(c){var o="",R=[["Fe₂O₃","酸化鉄(Ⅲ)","赤褐色 (赤さび)","#9A3A1E",c[1]],["Fe₃O₄","四酸化三鉄","黒色 (黒さび)","#1E2024",c[1]+1.2]];
+ o+=cd10(24,48,376,236,c[0]+.3)+tt(212,80,"鉄 Fe",c[0]+.4,20,"hv")+tt(212,122,"Fe + 2HCl → FeCl₂ + H₂",c[0]+.7,16,"nm")+tt(212,160,"希硫酸 ・ 塩酸に溶ける",c[0]+1,15,"nm")+tt(212,206,"濃硝酸 → 不動態",c[0]+1.4,16,"hv")+tt(212,246,"湿った空気中でさびる",c[0]+1.8,15,"nm")+mMetal(52,60,70,10,"#8E969E",c[0]+.4,"rod");
+ R.forEach(function(r,i){var y=48+i*120;o+=cd10(408,y,368,112,r[4])+mDish(452,y+76,64,null,r[4]+.3)+mPowder(452,y+72,46,r[3],r[4]+.4,false)+tt(498,y+42,r[0]+"  "+r[1],r[4]+.4,17,"hv","start")+tt(498,y+80,r[2],r[4]+.7,16,"nm","start");});
  o+=pill13(420,296,350,"製鉄: Fe₂O₃ + 3CO → 2Fe + 3CO₂",c[1]+2,14,OR13);return o;}),
-MS("鉄イオンの反応",["鉄(Ⅱ)イオンは淡緑色、鉄(Ⅲ)イオンは黄褐色です。水酸化ナトリウム水溶液を加えると、鉄(Ⅱ)イオンは緑白色、鉄(Ⅲ)イオンは赤褐色の沈殿を生じます。","ヘキサシアニド鉄(Ⅱ)酸カリウムを加えると、鉄(Ⅲ)イオンは濃青色の沈殿になります。チオシアン酸カリウムを加えると、鉄(Ⅲ)イオンは、血赤色の溶液になります。"],function(c){var o="",R=[["Fe²⁺ (淡緑)","NaOH → Fe(OH)₂ ↓ 緑白色","#9FD4A8","#BFE0C4",c[0]+.3,false],["Fe³⁺ (黄褐)","NaOH → Fe(OH)₃ ↓ 赤褐色","#D9A84A","#B4492C",c[0]+1.2,true],["Fe³⁺ + K₄[Fe(CN)₆]","濃青色の沈殿","#D9A84A","#1F3F9F",c[1],true],["Fe³⁺ + KSCN","血赤色の溶液","#D9A84A","#C0202A",c[1]+1.4,true]];
- R.forEach(function(r,i){var x=24+(i%2)*388,y=48+Math.floor(i/2)*120;o+=cd10(x,y,376,112,r[4])+tt(x+188,y+30,r[0],r[4]+.2,i===2?15:17,"hv")+G(r[4]+.4,'<circle cx="'+(x+50)+'" cy="'+(y+74)+'" r="12" style="fill:'+r[2]+';stroke:var(--ink);stroke-width:1.4"/><circle cx="'+(x+78)+'" cy="'+(y+74)+'" r="3" style="fill:var(--ink)"/><circle cx="'+(x+106)+'" cy="'+(y+74)+'" r="16" style="fill:'+r[3]+';stroke:var(--ink);stroke-width:1.4"/>')+tt(x+132,y+80,r[1],r[4]+.7,i===0||i===1?13:15,"nm","start");});
+MS("鉄イオンの反応",["鉄(Ⅱ)イオンは淡緑色、鉄(Ⅲ)イオンは黄褐色です。水酸化ナトリウム水溶液を加えると、鉄(Ⅱ)イオンは緑白色、鉄(Ⅲ)イオンは赤褐色の沈殿を生じます。","ヘキサシアニド鉄(Ⅱ)酸カリウムを加えると、鉄(Ⅲ)イオンは濃青色の沈殿になります。チオシアン酸カリウムを加えると、鉄(Ⅲ)イオンは、血赤色の溶液になります。"],function(c){var o="",R=[["Fe²⁺ (淡緑)","NaOH → Fe(OH)₂ ↓ 緑白色","#B8DDB0","#A8C8A0",c[0]+.3,false],["Fe³⁺ (黄褐)","NaOH → Fe(OH)₃ ↓ 赤褐色","#D8A850","#8E3418",c[0]+1.2,true],["Fe³⁺ + K₄[Fe(CN)₆]","濃青色の沈殿","#D8A850","#16307E",c[1],true],["Fe³⁺ + KSCN","血赤色の溶液","#D8A850","#8E0E1A",c[1]+1.4,true]];
+ R.forEach(function(r,i){var x=24+(i%2)*388,y=48+Math.floor(i/2)*120;o+=cd10(x,y,376,112,r[4])+tt(x+188,y+30,r[0],r[4]+.2,i===2?15:17,"hv")+mTube(x+22,y+42,r[2],r[4]+.4,"",58,.25,null,12)+mAr(x+62,y+74,x+82,y+74,r[4]+.5)+(r[5]===true&&i===3?mTube(x+88,y+42,r[3],r[4]+.6,"",58,.25,null,12):mTube(x+88,y+42,r[2],r[4]+.6,"",58,.25,r[3],12,{pk:i<2?"gel":"pow",ph:18,sus:4}))+tt(x+132,y+80,r[1],r[4]+.7,i===0||i===1?13:15,"nm","start");});
  o+=tt(400,296,"Fe²⁺ + K₃[Fe(CN)₆] も 濃青色 (ターンブル青)",c[1]+2.4,13,"nm");return o;}),
 MS("クロム",["クロムは、銀白色の硬い金属で、さびにくいので、めっきや、ステンレス鋼に使われます。","クロム酸イオンは黄色、二クロム酸イオンは赤橙色で、酸性にすると赤橙色、塩基性にすると黄色になります。2CrO₄²⁻ + 2H⁺ ⇌ Cr₂O₇²⁻ + H₂O です。","クロム酸イオンは、銀イオンや鉛イオンと、それぞれ、赤褐色や黄色の沈殿をつくります。二クロム酸カリウムは、強い酸化剤です。"],function(c){var o="";
  o+=cd10(24,48,376,236,c[0]+.3)+tt(212,82,"Cr の単体",c[0]+.4,18,"hv")+tt(212,112,"銀白色 ・ 硬い ・ さびにくい",c[0]+.7,15,"nm")+tt(212,138,"めっき ・ ステンレス鋼",c[0]+1,15,"nm");
@@ -93,7 +246,7 @@ MS("クロム",["クロムは、銀白色の硬い金属で、さびにくいの
  o+=tt(120,192,"CrO₄²⁻ 黄",c[1]+.4,13,"hv")+tt(304,192,"Cr₂O₇²⁻ 赤橙",c[1]+1.2,13,"hv")+tt(212,240,"⇌",c[1]+1,22,"hv")+tt(212,262,"酸性 →",c[1]+1.4,12,"nm")+tt(212,278,"← 塩基性",c[1]+1.6,12,"nm");
  o+=cd10(408,48,368,236,c[1]+.3)+tt(592,82,"2CrO₄²⁻ + 2H⁺",c[1]+.6,17,"nm")+tt(592,106,"⇌ Cr₂O₇²⁻ + H₂O",c[1]+.8,17,"hv")+tt(592,152,"CrO₄²⁻ + Ag⁺ → Ag₂CrO₄ ↓ 赤褐色",c[2]+.2,13,"nm")+tt(592,182,"CrO₄²⁻ + Pb²⁺ → PbCrO₄ ↓ 黄色",c[2]+.6,13,"nm")+tt(592,212,"CrO₄²⁻ + Ba²⁺ → BaCrO₄ ↓ 黄色",c[2]+1,13,"nm")+tt(592,256,"K₂Cr₂O₇ は 強い酸化剤",c[2]+1.4,15,"hv");return o;}),
 MS("マンガン",["過マンガン酸カリウムは、赤紫色の結晶で、強い酸化剤です。酸性では、硫酸酸性にして、マンガン(Ⅱ)イオンに還元されます。このとき、溶液は、ほぼ無色になります。","中性や塩基性では、酸化マンガン(Ⅳ)になり、褐色の沈殿を生じます。酸化マンガン(Ⅳ)は、過酸化水素の分解の触媒になったり、塩素の発生に使われたりします。"],function(c){var o="",R=[["MnO₄⁻","過マンガン酸イオン","赤紫","#9B2D8C",c[0]+.3],["Mn²⁺","マンガン(Ⅱ)イオン","ほぼ無色 (淡桃)","#EBD0D8",c[0]+1.2],["MnO₂","酸化マンガン(Ⅳ)","黒褐色","#4A3426",c[1]]];
- R.forEach(function(r,i){var x=24+i*254;o+=cd10(x,48,244,150,r[4])+G(r[4]+.3,'<circle cx="'+(x+122)+'" cy="86" r="18" style="fill:'+r[3]+';stroke:var(--ink);stroke-width:1.6"/>')+tt(x+122,134,r[0],r[4]+.4,24,"hv")+tt(x+122,160,r[1],r[4]+.5,13,"nm")+tt(x+122,184,r[2],r[4]+.6,14,"hv");if(i<2)o+=tt(x+249,110,"→",r[4]+.5,22,"hv");});
+ R.forEach(function(r,i){var x=24+i*254;o+=cd10(x,48,244,150,r[4])+(i===0?mCrys(x+108,94,26,"#3A1440",r[4]+.3,"rhomb")+mCrys(x+136,98,20,"#3A1440",r[4]+.4,"rhomb"):i===1?mTube(x+105,56,"#F4DCE4",r[4]+.3,"",54,.3,null,12):mDish(x+122,108,70,null,r[4]+.3)+mPowder(x+122,104,50,"#2A2420",r[4]+.4,false))+tt(x+122,134,r[0],r[4]+.4,24,"hv")+tt(x+122,160,r[1],r[4]+.5,13,"nm")+tt(x+122,184,r[2],r[4]+.6,14,"hv");if(i<2)o+=tt(x+249,110,"→",r[4]+.5,22,"hv");});
  o+=tt(149,218,"酸性: 還元",c[0]+1.4,14,"nm")+tt(530,218,"中性・塩基性: 還元 (褐色沈殿)",c[1]+.4,13,"nm");
  o+=cd10(24,230,752,56,c[1]+1)+tt(400,266,"MnO₂ : H₂O₂ の分解の触媒 ・ MnO₂ + 4HCl → MnCl₂ + 2H₂O + Cl₂",c[1]+1.2,15,"hv");return o;})
 ];
@@ -106,17 +259,17 @@ M10.push(MS("まとめ",["第 10 回のまとめです。","遷移元素は、�
 /* ========== 無機化学 第11回 遷移元素② Cu・Ag・Au ========== */
 var M11=[
 {d:6,caps:[[0,"無機化学の第11回は、遷移元素の、銅、銀、金です。"]],svg:title1("Cu ・ Ag ・ Au ・ 銅の化合物 ・ 銀の化合物")},
-MS("銅 ・ 銀 ・ 金の単体",["銅、銀、金は、11 族の元素で、電気や熱をよく通し、展性、延性に富みます。電気の通しやすさは、銀、銅、金の順です。","イオン化傾向が小さいので、塩酸や希硫酸には溶けません。銅と銀は、硝酸や熱濃硫酸に溶けます。金は、王水にだけ溶けます。"],function(c){var o="",E=[["Cu","銅","赤色","#C87533","Cu + 4HNO₃ → Cu(NO₃)₂ + 2NO₂ + 2H₂O"],["Ag","銀","銀白色","#D8DEE6","3Ag + 4HNO₃ → 3AgNO₃ + NO + 2H₂O"],["Au","金","黄金色","#E6B800","王水 (濃硝酸 : 濃塩酸 = 1 : 3) にだけ溶ける"]];
- E.forEach(function(e,i){var x=24+i*254,w=c[0]+.3+i*.2;o+=cd10(x,48,244,236,w)+G(w+.3,'<circle cx="'+(x+122)+'" cy="96" r="24" style="fill:'+e[3]+';stroke:var(--ink);stroke-width:1.6"/>')+tt(x+122,152,e[0]+" "+e[1],w+.4,22,"hv")+tt(x+122,180,e[2],w+.5,15,"nm");});
+MS("銅 ・ 銀 ・ 金の単体",["銅、銀、金は、11 族の元素で、電気や熱をよく通し、展性、延性に富みます。電気の通しやすさは、銀、銅、金の順です。","イオン化傾向が小さいので、塩酸や希硫酸には溶けません。銅と銀は、硝酸や熱濃硫酸に溶けます。金は、王水にだけ溶けます。"],function(c){var o="",E=[["Cu","銅","赤色","#C46A30","Cu + 4HNO₃ → Cu(NO₃)₂ + 2NO₂ + 2H₂O"],["Ag","銀","銀白色","#D8DEE6","3Ag + 4HNO₃ → 3AgNO₃ + NO + 2H₂O"],["Au","金","黄金色","#E2B11C","王水 (濃硝酸 : 濃塩酸 = 1 : 3) にだけ溶ける"]];
+ E.forEach(function(e,i){var x=24+i*254,w=c[0]+.3+i*.2;o+=cd10(x,48,244,236,w)+mMetal(x+88,70,68,50,e[3],w+.3,"blk")+tt(x+122,152,e[0]+" "+e[1],w+.4,22,"hv")+tt(x+122,180,e[2],w+.5,15,"nm");});
  o+=tt(146,216,"硝酸 ・ 熱濃硫酸に溶ける",c[1]+.2,13,"nm")+tt(400,216,"硝酸 ・ 熱濃硫酸に溶ける",c[1]+.4,13,"nm")+tt(654,216,"王水にだけ溶ける",c[1]+.6,13,"hv");
  o+=tt(146,246,"塩酸 ・ 希硫酸には溶けない",c[1]+.8,12,"nm")+tt(400,246,"塩酸 ・ 希硫酸には溶けない",c[1]+1,12,"nm")+tt(654,246,"硝酸にも溶けない",c[1]+1.2,12,"nm");
  o+=pill13(150,296,500,"電気の通しやすさ: Ag > Cu > Au",c[0]+1.2,15,OR13);return o;}),
 MS("銅の化合物",["銅の酸化物には、黒色の酸化銅(Ⅱ)と、赤色の酸化銅(Ⅰ)があります。銅を空気中で加熱すると、酸化銅(Ⅱ)になります。","銅(Ⅱ)イオンは青色で、水酸化ナトリウム水溶液を加えると、青白色の水酸化銅(Ⅱ)が沈殿します。加熱すると、黒色の酸化銅(Ⅱ)になります。","硫酸銅(Ⅱ)五水和物は青色の結晶で、加熱すると、水和水が失われ、白色の無水物になります。水を加えると、再び青くなります。"],function(c){var o="",B=[["Cu","赤色","#C87533",c[0]+.3],["CuO","黒色","#2A2E36",c[0]+1.2],["Cu(OH)₂","青白色","#7FB4E8",c[1]],["CuSO₄・5H₂O","青色","#2E6FD0",c[2]]];
  o+=cd10(24,48,752,92,c[0]+.2);
- o+=G(c[0]+.4,'<circle cx="80" cy="94" r="18" style="fill:#C87533;stroke:var(--ink);stroke-width:1.4"/>')+tt(80,130,"Cu",c[0]+.4,14,"hv")+tt(166,100,"→",c[0]+1,22,"hv")+tt(166,122,"O₂ 加熱",c[0]+1,12,"nm")+G(c[0]+1.2,'<circle cx="252" cy="94" r="18" style="fill:#2A2E36;stroke:var(--ink);stroke-width:1.4"/>')+tt(252,130,"CuO 黒",c[0]+1.2,14,"hv");
+ o+=mMetal(50,80,60,26,"#C46A30",c[0]+.4,"foil")+tt(80,130,"Cu",c[0]+.4,14,"hv")+tt(166,100,"→",c[0]+1,22,"hv")+tt(166,122,"O₂ 加熱",c[0]+1,12,"nm")+mDish(252,108,64,null,c[0]+1.2)+mPowder(252,104,44,"#1E1F22",c[0]+1.3,false)+tt(252,130,"CuO 黒",c[0]+1.2,14,"hv");
  o+=tt(330,94,"2Cu + O₂ → 2CuO",c[0]+1.4,16,"nm","start")+tt(330,122,"高温では Cu₂O (赤色) も生じる",c[0]+1.8,13,"nm","start");
- o+=cd10(24,150,376,134,c[1]+.2)+tt(212,180,"Cu²⁺ (青) + NaOH",c[1]+.3,16,"hv")+G(c[1]+.5,'<circle cx="70" cy="224" r="16" style="fill:#2E6FD0;stroke:var(--ink);stroke-width:1.4"/><circle cx="212" cy="224" r="16" style="fill:#7FB4E8;stroke:var(--ink);stroke-width:1.4"/><circle cx="350" cy="224" r="16" style="fill:#2A2E36;stroke:var(--ink);stroke-width:1.4"/>')+tt(112,230,"→",c[1]+.6,20,"hv")+tt(282,230,"→",c[1]+.9,20,"hv")+tt(212,262,"Cu(OH)₂ ↓ 青白 → 加熱 → CuO 黒",c[1]+.8,13,"nm");
- o+=cd10(408,150,368,134,c[2]+.2)+tt(592,180,"CuSO₄・5H₂O",c[2]+.3,16,"hv")+G(c[2]+.5,'<circle cx="460" cy="224" r="16" style="fill:#2E6FD0;stroke:var(--ink);stroke-width:1.4"/><circle cx="592" cy="224" r="16" style="fill:#F4F0E6;stroke:var(--ink);stroke-width:1.4"/>')+tt(526,230,"加熱 →",c[2]+.6,14,"hv")+tt(660,224,"← 水",c[2]+1.2,14,"hv")+tt(592,262,"青色 ⇄ 白色 (無水物)",c[2]+.9,14,"nm");return o;}),
+ o+=cd10(24,150,376,134,c[1]+.2)+tt(212,180,"Cu²⁺ (青) + NaOH",c[1]+.3,16,"hv")+mTube(53,192,"#3D8FE0",c[1]+.5,"",56,.28,null,12)+mTube(195,192,"#9CC6EA",c[1]+.7,"",56,.28,"#A8CCEE",12,{pk:"gel",ph:22,sus:4})+mTube(333,192,"#E8F1F8",c[1]+.9,"",56,.28,"#1E1F22",12,{ph:12,sus:3})+tt(112,230,"→",c[1]+.6,20,"hv")+tt(282,230,"→",c[1]+.9,20,"hv")+tt(212,262,"Cu(OH)₂ ↓ 青白 → 加熱 → CuO 黒",c[1]+.8,13,"nm");
+ o+=cd10(408,150,368,134,c[2]+.2)+tt(592,180,"CuSO₄・5H₂O",c[2]+.3,16,"hv")+mCrys(452,230,28,"#2A6FD8",c[2]+.5,"rhomb")+mCrys(478,236,20,"#2A6FD8",c[2]+.6,"rhomb")+mDish(592,240,70,null,c[2]+.7)+mPowder(592,236,50,"#F4F2EC",c[2]+.8,false)+tt(526,230,"加熱 →",c[2]+.6,14,"hv")+tt(660,224,"← 水",c[2]+1.2,14,"hv")+tt(592,262,"青色 ⇄ 白色 (無水物)",c[2]+.9,14,"nm");return o;}),
 MS("銅イオンとアンモニア水",["銅(Ⅱ)イオンに、アンモニア水を少し加えると、青白色の水酸化銅(Ⅱ)が沈殿します。","アンモニア水を過剰に加えると、テトラアンミン銅(Ⅱ)イオンができて、沈殿が溶け、深青色の溶液になります。"],function(c){var o="";
  for(var i=0;i<3;i++)o+=cd10(24+i*254,48,244,236,c[0]+.3+i*.2);
  o+=mTb(146,84,120,"#2E6FD0",.45,c[0]+.5,false)+mTb(400,84,120,"#7FB4E8",.6,c[0]+1.2,true)+mTb(654,84,120,"#1B3FA8",.75,c[1]+.4,false);
@@ -124,12 +277,13 @@ MS("銅イオンとアンモニア水",["銅(Ⅱ)イオンに、アンモニア�
  o+=tt(146,246,"青色",c[0]+.7,14,"nm")+tt(400,236,"Cu²⁺ + 2OH⁻",c[0]+1.4,14,"nm")+tt(400,260,"→ Cu(OH)₂ ↓ 青白色",c[0]+1.6,14,"hv")+tt(654,236,"→ [Cu(NH₃)₄]²⁺",c[1]+.6,14,"hv")+tt(654,260,"深青色の溶液",c[1]+.8,14,"nm");
  o+=pill13(150,296,500,"沈殿が NH₃ 水で溶ける: Cu²⁺ ・ Zn²⁺ ・ Ag⁺",c[1]+1.2,14,OR13);return o;}),
 MS("銅の電解精錬",["純粋な銅は、電解精錬でつくります。粗銅を陽極、純銅を陰極にして、硫酸銅(Ⅱ)水溶液を電気分解します。","陽極では、銅がイオンになって溶け出し、陰極に、銅が析出します。粗銅に含まれる、金や銀は、陽極の下に沈みます。この沈殿を、陽極泥といいます。"],function(c){var o="";
- o+=G(c[0]+.3,'<path d="M50 110 V262 H410 V110" style="fill:none;stroke:var(--ink);stroke-width:3"/><rect x="52" y="140" width="356" height="120" style="fill:#2E6FD0;fill-opacity:.35"/>');
- o+=G(c[0]+.8,'<rect x="100" y="80" width="46" height="150" style="fill:#C87533;fill-opacity:.7;stroke:var(--ink);stroke-width:1.6"/><rect x="310" y="80" width="46" height="150" style="fill:#E09A5A;stroke:var(--ink);stroke-width:1.6"/><rect x="60" y="244" width="130" height="14" style="fill:#6B5A4A"/>');
- o+=tt(123,72,"粗銅 (+)",c[0]+.9,14,"hv")+tt(333,72,"純銅 (−)",c[0]+.9,14,"hv")+tt(230,176,"CuSO₄ 水溶液",c[0]+1,13,"nm")+tt(125,282,"陽極泥 (Au ・ Ag)",c[1]+.8,13,"hv");
+ o+=mBeaker(50,110,360,152,"#2E6FD0",c[0]+.3,"",.2,13);
+ o+=G(c[0]+.8,MDEF+mX('<rect x="100" y="80" width="46" height="150" rx="2" style="fill:#9A5A2E"/><rect x="100" y="80" width="46" height="150" rx="2" style="fill:url(#mgMt);stroke:#000;stroke-opacity:.4"/><rect x="310" y="80" width="46" height="150" rx="2" style="fill:#D27A40"/><rect x="310" y="80" width="46" height="150" rx="2" style="fill:url(#mgMt);stroke:#000;stroke-opacity:.4"/>'))+G(c[1]+.6,mX(mPptL(64,258,120,10,"#5A4A3A",c[1]+.6,"pow",3)));
+ o+=G(c[0]+.8,mX('<path d="M123 80 V54 H200 M333 80 V54 H260" style="fill:none;stroke:#C8484A;stroke-width:2.4"/><path d="M200 44 V64 M212 50 V58 M248 50 V58 M260 44 V64" style="stroke:var(--ink);stroke-width:3"/>'));
+ o+=tt(80,72,"粗銅 (+)",c[0]+.9,14,"hv")+tt(380,72,"純銅 (−)",c[0]+.9,14,"hv")+tt(230,176,"CuSO₄ 水溶液",c[0]+1,13,"nm")+tt(125,282,"陽極泥 (Au ・ Ag)",c[1]+.8,13,"hv");
  o+=cd10(440,52,336,232,c[0]+.5)+tt(608,92,"陽極: Cu → Cu²⁺ + 2e⁻",c[0]+1,16,"hv")+tt(608,136,"陰極: Cu²⁺ + 2e⁻ → Cu",c[0]+1.6,16,"hv")+tt(608,190,"Au ・ Ag は 溶けず",c[1]+.2,15,"nm")+tt(608,216,"陽極泥として沈む",c[1]+.5,15,"nm")+tt(608,258,"Ni ・ Zn は イオンで溶け残る",c[1]+1.2,13,"nm");return o;}),
-MS("銀の化合物",["銀イオンは、塩化物イオンと反応して、白色の塩化銀、臭化物イオンと淡黄色の臭化銀、ヨウ化物イオンと黄色のヨウ化銀が沈殿します。クロム酸イオンとは、赤褐色のクロム酸銀が沈殿します。","塩化銀は、アンモニア水に溶けます。ジアンミン銀(Ⅰ)イオンという錯イオンになるからです。塩化銀は、光で分解して黒くなる、感光性があります。"],function(c){var o="",R=[["Cl⁻","AgCl","白色","#F4F0E6",c[0]+.3],["Br⁻","AgBr","淡黄色","#E8E0A0",c[0]+1],["I⁻","AgI","黄色","#F2C230",c[0]+1.7],["CrO₄²⁻","Ag₂CrO₄","赤褐色","#A8442A",c[0]+2.4]];
- R.forEach(function(r,i){var x=24+i*190;o+=cd10(x,48,182,136,r[4])+tt(x+91,78,"Ag⁺ + "+r[0],r[4]+.2,13,"nm")+G(r[4]+.4,'<circle cx="'+(x+91)+'" cy="112" r="16" style="fill:'+r[3]+';stroke:var(--ink);stroke-width:1.4"/>')+tt(x+91,152,r[1]+" ↓",r[4]+.5,17,"hv")+tt(x+91,174,r[2],r[4]+.6,13,"nm");});
+MS("銀の化合物",["銀イオンは、塩化物イオンと反応して、白色の塩化銀、臭化物イオンと淡黄色の臭化銀、ヨウ化物イオンと黄色のヨウ化銀が沈殿します。クロム酸イオンとは、赤褐色のクロム酸銀が沈殿します。","塩化銀は、アンモニア水に溶けます。ジアンミン銀(Ⅰ)イオンという錯イオンになるからです。塩化銀は、光で分解して黒くなる、感光性があります。"],function(c){var o="",R=[["Cl⁻","AgCl","白色","#F6F6F2",c[0]+.3],["Br⁻","AgBr","淡黄色","#EDE2A0",c[0]+1],["I⁻","AgI","黄色","#F0D030",c[0]+1.7],["CrO₄²⁻","Ag₂CrO₄","赤褐色","#8E2E1C",c[0]+2.4]];
+ R.forEach(function(r,i){var x=24+i*190;o+=cd10(x,48,182,136,r[4])+tt(x+91,78,"Ag⁺ + "+r[0],r[4]+.2,13,"nm")+mTube(x+74,86,"#E8F1F8",r[4]+.4,"",50,.25,r[3],12,{pk:i<2?"cur":"pow",ph:14,sus:3})+tt(x+91,152,r[1]+" ↓",r[4]+.5,17,"hv")+tt(x+91,174,r[2],r[4]+.6,13,"nm");});
  o+=cd10(24,196,752,88,c[1]+.2)+tt(400,226,"AgCl + 2NH₃ → [Ag(NH₃)₂]⁺ + Cl⁻  (NH₃ 水に溶ける)",c[1]+.3,16,"hv")+tt(400,258,"2AgCl → 2Ag + Cl₂ (光で分解して黒くなる ・ 感光性)",c[1]+1.2,15,"nm");return o;})
 ];
 askAdd(M11,ask({ans:"深青色の溶液になる",q:"Cu²⁺ にアンモニア水を過剰に加えると、どうなるか。|青白色沈殿のまま ・ 深青色の溶液になる ・ 黒色沈殿になる",cap:"銅(Ⅱ)イオンに、アンモニア水を過剰に加えると、どうなるでしょうか。",
@@ -139,12 +293,13 @@ askAdd(M11,ask({ans:"深青色の溶液になる",q:"Cu²⁺ にアンモニア�
 M11.push(MS("まとめ",["第 11 回のまとめです。","銅、銀、金は、イオン化傾向が小さく、金は王水にだけ溶けます。","銅(Ⅱ)イオンは青色で、アンモニア水を過剰に加えると、深青色の溶液になります。銅は電解精錬で純度を高めます。","銀イオンは、ハロゲン化物イオンと沈殿をつくります。塩化銀は、アンモニア水に溶けます。"],function(c){var o="",R=[["Cu ・ Ag ・ Au","イオン化傾向が小さい ・ Au は王水にだけ溶ける",c[1]],["Cu²⁺","青色 → Cu(OH)₂ 青白 → [Cu(NH₃)₄]²⁺ 深青",c[2]],["電解精錬","粗銅 (+) → 純銅 (−) ・ 陽極泥 (Au ・ Ag)",c[2]+1.6],["Ag⁺","AgCl 白 ・ AgBr 淡黄 ・ AgI 黄 ・ Ag₂CrO₄ 赤褐",c[3]]];
  R.forEach(function(r,i){var y=44+i*62;o+=cardR(24,y,752,52,r[2])+tt(40,y+33,r[0],r[2]+.2,17,"nm","start")+tt(210,y+32,r[1],r[2]+.5,15,"hv","start");});return o;}));
 /* ========== 無機化学 第12回 錯イオンと配位結合 ========== */
-function mLg(cx,cy,r,s,t,col){return G(t,'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" style="fill:'+(col||"#6FA8D8")+';fill-opacity:.85;stroke:var(--ink);stroke-width:1.4"/>')+(s?tt(cx,cy+4,s,t,r>12?12:9,"nm"):"");}
-function mSp(cx,cy,pts,t){var o="";pts.forEach(function(p){o+=G(t,'<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+p[0])+'" y2="'+(cy+p[1])+'" style="stroke:var(--ink);stroke-width:2"/>');});pts.forEach(function(p){o+=mLg(cx+p[0],cy+p[1],8,"",t);});o+=mLg(cx,cy,12,"",t,"#E8793B");return o;}
+function mLg(cx,cy,r,s,t,col){return mBall(cx,cy,r,col||"#6FA8D8",t,s||"",r>12?12:9);}
+function mSp(cx,cy,pts,t){var o="";pts.forEach(function(p){o+=G(t,'<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+p[0])+'" y2="'+(cy+p[1])+'" style="stroke:#8E9AA6;stroke-width:5;stroke-linecap:round"/><line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+p[0])+'" y2="'+(cy+p[1])+'" style="stroke:#E6ECF2;stroke-width:1.6;stroke-linecap:round"/>');});pts.slice().sort(function(a,b){return a[1]-b[1];}).forEach(function(p){o+=mLg(cx+p[0],cy+p[1],9,"",t);});o+=mLg(cx,cy,13,"",t,"#E8793B");return o;}
 var M12=[
 {d:6,caps:[[0,"無機化学の第12回は、錯イオンと、配位結合です。"]],svg:title1("配位結合 ・ 配位数 ・ 錯イオンの名称")},
 MS("配位結合と錯イオン",["金属イオンに、アンモニアや水などの分子、または、シアン化物イオンなどの陰イオンが、非共有電子対を提供して、結合したイオンを、錯イオンといいます。","このとき、非共有電子対を提供する分子やイオンを、配位子、その結合を、配位結合といいます。結合した配位子の数を、配位数といいます。"],function(c){var o="",P=[[-86,0],[86,0],[0,-86],[0,86]],cx=200,cy=160;
- P.forEach(function(p){o+=G(c[0]+.4,'<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+p[0])+'" y2="'+(cy+p[1])+'" style="stroke:var(--ink);stroke-width:2.4"/>');});
+ P.forEach(function(p){o+=G(c[0]+.4,'<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+p[0])+'" y2="'+(cy+p[1])+'" style="stroke:#8E9AA6;stroke-width:6;stroke-linecap:round"/><line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+p[0])+'" y2="'+(cy+p[1])+'" style="stroke:#E6ECF2;stroke-width:2;stroke-linecap:round"/>');});
+ o+=mTube(40,96,"#1B3FA8",c[0]+1.6,"深青色",120,.25);
  P.forEach(function(p,i){o+=mLg(cx+p[0],cy+p[1],26,"NH₃",c[0]+.6+i*.25,"#6FA8D8");});o+=mLg(cx,cy,28,"Cu²⁺",c[0]+.3,"#E8793B");
  o+=tt(cx,304,"[Cu(NH₃)₄]²⁺",c[0]+1.4,17,"hv");
  o+=cd10(400,48,376,236,c[0]+.3)+tt(588,84,"配位結合",c[1]+.2,20,"hv")+tt(588,120,"配位子の 非共有電子対を",c[1]+.4,15,"nm")+tt(588,144,"金属イオンと 共有してできる結合",c[1]+.6,15,"nm")+tt(588,190,"中心の金属イオン : Cu²⁺",c[1]+1.2,15,"nm")+tt(588,218,"配位子 : NH₃ (4 個)",c[1]+1.5,15,"hv")+tt(588,252,"配位数 = 配位子の数 = 4",c[1]+1.8,16,"hv");return o;}),
@@ -170,18 +325,20 @@ askAdd(M12,ask({ans:"6",q:"[Fe(CN)₆]⁴⁻ の配位数はいくつか。|2 �
 M12.push(MS("まとめ",["第 12 回のまとめです。","錯イオンは、金属イオンに、配位子が、配位結合してできたイオンです。","配位数が 2 なら直線形、4 なら正方形か正四面体、6 なら正八面体です。","アンモニア水の過剰で溶けるのは、銅、亜鉛、銀、水酸化ナトリウム水溶液の過剰で溶けるのは、アルミニウム、亜鉛、スズ、鉛です。"],function(c){var o="",R=[["錯イオン","金属イオン + 配位子 (非共有電子対) → 配位結合",c[1]],["配位数","2 直線形 ・ 4 正方形 / 正四面体 ・ 6 正八面体",c[2]],["NH₃ 水の過剰","Cu²⁺ ・ Zn²⁺ ・ Ag⁺ の沈殿が溶ける",c[3]],["NaOH の過剰","Al³⁺ ・ Zn²⁺ ・ Sn²⁺ ・ Pb²⁺ の沈殿が溶ける",c[3]+1.6]];
  R.forEach(function(r,i){var y=44+i*62;o+=cardR(24,y,752,52,r[2])+tt(40,y+33,r[0],r[2]+.2,17,"nm","start")+tt(210,y+32,r[1],r[2]+.5,15,"hv","start");});return o;}));
 /* ========== 無機化学 第13回 沈殿反応と系統分離 ========== */
-function mDot(x,y,col,t,r){return G(t,'<circle cx="'+x+'" cy="'+y+'" r="'+(r||9)+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.4"/>');}
-var WH="#F4F0E6",BK="#2A2E36",YL="#F2C230",RB="#A8442A",RG="#B4492C";
+function mDot(x,y,col,t,r){return mBall(x,y,r||9,col,t);}
+/* 小さな沈殿の山(時計皿) */
+function mPile(x,y,col,t,w){w=w||34;return mDish(x,y+4,w*1.3,null,t)+mPowder(x,y,w,col,t+.1,false);}
+var WH="#F6F6F2",BK="#1E1F22",YL="#F0D020",RB="#8E2E1C",RG="#8E3418";
 var M13=[
 {d:6,caps:[[0,"無機化学の第13回は、沈殿反応と、系統分離です。"]],svg:title1("陰イオンと沈殿 ・ 硫化物 ・ 金属イオンの分離")},
 MS("沈殿をつくる陰イオン",["塩化物イオンは、銀イオンや鉛イオンと、白色の沈殿をつくります。硫酸イオンは、バリウム、鉛、カルシウムのイオンと、白色の沈殿をつくります。","炭酸イオンは、カルシウムやバリウムのイオンと、白色の沈殿をつくります。クロム酸イオンは、銀イオンと赤褐色、鉛イオンやバリウムイオンと黄色の沈殿をつくります。"],function(c){var o="",A=[["Cl⁻ と沈殿",[["Ag⁺","AgCl 白",WH],["Pb²⁺","PbCl₂ 白",WH]],c[0]+.3],["SO₄²⁻ と沈殿",[["Ba²⁺","BaSO₄ 白",WH],["Pb²⁺","PbSO₄ 白",WH],["Ca²⁺","CaSO₄ 白",WH]],c[0]+1],["CO₃²⁻ と沈殿",[["Ca²⁺","CaCO₃ 白",WH],["Ba²⁺","BaCO₃ 白",WH]],c[1]],["CrO₄²⁻ と沈殿",[["Ag⁺","Ag₂CrO₄ 赤褐",RB],["Pb²⁺","PbCrO₄ 黄",YL],["Ba²⁺","BaCrO₄ 黄",YL]],c[1]+1]];
- A.forEach(function(a,i){var x=24+(i%2)*388,y=48+Math.floor(i/2)*122;o+=cd10(x,y,376,114,a[2])+tt(x+16,y+30,a[0],a[2]+.2,17,"hv","start");a[1].forEach(function(e,j){var cx=x+62+j*126;o+=mDot(cx,y+56,e[2],a[2]+.4+j*.2,9)+tt(cx,y+82,e[0],a[2]+.4+j*.2,14,"hv")+tt(cx,y+102,e[1],a[2]+.5+j*.2,12,"nm");});});
+ A.forEach(function(a,i){var x=24+(i%2)*388,y=48+Math.floor(i/2)*122;o+=cd10(x,y,376,114,a[2])+tt(x+16,y+30,a[0],a[2]+.2,17,"hv","start");a[1].forEach(function(e,j){var cx=x+70+j*112;o+=mTube(cx-17,y+38,"#E8F1F8",a[2]+.4+j*.2,"",46,.25,e[2],12,{pk:e[1].indexOf("AgCl")>=0?"cur":"pow",ph:10,sus:3})+tt(cx+24,y+66,e[0],a[2]+.4+j*.2,14,"hv","start")+tt(cx,y+104,e[1],a[2]+.5+j*.2,12,"nm");});});
  o+=pill13(150,296,500,"PbCl₂ は 熱水に溶ける ・ BaSO₄ は 酸にも溶けない",c[1]+2,14,OR13);return o;}),
-MS("硫化物の沈殿",["硫化水素を通じると、金属イオンは、硫化物になって沈殿します。酸性の溶液では、硫化物イオンの濃度が小さいので、溶けにくい、銅、鉛、銀などの硫化物だけが沈殿します。","中性や塩基性の溶液では、硫化物イオンの濃度が大きいので、亜鉛、鉄、ニッケル、マンガンの硫化物も沈殿します。亜鉛の硫化物だけが、白色です。"],function(c){var o="",P=[[24,"酸性で沈殿","[S²⁻] 小",30,[["CuS","黒",BK],["PbS","黒",BK],["Ag₂S","黒",BK],["CdS","黄",YL]],c[0]],[408,"中性 ・ 塩基性で沈殿","[S²⁻] 大",140,[["ZnS","白",WH],["FeS","黒",BK],["NiS","黒",BK],["MnS","淡桃","#EBC0CC"]],c[1]]];
- P.forEach(function(p){var x=p[0];o+=cd10(x,48,368,236,p[5]+.3)+tt(x+184,78,p[1]+" (H₂S を通じる)",p[5]+.4,15,"hv")+G(p[5]+.6,'<rect x="'+(x+34)+'" y="'+(262-p[3])+'" width="40" height="'+p[3]+'" style="fill:#6FA8D8;fill-opacity:.85;stroke:var(--ink);stroke-width:1.2"/>')+tt(x+54,278,p[2],p[5]+.6,12,"nm");p[4].forEach(function(e,j){var y=118+j*40;o+=mDot(x+132,y,e[2],p[5]+.8+j*.3,10)+tt(x+156,y+6,e[0]+" ↓ "+e[1],p[5]+.8+j*.3,18,"hv","start");});});
+MS("硫化物の沈殿",["硫化水素を通じると、金属イオンは、硫化物になって沈殿します。酸性の溶液では、硫化物イオンの濃度が小さいので、溶けにくい、銅、鉛、銀などの硫化物だけが沈殿します。","中性や塩基性の溶液では、硫化物イオンの濃度が大きいので、亜鉛、鉄、ニッケル、マンガンの硫化物も沈殿します。亜鉛の硫化物だけが、白色です。"],function(c){var o="",P=[[24,"酸性で沈殿","[S²⁻] 小",30,[["CuS","黒",BK],["PbS","黒",BK],["Ag₂S","黒",BK],["CdS","黄",YL]],c[0]],[408,"中性 ・ 塩基性で沈殿","[S²⁻] 大",140,[["ZnS","白",WH],["FeS","黒",BK],["NiS","黒",BK],["MnS","淡桃","#E8B8C4"]],c[1]]];
+ P.forEach(function(p){var x=p[0];o+=cd10(x,48,368,236,p[5]+.3)+tt(x+184,78,p[1]+" (H₂S を通じる)",p[5]+.4,15,"hv")+G(p[5]+.6,'<rect x="'+(x+34)+'" y="'+(262-p[3])+'" width="40" height="'+p[3]+'" style="fill:#6FA8D8;fill-opacity:.85;stroke:var(--ink);stroke-width:1.2"/>')+tt(x+54,278,p[2],p[5]+.6,12,"nm");p[4].forEach(function(e,j){var y=118+j*40;o+=mPile(x+128,y+6,e[2],p[5]+.8+j*.3,30)+tt(x+160,y+6,e[0]+" ↓ "+e[1],p[5]+.8+j*.3,18,"hv","start");});});
  o+=tt(400,310,"Al³⁺ ・ Cr³⁺ は 硫化物でなく 水酸化物が沈殿",c[1]+2,12,"nm");return o;}),
 MS("金属イオンの系統分離",["いくつかの金属イオンを含む溶液から、試薬を順に加えて、イオンを 1 種類ずつ、沈殿として分ける操作を、系統分離といいます。","まず、希塩酸で、塩化銀を沈殿させます。次に、酸性にして硫化水素を通じ、硫化銅を沈殿させます。ろ液を煮沸して、硝酸を加え、鉄(Ⅱ)イオンを鉄(Ⅲ)イオンに戻してから、アンモニア水で、水酸化鉄(Ⅲ)を沈殿させます。","次に、塩基性にして硫化水素を通じ、硫化亜鉛を沈殿させます。炭酸アンモニウムで、炭酸カルシウムを沈殿させると、最後に、ナトリウムイオンが残ります。"],function(c){var o="",S=[["① 希塩酸","","AgCl","白色",WH,["Cu²⁺ Fe³⁺","Zn²⁺ Ca²⁺ Na⁺"],c[1]],["② H₂S","酸性で通じる","CuS","黒色",BK,["Fe²⁺ Zn²⁺","Ca²⁺ Na⁺"],c[1]+2.2],["③ NH₃ 水","HNO₃ で煮沸後","Fe(OH)₃","赤褐色",RG,["Zn²⁺ Ca²⁺","Na⁺"],c[1]+5.4],["④ H₂S","塩基性で通じる","ZnS","白色",WH,["Ca²⁺ Na⁺",""],c[2]],["⑤ (NH₄)₂CO₃","","CaCO₃","白色",WH,["Na⁺","→ 炎色反応 黄"],c[2]+2.4]];
- S.forEach(function(s,i){var x=24+i*152;o+=cd10(x,48,144,236,s[6]-1.6+(i?0:0))+tt(x+72,76,s[0],s[6]-1.2,s[0].length>6?13:15,"hv")+tt(x+72,96,s[1],s[6]-1.1,11,"nm")+mDot(x+72,126,s[4],s[6]-.6,12)+tt(x+72,162,s[2]+" ↓",s[6]-.5,s[2].length>6?16:18,"hv")+tt(x+72,184,s[3],s[6]-.4,13,"nm")+tt(x+72,214,"ろ液に残る",s[6]-.2,11,"nm")+tt(x+72,238,s[5][0],s[6]-.1,13,"hv")+tt(x+72,260,s[5][1],s[6],13,i===4?"hv":"hv");});
+ S.forEach(function(s,i){var x=24+i*152;o+=cd10(x,48,144,236,s[6]-1.6+(i?0:0))+tt(x+72,76,s[0],s[6]-1.2,s[0].length>6?13:15,"hv")+tt(x+72,96,s[1],s[6]-1.1,11,"nm")+mTube(x+55,102,"#E8F1F8",s[6]-.6,"",46,.22,s[4],12,{pk:i===2?"gel":i===0?"cur":"pow",ph:12,sus:3})+tt(x+72,162,s[2]+" ↓",s[6]-.5,s[2].length>6?16:18,"hv")+tt(x+72,184,s[3],s[6]-.4,13,"nm")+tt(x+72,214,"ろ液に残る",s[6]-.2,11,"nm")+tt(x+72,238,s[5][0],s[6]-.1,13,"hv")+tt(x+72,260,s[5][1],s[6],13,i===4?"hv":"hv");});
  o+=pill13(110,296,580,"試料: Ag⁺ ・ Cu²⁺ ・ Fe³⁺ ・ Zn²⁺ ・ Ca²⁺ ・ Na⁺",c[0]+1,14,OR13);return o;})
 ];
 askAdd(M13,ask({ans:"Cu²⁺",q:"酸性の溶液に硫化水素を通じたとき、沈殿するのはどれか。|Zn²⁺ ・ Cu²⁺ ・ Fe²⁺ ・ Mn²⁺",cap:"酸性の溶液に、硫化水素を通じたとき、硫化物が沈殿するのは、どのイオンでしょうか。",
@@ -193,12 +350,12 @@ M13.push(MS("まとめ",["第 13 回のまとめです。","塩化物は Ag と 
 /* ========== 無機化学 第14回 金属イオンの確認 ========== */
 var M14=[
 {d:6,caps:[[0,"無機化学の第14回は、金属イオンの確認です。"]],svg:title1("炎色反応 ・ NaOH と NH₃ 水 ・ 確認反応")},
-MS("炎色反応",["金属の化合物を、炎の中に入れると、元素に特有の色が現れます。これを、炎色反応といいます。","リチウムは赤、ナトリウムは黄、カリウムは赤紫、カルシウムは橙赤、ストロンチウムは紅、バリウムは黄緑、銅は青緑です。"],function(c){var o="",E=[["Li","リチウム","赤","#E03040"],["Na","ナトリウム","黄","#F2C230"],["K","カリウム","赤紫","#B07CD8"],["Ca","カルシウム","橙赤","#F07830"],["Sr","ストロンチウム","紅","#C8283C"],["Ba","バリウム","黄緑","#A8D840"],["Cu","銅","青緑","#2AB8A0"]];
- E.forEach(function(e,i){var x=24+i*108,w=c[1]+i*.4;o+=cd10(x,48,100,200,c[0]+.3+i*.1)+tt(x+50,88,e[0],c[0]+.4+i*.1,26,"hv")+tt(x+50,110,e[1],c[0]+.5+i*.1,e[1].length>5?10:12,"nm")+G(w,'<circle cx="'+(x+50)+'" cy="160" r="26" style="fill:'+e[3]+';fill-opacity:.25"/><circle cx="'+(x+50)+'" cy="160" r="16" style="fill:'+e[3]+';stroke:var(--ink);stroke-width:1.4"/>')+tt(x+50,222,e[2],w,16,"hv");});
+MS("炎色反応",["金属の化合物を、炎の中に入れると、元素に特有の色が現れます。これを、炎色反応といいます。","リチウムは赤、ナトリウムは黄、カリウムは赤紫、カルシウムは橙赤、ストロンチウムは紅、バリウムは黄緑、銅は青緑です。"],function(c){var o="",E=[["Li","リチウム","赤","#E8283C"],["Na","ナトリウム","黄","#FFC21A"],["K","カリウム","赤紫","#B57BE0"],["Ca","カルシウム","橙赤","#FF6A20"],["Sr","ストロンチウム","紅","#E0203C"],["Ba","バリウム","黄緑","#9ED83A"],["Cu","銅","青緑","#20C8A8"]];
+ E.forEach(function(e,i){var x=24+i*108,w=c[1]+i*.4;o+=cd10(x,48,100,200,c[0]+.3+i*.1)+tt(x+50,88,e[0],c[0]+.4+i*.1,26,"hv")+tt(x+50,110,e[1],c[0]+.5+i*.1,e[1].length>5?10:12,"nm")+G(w,mX(mFlameB(x+50,196,w,.95,e[3]))+mX('<path d="M'+(x+18)+' 132 L'+(x+48)+' 182" style="stroke:#D8DEE6;stroke-width:1.6;stroke-linecap:round"/>'))+tt(x+50,222,e[2],w,16,"hv");});
  o+=pill13(150,266,500,"試料を白金線につけて 炎に入れる",c[0]+1.2,15,OR13);return o;}),
-MS("NaOH 水溶液と NH₃ 水",["金属イオンの水溶液に、水酸化ナトリウム水溶液やアンモニア水を加えると、水酸化物などが沈殿します。さらに過剰に加えたときの変化は、イオンによって異なります。","水酸化ナトリウム水溶液の過剰で溶けるのは、亜鉛、アルミニウム、鉛です。アンモニア水の過剰で溶けるのは、銀、銅、亜鉛です。"],function(c){var o="",W="#F4F0E6",H=["","NaOH 少量","NaOH 過剰","NH₃ 水 少量","NH₃ 水 過剰"],X=[40,150,300,450,610],R=[["Ag⁺",[["褐","#8A5A3A"],"なし",["褐","#8A5A3A"],"溶"]],["Cu²⁺",[["青白","#7FB4E8"],"なし",["青白","#7FB4E8"],"溶"]],["Zn²⁺",[["白",W],"溶",["白",W],"溶"]],["Al³⁺",[["白",W],"溶",["白",W],"なし"]],["Fe²⁺",[["緑白","#BFE0C4"],"なし",["緑白","#BFE0C4"],"なし"]],["Fe³⁺",[["赤褐",RG],"なし",["赤褐",RG],"なし"]],["Pb²⁺",[["白",W],"溶",["白",W],"なし"]],["Mg²⁺",[["白",W],"なし",["白",W],"なし"]]],i,j;
+MS("NaOH 水溶液と NH₃ 水",["金属イオンの水溶液に、水酸化ナトリウム水溶液やアンモニア水を加えると、水酸化物などが沈殿します。さらに過剰に加えたときの変化は、イオンによって異なります。","水酸化ナトリウム水溶液の過剰で溶けるのは、亜鉛、アルミニウム、鉛です。アンモニア水の過剰で溶けるのは、銀、銅、亜鉛です。"],function(c){var o="",W="#F6F6F2",H=["","NaOH 少量","NaOH 過剰","NH₃ 水 少量","NH₃ 水 過剰"],X=[40,150,300,450,610],R=[["Ag⁺",[["褐","#8A5A3A"],"なし",["褐","#8A5A3A"],"溶"]],["Cu²⁺",[["青白","#7FB4E8"],"なし",["青白","#7FB4E8"],"溶"]],["Zn²⁺",[["白",W],"溶",["白",W],"溶"]],["Al³⁺",[["白",W],"溶",["白",W],"なし"]],["Fe²⁺",[["緑白","#BFE0C4"],"なし",["緑白","#BFE0C4"],"なし"]],["Fe³⁺",[["赤褐",RG],"なし",["赤褐",RG],"なし"]],["Pb²⁺",[["白",W],"溶",["白",W],"なし"]],["Mg²⁺",[["白",W],"なし",["白",W],"なし"]]],i,j;
  for(j=1;j<5;j++)o+=tt(X[j]+(j<3?50:60),66,H[j],c[0]+.2+j*.1,14,"hv");
- R.forEach(function(r,i){var y=76+i*27,t=i<4?c[0]+.5+i*.2:c[1]+(i-4)*.2;o+=cardR(24,y,752,24,t)+tt(44,y+18,r[0],t+.1,15,"hv","start");r[1].forEach(function(v,k){var x=X[k+1];if(typeof v==="string")o+=tt(x+50,y+18,v==="溶"?(k===1?"溶ける":"溶ける"):"変化なし",t+.2,13,v==="溶"?"hv":"nm");else o+=mDot(x+18,y+12,v[1],t+.2,7)+tt(x+34,y+18,v[0]+"色沈殿",t+.2,13,"nm","start");});});return o;}),
+ R.forEach(function(r,i){var y=76+i*27,t=i<4?c[0]+.5+i*.2:c[1]+(i-4)*.2;o+=cardR(24,y,752,24,t)+tt(44,y+18,r[0],t+.1,15,"hv","start");r[1].forEach(function(v,k){var x=X[k+1];if(typeof v==="string")o+=tt(x+50,y+18,v==="溶"?(k===1?"溶ける":"溶ける"):"変化なし",t+.2,13,v==="溶"?"hv":"nm");else o+=mBall(x+18,y+12,7,v[1],t+.2)+tt(x+34,y+18,v[0]+"色沈殿",t+.2,13,"nm","start");});});return o;}),
 MS("確認反応",["特定の試薬で、特徴的な色の変化を示す反応は、イオンの確認に使えます。鉄(Ⅲ)イオンは、チオシアン酸カリウムで血赤色になります。鉄(Ⅱ)イオンは、ヘキサシアニド鉄(Ⅲ)酸カリウムで、濃青色の沈殿になります。","銅(Ⅱ)イオンは、アンモニア水を過剰に加えると、深青色になります。銀イオンは、塩化物イオンで白色の沈殿をつくり、この沈殿は、アンモニア水に溶けます。","アンモニウムイオンは、水酸化ナトリウムを加えて加熱すると、アンモニアが発生します。硫酸イオンは、塩化バリウムで白色の沈殿、炭酸イオンは、酸を加えると、二酸化炭素が発生します。"],function(c){var o="",R=[["Fe³⁺",["KSCN → 血赤色","K₄[Fe(CN)₆] → 濃青色沈殿"],c[0]],["Fe²⁺",["K₃[Fe(CN)₆] → 濃青色沈殿","KSCN では変化なし"],c[0]+1.4],["Cu²⁺",["NH₃ 水過剰 → 深青色","H₂S → CuS 黒色沈殿"],c[1]],["Ag⁺",["Cl⁻ → AgCl 白色沈殿","NH₃ 水に溶ける"],c[1]+1.4],["NH₄⁺",["NaOH + 加熱 → NH₃ 発生","濃塩酸で 白煙"],c[2]],["SO₄²⁻ ・ CO₃²⁻",["SO₄²⁻: BaCl₂ → 白色沈殿","CO₃²⁻: 酸 → CO₂ 発生"],c[2]+1.4]];
  R.forEach(function(r,i){var x=24+(i%3)*254,y=48+Math.floor(i/3)*122;o+=cd10(x,y,244,112,r[2])+tt(x+122,y+30,r[0],r[2]+.2,18,"hv")+tt(x+122,y+64,r[1][0],r[2]+.5,r[1][0].length>16?12:13,"nm")+tt(x+122,y+90,r[1][1],r[2]+.8,r[1][1].length>16?12:13,"nm");});return o;})
 ];
@@ -211,13 +368,13 @@ M14.push(MS("まとめ",["第 14 回のまとめです。","炎色反応は、Li
 /* ========== 無機化学 第15回 色と沈殿のまとめ ========== */
 var M15=[
 {d:6,caps:[[0,"無機化学の第15回は、色と沈殿のまとめです。"]],svg:title1("水溶液の色 ・ 沈殿の色 ・ 気体の色")},
-MS("水溶液の色",["水溶液の色は、イオンの種類で決まります。銅(Ⅱ)イオンは青、鉄(Ⅱ)イオンは淡緑、鉄(Ⅲ)イオンは黄褐、ニッケルイオンは緑です。","クロム酸イオンは黄、二クロム酸イオンは赤橙、過マンガン酸イオンは赤紫です。亜鉛、アルミニウム、アルカリ金属などのイオンは、無色です。"],function(c){var o="",E=[["Cu²⁺","青","#2E6FD0"],["Fe²⁺","淡緑","#9FD4A8"],["Fe³⁺","黄褐","#D9A84A"],["Ni²⁺","緑","#3FA864"],["CrO₄²⁻","黄","#F2C230"],["Cr₂O₇²⁻","赤橙","#E8793B"],["MnO₄⁻","赤紫","#9B2D8C"],["Zn²⁺ ・ Al³⁺ など","無色","#DDE6EE"]];
+MS("水溶液の色",["水溶液の色は、イオンの種類で決まります。銅(Ⅱ)イオンは青、鉄(Ⅱ)イオンは淡緑、鉄(Ⅲ)イオンは黄褐、ニッケルイオンは緑です。","クロム酸イオンは黄、二クロム酸イオンは赤橙、過マンガン酸イオンは赤紫です。亜鉛、アルミニウム、アルカリ金属などのイオンは、無色です。"],function(c){var o="",E=[["Cu²⁺","青","#2E7FE0"],["Fe²⁺","淡緑","#B8DDB0"],["Fe³⁺","黄褐","#D8A850"],["Ni²⁺","緑","#3FA864"],["CrO₄²⁻","黄","#F0C820"],["Cr₂O₇²⁻","赤橙","#E86A1A"],["MnO₄⁻","赤紫","#7A1E6E"],["Zn²⁺ ・ Al³⁺ など","無色","#DDE6EE"]];
  E.forEach(function(e,i){var x=24+(i%4)*190,y=48+Math.floor(i/4)*122,w=(i<4?c[0]:c[1])+.3+(i%4)*.3;o+=cd10(x,y,182,114,w)+mTb(x+36,y+14,64,e[2],e[0]==="Zn²⁺ ・ Al³⁺ など"?.12:.75,w+.2,false)+tt(x+122,y+58,e[0],w+.3,e[0].length>6?12:18,"hv")+tt(x+122,y+86,e[1],w+.4,16,"nm");});
  o+=pill13(150,296,500,"遷移元素のイオンは 色がついたものが多い",c[1]+1.6,14,OR13);return o;}),
-MS("沈殿の色",["沈殿の色は、白、黒、青、赤褐色などに分けると、整理しやすくなります。","白色の沈殿が、最も多く、塩化銀、硫酸バリウム、炭酸カルシウム、水酸化アルミニウム、硫化亜鉛などがあります。黒色の沈殿には、硫化銅、硫化鉛、酸化銅(Ⅱ)があります。","黄色の沈殿は、クロム酸鉛、クロム酸バリウム、ヨウ化銀、硫化カドミウムです。赤褐色は、水酸化鉄(Ⅲ)、クロム酸銀です。"],function(c){var o="",R=[["白","#F4F0E6","AgCl ・ BaSO₄ ・ CaCO₃ ・ Al(OH)₃ ・ Zn(OH)₂ ・ ZnS",c[1]],["黒","#2A2E36","CuS ・ PbS ・ Ag₂S ・ CuO ・ FeS",c[1]+1.2],["黄","#F2C230","PbCrO₄ ・ BaCrO₄ ・ AgI ・ CdS",c[2]],["赤褐","#A8442A","Fe(OH)₃ ・ Ag₂CrO₄",c[2]+1.4],["青白","#7FB4E8","Cu(OH)₂",c[2]+2.2],["緑白","#BFE0C4","Fe(OH)₂",c[2]+2.6]];
- R.forEach(function(r,i){var y=48+i*40;o+=cardR(24,y,752,34,r[3])+G(r[3]+.2,'<circle cx="52" cy="'+(y+17)+'" r="11" style="fill:'+r[1]+';stroke:var(--ink);stroke-width:1.4"/>')+tt(82,y+24,r[0],r[3]+.2,17,"hv","start")+tt(170,y+24,r[2],r[3]+.4,16,"nm","start");});return o;}),
-MS("気体の色とにおい",["色のついた気体は、塩素が黄緑色、フッ素が淡黄色、二酸化窒素が赤褐色、臭素の蒸気が赤褐色、ヨウ素の蒸気が紫色、オゾンが淡青色です。","それ以外の気体は、無色です。においがあるのは、塩素、アンモニア、塩化水素、硫化水素、二酸化硫黄、二酸化窒素などです。"],function(c){var o="",E=[["Cl₂","黄緑","#B2D63F","刺激臭"],["F₂","淡黄","#E8E0A0","刺激臭"],["NO₂","赤褐","#A8442A","刺激臭"],["Br₂","赤褐","#C0502E","刺激臭"],["I₂","紫","#8E4FB0","―"],["O₃","淡青","#9CCBEA","特異臭"]];
- E.forEach(function(e,i){var x=24+(i%3)*254,y=48+Math.floor(i/3)*122,w=c[0]+.3+i*.3;o+=cd10(x,y,244,114,w)+G(w+.2,'<circle cx="'+(x+50)+'" cy="'+(y+57)+'" r="26" style="fill:'+e[2]+';fill-opacity:.35"/><circle cx="'+(x+50)+'" cy="'+(y+57)+'" r="15" style="fill:'+e[2]+';stroke:var(--ink);stroke-width:1.4"/>')+tt(x+96,y+52,e[0],w+.3,24,"hv","start")+tt(x+96,y+82,e[1]+"色",w+.4,16,"nm","start");});
+MS("沈殿の色",["沈殿の色は、白、黒、青、赤褐色などに分けると、整理しやすくなります。","白色の沈殿が、最も多く、塩化銀、硫酸バリウム、炭酸カルシウム、水酸化アルミニウム、硫化亜鉛などがあります。黒色の沈殿には、硫化銅、硫化鉛、酸化銅(Ⅱ)があります。","黄色の沈殿は、クロム酸鉛、クロム酸バリウム、ヨウ化銀、硫化カドミウムです。赤褐色は、水酸化鉄(Ⅲ)、クロム酸銀です。"],function(c){var o="",R=[["白","#F6F6F2","AgCl ・ BaSO₄ ・ CaCO₃ ・ Al(OH)₃ ・ Zn(OH)₂ ・ ZnS",c[1]],["黒","#1E1F22","CuS ・ PbS ・ Ag₂S ・ CuO ・ FeS",c[1]+1.2],["黄","#F0D020","PbCrO₄ ・ BaCrO₄ ・ AgI ・ CdS",c[2]],["赤褐","#8E3418","Fe(OH)₃ ・ Ag₂CrO₄",c[2]+1.4],["青白","#A8CCEE","Cu(OH)₂",c[2]+2.2],["緑白","#B8D8B0","Fe(OH)₂",c[2]+2.6]];
+ R.forEach(function(r,i){var y=48+i*40;o+=cardR(24,y,752,34,r[3])+mPile(54,y+20,r[1],r[3]+.2,26)+tt(82,y+24,r[0],r[3]+.2,17,"hv","start")+tt(170,y+24,r[2],r[3]+.4,16,"nm","start");});return o;}),
+MS("気体の色とにおい",["色のついた気体は、塩素が黄緑色、フッ素が淡黄色、二酸化窒素が赤褐色、臭素の蒸気が赤褐色、ヨウ素の蒸気が紫色、オゾンが淡青色です。","それ以外の気体は、無色です。においがあるのは、塩素、アンモニア、塩化水素、硫化水素、二酸化硫黄、二酸化窒素などです。"],function(c){var o="",E=[["Cl₂","黄緑","#B2D63F","刺激臭"],["F₂","淡黄","#E9E36A","刺激臭"],["NO₂","赤褐","#C0562B","刺激臭"],["Br₂","赤褐","#B5502A","刺激臭"],["I₂","紫","#8E4FB0","―"],["O₃","淡青","#9CCBEA","特異臭"]];
+ E.forEach(function(e,i){var x=24+(i%3)*254,y=48+Math.floor(i/3)*122,w=c[0]+.3+i*.3;o+=cd10(x,y,244,114,w)+mJar(x+24,y+34,52,62,e[2],w+.2,"","",3)+tt(x+96,y+52,e[0],w+.3,24,"hv","start")+tt(x+96,y+82,e[1]+"色",w+.4,16,"nm","start");});
  o+=pill13(60,296,680,"においのある気体: Cl₂ ・ NH₃ ・ HCl ・ H₂S ・ SO₂ ・ NO₂ (腐卵臭は H₂S)",c[1]+.4,14,OR13);return o;}),
 MS("特徴的な反応で整理",["最後に、特徴的な反応を、まとめて確認しましょう。","アンモニア水を過剰に加えて溶けるのは、銅、亜鉛、銀です。水酸化ナトリウム水溶液を過剰に加えて溶けるのは、亜鉛、アルミニウム、鉛です。","硫酸バリウム、塩化銀、硫化銅などは、酸にも溶けません。炭酸カルシウムは、酸に溶けて、二酸化炭素を発生します。"],function(c){var o="",R=[["NH₃ 水の過剰で溶ける","Cu²⁺ ・ Zn²⁺ ・ Ag⁺",c[1]],["NaOH の過剰で溶ける","Zn²⁺ ・ Al³⁺ ・ Sn²⁺ ・ Pb²⁺",c[1]+1.6],["酸に溶けない沈殿","BaSO₄ ・ AgCl ・ CuS ・ PbS",c[2]],["酸に溶けて CO₂ 発生","CaCO₃ ・ BaCO₃",c[2]+1.6]];
  R.forEach(function(r,i){var y=48+i*60;o+=cardR(24,y,752,50,r[2])+tt(44,y+32,r[0],r[2]+.2,17,"nm","start")+tt(330,y+32,r[1],r[2]+.5,17,"hv","start");});return o;})
@@ -232,15 +389,18 @@ M15.push(MS("まとめ",["第 15 回のまとめです。","色は、イオン�
 var M16=[
 {d:6,caps:[[0,"無機化学の第16回は、無機工業化学です。"]],svg:title1("製鉄 ・ 合金 ・ 食塩電解 ・ 工業的製法のまとめ")},
 MS("鉄の製造",["鉄は、溶鉱炉で、鉄鉱石、コークス、石灰石を入れ、下から熱風を送って、つくります。","コークスが燃えて一酸化炭素ができ、この一酸化炭素が、鉄鉱石を還元します。石灰石は、不純物と反応して、スラグになります。"],function(c){var o="";
- o+=G(c[0]+.3,'<path d="M170 64 H270 L300 150 L276 254 H164 L140 150 Z" style="fill:#8E6A4A;fill-opacity:.4;stroke:var(--ink);stroke-width:2.8"/>');
- o+=tt(220,52,"鉄鉱石 ・ コークス ・ 石灰石",c[0]+.5,13,"hv")+tt(220,112,"原料 ↓",c[0]+.8,15,"nm")+tt(220,160,"CO ↑",c[0]+1,16,"hv")+tt(220,212,"約 2000 ℃",c[0]+1.2,13,"nm")+tt(70,222,"熱風 →",c[0]+.8,15,"hv")+tt(220,278,"銑鉄 ・ スラグ",c[0]+1.4,14,"hv");
+ o+=G(c[0]+.3,MDEF+mX('<path d="M162 60 H278 L312 150 L286 262 H154 L128 150 Z" style="fill:#5A3A2A;stroke:#000;stroke-opacity:.5"/><path d="M172 70 H268 L298 150 L276 252 H164 L142 150 Z" style="fill:#2A1E1A"/>'));
+ var k,L=[["#8E3A20",76],["#1E1E22",92],["#E6E2D8",104],["#8E3A20",116],["#1E1E22",128]];for(k=0;k<L.length;k++)o+=G(c[0]+.4+k*.1,mX('<path d="M'+(172+(L[k][1]-70)*.37)+' '+L[k][1]+' H'+(268-(L[k][1]-70)*.37)+' L'+(268-(L[k][1]+10-70)*.37)+' '+(L[k][1]+10)+' H'+(172+(L[k][1]+10-70)*.37)+' Z" style="fill:'+L[k][0]+'"/>'));
+ o+=G(c[0]+1.2,mX('<path d="M150 214 H290 L282 236 H158 Z" style="fill:#D8C890;fill-opacity:.9"/><path d="M158 236 H282 L276 252 H164 Z" style="fill:#FF8A1A"/><path d="M158 236 H282 L276 252 H164 Z" style="fill:url(#mgGs)"/>'))+G(c[0]+.8,mX('<path d="M90 200 H132 M132 200 l-9 -6 M132 200 l-9 6" style="stroke:#FF7A2A;stroke-width:3;fill:none;stroke-linecap:round"/>'));
+ for(k=0;k<4;k++)o+=G(c[0]+1+k*.3,'<g class="mv" style="--d:'+(c[0]+1+k*.3)+'s;--dur:2.4s;--mx:0px;--my:-60px"><circle cx="'+(196+k*16)+'" cy="200" r="4" fill="#9DBBFF" fill-opacity=".6"/></g>');
+ o+=tt(220,52,"鉄鉱石 ・ コークス ・ 石灰石",c[0]+.5,13,"hv")+tt(220,160,"CO ↑",c[0]+1,16,"hv")+tt(220,190,"約 2000 ℃",c[0]+1.2,13,"nm")+tt(72,190,"熱風",c[0]+.8,14,"hv")+tt(92,230,"スラグ",c[0]+1.4,13,"hv")+tt(92,252,"銑鉄 (融解)",c[0]+1.4,13,"hv");
  o+=cd10(340,48,436,236,c[0]+.5)+tt(358,86,"C + O₂ → CO₂",c[1]+.2,16,"nm","start")+tt(560,86,"コークスの燃焼",c[1]+.2,13,"nm","start")+tt(358,126,"CO₂ + C → 2CO",c[1]+.5,16,"nm","start")+tt(560,126,"CO が生じる",c[1]+.5,13,"nm","start")+tt(358,170,"Fe₂O₃ + 3CO → 2Fe + 3CO₂",c[1]+.9,18,"hv","start")+tt(358,206,"鉄鉱石の還元",c[1]+.9,13,"nm","start")+tt(358,248,"CaCO₃ → CaO + CO₂ → スラグ",c[1]+1.4,15,"nm","start");return o;}),
 MS("銑鉄 ・ 鋼 ・ 合金",["溶鉱炉でできた銑鉄は、炭素を約 4 パーセント含み、硬くてもろい鉄です。転炉で酸素を吹き込み、炭素を減らすと、強くて粘り強い鋼になります。","合金は、2 種類以上の金属を混ぜたものです。ステンレス鋼、ジュラルミン、黄銅、青銅、はんだ、ニクロムなどがあります。"],function(c){var o="",B=[["銑鉄","C 約 4 % ・ 硬くてもろい",c[0]+.3],["転炉","O₂ を吹き込み C を除く",c[0]+1],["鋼","C 0.02〜2 % ・ 強くて粘り強い",c[0]+1.7]],A=[["ステンレス鋼","Fe + Cr + Ni"],["ジュラルミン","Al + Cu + Mg"],["黄銅","Cu + Zn"],["青銅","Cu + Sn"],["はんだ","Sn + Pb"],["ニクロム","Ni + Cr"]];
- B.forEach(function(b,i){var x=24+i*262;o+=cd10(x,48,236,84,b[2])+tt(x+118,80,b[0],b[2]+.2,20,"hv")+tt(x+118,108,b[1],b[2]+.4,13,"nm");if(i<2)o+=tt(x+249,92,"→",b[2]+.6,24,"hv");});
- A.forEach(function(a,i){var x=24+(i%3)*254,y=148+Math.floor(i/3)*70,w=c[1]+.3+i*.4;o+=cd10(x,y,244,62,w)+tt(x+122,y+26,a[0],w+.2,16,"hv")+tt(x+122,y+50,a[1],w+.4,14,"nm");});return o;}),
+ B.forEach(function(b,i){var x=24+i*262;o+=cd10(x,48,236,84,b[2])+tt(x+146,80,b[0],b[2]+.2,20,"hv")+tt(x+146,108,b[1],b[2]+.4,12,"nm")+(i===1?G(b[2]+.3,mX('<path d="M'+(x+20)+' 66 H'+(x+62)+' L'+(x+56)+' 118 H'+(x+26)+' Z" style="fill:#5A5F66;stroke:#000;stroke-opacity:.4"/><path d="M'+(x+28)+' 100 H'+(x+54)+' L'+(x+52)+' 114 H'+(x+30)+' Z" style="fill:#FF8A1A"/>')):mMetal(x+14,64,50,40,i===0?"#5E6268":"#AEB6BE",b[2]+.3,"blk"));if(i<2)o+=tt(x+249,92,"→",b[2]+.6,24,"hv");});
+ A.forEach(function(a,i){var x=24+(i%3)*254,y=148+Math.floor(i/3)*70,w=c[1]+.3+i*.4;o+=cd10(x,y,244,62,w)+mMetal(x+14,y+12,40,38,["#C8D0D8","#BCC2C8","#D4AF37","#A8743A","#9EA4AA","#8E949A"][i],w+.2,"blk")+tt(x+140,y+26,a[0],w+.2,16,"hv")+tt(x+140,y+50,a[1],w+.4,14,"nm");});return o;}),
 MS("食塩水の電気分解",["水酸化ナトリウムは、陽イオン交換膜法で、つくります。陽イオン交換膜で、陽極室と陰極室に分けた装置で、塩化ナトリウム水溶液を電気分解します。","陽極では、塩素が発生し、陰極では、水素が発生します。陽イオン交換膜は、ナトリウムイオンだけを通すので、陰極室に、純度の高い水酸化ナトリウムができます。"],function(c){var o="";
- o+=G(c[0]+.3,'<path d="M50 90 V252 H430 V90" style="fill:none;stroke:var(--ink);stroke-width:3"/><rect x="52" y="116" width="376" height="134" style="fill:#6FA8D8;fill-opacity:.25"/><line x1="240" y1="90" x2="240" y2="252" style="stroke:#E8793B;stroke-width:3;stroke-dasharray:7 5"/>');
- o+=G(c[0]+.8,'<rect x="120" y="96" width="14" height="140" style="fill:#4A4F58;stroke:var(--ink);stroke-width:1.4"/><rect x="346" y="96" width="14" height="140" style="fill:#4A4F58;stroke:var(--ink);stroke-width:1.4"/>');
+ o+=mBeaker(50,96,380,156,"#CFE3F5",c[0]+.3,"",.13,13)+G(c[0]+.4,mX('<rect x="236" y="92" width="8" height="158" style="fill:#E8B060;fill-opacity:.7"/><line x1="240" y1="92" x2="240" y2="250" style="stroke:#E8793B;stroke-width:1.4;stroke-dasharray:4 3"/><rect x="52" y="117" width="184" height="132" style="fill:#B2D63F;fill-opacity:.12"/>'))+mBub(118,226,18,100,c[1]+.2,6,"#B2D63F")+mBub(344,226,18,100,c[1]+.4,6);
+ o+=G(c[0]+.8,MDEF+mX('<rect x="120" y="96" width="14" height="140" rx="2" style="fill:#3A3E45"/><rect x="120" y="96" width="14" height="140" rx="2" style="fill:url(#mgMt);stroke:#000;stroke-opacity:.4"/><rect x="346" y="96" width="14" height="140" rx="2" style="fill:#AEB6BE"/><rect x="346" y="96" width="14" height="140" rx="2" style="fill:url(#mgMt);stroke:#000;stroke-opacity:.4"/>'));
  o+=tt(127,84,"陽極 (+)",c[0]+.9,13,"hv")+tt(353,84,"陰極 (−)",c[0]+.9,13,"hv")+tt(127,62,"Cl₂ ↑",c[1]+.4,16,"hv")+tt(353,62,"H₂ ↑",c[1]+.4,16,"hv")+tt(180,200,"NaCl 水溶液",c[0]+1,12,"nm")+tt(300,200,"NaOH 水溶液",c[1]+.8,12,"nm")+tt(240,276,"陽イオン交換膜",c[0]+1.2,13,"hv")+G(c[1]+1,'<rect x="204" y="142" width="72" height="26" style="fill:#0F1B33;fill-opacity:.92"/>')+tt(240,160,"Na⁺ →",c[1]+1,15,"hv");
  o+=cd10(470,48,306,236,c[0]+.5)+tt(623,86,"陽極: 2Cl⁻ → Cl₂ + 2e⁻",c[0]+1,15,"hv")+tt(623,126,"陰極: 2H₂O + 2e⁻",c[1]+.2,15,"hv")+tt(623,150,"→ H₂ + 2OH⁻",c[1]+.4,15,"hv")+tt(623,196,"膜は Na⁺ だけを通す",c[1]+1,15,"nm")+tt(623,230,"→ 純度の高い NaOH",c[1]+1.4,15,"hv");return o;}),
 MS("工業的製法のまとめ",["無機化学で出てきた、おもな工業的製法を、表にまとめます。"],function(c){var o="",R=[["NH₃","ハーバー・ボッシュ法","N₂ + 3H₂ → 2NH₃ (Fe₃O₄ 触媒)"],["HNO₃","オストワルト法","NH₃ → NO → NO₂ → HNO₃ (Pt 触媒)"],["H₂SO₄","接触法","SO₂ → SO₃ → H₂SO₄ (V₂O₅ 触媒)"],["Na₂CO₃","アンモニアソーダ法","NaCl + NH₃ + CO₂ + H₂O"],["NaOH","イオン交換膜法","NaCl 水溶液の電気分解"],["Al","溶融塩電解","Al₂O₃ (氷晶石を加える)"],["Cu","電解精錬","粗銅を陽極 ・ 純銅を陰極"],["Fe","溶鉱炉","Fe₂O₃ + CO (コークス)"]];
@@ -256,7 +416,11 @@ M16.push(MS("まとめ",["第 16 回のまとめです。","鉄は、溶鉱炉�
 var M17=[
 {d:6,caps:[[0,"無機化学の最終回、第17回は、無機の総合、物質の推定です。"]],svg:title1("手がかりから 物質を決める")},
 MS("推定の手がかり",["物質の推定では、色、溶解性、気体の発生、炎色反応などを手がかりにして、候補を 1 つずつ、絞り込みます。","1 つの手がかりで決まらなくても、複数の手がかりを組み合わせると、1 つに決まります。"],function(c){var o="",R=[["色","Cu²⁺ 青 ・ Fe³⁺ 黄褐 ・ MnO₄⁻ 赤紫",c[0]+.3],["溶解性","水 ・ 酸 ・ 過剰の NH₃ 水 / NaOH に溶けるか",c[0]+.9],["気体の発生","においと性質 (NH₃ ・ H₂S ・ CO₂ など)",c[0]+1.5],["炎色反応","Na 黄 ・ K 赤紫 ・ Ca 橙赤 ・ Cu 青緑",c[1]]];
- R.forEach(function(r,i){var x=24+(i%2)*388,y=48+Math.floor(i/2)*110;o+=cd10(x,y,376,102,r[2])+tt(x+188,y+34,r[0],r[2]+.2,20,"hv")+tt(x+188,y+72,r[1],r[2]+.5,14,"nm");});
+ R.forEach(function(r,i){var x=24+(i%2)*388,y=48+Math.floor(i/2)*110;o+=cd10(x,y,376,102,r[2])+tt(x+188,y+34,r[0],r[2]+.2,20,"hv")+tt(x+188,y+72,r[1],r[2]+.5,14,"nm");
+  if(i===0)o+=mTube(x+300,y+8,"#2E7FE0",r[2]+.3,"",48,.25,null,12)+mTube(x+338,y+8,"#D8A850",r[2]+.4,"",48,.25,null,12);
+  if(i===1)o+=mTube(x+330,y+8,"#E8F1F8",r[2]+.3,"",48,.25,"#F6F6F2",12,{ph:10,sus:2});
+  if(i===2)o+=mTube(x+330,y+8,"#E8F1F8",r[2]+.3,"",48,.25,null,12,{bub:4});
+  if(i===3)o+=G(r[2]+.3,mX(mFlameB(x+340,y+58,r[2]+.3,.75,"#FFC21A")));});
  o+=pill13(150,282,500,"手がかりを組み合わせて 候補を絞る",c[1]+.8,16,OR13);return o;}),
 MS("例題 1 水溶液の推定",["Ag⁺、Cu²⁺、Fe³⁺、Zn²⁺ の水溶液が、A から D にあります。まず、色を見ると、A が青色、B が黄褐色です。A は銅(Ⅱ)イオン、B は鉄(Ⅲ)イオンです。","残りの C と D に、希塩酸を加えると、C だけに、白色沈殿ができます。C は銀イオンで、D は亜鉛イオンです。"],function(c){var o="",T=[["A","#2E6FD0",.75,"Cu²⁺",c[0]+.4],["B","#D9A84A",.75,"Fe³⁺",c[0]+.8],["C","#9CCBEA",.15,"Ag⁺",c[1]+.6],["D","#9CCBEA",.15,"Zn²⁺",c[1]+1.4]];
  T.forEach(function(t,i){var cx=64+i*96;o+=mTb(cx,86,70,t[1],t[2],t[4]-.3,false)+tt(cx,70,t[0],t[4]-.3,20,"hv")+tt(cx,226,t[3],t[4]+.4,18,"hv");});
@@ -272,7 +436,7 @@ MS("例題 3 白色粉末の推定",["塩化ナトリウム、炭酸ナトリウ
 askAdd(M17,ask({ans:"SO₄²⁻",q:"水溶液に BaCl₂ 水溶液を加えると白色沈殿ができ、塩酸を加えても溶けない。含まれる陰イオンは。|Cl⁻ ・ SO₄²⁻ ・ CO₃²⁻",cap:"ある水溶液に、塩化バリウム水溶液を加えると、白色沈殿ができました。この沈殿は、塩酸を加えても、溶けません。含まれる陰イオンは、何でしょうか。",
  ac:"答えは、硫酸イオンです。硫酸バリウムは、酸にも溶けない白色沈殿です。炭酸バリウムなら、塩酸に溶けて、二酸化炭素が発生します。",
  figQ:function(r){return ko(r,tt(40,150,"+ BaCl₂ → 白色沈殿",1,26,"hv","start")+tt(40,200,"塩酸を加えても 溶けない",1.6,22,"nm","start")+tt(40,246,"陰イオンは?",2.2,22,"nm","start"));},
- figA:function(r){return tt(40,150,"SO₄²⁻",r,34,"hv","start")+tt(40,198,"Ba²⁺ + SO₄²⁻ → BaSO₄ ↓",r+1,22,"nm","start")+tt(40,244,"酸にも溶けない白色沈殿",r+2,20,"hv","start");}}),5);
+ figA:function(r){return tt(40,150,"SO₄²⁻",r,34,"hv","start")+tt(40,198,"Ba²⁺ + SO₄²⁻ → BaSO₄ ↓",r+1,22,"nm","start")+tt(40,244,"酸にも溶けない白色沈殿",r+2,20,"hv","start")+mTube(400,156,"#E8F1F8",r+.6,"BaSO₄ + 塩酸",100,.25,"#F6F6F2",14,{ph:18,sus:6});}}),5);
 M17.push(MS("無機化学のまとめ",["無機化学の総まとめです。","周期表を土台にして、非金属元素、金属元素の順に、物質の性質と反応を学びました。","気体の発生と捕集、沈殿と錯イオン、金属イオンの分離と確認、そして工業的な製法まで、つながりを意識して、整理しましょう。","物質の推定では、色、溶解性、気体の発生を手がかりに、1 つずつ、絞り込んでいきます。"],function(c){var o="",R=[["非金属","ハロゲン ・ 酸素 ・ 硫黄 ・ 窒素 ・ リン ・ 炭素 ・ ケイ素",c[2]],["金属","アルカリ金属 ・ 2 族 ・ Al ・ 遷移元素 (Fe ・ Cu ・ Ag)",c[2]+1.2],["反応","気体の発生 ・ 沈殿 ・ 錯イオン ・ 系統分離 ・ 確認反応",c[2]+2.4],["推定","色 → 溶解性 → 気体 の手がかりで 1 つずつ絞る",c[3]]];
  R.forEach(function(r,i){var y=44+i*62;o+=cardR(24,y,752,52,r[2])+tt(40,y+33,r[0],r[2]+.2,17,"nm","start")+tt(150,y+32,r[1],r[2]+.5,15,"hv","start");});return o;}));
 /* ========== 無機化学 第2回 ハロゲン・貴ガス・水素 ========== */
@@ -282,18 +446,16 @@ var M2=[
 MS("ハロゲンの単体",["17 族のハロゲンは、価電子が 7 個で、1 価の陰イオンになりやすい元素です。単体は、二原子分子です。","フッ素 F₂ は淡黄色の気体、塩素 Cl₂ は黄緑色の気体、臭素 Br₂ は赤褐色の液体、ヨウ素 I₂ は黒紫色の固体です。","ヨウ素の固体は、加熱すると、液体にならずに気体になります。この性質を、昇華性といいます。"],function(c){var o="",i;
  o+=cd10(24,44,752,48,c[0]+.3)+tt(400,76,"F ・ Cl ・ Br ・ I : 価電子 7 個 → 1 価の陰イオン (X⁻) になりやすい",c[0]+.6,17,"hv");
  o+=mJar(50,116,100,120,"#E9E36A",c[1],"F₂","淡黄色 気体",6)+mJar(210,116,100,120,"#B2D63F",c[1]+.6,"Cl₂","黄緑色 気体",6);
- o+=G(c[1]+1.2,'<rect x="390" y="116" width="100" height="120" rx="6" style="fill:#B5502A;fill-opacity:.18;stroke:var(--ink);stroke-width:2.6"/><rect x="391.5" y="206" width="97" height="28.5" style="fill:#8E2F18;fill-opacity:.85"/>')+tt(440,258,"Br₂",c[1]+1.5,16,"hv")+tt(440,278,"赤褐色 液体",c[1]+1.7,13,"nm");
- for(i=0;i<4;i++)o+=bnc(392,118,488,200,4,"#B5502A",c[1]+1.4,30+i*9,26+i*7,410+i*20,130+i*14);
- o+=G(c[1]+1.8,'<rect x="570" y="116" width="100" height="120" rx="6" style="fill:#7A4AA8;fill-opacity:.08;stroke:var(--ink);stroke-width:2.6"/>');
- for(i=0;i<4;i++)o+=G(c[1]+2+i*.1,'<polygon points="'+(586+i*20)+',230 '+(596+i*20)+',214 '+(612+i*20)+',214 '+(602+i*20)+',230" style="fill:#2B1A3F;stroke:var(--ink);stroke-width:1"/>');
+ o+=mVial(395,130,90,106,"#6E1E10",.72,"#C0502A",c[1]+1.2)+mCloud(400,160,80,40,"#B5502A",c[1]+1.4,.22)+tt(440,258,"Br₂",c[1]+1.5,16,"hv")+tt(440,278,"赤褐色 液体",c[1]+1.7,13,"nm");
+ o+=mDish(620,226,110,null,c[1]+1.8);[[592,212,22],[618,206,26],[644,212,20],[630,220,16],[604,222,15]].forEach(function(q,i){o+=mCrys(q[0],q[1],q[2],"#2E2340",c[1]+2+i*.1,"rhomb");});
  o+=tt(620,258,"I₂",c[1]+2.2,16,"hv")+tt(620,278,"黒紫色 固体",c[1]+2.4,13,"nm");
- for(i=0;i<5;i++)o+=G(c[2]+i*.35,'<circle class="mv" style="--d:'+(c[2]+i*.35)+'s;--dur:2.4s;--mx:'+((i%2?8:-8))+'px;--my:-70px" cx="'+(600+i*16)+'" cy="208" r="6" fill="#7A4AA8" fill-opacity=".6"/>');
+ for(i=0;i<6;i++)o+=G(c[2]+i*.3,'<g class="mv" style="--d:'+(c[2]+i*.3)+'s;--dur:2.6s;--mx:'+((i%2?10:-10))+'px;--my:-80px"><ellipse cx="'+(594+i*10)+'" cy="200" rx="9" ry="6" fill="#9A5FD0" fill-opacity=".45"/></g>');
  o+=pill13(560,292,230,"昇華性: 固体 → 気体",c[2]+.6,14,OR13);return o;}),
 MS("酸化力と置換反応",["ハロゲンの単体は、相手から電子を奪う、酸化力が強い物質です。その強さは、F₂ > Cl₂ > Br₂ > I₂ の順です。","臭化カリウム水溶液に塩素を通すと、塩素が臭化物イオンを酸化して、臭素が遊離します。水溶液は、赤褐色になります。","2KBr + Cl₂ → 2KCl + Br₂ です。反対に、ヨウ素を臭化カリウム水溶液に加えても、反応は起こりません。"],function(c){var o="",V=[4,3,2,1],L=["F₂","Cl₂","Br₂","I₂"],i;
  o+=tt(80,62,"酸化力",c[0]+.2,16,"hv");
  for(i=0;i<4;i++)o+=G(c[0]+.4+i*.3,'<rect x="'+(50+i*72)+'" y="'+(250-V[i]*38)+'" width="56" height="'+(V[i]*38)+'" style="fill:'+["#E9E36A","#B2D63F","#B5502A","#7A4AA8"][i]+';fill-opacity:.85;stroke:var(--ink);stroke-width:1.2"/>')+tt(78+i*72,272,L[i],c[0]+.4+i*.3,16,"hv");
  o+=mAr(60,90,300,90,c[0]+1.6,RD13)+tt(180,80,"強い → 弱い",c[0]+1.8,13,"nm");
- o+=mBeaker(380,110,110,100,"#E8F1F8",c[1],"KBr 水溶液",.3,14)+tt(435,94,"+ Cl₂ を通す",c[1]+.3,14,"nm")+mAr(500,160,556,160,c[1]+.8)+mBeaker(566,110,110,100,"#B5502A",c[1]+1.2,"赤褐色 (Br₂)",.3,14);
+ o+=mBeaker(380,110,110,100,"#E8F1F8",c[1],"KBr 水溶液",.3,14)+mGT("M340 92 H430 V196",c[1]+.2)+mBub(422,194,16,62,c[1]+.4,7,"#B2D63F")+tt(360,80,"Cl₂",c[1]+.3,14,"hv")+mAr(500,160,556,160,c[1]+.8)+mBeaker(566,110,110,100,"#C0602A",c[1]+1.2,"赤褐色 (Br₂)",.3,14);
  o+=tt(570,262,"2KBr + Cl₂ → 2KCl + Br₂",c[2]+.2,15,"hv")+pill13(400,282,360,"I₂ + KBr 水溶液 → 変化なし",c[2]+1.6,15,TL13);return o;}),
 MS("ハロゲン化水素",["ハロゲンと水素の化合物を、ハロゲン化水素といいます。HF、HCl、HBr、HI があります。","水溶液は、HF だけが弱酸で、HCl、HBr、HI は強酸です。塩酸は、塩化水素の水溶液です。","沸点は、HCl、HBr、HI では、分子量が大きいほど高くなります。HF だけが飛びぬけて高いのは、分子間に水素結合ができるためです。","フッ化水素酸は、ガラスの主成分の二酸化ケイ素を溶かすので、ポリエチレンの容器に入れて保存します。"],function(c){var o="";
  o+=tt(200,62,"沸点 [℃]",c[2]+.2,14,"nm")+G(c[2],'<line x1="52" y1="250" x2="420" y2="250" style="stroke:var(--ink);stroke-width:2"/>');
@@ -303,25 +465,26 @@ MS("ハロゲン化水素",["ハロゲンと水素の化合物を、ハロゲン
  o+=cd10(440,166,336,104,c[3])+tt(608,196,"HF + SiO₂ → ガラスを溶かす",c[3]+.2,15,"hv")+tt(608,230,"ポリエチレン容器で 保存",c[3]+.6,15,"nm");
  return o;}),
 MS("ハロゲン化銀",["ハロゲン化物イオンに、硝酸銀水溶液を加えると、フッ化銀 AgF 以外は、沈殿ができます。","塩化銀 AgCl は白色、臭化銀 AgBr は淡黄色、ヨウ化銀 AgI は黄色の沈殿です。AgF は、水に溶けます。","アンモニア水に対しては、AgCl は溶けますが、AgBr は少ししか溶けず、AgI は溶けません。","これらは光で分解して銀を生じる感光性があり、臭化銀は、写真のフィルムに使われます。"],function(c){var o="",E=[["AgF","#E8F1F8",null,"溶ける"],["AgCl","#E8F1F8","#F4F4F4","溶ける"],["AgBr","#E8F1F8","#EFE59A","少し溶ける"],["AgI","#E8F1F8","#E8D23A","溶けない"]];
- E.forEach(function(e,i){var x=90+i*150;o+=mTube(x,66,e[1],c[0]+i*.3,"",110,.35,e[2]?null:null);
-  if(e[2])o+=mTube(x,66,e[1],c[1]+i*.2,"",110,.35,e[2]);o+=tt(x+17,206,e[0],c[1]+i*.2,17,"hv");
+ E.forEach(function(e,i){var x=90+i*150;o+=mTube(x,66,e[1],c[0]+i*.3,"",110,.35,null);
+  if(e[2])o+=mTube(x,66,e[1],c[1]+i*.2,"",110,.35,e[2],14,{pk:i<3?"cur":"pow",ph:20});o+=tt(x+17,206,e[0],c[1]+i*.2,17,"hv");
   o+=G(c[2]+i*.3,'<rect x="'+(x-32)+'" y="224" width="98" height="28" rx="14" style="fill:'+(i<2?TL13:i===2?OR13:RD13)+';fill-opacity:.18"/>')+tt(x+17,244,i===0?"水に溶ける":e[3],c[2]+i*.3,14,"hv");});
  o+=tt(400,276,"NH₃ 水 に対する 溶けやすさ",c[2]+1.4,14,"nm")+pill13(250,286,300,"感光性: 光で分解 → 銀 (写真フィルム)",c[3],14,OR13);return o;}),
 MS("塩素の性質",["塩素は、水に少し溶けて、一部が水と反応します。Cl₂ + H₂O ⇌ HCl + HClO です。","生じる次亜塩素酸 HClO は、強い酸化力をもち、殺菌や漂白に使われます。水道水の消毒や、漂白剤に利用されます。"],function(c){var o="";
  o+=mBeaker(40,90,120,130,"#B2D63F",c[0],"塩素水",.3,16);
  o+=mAr(176,155,240,155,c[0]+1)+cd10(250,70,300,64,c[0]+1.4)+tt(400,110,"Cl₂ + H₂O ⇌ HCl + HClO",c[0]+1.6,20,"hv")+tt(400,128,"",0,1);
  o+=mCard(250,152,300,60,c[1],"HClO (次亜塩素酸)","強い酸化力",RD13);
- o+=pill13(580,86,180,"殺菌 (水道水の消毒)",c[1]+1,14,TL13)+pill13(580,126,180,"漂白 (漂白剤)",c[1]+1.6,14,OR13);return o;}),
+ o+=pill13(580,86,180,"殺菌 (水道水の消毒)",c[1]+1,14,TL13)+pill13(580,126,180,"漂白 (漂白剤)",c[1]+1.6,14,OR13);
+ o+=G(c[1]+2,mX('<path d="M590 186 Q605 180 620 186 T650 186 V226 Q635 232 620 226 T590 226 Z" style="fill:#D2384A;stroke:#000;stroke-opacity:.3"/>'))+mAr(660,206,690,206,c[1]+2.4)+G(c[1]+2.8,mX('<path d="M700 186 Q715 180 730 186 T760 186 V226 Q745 232 730 226 T700 226 Z" style="fill:#F4F0E6;stroke:#000;stroke-opacity:.3"/>'))+tt(675,254,"色が消える (漂白)",c[1]+3,13,"nm");return o;}),
 MS("貴ガス",["18 族の貴ガスは、ヘリウム He、ネオン Ne、アルゴン Ar、クリプトン Kr、キセノン Xe などです。","最外殻電子の配置が安定で、ほとんど化合物をつくらず、1 個の原子で、分子としてふるまいます。価電子の数は 0 です。","沸点は非常に低く、He は −269 ℃ です。空気中には、アルゴンが約 0.93 % ふくまれます。","ヘリウムは気球、ネオンはネオンサイン、アルゴンは電球や溶接の保護ガスに使われます。"],function(c){var o="",i;
  o+=G(c[0]+.3,'<rect x="30" y="56" width="320" height="200" rx="8" class="card"/>');
- [["He","#E8C6F2"],["Ne","#F2A07A"],["Ar","#A9B7F2"],["Kr","#9ED8C8"],["Xe","#E8D88A"]].forEach(function(e,i){o+=bncG(36,62,344,250,13,c[0]+.5+i*.2,50+i*9,38+i*8,60+i*55,90+(i%3)*50,'<circle r="13" style="fill:'+e[1]+';stroke:var(--ink);stroke-width:1.4"/><text text-anchor="middle" y="4" style="font-size:11px;font-weight:700;fill:#222">'+e[0]+'</text>');});
- o+=tt(190,276,"1 原子で 安定 (単原子分子)",c[1],15,"hv");
+ [["He","#FFB8C8"],["Ne","#FF5A2A"],["Ar","#B48CFF"],["Kr","#E0DAFF"],["Xe","#8FB0FF"]].forEach(function(e,i){var y=84+i*36;o+=tt(66,y+5,e[0],c[0]+.5+i*.2,16,"hv")+mDisc(96,y,220,e[1],c[0]+.5+i*.2);});
+ o+=tt(190,262,"放電管で光らせた貴ガス",c[3],13,"nm");
+ o+=tt(190,286,"1 原子で 安定 (単原子分子)",c[1],15,"hv");
  o+=tt(580,62,"沸点 [℃]",c[2]+.2,14,"nm")+G(c[2],'<line x1="396" y1="250" x2="776" y2="250" style="stroke:var(--ink);stroke-width:2"/>');
  o+=mBars(414,70,46,250,[-269,-246,-186,-153,-108],["He","Ne","Ar","Kr","Xe"],.55,c[2]+.4,["#C8A0E0","#E88B64","#7F95E8","#6CC0AC","#D4C060"],function(v){return "−"+Math.abs(v);},280);
  o+=pill13(396,284,380,"He 気球 ・ Ne ネオンサイン ・ Ar 電球 溶接",c[3],13,OR13);return o;}),
 MS("水素",["水素 H₂ は、すべての気体の中で最も軽い、無色無臭の気体です。","亜鉛などに希硫酸を加えると、水素が発生します。Zn + H₂SO₄ → ZnSO₄ + H₂ です。","水素は、燃えて水になります。2H₂ + O₂ → 2H₂O です。空気と混ざった水素に点火すると、爆発的に燃えます。"],function(c){var o="",i;
- o+=mTube(80,70,"#E8F1F8",c[1]-.5,"希硫酸",160,.3)+G(c[1]-.2,'<polygon points="88,196 98,190 108,196 104,206 92,206" style="fill:#9AA3AD;stroke:var(--ink);stroke-width:1.4"/>')+tt(98,270,"+ Zn",c[1],14,"nm");
- for(i=0;i<7;i++)o+=G(c[1]+i*.35,'<circle class="mv" style="--d:'+(c[1]+i*.35)+'s;--dur:2.6s;--mx:'+((i%3-1)*5)+'px;--my:-90px" cx="'+(90+(i*9)%20)+'" cy="196" r="4.5" fill="#fff" fill-opacity=".8" stroke="var(--ink)" stroke-width="1"/>');
+ o+=mTube(80,70,"#E8F1F8",c[1]-.5,"希硫酸",160,.3,null,14,{bub:9})+mMetal(84,198,26,22,"#A9B3BE",c[1]-.2,"shot")+tt(98,270,"+ Zn",c[1],14,"nm");
  o+=tt(98,56,"H₂",c[0]+.4,20,"hv");
  o+=cd10(180,64,596,70,c[1]+.5)+tt(478,106,"Zn + H₂SO₄ → ZnSO₄ + H₂↑",c[1]+.8,22,"hv");
  o+=cd10(180,152,596,70,c[2])+tt(478,194,"2H₂ + O₂ → 2H₂O (燃焼)",c[2]+.3,22,"hv");
@@ -345,52 +508,57 @@ MS("酸素とオゾン",["16 族の酸素には、酸素 O₂ とオゾン O₃ 
  o+=mAr(280,120,386,120,c[1])+tt(333,106,"紫外線 ・ 放電",c[1]+.2,13,"nm")+tt(333,146,"3O₂ → 2O₃",c[1]+.4,15,"hv");
  o+=cd10(400,46,376,150,c[1]+.8)+mBond(540,128,570,98,c[1]+1)+mBond(570,98,600,128,c[1]+1)+mAt(540,128,17,"#E86A5A",c[1]+1,"O")+mAt(570,98,17,"#E86A5A",c[1]+1,"O")+mAt(600,128,17,"#E86A5A",c[1]+1,"O")+tt(588,170,"オゾン O₃ (淡青色 特異臭)",c[1]+1.2,15,"hv");
  o+=mCard(24,214,752,70,c[3]-1,"O₃ + 2KI + H₂O → I₂ + O₂ + 2KOH","ヨウ素が遊離して、ヨウ化カリウムデンプン紙が 青くなる",OR13);
- o+=tt(588,190,"強い酸化力",c[2],14,"hv");return o;}),
+ o+=tt(588,190,"強い酸化力",c[2],14,"hv");
+ o+=G(c[3]-.4,mX('<rect x="640" y="228" width="56" height="40" rx="2" style="fill:#F4F0E6;stroke:#000;stroke-opacity:.3"/>'))+G(c[3]+.4,mX('<rect x="640" y="228" width="56" height="40" rx="2" style="fill:#3B3FA8;fill-opacity:.92"/>'))+tt(735,254,"青紫色",c[3]+.6,13,"hv");return o;}),
 MS("硫黄の同素体",["硫黄の単体には、斜方硫黄、単斜硫黄、ゴム状硫黄という、同素体があります。","斜方硫黄と単斜硫黄は、S₈ という、8 個の原子が環になった分子でできています。常温では、斜方硫黄が安定です。","約 96 ℃ 以上で、斜方硫黄は単斜硫黄に変わり、約 119 ℃ で融解します。","融解した硫黄を、さらに加熱してから、冷水に注ぐと、鎖状に長くつながった、ゴム状硫黄になります。"],function(c){var o="",i;
  o+=cd10(24,44,244,200,c[0]+.3)+cd10(278,44,244,200,c[0]+.8)+cd10(532,44,244,200,c[0]+1.3);
  o+=tt(146,72,"斜方硫黄",c[0]+.5,18,"hv")+tt(400,72,"単斜硫黄",c[0]+1,18,"hv")+tt(654,72,"ゴム状硫黄",c[0]+1.5,18,"hv");
  o+=mS8(146,130,c[1],34,9)+mS8(400,130,c[1]+.3,34,9)+tt(146,190,"八面体状 黄色",c[1]+.5,14,"nm")+tt(400,190,"針状 淡黄色",c[1]+.7,14,"nm");
- o+=G(c[1]+.6,'<polygon points="146,198 168,214 146,232 124,214" style="fill:#E8C830;stroke:var(--ink);stroke-width:1.5"/>');
- for(i=0;i<4;i++)o+=G(c[1]+.8+i*.1,'<line x1="'+(366+i*22)+'" y1="204" x2="'+(380+i*22)+'" y2="236" style="stroke:#F0DC70;stroke-width:4;stroke-linecap:round"/>');
- for(i=0;i<9;i++)o+=mAt(580+i*14,110+(i%2?14:-6)+Math.sin(i)*8,8,"#B8862A",c[3]+i*.1);
+ o+=mCrys(134,220,28,"#E8C424",c[1]+.6,"rhomb")+mCrys(164,226,20,"#E8C424",c[1]+.7,"rhomb");
+ o+=mCrys(400,236,30,"#F0DC70",c[1]+.8,"needle");
+ o+=G(c[3],mX('<path d="M572 110 C600 80 620 140 650 108 S700 84 730 120" style="fill:none;stroke:#8A4E16;stroke-width:13;stroke-linecap:round;stroke-opacity:.92"/><path d="M572 110 C600 80 620 140 650 108 S700 84 730 120" style="fill:none;stroke:#E0A050;stroke-width:4;stroke-linecap:round;stroke-opacity:.6"/><path d="M582 146 C610 128 640 168 676 140 S716 128 726 150" style="fill:none;stroke:#8A4E16;stroke-width:11;stroke-linecap:round;stroke-opacity:.92"/><path d="M582 146 C610 128 640 168 676 140 S716 128 726 150" style="fill:none;stroke:#E0A050;stroke-width:3.4;stroke-linecap:round;stroke-opacity:.6"/>'));
  o+=tt(654,170,"鎖状 ・ 黄褐色 ・ 弾性",c[3]+1,14,"nm");
  o+=pill13(50,258,700,"斜方 ⇄ (96 ℃) ⇄ 単斜 → (119 ℃ 融解) → 加熱して 冷水へ → ゴム状",c[2],15,OR13);return o;}),
 MS("二酸化硫黄",["二酸化硫黄 SO₂ は、無色で刺激臭のある有毒な気体です。水に溶けると、弱い酸性を示します。","銅に熱した濃硫酸を加えたり、亜硫酸ナトリウムに希硫酸を加えたりしてつくります。","二酸化硫黄は、ふつう還元剤としてはたらきます。過マンガン酸カリウム水溶液に通すと、赤紫色が消えます。","また、還元作用で色素を無色にするので、漂白に使われます。"],function(c){var o="";
  o+=cd10(24,44,752,50,c[0]+.3)+tt(400,76,"無色 ・ 刺激臭 ・ 有毒 ・ 水に溶けやすい (弱い酸性)",c[0]+.6,17,"hv");
  o+=cd10(24,108,372,70,c[1])+tt(210,136,"Cu + 2H₂SO₄ → CuSO₄ + SO₂ + 2H₂O",c[1]+.3,15,"hv")+tt(210,162,"(加熱)",c[1]+.5,13,"nm");
  o+=cd10(404,108,372,70,c[1]+1)+tt(590,136,"Na₂SO₃ + H₂SO₄ → Na₂SO₄ + SO₂ + H₂O",c[1]+1.3,14,"hv")+tt(590,162,"(弱酸の塩に 強酸を加える)",c[1]+1.5,13,"nm");
- o+=mTube(130,196,"#8E2A7A",c[2],"KMnO₄ 水溶液",80,.3)+mAr(190,236,270,236,c[2]+.8)+tt(230,222,"+ SO₂",c[2]+.8,13,"nm")+mTube(290,196,"#EFE6EE",c[2]+1.4,"赤紫色が消える",80,.3);
+ o+=mTube(130,196,"#7A1E6E",c[2],"KMnO₄ 水溶液",80,.3)+mAr(186,236,256,236,c[2]+.8)+tt(221,222,"+ SO₂",c[2]+.8,13,"nm")+mGT("M262 180 H307 V262",c[2]+1.2)+mTube(290,196,"#F2EAF0",c[2]+1.4,"赤紫色が消える",80,.3,null,14,{bub:5});
  o+=pill13(500,236,260,"還元作用 → 漂白",c[3],16,TL13);return o;}),
 MS("硫化水素",["硫化水素 H₂S は、無色で腐卵臭のある有毒な気体です。水に溶けると、弱い酸性を示します。","硫化鉄(Ⅱ)に希硫酸を加えると、発生します。FeS + H₂SO₄ → FeSO₄ + H₂S です。","硫化水素は、金属イオンと結びついて、硫化物の沈殿をつくります。CuS と PbS は黒色、CdS は黄色です。","ZnS は、中性か塩基性の水溶液で、白色の沈殿になります。"],function(c){var o="";
  o+=cd10(24,44,752,48,c[0]+.3)+tt(400,76,"無色 ・ 腐卵臭 ・ 有毒 ・ 還元性",c[0]+.6,17,"hv");
  o+=cd10(24,104,752,46,c[1])+tt(400,134,"FeS + H₂SO₄ → FeSO₄ + H₂S↑",c[1]+.3,19,"hv");
- var E=[["Cu²⁺","#4DA3E0","#1B1B1B","CuS 黒",c[2]],["Pb²⁺","#E8F1F8","#1B1B1B","PbS 黒",c[2]+.8],["Cd²⁺","#E8F1F8","#F0D020","CdS 黄",c[2]+1.6],["Zn²⁺","#E8F1F8","#F4F4F4","ZnS 白",c[3]]];
- E.forEach(function(e,i){var x=150+i*140;o+=mTube(x,164,e[1],e[4],e[0],74,.3,e[2])+tt(x+17,284,e[3],e[4]+.4,15,"hv");});return o;}),
+ var E=[["Cu²⁺","#9CC6EA","#151515","CuS 黒",c[2]],["Pb²⁺","#E8F1F8","#151515","PbS 黒",c[2]+.8],["Cd²⁺","#E8F1F8","#F0C818","CdS 黄",c[2]+1.6],["Zn²⁺","#E8F1F8","#F4F4F4","ZnS 白",c[3]]];
+ E.forEach(function(e,i){var x=150+i*140;o+=mTube(x,164,e[1],e[4],e[0],74,.3,e[2],14,{ph:14,sus:4})+tt(x+17,284,e[3],e[4]+.4,15,"hv");});return o;}),
 MS("硫化水素と二酸化硫黄",["硫化水素と二酸化硫黄を混ぜると、硫黄が生じます。2H₂S + SO₂ → 3S + 2H₂O です。","硫化水素の硫黄原子は、酸化数が −2 から 0 に増えて、酸化されています。つまり、還元剤です。","二酸化硫黄の硫黄原子は、酸化数が +4 から 0 に減って、還元されています。この反応では、酸化剤としてはたらきます。"],function(c){var o="",i;
  o+=cd10(24,44,752,54,c[0]+.3)+tt(400,80,"2H₂S + SO₂ → 3S↓ + 2H₂O",c[0]+.6,24,"hv");
  o+=mJar(70,116,110,110,"#E8E0B0",c[0]+1,"H₂S","酸化数 −2",5)+tt(215,176,"+",c[0]+1,26,"hv")+mJar(250,116,110,110,"#DDE6EE",c[0]+1.4,"SO₂","酸化数 +4",5);
  o+=mAr(380,170,450,170,c[0]+2);
- o+=G(c[0]+2.4,'<rect x="470" y="116" width="110" height="110" rx="6" style="fill:#E8C830;fill-opacity:.15;stroke:var(--ink);stroke-width:2.6"/>');
- for(i=0;i<7;i++)o+=mAt(488+(i*13)%80,206-Math.floor(i/3)*10,6,"#E8C830",c[0]+2.6+i*.1);
+ o+=mJar(470,116,110,110,"#F4EDC8",c[0]+2.4,"","",-1)+G(c[0]+2.6,mX(mPptL(476,224,98,12,"#E8C424",c[0]+2.6,"pow",5)));
  o+=tt(525,248,"S (黄色の固体)",c[0]+2.8,15,"hv")+tt(525,268,"酸化数 0",c[0]+3,14,"nm");
  o+=pill13(610,130,160,"H₂S: 還元剤",c[1],15,TL13)+pill13(610,176,160,"SO₂: 酸化剤",c[2],15,RD13);return o;}),
 MS("硫酸の工業的製法",["硫酸は、接触法という方法で、つくられます。まず、硫黄を燃やして、二酸化硫黄にします。","次に、酸化バナジウム(Ⅴ)V₂O₅ を触媒として、二酸化硫黄を酸化して、三酸化硫黄にします。","三酸化硫黄は、濃硫酸に吸収させて発煙硫酸とし、これを希硫酸でうすめて、濃硫酸にします。"],function(c){var o="";
- var B=[["S","硫黄",MC.ae],["SO₂","二酸化硫黄",MC.nm],["SO₃","三酸化硫黄",MC.tm],["H₂SO₄","硫酸",MC.H]];
- B.forEach(function(b,i){var x=36+i*190;o+=G(c[Math.min(i<2?(i==0?0:0):(i==2?1:2),2)]+i*.2,'<rect x="'+x+'" y="80" width="130" height="62" style="fill:'+b[2]+';fill-opacity:.85;stroke:var(--ink);stroke-width:1.5"/>')+tt(x+65,108,b[0],c[0]+i*.4+.3,22,"hv")+tt(x+65,132,b[1],c[0]+i*.4+.4,13,"hv");
-  if(i<3)o+=mAr(x+138,111,x+182,111,c[Math.min(i,2)]+.6);});
- o+=tt(209,170,"S + O₂ → SO₂",c[0]+.8,16,"nm")+tt(400,194,"2SO₂ + O₂ → 2SO₃ (触媒 V₂O₅)",c[1]+.4,16,"hv")+tt(590,170,"SO₃ + H₂O → H₂SO₄",c[2]+.4,16,"nm");
- o+=pill13(150,240,500,"SO₃ は 濃硫酸に吸収 (発煙硫酸) → 希硫酸でうすめる",c[2]+1.2,15,OR13);return o;}),
+ var B=[["S","硫黄"],["SO₂","二酸化硫黄"],["SO₃","三酸化硫黄"],["H₂SO₄","濃硫酸"]],T=[c[0],c[0]+.8,c[1],c[2]];
+ B.forEach(function(b,i){var x=36+i*190,t=T[i];o+=cd10(x,52,130,112,t);
+  if(i===0)o+=mPowder(x+65,134,70,"#E8C424",t+.2);
+  if(i===1)o+=mJar(x+36,68,58,64,"#E8EEF2",t+.2,"","",3);
+  if(i===2)o+=mDish(x+65,134,78,null,t+.2)+mCrys(x+65,132,28,"#F4F4F4",t+.3,"needle");
+  if(i===3)o+=mBottle(x+42,72,"#EEE8D8",t+.2);
+  o+=tt(x+65,186,b[0],t+.3,20,"hv")+tt(x+65,206,b[1],t+.4,13,"nm");
+  if(i<3)o+=mAr(x+136,108,x+184,108,T[i+1]-.2);});
+ o+=tt(196,232,"S + O₂ → SO₂",c[0]+.8,14,"nm")+tt(386,232,"2SO₂ + O₂ → 2SO₃ (V₂O₅)",c[1]+.4,14,"hv")+tt(586,232,"SO₃ + H₂O → H₂SO₄",c[2]+.4,14,"nm");
+ o+=pill13(150,254,500,"SO₃ は 濃硫酸に吸収 (発煙硫酸) → 希硫酸でうすめる",c[2]+1.2,15,OR13);return o;}),
 MS("濃硫酸の性質",["濃硫酸には、吸湿性があり、気体の乾燥に使われます。また、有機物から水素と酸素を水の形で奪う、脱水作用があります。","揮発しにくい性質があり、塩化ナトリウムに加熱すると、揮発性の塩化水素を発生します。","熱した濃硫酸は、酸化力が強く、銅を溶かします。濃硫酸をうすめるときは、水に濃硫酸を少しずつ加えます。"],function(c){var o="";
  o+=mCard(24,46,372,102,c[0],"吸湿性 ・ 脱水作用","砂糖 (C₁₂H₂₂O₁₁) が 水を奪われて 黒い炭に",MC.tm);
- o+=G(c[0]+1,'<rect x="260" y="64" width="26" height="26" style="fill:#F4F0E6;stroke:var(--ink);stroke-width:1.2"/>')+mAr(292,77,322,77,c[0]+1.4)+G(c[0]+1.8,'<rect x="330" y="64" width="26" height="26" style="fill:#1B1B1B;stroke:var(--ink);stroke-width:1.2"/>');
- o+=mCard(404,46,372,102,c[1],"不揮発性","NaCl + H₂SO₄ → NaHSO₄ + HCl↑",MC.nm);
- o+=mCard(24,160,372,102,c[2],"酸化作用 (熱濃硫酸)","Cu + 2H₂SO₄ → CuSO₄ + SO₂ + 2H₂O",MC.H);
- o+=mCard(404,160,372,102,c[2]+2,"希釈の注意","水に 濃硫酸を 少しずつ 加える",MC.alk);return o;})
+ o+=mBeaker(262,74,38,46,"#F4F0E6",c[0]+1,"",.45)+mAr(306,98,330,98,c[0]+1.4)+mBeaker(338,74,38,46,null,c[0]+1.8,"",1)+G(c[0]+2,mX('<path d="M342 118 V62 Q347 52 352 60 Q357 48 362 58 Q368 50 372 62 V118 Z" style="fill:#151515;stroke:#555;stroke-width:1"/>'));
+ o+=mCard(404,46,372,102,c[1],"不揮発性","NaCl + H₂SO₄ → NaHSO₄ + HCl↑",MC.nm)+mTube(726,56,"#EEE8D8",c[1]+.4,"",80,.35,"#F4F4F4",12,{bub:5,ph:12,sus:0});
+ o+=mCard(24,160,372,102,c[2],"酸化作用 (熱濃硫酸)","Cu + 2H₂SO₄ → CuSO₄ + SO₂ + 2H₂O",MC.H)+mTube(340,166,"#8FB8E0",c[2]+.4,"",80,.35,"#C87533",12,{pk:"cur",ph:10,sus:0,bub:4});
+ o+=mCard(404,160,372,102,c[2]+2,"希釈の注意","水に 濃硫酸を 少しずつ 加える",MC.alk)+mBeaker(700,206,52,48,"#CFE3F5",c[2]+2.4,"",.4)+G(c[2]+2.6,mX('<path d="M726 168 L730 236" style="stroke:#CFE3F5;stroke-width:3.4;stroke-linecap:round;stroke-opacity:.85"/><path d="M745 178 Q735 186 729 196" style="fill:none;stroke:#EEE8D8;stroke-width:2.4"/>'));return o;})
 ];
 askAdd(M3,ask({ans:"硫黄 S(黄色の固体)",q:"硫化水素 H₂S と二酸化硫黄 SO₂ を混ぜると、何が生じるか。",cap:"硫化水素と二酸化硫黄を混ぜると、何が生じるでしょうか。",
  ac:"答えは、硫黄です。2H₂S + SO₂ → 3S + 2H₂O で、黄色の固体の硫黄が生じます。硫化水素が還元剤、二酸化硫黄が酸化剤としてはたらきます。",
  figQ:function(r){return ko(r,mJar(100,110,110,110,"#E8E0B0",1,"H₂S","",5)+tt(240,170,"+",1.4,26,"hv")+mJar(270,110,110,110,"#DDE6EE",1.6,"SO₂","",5)+tt(540,170,"何が 生じる?",3,26,"hv"));},
- figA:function(r){return tt(40,200,"2H₂S + SO₂ → 3S + 2H₂O",r,24,"hv","start")+tt(40,250,"硫黄 S (黄色の固体)",r+1.2,26,"hv","start");}}),8);
+ figA:function(r){return tt(40,200,"2H₂S + SO₂ → 3S + 2H₂O",r,24,"hv","start")+tt(40,250,"硫黄 S (黄色の固体)",r+1.2,26,"hv","start")+mDish(560,240,120,null,r+.6)+mPowder(560,236,84,"#E8C424",r+.8,false);}}),8);
 M3.push(MS("まとめ",["第 3 回のまとめです。","酸素の同素体はオゾンで、硫黄には、斜方硫黄、単斜硫黄、ゴム状硫黄があります。","二酸化硫黄は還元剤、硫化水素も還元剤で、両者が反応すると、硫黄が生じます。","硫酸は接触法でつくります。濃硫酸は、吸湿性、脱水作用、不揮発性、酸化作用をもちます。"],function(c){var o="",R=[["同素体","酸素 ↔ オゾン ・ 斜方 ・ 単斜 ・ ゴム状硫黄",c[1]],["SO₂ と H₂S","どちらも 還元剤 ・ 混ぜると S が生じる",c[2]],["硫酸の製法","接触法: S → SO₂ → SO₃ → H₂SO₄ (V₂O₅)",c[3]],["濃硫酸","吸湿 ・ 脱水 ・ 不揮発性 ・ 酸化作用",c[3]+1.6]];
  R.forEach(function(r,i){var y=44+i*62;o+=cardR(24,y,752,52,r[2])+tt(40,y+33,r[0],r[2]+.2,17,"nm","start")+tt(250,y+32,r[1],r[2]+.5,15,"hv","start");});return o;}));
 /* ========== 無機化学 第4回 窒素・リン ========== */
@@ -401,21 +569,22 @@ MS("窒素とアンモニアの合成",["窒素 N₂ は、空気の体積の約
  o+=cd10(24,44,300,170,c[0]+.3)+tt(174,70,"空気の体積",c[0]+.4,14,"nm");
  o+=G(c[0]+.6,'<rect x="44" y="90" width="'+(260*.78)+'" height="30" style="fill:'+NC+';fill-opacity:.9;stroke:var(--ink);stroke-width:1.2"/><rect x="'+(44+260*.78)+'" y="90" width="'+(260*.21)+'" height="30" style="fill:#E86A5A;fill-opacity:.9;stroke:var(--ink);stroke-width:1.2"/>')+tt(150,111,"N₂ 約 78 %",c[0]+.8,14,"hv")+tt(262,150,"O₂ 約 21 %",c[0]+1,13,"hv");
  o+=mBond(120,190,152,190,c[0]+1.4)+mBond(120,185,152,185,c[0]+1.4)+mBond(120,195,152,195,c[0]+1.4)+mAt(120,190,14,NC,c[0]+1.4,"N")+mAt(152,190,14,NC,c[0]+1.4,"N")+tt(236,196,"三重結合",c[0]+1.6,14,"hv");
- o+=cd10(344,44,432,170,c[1])+tt(560,76,"ハーバー・ボッシュ法",c[1]+.2,19,"hv")+tt(560,120,"N₂ + 3H₂ ⇌ 2NH₃",c[2]+.2,24,"hv")+tt(560,156,"触媒 Fe₃O₄ ・ 高温 ・ 高圧",c[2]+.6,15,"nm");
+ o+=cd10(344,44,432,170,c[1])+tt(560,76,"ハーバー・ボッシュ法",c[1]+.2,19,"hv")+tt(560,120,"N₂ + 3H₂ ⇌ 2NH₃",c[2]+.2,24,"hv")+tt(560,156,"触媒 Fe₃O₄ ・ 高温 ・ 高圧",c[2]+.6,15,"nm")+mMetal(526,170,70,26,"#2E2E30",c[2]+.8,"shot");
  o+=pill13(344,230,432,"空気中の N₂ と 水素から アンモニアを大量に生産",c[2]+1.2,14,OR13);return o;}),
 MS("アンモニア",["アンモニア NH₃ は、無色で刺激臭のある気体です。水に非常によく溶けて、弱い塩基性を示します。","塩化アンモニウムに、水酸化カルシウムを混ぜて加熱すると、発生します。弱い塩基の塩に、強い塩基を加えて、弱い塩基を追い出す反応です。","アンモニアで満たしたフラスコを水に向けて、水を少し入れると、水が吸い上げられて、噴水ができます。フェノールフタレインを加えた水は、塩基性で赤くなります。"],function(c){var o="";
  o+=mAt(110,92,17,NC,c[0]+.4,"N")+mAt(80,132,11,HC4,c[0]+.4,"H")+mAt(110,142,11,HC4,c[0]+.4,"H")+mAt(140,132,11,HC4,c[0]+.4,"H")+tt(46,100,"NH₃",c[0]+.6,17,"hv");
  o+=cd10(190,44,586,62,c[0]+.8)+tt(483,82,"NH₃ + H₂O ⇌ NH₄⁺ + OH⁻  (弱塩基性)",c[0]+1,18,"hv");
  o+=cd10(190,116,586,62,c[1])+tt(483,142,"2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2NH₃ + 2H₂O",c[1]+.3,17,"hv")+tt(483,166,"(加熱)",c[1]+.6,13,"nm");
- o+=G(c[2],'<circle cx="130" cy="204" r="38" style="fill:#E8F1F8;fill-opacity:.35;stroke:var(--ink);stroke-width:2.6"/><rect x="123" y="236" width="14" height="40" style="fill:#E8F1F8;fill-opacity:.35;stroke:var(--ink);stroke-width:2.2"/>');
- o+=mBeaker(80,262,100,56,"#E86A8A",c[2]+.4,"",.35,13);
- o+=G(c[2]+1,'<path d="M130 276 V196 M130 196 Q130 176 112 184 M130 196 Q130 176 148 184" style="fill:none;stroke:#E86A8A;stroke-width:4;stroke-linecap:round"/>');
+ o+=G(c[2],'<g transform="rotate(180 130 196)">'+mFlask(130,196,40,null,c[2])+'</g>')+mStand(52,300,108,176,c[2]);
+ o+=mBeaker(80,262,100,56,"#E85A8A",c[2]+.4,"",.35,13);
+ o+=G(c[2]+1,mX('<path d="M130 290 V180" style="stroke:#E85A8A;stroke-width:3;stroke-linecap:round"/><path d="M130 180 Q122 166 108 176 M130 180 Q138 166 152 176 M130 180 Q130 164 130 160" style="fill:none;stroke:#E85A8A;stroke-width:3.4;stroke-linecap:round"/>'));
+ o+=G(c[2]+1.6,mX('<path d="M100 206 A38 38 0 0 0 160 206 Z" style="fill:#E85A8A;fill-opacity:.7"/>'));
  o+=tt(300,226,"噴水: NH₃ が水に溶け フラスコ内の圧力が下がる",c[2]+.4,15,"hv","start")+tt(300,262,"フェノールフタレイン → 赤色 (塩基性)",c[2]+1.4,15,"nm","start"); return o;}),
 MS("アンモニアの検出",["アンモニアは、濃塩酸を近づけると、塩化アンモニウムの白煙を生じます。NH₃ + HCl → NH₄Cl です。","また、湿らせた赤色リトマス紙を、青色に変えます。"],function(c){var o="",i;
  o+=mJar(70,70,100,130,"#DDE6EE",c[0]-.5,"NH₃","",5)+mJar(250,70,100,130,"#F0E6C8",c[0]-.2,"濃塩酸 (HCl)","",5);
- for(i=0;i<9;i++)o+=G(c[0]+.4+i*.2,'<circle class="mv" style="--d:'+(c[0]+.4+i*.2)+'s;--dur:3s;--mx:'+((i%3-1)*14)+'px;--my:-50px" cx="'+(190+(i*7)%20)+'" cy="150" r="7" fill="#fff" fill-opacity=".85"/>');
+ for(i=0;i<10;i++)o+=G(c[0]+.4+i*.2,'<g class="mv" style="--d:'+(c[0]+.4+i*.2)+'s;--dur:3s;--mx:'+((i%3-1)*16)+'px;--my:-56px"><ellipse cx="'+(186+(i*7)%22)+'" cy="160" rx="13" ry="9" fill="#fff" fill-opacity=".6"/></g>');
  o+=tt(190,270,"NH₃ + HCl → NH₄Cl (白煙)",c[0]+1.2,17,"hv");
- o+=G(c[1],'<rect x="470" y="96" width="110" height="46" style="fill:#D8453A;stroke:var(--ink);stroke-width:1.5"/>')+mAr(592,119,650,119,c[1]+.6)+G(c[1]+1.2,'<rect x="662" y="96" width="110" height="46" style="fill:#3D6FD1;stroke:var(--ink);stroke-width:1.5"/>');
+ o+=G(c[1],mX('<path d="M480 92 L570 96 L568 146 L478 142 Z" style="fill:#D8453A;stroke:#000;stroke-opacity:.3"/>'))+mAr(592,119,650,119,c[1]+.6)+G(c[1]+1.2,mX('<path d="M672 92 L762 96 L760 146 L670 142 Z" style="fill:#3D6FD1;stroke:#000;stroke-opacity:.3"/><path d="M672 92 L700 93 L698 143 L670 142 Z" style="fill:#D8453A"/>'));
  o+=tt(525,168,"赤色リトマス紙",c[1]+.2,14,"nm")+tt(717,168,"青色に変わる",c[1]+1.4,14,"nm")+tt(620,214,"NH₃ が水に溶けて 塩基性",c[1]+1.6,15,"hv");return o;}),
 MS("窒素酸化物",["一酸化窒素 NO は無色の気体で、空気に触れると、すぐに酸化されて、赤褐色の二酸化窒素 NO₂ になります。2NO + O₂ → 2NO₂ です。","銅に希硝酸を加えると、一酸化窒素が発生します。3Cu + 8HNO₃ → 3Cu(NO₃)₂ + 2NO + 4H₂O です。","銅に濃硝酸を加えると、二酸化窒素が発生します。Cu + 4HNO₃ → Cu(NO₃)₂ + 2NO₂ + 2H₂O です。"],function(c){var o="";
  o+=mJar(60,60,100,120,"#DDE6EE",c[0],"NO","無色",5)+mAr(176,120,246,120,c[0]+1)+tt(211,106,"+ O₂",c[0]+1,14,"nm")+mJar(262,60,100,120,"#C0562B",c[0]+1.6,"NO₂","赤褐色",6);
@@ -423,22 +592,30 @@ MS("窒素酸化物",["一酸化窒素 NO は無色の気体で、空気に触�
  o+=cd10(400,130,376,68,c[2])+tt(588,156,"濃硝酸",c[2]+.2,15,"hv")+tt(588,182,"Cu + 4HNO₃ → Cu(NO₃)₂ + 2NO₂ + 2H₂O",c[2]+.5,13,"nm");
  o+=pill13(400,224,376,"希硝酸 → NO ・ 濃硝酸 → NO₂",c[2]+1.4,15,OR13);return o;}),
 MS("硝酸の工業的製法",["硝酸は、オストワルト法でつくられます。まず、白金を触媒に、アンモニアを酸化して、一酸化窒素にします。","一酸化窒素を、さらに酸化して二酸化窒素にし、これを水と反応させて、硝酸にします。"],function(c){var o="",B=[["NH₃","アンモニア",NC],["NO","一酸化窒素",MC.tm],["NO₂","二酸化窒素",MC.alk],["HNO₃","硝酸",MC.H]];
- B.forEach(function(b,i){var x=36+i*190,t0=i<2?c[0]+i*.4:c[1]+(i-2)*.4;o+=G(t0,'<rect x="'+x+'" y="76" width="130" height="62" style="fill:'+b[2]+';fill-opacity:.85;stroke:var(--ink);stroke-width:1.5"/>')+tt(x+65,104,b[0],t0+.2,22,"hv")+tt(x+65,128,b[1],t0+.3,13,"hv");if(i<3)o+=mAr(x+138,107,x+182,107,t0+.5);});
- o+=tt(180,166,"4NH₃ + 5O₂ → 4NO + 6H₂O",c[0]+.8,14,"nm")+tt(180,186,"(触媒 Pt)",c[0]+1,13,"nm")+tt(400,166,"2NO + O₂ → 2NO₂",c[1]+.2,14,"nm")+tt(640,166,"3NO₂ + H₂O → 2HNO₃ + NO",c[1]+.8,14,"nm");
- o+=pill13(200,226,400,"全体: NH₃ + 2O₂ → HNO₃ + H₂O",c[1]+1.6,16,OR13);return o;}),
+ B.forEach(function(b,i){var x=36+i*190,t0=i<2?c[0]+i*.4:c[1]+(i-2)*.4;o+=cd10(x,48,130,98,t0);
+  if(i<3)o+=mJar(x+36,64,58,66,["#E8EEF2","#E8EEF2","#C0562B"][i],t0+.2,"","",3);else o+=mBottle(x+42,62,"#E8E4CC",t0+.2).replace(/F4F0E6/,"F4F0E6");
+  o+=tt(x+65,166,b[0],t0+.2,18,"hv")+tt(x+65,184,b[1],t0+.3,12,"nm");if(i<3)o+=mAr(x+136,97,x+184,97,t0+.5);});
+ o+=tt(196,210,"4NH₃ + 5O₂ → 4NO + 6H₂O (Pt)",c[0]+.8,13,"nm")+tt(386,228,"2NO + O₂ → 2NO₂",c[1]+.2,13,"nm")+tt(596,210,"3NO₂ + H₂O → 2HNO₃ + NO",c[1]+.8,13,"nm");
+ o+=pill13(200,252,400,"全体: NH₃ + 2O₂ → HNO₃ + H₂O",c[1]+1.6,16,OR13);return o;}),
 MS("硝酸の性質",["硝酸は強酸で、酸化力が強く、水素よりイオン化傾向の小さい銅や銀も溶かします。","光や熱で分解して、二酸化窒素を生じるので、褐色のびんに入れて保存します。4HNO₃ → 4NO₂ + O₂ + 2H₂O です。","鉄、アルミニウム、ニッケルは、濃硝酸に入れると、表面に緻密な酸化被膜ができて、溶けなくなります。この状態を、不動態といいます。"],function(c){var o="";
  o+=mCard(24,46,372,100,c[0],"強酸 ・ 強い酸化力","Cu や Ag も 溶かす",MC.H)+mCard(404,46,372,100,c[1],"光・熱で分解","4HNO₃ → 4NO₂ + O₂ + 2H₂O (褐色びんで保存)",MC.alk);
- o+=mCard(24,160,752,100,c[2],"不動態","Fe ・ Al ・ Ni は 濃硝酸で 表面に酸化被膜ができ 溶けない",MC.tm);return o;}),
+ o+=mCard(24,160,752,100,c[2],"不動態","Fe ・ Al ・ Ni は 濃硝酸で 表面に酸化被膜ができ 溶けない",MC.tm);
+ o+=mTube(322,54,"#6FB08A",c[0]+.4,"",80,.32,null,12,{bub:4})+mCloud(318,40,40,20,"#C0562B",c[0]+.8,.35);
+ o+=mBottle(712,58,"#E8E4CC",c[1]+.4).replace(/#CFE3F5" stop-opacity="\.22/,'#CFE3F5" stop-opacity=".22');
+ o+=G(c[1]+.4,'<path d="M714 88 V124 Q714 130 720 130 H752 Q758 130 758 124 V88 Q758 76 742 70 H730 Q714 76 714 88 Z" style="fill:#6B3A12;fill-opacity:.45"/>');
+ o+=mTube(700,166,"#EEE8D8",c[2]+.4,"",86,.3,null,12)+mMetal(711,176,12,62,"#8E9AA6",c[2]+.5,"rod");return o;}),
 MS("リン",["15 族のリンの単体には、黄リンと赤リンという、同素体があります。","黄リンは、P₄ の分子からできた淡黄色の固体で、猛毒です。空気中で自然発火するため、水中に保存します。","赤リンは、多数の原子が結合した、赤褐色の粉末で、毒性は小さく、マッチの側薬に使われます。"],function(c){var o="",i;
  o+=cd10(24,44,372,200,c[0]+.3)+cd10(404,44,372,200,c[0]+.8)+tt(210,72,"黄リン (白リン)",c[1]-.4,18,"hv")+tt(590,72,"赤リン",c[2]-.4,18,"hv");
  o+=mBond(180,160,240,160,c[1])+mBond(180,160,210,110,c[1])+mBond(240,160,210,110,c[1])+mBond(180,160,210,138,c[1])+mBond(240,160,210,138,c[1])+mBond(210,110,210,138,c[1]);
  o+=mAt(180,160,13,"#F0D86A",c[1],"P")+mAt(240,160,13,"#F0D86A",c[1],"P")+mAt(210,110,13,"#F0D86A",c[1],"P")+mAt(210,138,13,"#F0D86A",c[1],"P");
- o+=tt(210,200,"P₄ (正四面体) ・ 猛毒",c[1]+.4,14,"nm")+pill13(130,214,160,"水中に保存",c[1]+1.2,14,TL13);
- for(i=0;i<8;i++)o+=mBond(480+i*30,150+(i%2)*30,510+i*30,150+((i+1)%2)*30,c[2]);for(i=0;i<9;i++)o+=mAt(480+i*30,150+(i%2)*30,11,"#B8433A",c[2],"P");
+ o+=tt(210,200,"P₄ (正四面体) ・ 猛毒",c[1]+.4,14,"nm")+pill13(60,214,160,"水中に保存",c[1]+1.2,14,TL13);
+ o+=mVial(300,112,70,110,"#9CC6EA",.35,null,c[1]+1,{inner:mX('<rect x="312" y="196" width="22" height="12" rx="5" style="fill:#F2E6A8;stroke:#000;stroke-opacity:.3"/><rect x="332" y="200" width="26" height="11" rx="5" style="fill:#EFE0A0;stroke:#000;stroke-opacity:.3"/><rect x="320" y="186" width="18" height="10" rx="4" style="fill:#F4EAB4;stroke:#000;stroke-opacity:.3"/>')});
+ for(i=0;i<7;i++)o+=mBond(436+i*30,150+(i%2)*30,466+i*30,150+((i+1)%2)*30,c[2]);for(i=0;i<8;i++)o+=mAt(436+i*30,150+(i%2)*30,11,"#B8433A",c[2],"P");
+ o+=mDish(718,184,84,null,c[2]+.4)+mPowder(718,180,60,"#9A2E22",c[2]+.6,false);
  o+=tt(590,214,"多数の原子が 結合 ・ 毒性 小",c[2]+.4,14,"nm")+tt(590,236,"マッチの側薬",c[2]+.8,14,"nm");return o;}),
 MS("リンの化合物",["リンを燃やすと、十酸化四リン P₄O₁₀ の白い粉末が生じます。吸湿性が強く、乾燥剤に使われます。","十酸化四リンを水に加えて、加熱すると、リン酸 H₃PO₄ になります。P₄O₁₀ + 6H₂O → 4H₃PO₄ です。","リン酸は 3 価の酸で、リン酸カルシウムなどが、窒素やカリウムとともに、肥料の三要素として使われます。"],function(c){var o="";
- o+=mCard(24,46,372,100,c[0],"十酸化四リン P₄O₁₀","白色粉末 ・ 吸湿性が強い → 乾燥剤",MC.nm);
- o+=mCard(404,46,372,100,c[1],"リン酸 H₃PO₄","P₄O₁₀ + 6H₂O → 4H₃PO₄",MC.tm);
+ o+=mCard(24,46,372,100,c[0],"十酸化四リン P₄O₁₀","白色粉末 ・ 吸湿性が強い → 乾燥剤",MC.nm)+mDish(330,100,70,null,c[0]+.4)+mPowder(330,96,50,"#F6F6F2",c[0]+.6,false);
+ o+=mCard(404,46,372,100,c[1],"リン酸 H₃PO₄","P₄O₁₀ + 6H₂O → 4H₃PO₄",MC.tm)+mBottle(716,58,"#F0EEE4",c[1]+.4);
  o+=cd10(24,160,752,100,c[2])+tt(400,192,"肥料の三要素",c[2]+.2,17,"hv");
  [["N","窒素",NC],["P","リン","#E8793B"],["K","カリウム","#8E6FD0"]].forEach(function(e,i){o+=mAt(240+i*160,230,20,e[2],c[2]+.6+i*.4,e[0])+tt(240+i*160+34,236,e[1],c[2]+.7+i*.4,15,"hv","start");});return o;})
 ];
@@ -470,17 +647,18 @@ MS("黒鉛の構造と性質",["黒鉛では、各炭素原子が、3 個の原�
 MS("一酸化炭素",["一酸化炭素 CO は、無色無臭の、有毒な気体です。血液中のヘモグロビンと強く結びついて、酸素の運搬を妨げます。","ギ酸に濃硫酸を加えて加熱すると、発生します。HCOOH → CO + H₂O です。濃硫酸が、脱水剤としてはたらきます。","空気中では、青白い炎をあげて燃えて、二酸化炭素になります。2CO + O₂ → 2CO₂ です。また、還元作用があり、鉄の製錬に使われます。"],function(c){var o="";
  o+=cd10(24,44,752,50,c[0]+.3)+tt(400,76,"無色 ・ 無臭 ・ 有毒 (ヘモグロビンと強く結合)",c[0]+.6,17,"hv");
  o+=cd10(24,108,372,62,c[1])+tt(210,138,"HCOOH → CO + H₂O",c[1]+.3,20,"hv")+tt(210,160,"(濃硫酸を加えて 加熱)",c[1]+.6,13,"nm");
- o+=cd10(404,108,372,62,c[2])+tt(590,138,"2CO + O₂ → 2CO₂ (青白い炎)",c[2]+.3,17,"hv")+tt(590,160,"還元作用",c[2]+.6,13,"nm");
+ o+=cd10(404,108,372,62,c[2])+tt(590,138,"2CO + O₂ → 2CO₂ (青白い炎)",c[2]+.3,17,"hv")+tt(590,160,"還元作用",c[2]+.6,13,"nm")+G(c[2]+.4,mX(mFlameB(750,166,c[2]+.4,.5,"#7FA8FF")));
  o+=cd10(24,184,752,60,c[2]+1.5)+tt(400,222,"Fe₂O₃ + 3CO → 2Fe + 3CO₂ (鉄の製錬)",c[2]+1.8,19,"hv");return o;}),
 MS("二酸化炭素",["二酸化炭素 CO₂ は、無色無臭の気体で、空気より重く、水に少し溶けて、弱い酸性を示します。","固体は、ドライアイスです。常圧では、液体にならずに、昇華します。","石灰石に塩酸を加えると、発生します。CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂ です。弱い酸の塩に、強い酸を加える反応です。"],function(c){var o="",i;
  o+=cd10(24,44,372,100,c[0]+.3)+tt(210,74,"無色 ・ 無臭 ・ 空気より重い",c[0]+.5,16,"hv")+tt(210,104,"CO₂ + H₂O ⇌ H₂CO₃ (弱い酸性)",c[0]+1,15,"nm")+tt(210,130,"",0,1);
- o+=G(c[1],'<rect x="460" y="120" width="40" height="40" style="fill:#EEF3F8;stroke:var(--ink);stroke-width:2"/><rect x="506" y="114" width="40" height="40" style="fill:#EEF3F8;stroke:var(--ink);stroke-width:2"/>')+tt(500,184,"ドライアイス",c[1]+.3,15,"hv");
- for(i=0;i<6;i++)o+=G(c[1]+.6+i*.3,'<circle class="mv" style="--d:'+(c[1]+.6+i*.3)+'s;--dur:2.6s;--mx:'+((i%3-1)*18)+'px;--my:-60px" cx="'+(470+i*14)+'" cy="112" r="6" fill="#fff" fill-opacity=".6"/>');
- o+=tt(500,214,"昇華 (固体 → 気体)",c[1]+.8,14,"nm");
+ o+=mCrys(470,140,38,"#F2F6FA",c[1],"cube")+mCrys(512,146,32,"#EEF3F8",c[1]+.1,"cube")+tt(492,200,"ドライアイス",c[1]+.3,15,"hv");
+ for(i=0;i<6;i++)o+=G(c[1]+.6+i*.3,'<g class="mv" style="--d:'+(c[1]+.6+i*.3)+'s;--dur:2.8s;--mx:'+((i%2?1:-1)*(18+i*4))+'px;--my:20px"><ellipse cx="'+(480+i*8)+'" cy="160" rx="16" ry="7" fill="#fff" fill-opacity=".35"/></g>');
+ o+=tt(492,222,"昇華 (固体 → 気体)",c[1]+.8,14,"nm");
+ o+=mTube(600,96,"#E8F1F8",c[2],"石灰石 + 塩酸",104,.35,null,13,{bub:7})+mMetal(604,168,26,22,"#E6E2D8",c[2]+.1,"shot")+mGT("M617 90 V72 H710 V180",c[2]+.4)+mTube(693,96,"#F2F2F2",c[2]+.8,"石灰水",104,.35,"#F6F6F6",13,{bub:4,ph:8,sus:10});
  o+=cd10(24,160,372,74,c[2])+tt(210,194,"CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂",c[2]+.3,15,"hv")+tt(210,220,"(弱酸の塩 + 強酸)",c[2]+.6,13,"nm");return o;}),
 MS("二酸化炭素と石灰水",["二酸化炭素を石灰水に通すと、炭酸カルシウムの白色沈殿が生じて、白く濁ります。CO₂ + Ca(OH)₂ → CaCO₃ + H₂O です。","さらに二酸化炭素を通し続けると、沈殿が、炭酸水素カルシウムになって溶けて、再び透明になります。CaCO₃ + CO₂ + H₂O → Ca(HCO₃)₂ です。"],function(c){var o="";
- o+=mTube(100,84,"#E8F1F8",c[0],"石灰水",120,.3)+mAr(158,150,238,150,c[0]+.8)+tt(198,136,"+ CO₂",c[0]+.8,14,"nm")+mTube(250,84,"#F2F2F2",c[0]+1.4,"白濁",120,.3,"#F4F4F4")+tt(267,250,"CaCO₃ の沈殿",c[0]+1.6,13,"nm");
- o+=mAr(308,150,388,150,c[1])+tt(348,136,"さらに CO₂",c[1],14,"nm")+mTube(400,84,"#E8F1F8",c[1]+.8,"再び透明",120,.3)+tt(417,250,"Ca(HCO₃)₂ (溶ける)",c[1]+1,13,"nm");
+ o+=mTube(100,84,"#E8F1F8",c[0],"石灰水",120,.3)+mAr(158,150,238,150,c[0]+.8)+tt(198,136,"+ CO₂",c[0]+.8,14,"nm")+mTube(250,84,"#F2F2F2",c[0]+1.4,"白濁",120,.3,"#F6F6F6",14,{ph:8,sus:12,bub:4})+tt(267,250,"CaCO₃ の沈殿",c[0]+1.6,13,"nm");
+ o+=mAr(308,150,388,150,c[1])+tt(348,136,"さらに CO₂",c[1],14,"nm")+mTube(400,84,"#E8F1F8",c[1]+.8,"再び透明",120,.3,null,14,{bub:5})+tt(417,250,"Ca(HCO₃)₂ (溶ける)",c[1]+1,13,"nm");
  o+=cd10(500,70,276,60,c[0]+.4)+tt(638,106,"CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O",c[0]+.6,14,"hv");
  o+=cd10(500,146,276,60,c[1]+.4)+tt(638,182,"CaCO₃ + CO₂ + H₂O → Ca(HCO₃)₂",c[1]+.6,14,"hv");return o;}),
 MS("ケイ素の単体",["ケイ素 Si は、地殻中に、酸素に次いで多く存在する元素で、単体は、天然には存在しません。","単体は灰色で金属光沢があり、ダイヤモンドと同じ構造の、共有結合の結晶です。電気伝導性が、金属と絶縁体の中間なので、半導体として、集積回路や太陽電池に使われます。","二酸化ケイ素をコークスで還元して得られます。SiO₂ + 2C → Si + 2CO です。"],function(c){var o="",i,j;
@@ -488,18 +666,26 @@ MS("ケイ素の単体",["ケイ素 Si は、地殻中に、酸素に次いで�
  o+=G(c[0]+.8,'<rect x="44" y="90" width="'+(260*.47)+'" height="26" style="fill:#E86A5A;fill-opacity:.9;stroke:var(--ink);stroke-width:1.2"/><rect x="'+(44+260*.47)+'" y="90" width="'+(260*.28)+'" height="26" style="fill:#8E96A4;fill-opacity:.9;stroke:var(--ink);stroke-width:1.2"/><rect x="'+(44+260*.75)+'" y="90" width="'+(260*.25)+'" height="26" style="fill:#4A5060;stroke:var(--ink);stroke-width:1.2"/>')+tt(100,108,"O 約 46 %",c[0]+1,12,"hv")+tt(200,108,"Si 約 28 %",c[0]+1,12,"hv");
  for(i=0;i<4;i++)for(j=0;j<3;j++)o+=mAt(90+i*52,150+j*28,9,"#8E96A4",c[1]-.4+(i+j)*.06,"Si");
  o+=tt(174,236,"ダイヤモンド型 共有結合の結晶",c[1],13,"nm");
- o+=cd10(336,44,440,100,c[1]+.4)+tt(556,76,"灰色 ・ 金属光沢 ・ 半導体",c[1]+.6,17,"hv")+tt(556,108,"集積回路 ・ 太陽電池",c[1]+1,15,"nm")+tt(556,132,"",0,1);
+ o+=cd10(336,44,440,100,c[1]+.4)+mMetal(690,60,70,54,"#7E8794",c[1]+.8,"blk")+tt(520,76,"灰色 ・ 金属光沢 ・ 半導体",c[1]+.6,17,"hv")+tt(520,108,"集積回路 ・ 太陽電池",c[1]+1,15,"nm")+tt(556,132,"",0,1);
  o+=cd10(336,158,440,86,c[2])+tt(556,194,"SiO₂ + 2C → Si + 2CO",c[2]+.3,22,"hv")+tt(556,224,"(電気炉で 還元)",c[2]+.6,14,"nm");return o;}),
 MS("二酸化ケイ素とケイ酸",["二酸化ケイ素 SiO₂ は、石英や水晶、ケイ砂として存在する、共有結合の結晶です。酸に溶けませんが、フッ化水素酸には溶けます。","水酸化ナトリウムと融解すると、ケイ酸ナトリウムになります。SiO₂ + 2NaOH → Na₂SiO₃ + H₂O です。これに水を加えて熱したものが、水ガラスです。","水ガラスに塩酸を加えると、白色ゲル状のケイ酸 H₂SiO₃ が生じます。これを加熱して脱水したものが、シリカゲルで、乾燥剤に使われます。"],function(c){var o="";
- o+=cd10(24,44,752,50,c[0]+.3)+tt(400,76,"SiO₂ + 4HF → SiF₄ + 2H₂O (HF には 溶ける)",c[0]+.6,17,"hv");
- var B=[["SiO₂",MC.metal],["Na₂SiO₃",MC.tm],["H₂SiO₃",MC.nm],["SiO₂·nH₂O",MC.noble]],L=["シリカ","水ガラス","ケイ酸 (ゲル)","シリカゲル"];
- B.forEach(function(b,i){var x=36+i*190,t0=i<2?c[1]+i*.5:c[2]+(i-2)*.8;o+=G(t0,'<rect x="'+x+'" y="116" width="130" height="62" style="fill:'+b[1]+';fill-opacity:.85;stroke:var(--ink);stroke-width:1.5"/>')+tt(x+65,142,b[0],t0+.2,i==3?14:19,"hv")+tt(x+65,166,L[i],t0+.3,13,"hv");if(i<3)o+=mAr(x+138,147,x+182,147,t0+.5);});
- o+=tt(209,208,"+ 2NaOH (融解)",c[1]+.6,13,"nm")+tt(400,208,"+ HCl",c[2]+.2,13,"nm")+tt(590,208,"加熱して 脱水",c[2]+1,13,"nm");
- o+=pill13(250,240,300,"シリカゲル → 乾燥剤",c[2]+1.6,15,OR13);return o;}),
+ o+=cd10(24,40,752,40,c[0]+.3)+tt(400,66,"SiO₂ + 4HF → SiF₄ + 2H₂O (HF には 溶ける)",c[0]+.6,16,"hv");
+ var B=["SiO₂","Na₂SiO₃","H₂SiO₃","SiO₂·nH₂O"],L=["石英 (シリカ)","水ガラス","ケイ酸 (ゲル)","シリカゲル"],T=[c[1],c[1]+.5,c[2],c[2]+.8];
+ B.forEach(function(b,i){var x=36+i*190,t0=T[i];o+=cd10(x,104,130,92,t0);
+  if(i===0)o+=mCrys(x+50,150,30,"#E8EEF4",t0+.2,"hex")+mCrys(x+82,158,22,"#E0E8F0",t0+.3,"hex");
+  if(i===1)o+=mBeaker(x+40,118,50,64,"#D8E8D0",t0+.2,"",.35);
+  if(i===2)o+=mBeaker(x+40,118,50,64,"#E8F1F8",t0+.2,"",.3,14,{ppt:"#F4F4F0",pk:"gel",ph:30,sus:0});
+  if(i===3)o+=mDish(x+65,182,96,null,t0+.2)+mMetal(x+30,150,70,26,"#9CC6EA",t0+.3,"shot");
+  o+=tt(x+65,216,b,t0+.2,i==3?14:17,"hv")+tt(x+65,234,L[i],t0+.3,12,"nm");if(i<3)o+=mAr(x+136,150,x+184,150,T[i+1]-.2);});
+ o+=tt(209,92,"+ 2NaOH (融解)",c[1]+.6,13,"nm")+tt(400,92,"+ HCl",c[2]+.2,13,"nm")+tt(590,92,"加熱して 脱水",c[2]+1,13,"nm");
+ o+=pill13(250,256,300,"シリカゲル → 乾燥剤",c[2]+1.6,15,OR13);return o;}),
 MS("ガラスとセラミックス",["ガラスは、ケイ砂、炭酸ナトリウム、石灰石などを融解してつくります。規則正しい結晶ではない、非晶質で、決まった融点がありません。","高純度の二酸化ケイ素は、光ファイバーに使われます。粘土などを焼き固めた、陶磁器やセメントも、ケイ素の化合物をおもな成分とします。"],function(c){var o="";
  o+=mCard(24,50,372,120,c[0],"ガラス","SiO₂ + Na₂CO₃ + CaCO₃ を融解 ・ 非晶質 ・ 融点なし",MC.tm);
  o+=mCard(404,50,372,120,c[1],"光ファイバー","高純度の SiO₂ ・ 光を通して 通信",MC.nm);
- o+=mCard(24,184,752,80,c[1]+1.4,"陶磁器 ・ セメント","粘土など ケイ素の化合物が おもな成分 (ファインセラミックスも)",MC.ae);return o;})
+ o+=mCard(24,184,752,80,c[1]+1.4,"陶磁器 ・ セメント","粘土など ケイ素の化合物が おもな成分 (ファインセラミックスも)",MC.ae);
+ o+=mBeaker(320,66,44,52,null,c[0]+.4,"",1)+mErl(276,66,40,54,null,c[0]+.5);
+ o+=G(c[1]+.4,mX('<path d="M610 100 C660 60 700 130 760 84" style="fill:none;stroke:#2B3A55;stroke-width:9;stroke-linecap:round"/><path d="M610 100 C660 60 700 130 760 84" style="fill:none;stroke:#7FE0FF;stroke-width:3;stroke-linecap:round"/><circle cx="760" cy="84" r="6" style="fill:#BFF2FF;fill-opacity:.85"/>'));
+ o+=G(c[1]+1.8,mX('<path d="M672 202 H736 Q734 246 704 248 Q674 246 672 202 Z" style="fill:#F4F0E6;stroke:#000;stroke-opacity:.3"/><path d="M736 212 Q752 214 748 226 Q744 236 732 232" style="fill:none;stroke:#F4F0E6;stroke-width:4"/><path d="M676 212 H732" style="stroke:#3F7FD0;stroke-width:3"/>'));return o;})
 ];
 askAdd(M5,ask({ans:"白濁したあと、透明に戻る",q:"石灰水に二酸化炭素を通し続けると、水溶液はどう変化するか。",cap:"石灰水に、二酸化炭素を通し続けると、水溶液は、どう変化するでしょうか。",
  ac:"答えは、白濁したあと、透明に戻ります。はじめは、炭酸カルシウムが沈殿して白く濁り、さらに二酸化炭素を通すと、炭酸水素カルシウムとなって溶けます。",
@@ -510,34 +696,48 @@ M5.push(MS("まとめ",["第 5 回のまとめです。","炭素の同素体に�
 /* ========== 無機化学 第6回 気体の発生と捕集 ========== */
 function mFlame(x,y,t,s){s=s||1;return G(t,'<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 0 C-14 -10 -14 -30 0 -52 C4 -36 16 -30 12 -12 C10 -4 6 0 0 0 Z" style="fill:#F28C28"/><path d="M0 0 C-7 -6 -7 -16 0 -28 C3 -18 9 -14 6 -6 C5 -2 3 0 0 0 Z" style="fill:#F7D23A"/></g>');}
 function mStroke(d,t,w){return G(t,'<path d="'+d+'" style="fill:none;stroke:var(--ink);stroke-width:'+(w||2.6)+';stroke-linecap:round;stroke-linejoin:round"/>');}
-/* 発生装置: kind A=固体の加熱 B=常温で固体+液体 C=加熱をともなう液体+固体 */
-function mApp(kind,x,y,t){var o="";
- if(kind==="A"){o+=G(t,'<g transform="translate('+x+' '+y+') rotate(-12)"><rect x="-10" y="-13" width="64" height="26" style="fill:#F4F0E6;fill-opacity:.7"/><path d="M-62 -14 H44 A14 14 0 0 1 44 14 H-62" style="fill:none;stroke:var(--ink);stroke-width:2.6"/><rect x="-56" y="-9" width="14" height="18" style="fill:#8E9AA6;stroke:var(--ink);stroke-width:1.6"/></g>');
-  o+=mStroke('M'+(x-52)+' '+(y+14)+' L'+(x-84)+' '+(y+12)+' V'+(y+58),t)+mFlame(x+20,y+66,t+.3,.9)+G(t,'<rect x="'+(x+8)+'" y="'+(y+72)+'" width="26" height="12" style="fill:#8E9AA6;stroke:var(--ink);stroke-width:1.6"/>');}
- else{o+=G(t,'<path d="M'+(x-12)+' '+(y-14)+' V'+(y-34)+' H'+(x+12)+' V'+(y-14)+'" style="fill:none;stroke:var(--ink);stroke-width:2.6"/><circle cx="'+x+'" cy="'+y+'" r="30" style="fill:#E8F1F8;fill-opacity:.25;stroke:var(--ink);stroke-width:2.6"/><path d="M'+(x-27)+' '+(y+8)+' Q'+x+' '+(y+2)+' '+(x+27)+' '+(y+8)+' A30 30 0 0 1 '+(x-27)+' '+(y+8)+' Z" style="fill:#6FA8D8;fill-opacity:.55"/><rect x="'+(x-14)+'" y="'+(y-40)+'" width="28" height="8" style="fill:#8E9AA6;stroke:var(--ink);stroke-width:1.6"/>');
-  o+=mStroke('M'+(x-6)+' '+(y-66)+' L'+(x-16)+' '+(y-100)+' H'+(x+16)+' L'+(x+6)+' '+(y-66)+' V'+(y-36),t)+G(t,'<rect x="'+(x-3)+'" y="'+(y-62)+'" width="6" height="22" style="fill:#6FA8D8;fill-opacity:.7"/>');
-  o+=mStroke('M'+(x+8)+' '+(y-36)+' V'+(y-52)+' H'+(x+60)+' V'+(y+20),t);
-  if(kind==="C")o+=mFlame(x,y+64,t+.3,.9)+G(t,'<rect x="'+(x-13)+'" y="'+(y+70)+'" width="26" height="12" style="fill:#8E9AA6;stroke:var(--ink);stroke-width:1.6"/>');}
+/* 発生装置(実物らしく): kind A=固体の加熱 B=常温で固体+液体 C=加熱をともなう液体+固体。x,y はフラスコ(試験管)の中心 */
+function mApp(kind,x,y,t,op){op=op||{};var o="";
+ if(kind==="A"){
+  o+=mStand(x+92,y+96,x+40,y-6,t);
+  o+=G(t,'<g transform="rotate(-100 '+x+' '+y+')">'+mTube(x-17,y-62,null,t,"",124,1)+'</g>');
+  o+=G(t+.2,mX('<path d="M'+(x-14)+' '+(y+12)+' Q'+(x+16)+' '+(y+4)+' '+(x+52)+' '+(y+2)+' L'+(x+54)+' '+(y+12)+' Q'+(x+20)+' '+(y+20)+' '+(x-14)+' '+(y+20)+' Z" style="fill:#F2EEE2;stroke:#000;stroke-opacity:.25"/>'));
+  o+=G(t,mX('<rect x="'+(x-70)+'" y="'+(y-14)+'" width="14" height="24" rx="3" transform="rotate(-10 '+(x-63)+' '+(y-2)+')" style="fill:#8A6A4A;stroke:#000;stroke-opacity:.3"/>'))+mGT('M'+(x-70)+' '+(y-2)+' H'+(x-92)+' V'+(y-70),t);
+  o+=mBurner(x+20,y+96,t+.2,.8,"blue");}
+ else{
+  if(kind==="C")o+=mStand(x+66,y+92,x+24,y-46,t)+G(t,mX('<path d="M'+(x-34)+' '+(y+34)+' H'+(x+34)+'" style="stroke:#9AA3AD;stroke-width:3"/><path d="M'+(x-30)+' '+(y+36)+' L'+(x-36)+' '+(y+92)+' M'+(x+30)+' '+(y+36)+' L'+(x+36)+' '+(y+92)+'" style="stroke:#6B7480;stroke-width:3"/>'))+mBurner(x,y+92,t+.2,.5,"blue");
+  o+=mFlask(x,y,30,op.liq||"#6FA8D8",t,.62,{solid:op.sol||"#5E6670",bub:5});
+  if(kind==="B")o+=mGT('M'+(x-8)+' '+(y-100)+' V'+(y+18),t)+G(t,mX('<path d="M'+(x-26)+' '+(y-122)+' Q'+(x-8)+' '+(y-116)+' '+(x-8)+' '+(y-100)+' H'+(x-8)+' M'+(x+10)+' '+(y-122)+' Q'+(x-8)+' '+(y-116)+' '+(x-8)+' '+(y-100)+'" style="fill:none;stroke:var(--ink);stroke-width:2"/><path d="M'+(x-26)+' '+(y-122)+' Q'+(x-8)+' '+(y-96)+' '+(x+10)+' '+(y-122)+' Z" style="fill:#CFE3F5;fill-opacity:.2;stroke:var(--ink);stroke-width:2"/>'));
+  else o+=mGT('M'+(x-6)+' '+(y-76)+' V'+(y-36),t)+G(t,mX('<path d="M'+(x-20)+' '+(y-104)+' H'+(x+8)+' V'+(y-94)+' L'+(x-2)+' '+(y-82)+' H'+(x-10)+' L'+(x-20)+' '+(y-94)+' Z" style="fill:#CFE3F5;fill-opacity:.2;stroke:var(--ink);stroke-width:2"/><path d="M'+(x-19)+' '+(y-98)+' H'+(x+7)+' V'+(y-94)+' L'+(x-2)+' '+(y-84)+' H'+(x-10)+' L'+(x-19)+' '+(y-94)+' Z" style="fill:#E8D8A0;fill-opacity:.8"/><rect x="'+(x-15)+'" y="'+(y-80)+'" width="18" height="5" rx="2" style="fill:#3B4250"/>'));
+  o+=G(t,mX('<rect x="'+(x-12)+'" y="'+(y-66)+'" width="24" height="10" rx="3" style="fill:#8A6A4A;stroke:#000;stroke-opacity:.3"/>'))+mGT('M'+(x+6)+' '+(y-60)+' V'+(y-76)+' H'+(x+56),t);}
  return o;}
+/* 集気びん(ふたなし): inv=逆さ、wf=水の割合(上から) */
+function mCyl(x,y,w,h,t,inv,wf,gas){var o=MDEF,d=inv?'M'+x+' '+(y+h)+' V'+(y+8)+' Q'+x+' '+y+' '+(x+8)+' '+y+' H'+(x+w-8)+' Q'+(x+w)+' '+y+' '+(x+w)+' '+(y+8)+' V'+(y+h):'M'+x+' '+y+' V'+(y+h-8)+' Q'+x+' '+(y+h)+' '+(x+8)+' '+(y+h)+' H'+(x+w-8)+' Q'+(x+w)+' '+(y+h)+' '+(x+w)+' '+(y+h-8)+' V'+y;
+ if(gas)o+=G(t,'<rect x="'+(x+1.5)+'" y="'+(y+1.5)+'" width="'+(w-3)+'" height="'+(h-3)+'" rx="6" style="fill:'+gas+';fill-opacity:.35"/>');
+ if(wf)o+=G(t,'<rect x="'+(x+1.5)+'" y="'+(y+h*(1-wf))+'" width="'+(w-3)+'" height="'+(h*wf-1.5)+'" style="fill:#6FA8D8;fill-opacity:.55"/>');
+ return mX(o+mGlass(d,t,mHL(x+6,y+10,x+6,y+h-10,.45,2.4)));}
+/* 水槽 */
+function mTrough(x,y,w,h,t,f){var o=MDEF,ly=y+h*(f||.35);return mX(o+G(t,'<rect x="'+(x+1.5)+'" y="'+ly+'" width="'+(w-3)+'" height="'+(y+h-ly-1.5)+'" style="fill:#6FA8D8;fill-opacity:.55"/><path d="M'+x+' '+ly+' H'+(x+w)+'" style="stroke:#fff;stroke-opacity:.4"/>')+mGlass('M'+x+' '+y+' V'+(y+h)+' H'+(x+w)+' V'+y,t));}
+/* 洗気びん: 長い管から入り、短い管から出る */
+function mWash(x,y,col,t){var o=mVial(x,y,52,74,col,.4,null,t);return o+mGT('M'+(x+18)+' '+(y-30)+' V'+(y+64),t)+mGT('M'+(x+34)+' '+(y-30)+' V'+(y+4),t)+G(t+.3,mBub(x+12,y+62,12,30,t+.3,4));}
 var M6=[
 {d:6,caps:[[0,"無機化学の第6回は、気体の発生と捕集です。"]],svg:title1("発生装置 ・ 捕集法 ・ 乾燥剤 ・ 気体のつくり方")},
 MS("気体の発生装置",["気体の発生装置は、反応物の状態と、加熱するかどうかで選びます。","固体どうしを加熱する場合は、水が生じて試験管の底にたまらないように、試験管の口を、少し下げます。","固体に液体を加える場合は、常温で反応させます。液体を加える場合は、加熱するかどうかを、反応ごとに確かめます。"],function(c){var o="";
- for(var i=0;i<3;i++)o+=cd10(24+i*254,44,244,262,c[0]+.3+i*.2);
- o+=mApp("A",146,136,c[1])+mApp("B",400,176,c[2])+mApp("C",654,176,c[2]+1);
+ for(var i=0;i<3;i++)o+=cd10(24+i*254,44,244,270,c[0]+.3+i*.2);
+ o+=mApp("A",140,150,c[1])+mApp("B",390,202,c[2],{sol:"#9AA3AD",liq:"#CFE3F5"})+mApp("C",640,172,c[2]+1,{sol:"#2E2E30",liq:"#E8E2C0"});
  o+=tt(146,64,"固体の加熱",c[1]+.2,16,"hv")+tt(400,64,"固体 + 液体",c[2]+.2,16,"hv")+tt(654,64,"加熱をともなう",c[2]+1.2,16,"hv");
- o+=tt(146,280,"NH₄Cl + Ca(OH)₂ → NH₃",c[1]+.6,13,"nm")+tt(146,300,"口を下げる",c[1]+.8,13,"hv");
- o+=tt(400,280,"Zn + H₂SO₄ → H₂",c[2]+.6,13,"nm")+tt(400,300,"CaCO₃ + HCl → CO₂",c[2]+.8,13,"nm");
- o+=tt(654,280,"MnO₂ + HCl → Cl₂",c[2]+1.6,13,"nm")+tt(654,300,"Cu + 濃H₂SO₄ → SO₂",c[2]+1.8,13,"nm");return o;}),
+ o+=tt(146,288,"NH₄Cl + Ca(OH)₂ → NH₃",c[1]+.6,13,"nm")+tt(146,306,"口を下げる",c[1]+.8,13,"hv");
+ o+=tt(400,288,"Zn + H₂SO₄ → H₂",c[2]+.6,13,"nm")+tt(400,306,"CaCO₃ + HCl → CO₂",c[2]+.8,13,"nm");
+ o+=tt(654,288,"MnO₂ + HCl → Cl₂",c[2]+1.6,13,"nm")+tt(654,306,"Cu + 濃H₂SO₄ → SO₂",c[2]+1.8,13,"nm");return o;}),
 MS("気体の捕集法",["水に溶けにくい気体は、水上置換で集めます。","水に溶けやすく、空気より軽い気体は、上方置換で集めます。","水に溶けやすく、空気より重い気体は、下方置換で集めます。"],function(c){var o="",i,cx;
  for(i=0;i<3;i++)o+=cd10(24+i*254,44,244,230,c[0]+.3+i*.2);
- cx=146;o+=G(c[0]+.6,'<rect x="'+(cx-50)+'" y="170" width="100" height="40" style="fill:#6FA8D8;fill-opacity:.55"/><path d="M'+(cx-50)+' 140 V210 H'+(cx+50)+' V140" style="fill:none;stroke:var(--ink);stroke-width:2.6"/><path d="M'+(cx-14)+' 100 V196 H'+(cx+14)+' V100 Z" style="fill:#fff;fill-opacity:.3;stroke:var(--ink);stroke-width:2.4"/><rect x="'+(cx-12)+'" y="100" width="24" height="64" style="fill:#fff;fill-opacity:.55"/>')+mStroke('M'+(cx-92)+' 120 V204 H'+(cx-4)+' V184',c[0]+.8);
- for(i=0;i<4;i++)o+=G(c[0]+1+i*.4,'<circle class="mv" style="--d:'+(c[0]+1+i*.4)+'s;--dur:1.6s;--mx:0px;--my:-18px" cx="'+(cx-4+(i%2)*6)+'" cy="186" r="3.4" fill="#fff" fill-opacity=".8"/>');
- cx=400;o+=G(c[1]+.6,'<path d="M'+(cx-26)+' 200 V92 H'+(cx+26)+' V200" style="fill:#fff;fill-opacity:.25;stroke:var(--ink);stroke-width:2.6"/>')+mStroke('M'+(cx-92)+' 220 H'+cx+' V128',c[1]+.8);
+ cx=146;o+=mTrough(cx-60,150,120,60,c[0]+.6,.25)+mCyl(cx-16,92,32,104,c[0]+.6,true,.45,null)+mGT('M'+(cx-96)+' 120 V200 H'+(cx-4)+' V180',c[0]+.8)+mBub(cx-10,178,12,50,c[0]+1,5);
+ cx=400;o+=mCyl(cx-26,92,52,108,c[1]+.6,true,0,"#E8EEF2")+mGT('M'+(cx-96)+' 222 H'+cx+' V110',c[1]+.8);
  for(i=0;i<4;i++)o+=bnc(cx-23,95,cx+23,190,4,"#9CCBEA",c[1]+1,24+i*7,30+i*5,cx-10+i*8,110+i*14);
  o+=tt(cx,84,"↑ 軽い",c[1]+1,13,"hv");
- cx=654;o+=G(c[2]+.6,'<path d="M'+(cx-26)+' 100 V208 H'+(cx+26)+' V100" style="fill:#fff;fill-opacity:.25;stroke:var(--ink);stroke-width:2.6"/>')+mStroke('M'+(cx-92)+' 88 H'+cx+' V196',c[2]+.8);
+ cx=654;o+=mCyl(cx-26,100,52,108,c[2]+.6,false,0,null)+G(c[2]+1,mX('<rect x="'+(cx-24.5)+'" y="150" width="49" height="56" rx="6" style="fill:#B2D63F;fill-opacity:.45"/>'))+mGT('M'+(cx-96)+' 88 H'+cx+' V196',c[2]+.8);
  for(i=0;i<4;i++)o+=bnc(cx-23,150,cx+23,205,4,"#B2D63F",c[2]+1,24+i*7,20+i*5,cx-10+i*8,170+i*6);
- 
+
  o+=tt(146,244,"水上置換",c[0]+.6,16,"hv")+tt(146,266,"水に溶けにくい",c[0]+.8,13,"nm")+tt(400,244,"上方置換",c[1]+.6,16,"hv")+tt(400,266,"水に溶けやすく 空気より軽い",c[1]+.8,12,"nm")+tt(654,244,"下方置換",c[2]+.6,16,"hv")+tt(654,266,"水に溶けやすく 空気より重い",c[2]+.8,12,"nm");
  o+=tt(146,64,"H₂ ・ O₂ ・ N₂ ・ NO",c[0]+.4,13,"nm")+tt(400,64,"NH₃ (H₂ も可)",c[1]+.4,13,"nm")+tt(654,64,"Cl₂ ・ HCl ・ SO₂ ・ CO₂ ・ H₂S ・ NO₂",c[2]+.4,12,"nm");return o;}),
 MS("気体の軽さと重さ",["空気の平均分子量は、約 29 です。これより分子量が小さい気体は、空気より軽く、大きい気体は、空気より重くなります。","アンモニア NH₃ だけが、水に溶けやすく、空気より軽い気体です。塩化水素、硫化水素、二酸化炭素、二酸化窒素、二酸化硫黄、塩素は、空気より重い気体です。"],function(c){var o="",D=[["H₂",2,"#6FBF8E"],["N₂",28,"#6FBF8E"],["CO",28,"#6FBF8E"],["NO",30,"#6FBF8E"],["O₂",32,"#6FBF8E"],["NH₃",17,"#6FA8D8"],["H₂S",34,"#E8793B"],["HCl",36.5,"#E8793B"],["CO₂",44,"#E8793B"],["NO₂",46,"#E8793B"],["SO₂",64,"#E8793B"],["Cl₂",71,"#E8793B"]],i;
@@ -553,15 +753,13 @@ MS("乾燥剤",["気体を乾燥させる乾燥剤は、気体の性質に合わ
 MS("気体のつくり方のまとめ",["おもな気体のつくり方を、反応式と一緒に整理しましょう。"],function(c){var o="",R=[["H₂","Zn + H₂SO₄ → ZnSO₄ + H₂","水上"],["O₂","2H₂O₂ → 2H₂O + O₂ (MnO₂)","水上"],["CO₂","CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂","下方"],["H₂S","FeS + H₂SO₄ → FeSO₄ + H₂S","下方"],["NH₃","2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2NH₃ + 2H₂O","上方"],["Cl₂","MnO₂ + 4HCl → MnCl₂ + 2H₂O + Cl₂","下方"],["HCl","NaCl + H₂SO₄ → NaHSO₄ + HCl","下方"],["SO₂","Cu + 2H₂SO₄ → CuSO₄ + SO₂ + 2H₂O","下方"]];
  R.forEach(function(r,i){var x=24+(i%2)*388,y=44+Math.floor(i/2)*58;o+=cardR(x,y,376,50,c[0]+.3+i*.4)+tt(x+16,y+32,r[0],c[0]+.4+i*.4,19,"hv","start")+tt(x+66,y+30,r[1],c[0]+.5+i*.4,11,"nm","start")+tt(x+356,y+44,r[2]+"置換",c[0]+.6+i*.4,10,"hv","end");});return o;}),
 MS("塩素の発生と精製",["塩素は、酸化マンガン(Ⅳ)に濃塩酸を加えて、加熱して発生させます。MnO₂ + 4HCl → MnCl₂ + 2H₂O + Cl₂ です。","発生した気体には、塩化水素と水蒸気が混ざっています。まず、水に通して、水に溶けやすい塩化水素を取り除きます。","次に、濃硫酸に通して、水蒸気を取り除きます。順序を逆にすると、水蒸気が再び混ざってしまいます。最後に、塩素は空気より重いので、下方置換で集めます。"],function(c){var o="";
- o+=mApp("C",90,168,c[0])+tt(90,276,"MnO₂ + 濃塩酸",c[0]+.4,14,"hv")+tt(90,298,"(加熱)",c[0]+.6,13,"nm");
- o+=mStroke('M150 116 V84 H266 V216',c[1]-.4);
- o+=mBeaker(240,176,64,74,"#6FA8D8",c[1],"",.3,13)+tt(272,274,"水",c[1]+.2,15,"hv")+tt(272,296,"HCl を除く",c[1]+.4,13,"nm");
- o+=mStroke('M290 176 V84 H384 V216',c[2]-.4);
- o+=mBeaker(358,176,64,74,"#E8D8A0",c[2],"",.3,13)+tt(390,274,"濃硫酸",c[2]+.2,15,"hv")+tt(390,296,"水蒸気を除く",c[2]+.4,13,"nm");
- o+=mStroke('M408 176 V84 H520 V232',c[2]+.8);
- o+=G(c[2]+1.4,'<path d="M494 140 V252 H546 V140" style="fill:#B2D63F;fill-opacity:.3;stroke:var(--ink);stroke-width:2.6"/>');
- for(var i=0;i<5;i++)o+=bnc(497,196,543,249,4,"#B2D63F",c[2]+1.6,24+i*6,18+i*4,505+i*8,220+i*4);
- o+=tt(520,274,"下方置換",c[2]+1.6,15,"hv")+tt(520,296,"Cl₂ (空気より重い)",c[2]+1.8,13,"nm");
+ o+=mApp("C",86,166,c[0],{sol:"#2E2E30",liq:"#E8E2C0"})+tt(86,288,"MnO₂ + 濃塩酸 (加熱)",c[0]+.4,13,"hv");
+ o+=mGT('M142 90 H240 V142',c[1]-.4)+mWash(222,172,"#6FA8D8",c[1]);
+ o+=tt(248,274,"水",c[1]+.2,15,"hv")+tt(248,294,"HCl を除く",c[1]+.4,13,"nm");
+ o+=mGT('M256 142 V100 H340 V142',c[2]-.4)+mWash(322,172,"#E8E0B8",c[2])+tt(348,274,"濃硫酸",c[2]+.2,15,"hv")+tt(348,294,"水蒸気を除く",c[2]+.4,13,"nm");
+ o+=mGT('M356 142 V96 H470 V232',c[2]+.8)+mCyl(444,140,52,112,c[2]+1.2,false,0,null)+G(c[2]+1.4,mX('<rect x="445.5" y="176" width="49" height="74" rx="6" style="fill:#B2D63F;fill-opacity:.5"/>'));
+ for(var i=0;i<5;i++)o+=bnc(447,180,493,249,4,"#B2D63F",c[2]+1.6,24+i*6,18+i*4,455+i*8,220+i*4);
+ o+=tt(470,274,"下方置換",c[2]+1.6,15,"hv")+tt(470,294,"Cl₂ (空気より重い)",c[2]+1.8,13,"nm");
  o+=pill13(580,100,190,"水 → 濃硫酸 の順",c[2]+.6,15,RD13);return o;})
 ];
 askAdd(M6,ask({ans:"ソーダ石灰",q:"アンモニアの乾燥に使える乾燥剤はどれか。|濃硫酸 ・ 塩化カルシウム ・ 十酸化四リン ・ ソーダ石灰",cap:"アンモニアを乾燥させるのに使える乾燥剤は、どれでしょうか。濃硫酸、塩化カルシウム、十酸化四リン、ソーダ石灰です。",
@@ -573,25 +771,30 @@ M6.push(MS("まとめ",["第 6 回のまとめです。","捕集法は、水に�
 /* ========== 無機化学 第7回 アルカリ金属 ========== */
 var M7=[
 {d:6,caps:[[0,"無機化学の第7回は、アルカリ金属です。"]],svg:title1("1 族元素 ・ ナトリウムの反応 ・ 炭酸ナトリウムの製法")},
-MS("アルカリ金属の性質",["周期表の 1 族のうち、水素を除く、リチウム、ナトリウム、カリウム、ルビジウム、セシウムを、アルカリ金属といいます。価電子が 1 個で、1 価の陽イオンになりやすい元素です。","単体は、やわらかく、融点が低い金属です。原子番号が大きいほど、融点は低く、反応性は大きくなります。炎色反応は、リチウムが赤、ナトリウムが黄、カリウムが赤紫です。"],function(c){var o="",E=[["Li","リチウム","#E03040","赤",181,"0.53"],["Na","ナトリウム","#F2C230","黄",98,"0.97"],["K","カリウム","#B07CD8","赤紫",64,"0.86"],["Rb","ルビジウム","#C83C5C","深赤",39,"1.53"],["Cs","セシウム","#6080F0","青紫",28,"1.87"]];
- E.forEach(function(e,i){var x=24+i*152,m=i===0?c[0]:c[1]+i*.25,w=c[0]+.3+i*.2;o+=cardR(x,48,144,236,w)+tt(x+72,96,e[0],w+.2,32,"hv")+tt(x+72,122,e[1],w+.3,13,"nm")+G(w+.5,'<circle cx="'+(x+72)+'" cy="160" r="14" style="fill:'+e[2]+';stroke:var(--ink);stroke-width:1.4"/>')+tt(x+72,196,"炎色 "+e[3],c[1]+.6+i*.2,14,"hv")+tt(x+72,228,"融点 "+e[4]+" ℃",c[1]+.4+i*.2,14,"nm")+tt(x+72,254,"密度 "+e[5],c[1]+.5+i*.2,13,"nm");});
+MS("アルカリ金属の性質",["周期表の 1 族のうち、水素を除く、リチウム、ナトリウム、カリウム、ルビジウム、セシウムを、アルカリ金属といいます。価電子が 1 個で、1 価の陽イオンになりやすい元素です。","単体は、やわらかく、融点が低い金属です。原子番号が大きいほど、融点は低く、反応性は大きくなります。炎色反応は、リチウムが赤、ナトリウムが黄、カリウムが赤紫です。"],function(c){var o="",E=[["Li","リチウム","#E8283C","赤",181,"0.53"],["Na","ナトリウム","#FFC21A","黄",98,"0.97"],["K","カリウム","#B57BE0","赤紫",64,"0.86"],["Rb","ルビジウム","#C8284C","深赤",39,"1.53"],["Cs","セシウム","#5A78F0","青紫",28,"1.87"]];
+ E.forEach(function(e,i){var x=24+i*152,m=i===0?c[0]:c[1]+i*.25,w=c[0]+.3+i*.2;o+=cardR(x,48,144,236,w)+tt(x+72,96,e[0],w+.2,32,"hv")+tt(x+72,122,e[1],w+.3,13,"nm")+G(c[1]+.6+i*.2,mX(mFlameB(x+72,184,c[1]+.6+i*.2,.8,e[2])))+tt(x+72,196,"炎色 "+e[3],c[1]+.6+i*.2,14,"hv")+tt(x+72,228,"融点 "+e[4]+" ℃",c[1]+.4+i*.2,14,"nm")+tt(x+72,254,"密度 "+e[5],c[1]+.5+i*.2,13,"nm");});
  o+=pill13(150,296,500,"価電子 1 個 → 1 価の陽イオン M⁺ になりやすい",c[0]+1.2,14,OR13);return o;}),
 MS("水との反応",["ナトリウムは、水と激しく反応して、水素を発生します。2Na + 2H₂O → 2NaOH + H₂ です。","反応の熱で、ナトリウムは融けて小さな球になり、水面を走り回ります。","生じた水酸化ナトリウムの水溶液は、強い塩基性を示します。フェノールフタレインを加えておくと、赤色になります。"],function(c){var o="",i;
  o+=mBeaker(50,100,210,150,"#D878A8",c[0],"",.72,13);
- o+=G(c[1],'<circle cx="150" cy="200" r="15" style="fill:#7F8C9A;stroke:var(--ink);stroke-width:1.6"/>')+tt(150,205,"Na",c[1],12,"nm");
- for(i=0;i<6;i++)o+=G(c[0]+.8+i*.3,'<circle class="mv" style="--d:'+(c[0]+.8+i*.3)+'s;--dur:1.8s;--mx:0px;--my:-26px" cx="'+(110+i*20)+'" cy="'+(228+(i%3)*8)+'" r="3.6" fill="#fff" fill-opacity=".85"/>');
+ o+=G(c[2],mX('<path d="M80 214 Q120 236 150 212" style="fill:none;stroke:#E8287A;stroke-width:14;stroke-opacity:.45;stroke-linecap:round"/>'));
+ o+=mBall(150,206,10,"#C8CFD8",c[1])+G(c[1]+.3,mX('<ellipse cx="150" cy="194" rx="12" ry="4" style="fill:#fff;fill-opacity:.35"/>'));
+ o+=G(c[1],'<g class="mv" style="--d:'+c[1]+'s;--dur:2.4s;--mx:40px;--my:0px">'+'<circle cx="150" cy="190" r="5" fill="#fff" fill-opacity=".5"/></g>');
+ for(i=0;i<6;i++)o+=G(c[0]+.8+i*.3,'<g class="mv" style="--d:'+(c[0]+.8+i*.3)+'s;--dur:1.6s;--mx:'+((i%2?6:-6))+'px;--my:-40px"><circle cx="'+(140+i*5)+'" cy="200" r="3" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-opacity=".8"/></g>');
  o+=tt(155,276,"水 + フェノールフタレイン",c[0]+.4,13,"nm");
  o+=cardR(300,52,476,232,c[0]+.3)+tt(322,100,"2Na + 2H₂O → 2NaOH + H₂",c[0]+.5,22,"hv","start")+tt(322,142,"激しく反応し 発熱する",c[1],16,"nm","start")+tt(322,174,"融けた Na が 水面を動く",c[1]+.5,16,"nm","start")+tt(322,206,"発生する気体は H₂",c[1]+1,16,"hv","start")+tt(322,250,"水溶液は 強塩基性 → 赤色",c[2],16,"hv","start");return o;}),
 MS("保存のしかた",["ナトリウムは、空気中の酸素や水蒸気とすぐに反応するので、灯油の中に保存します。","リチウムは、密度が小さく、灯油に浮いてしまうので、ワセリンの中に保存します。"],function(c){var o="";
- o+=mBeaker(50,100,210,150,"#E8D8A0",c[0],"",.75,13);
- for(var i=0;i<3;i++)o+=G(c[0]+.8+i*.3,'<rect x="'+(90+i*46)+'" y="'+(226-(i%2)*4)+'" width="30" height="20" style="fill:#7F8C9A;stroke:var(--ink);stroke-width:1.4"/>');
- o+=tt(105,240,"Na",c[0]+1,11,"nm")+tt(151,240,"Na",c[0]+1,11,"nm")+tt(197,240,"Na",c[0]+1,11,"nm")+tt(155,276,"灯油中に保存",c[0]+.4,14,"hv");
+ o+=mVial(40,110,110,140,"#E8D8A0",.3,null,c[0],{inner:mMetal(56,212,34,26,"#B8C0C8",c[0]+.8,"blk")+mMetal(96,220,40,22,"#C4CAD2",c[0]+.9,"blk")})+tt(95,276,"Na: 灯油中",c[0]+.4,14,"hv");
+ o+=mVial(170,150,100,100,"#F2EEDC",.2,null,c[1],{inner:mMetal(196,196,30,22,"#C8CED6",c[1]+.4,"blk")})+tt(220,276,"Li: ワセリン中",c[1]+.4,14,"hv");
  o+=cardR(300,52,476,232,c[0]+.3)+tt(322,96,"空気中では すぐ酸化される",c[0]+.5,17,"hv","start")+tt(322,134,"4Na + O₂ → 2Na₂O",c[0]+1,20,"nm","start")+tt(322,168,"切り口は 銀白色 → すぐ曇る",c[0]+1.4,15,"nm","start")+tt(322,214,"Li は 灯油に浮く",c[1],17,"hv","start")+tt(322,248,"→ ワセリン中に保存",c[1]+.6,17,"hv","start");return o;}),
 MS("水酸化ナトリウム",["水酸化ナトリウムは、白色の固体で、強い塩基です。空気中の水蒸気を吸収して、溶ける性質があります。これを、潮解といいます。","空気中の二酸化炭素も吸収して、炭酸ナトリウムになります。2NaOH + CO₂ → Na₂CO₃ + H₂O です。","工業的には、塩化ナトリウム水溶液の電気分解で、つくります。2NaCl + 2H₂O → 2NaOH + H₂ + Cl₂ です。"],function(c){var o="",R=[["潮解性","空気中の水蒸気を吸って 溶ける",c[0]],["CO₂ を吸収","2NaOH + CO₂ → Na₂CO₃ + H₂O",c[1]],["強塩基","水に溶かすと 完全に電離",c[0]+1.6],["工業的製法","NaCl 水溶液の 電気分解",c[2]]];
  R.forEach(function(r,i){var x=24+(i%2)*388,y=50+Math.floor(i/2)*124;o+=cardR(x,y,376,112,r[2])+tt(x+188,y+34,r[0],r[2]+.2,19,"hv")+tt(x+188,y+72,r[1],r[2]+.5,i===1?15:14,"nm");});
+ o+=mDish(360,152,52,null,c[0]+.5)+mMetal(340,128,40,14,"#F6F6F2",c[0]+.7,"shot")+G(c[0]+1.4,mX('<ellipse cx="360" cy="142" rx="18" ry="4" style="fill:#CFE3F5;fill-opacity:.6"/>'));
  o+=tt(400,306,"2NaCl + 2H₂O → 2NaOH + H₂ + Cl₂",c[2]+1,14,"hv");return o;}),
 MS("アンモニアソーダ法",["炭酸ナトリウムは、アンモニアソーダ法で、つくります。塩化ナトリウムの飽和水溶液に、アンモニアと二酸化炭素を吹き込むと、溶解度の小さい炭酸水素ナトリウムが沈殿します。","この沈殿を加熱すると、炭酸ナトリウムが得られます。2NaHCO₃ → Na₂CO₃ + H₂O + CO₂ です。","このとき発生した二酸化炭素は、最初の反応に再利用されます。"],function(c){var o="",B=[["NaCl 飽和水溶液","+ NH₃",c[0]+.3],["+ CO₂","NaHCO₃ ↓",c[0]+1.2],["加熱","Na₂CO₃",c[1]]];
- B.forEach(function(b,i){var x=24+i*262;o+=cd10(x,56,236,100,b[2])+tt(x+118,96,b[0],b[2]+.2,b[0].length>8?16:19,"hv")+tt(x+118,130,b[1],b[2]+.5,19,"nm");if(i<2)o+=tt(x+249,110,"→",b[2]+.6,24,"hv");});
+ B.forEach(function(b,i){var x=24+i*262;o+=cd10(x,56,236,100,b[2])+tt(x+150,96,b[0],b[2]+.2,b[0].length>8?14:18,"hv")+tt(x+150,130,b[1],b[2]+.5,18,"nm");if(i<2)o+=tt(x+249,110,"→",b[2]+.6,24,"hv");
+  if(i===0)o+=mBeaker(x+18,76,50,62,"#E8F1F8",b[2]+.3,"",.2,13,{bub:5});
+  if(i===1)o+=mBeaker(x+18,76,50,62,"#EEF2F6",b[2]+.3,"",.2,13,{ppt:"#F6F6F2",ph:14,sus:8,bub:4});
+  if(i===2)o+=mDish(x+46,134,64,null,b[2]+.3)+mPowder(x+46,130,44,"#F6F6F2",b[2]+.4,false);});
  o+=tt(400,196,"NaCl + NH₃ + H₂O + CO₂ → NaHCO₃ + NH₄Cl",c[0]+1.6,17,"nm")+tt(400,232,"2NaHCO₃ → Na₂CO₃ + H₂O + CO₂",c[1]+.6,19,"hv");
  o+=mStroke("M668 160 V176 H150 V160",c[2],2.2)+pill13(250,262,300,"CO₂ は再利用される",c[2]+.4,15,OR13);return o;}),
 MS("炭酸ナトリウムと炭酸水素ナトリウム",["炭酸ナトリウムは、水によく溶け、水溶液は、強い塩基性を示します。加熱しても、分解しません。","炭酸水素ナトリウムは、水に溶けにくく、水溶液は、弱い塩基性を示します。加熱すると、分解して、二酸化炭素が発生します。どちらも、酸を加えると、二酸化炭素が発生します。"],function(c){var o="",R=[["","Na₂CO₃","NaHCO₃",c[0]],["水への溶解","溶けやすい","溶けにくい",c[0]+.6],["水溶液","強い塩基性","弱い塩基性",c[0]+1.2],["加熱","分解しない","分解して CO₂",c[1]],["酸を加える","CO₂ 発生","CO₂ 発生",c[1]+1.6]];
@@ -607,30 +810,37 @@ M7.push(MS("まとめ",["第 7 回のまとめです。","アルカリ金属は�
 /* ========== 無機化学 第8回 2族元素(アルカリ土類金属) ========== */
 var M8=[
 {d:6,caps:[[0,"無機化学の第8回は、2 族元素、アルカリ土類金属です。"]],svg:title1("2 族元素 ・ 石灰石の変化 ・ 硫酸バリウム")},
-MS("2 族元素の性質",["周期表の 2 族の元素は、価電子が 2 個で、2 価の陽イオンになりやすい元素です。このうち、カルシウム、ストロンチウム、バリウム、ラジウムを、アルカリ土類金属といいます。","炎色反応は、カルシウムが橙赤、ストロンチウムが紅、バリウムが黄緑です。ベリリウムとマグネシウムは、炎色反応を示しません。水とは、下の元素ほど反応しやすくなります。"],function(c){var o="",E=[["Be","ベリリウム","#555F6E","なし","反応しない"],["Mg","マグネシウム","#555F6E","なし","熱水と反応"],["Ca","カルシウム","#F07830","橙赤","常温で反応"],["Sr","ストロンチウム","#C8283C","紅","常温で反応"],["Ba","バリウム","#A8D840","黄緑","常温で反応"]];
- E.forEach(function(e,i){var x=24+i*152,w=c[0]+.3+i*.2;o+=cardR(x,48,144,236,w)+tt(x+72,96,e[0],w+.2,32,"hv")+tt(x+72,122,e[1],w+.3,e[1].length>5?12:13,"nm")+G(w+.5,'<circle cx="'+(x+72)+'" cy="164" r="14" style="fill:'+e[2]+';stroke:var(--ink);stroke-width:1.4"/>')+tt(x+72,202,"炎色 "+e[3],c[1]+.2+i*.2,14,"hv")+tt(x+72,240,e[4],c[1]+.8+i*.2,14,"nm");});
+MS("2 族元素の性質",["周期表の 2 族の元素は、価電子が 2 個で、2 価の陽イオンになりやすい元素です。このうち、カルシウム、ストロンチウム、バリウム、ラジウムを、アルカリ土類金属といいます。","炎色反応は、カルシウムが橙赤、ストロンチウムが紅、バリウムが黄緑です。ベリリウムとマグネシウムは、炎色反応を示しません。水とは、下の元素ほど反応しやすくなります。"],function(c){var o="",E=[["Be","ベリリウム","#555F6E","なし","反応しない"],["Mg","マグネシウム","#555F6E","なし","熱水と反応"],["Ca","カルシウム","#FF6A20","橙赤","常温で反応"],["Sr","ストロンチウム","#E0203C","紅","常温で反応"],["Ba","バリウム","#9ED83A","黄緑","常温で反応"]];
+ E.forEach(function(e,i){var x=24+i*152,w=c[0]+.3+i*.2;o+=cardR(x,48,144,236,w)+tt(x+72,96,e[0],w+.2,32,"hv")+tt(x+72,122,e[1],w+.3,e[1].length>5?12:13,"nm")+G(c[1]+.2+i*.2,mX(mFlameB(x+72,186,c[1]+.2+i*.2,.8,e[3]==="なし"?null:e[2])))+tt(x+72,202,"炎色 "+e[3],c[1]+.2+i*.2,14,"hv")+tt(x+72,240,e[4],c[1]+.8+i*.2,14,"nm");});
  o+=pill13(150,296,500,"価電子 2 個 → 2 価の陽イオン M²⁺ になりやすい",c[0]+1.2,14,OR13);return o;}),
 MS("水・酸素との反応",["カルシウムは、常温の水と反応して、水素を発生します。マグネシウムは、冷水とは反応しにくく、熱水と反応します。","マグネシウムは、空気中で燃えると、強い光を出して、酸化マグネシウムになります。二酸化炭素の中でも、燃え続けて、炭素が生じます。"],function(c){var o="",i;
  for(i=0;i<3;i++)o+=cd10(24+i*254,48,244,236,c[0]+.3+i*.2);
- o+=mBeaker(96,100,100,100,"#6FA8D8",c[0],"",.7,13);for(i=0;i<5;i++)o+=G(c[0]+.8+i*.3,'<circle class="mv" style="--d:'+(c[0]+.8+i*.3)+'s;--dur:1.8s;--mx:0px;--my:-22px" cx="'+(116+i*16)+'" cy="'+(170+(i%2)*10)+'" r="3.4" fill="#fff" fill-opacity=".85"/>');
+ o+=mBeaker(96,100,100,100,"#CFE3F5",c[0],"",.3,13,{bub:8})+mMetal(116,178,60,18,"#D8D8D0",c[0]+.3,"shot");
  o+=tt(146,76,"Ca + 冷水",c[0]+.4,16,"hv")+tt(146,236,"Ca + 2H₂O",c[0]+.8,14,"nm")+tt(146,260,"→ Ca(OH)₂ + H₂",c[0]+1,14,"nm");
- o+=mBeaker(350,100,100,100,"#6FA8D8",c[0]+1.2,"",.7,13);for(i=0;i<3;i++)o+=G(c[0]+1.6+i*.3,'<circle class="mv" style="--d:'+(c[0]+1.6+i*.3)+'s;--dur:2s;--mx:0px;--my:-14px" cx="'+(374+i*22)+'" cy="'+(176+(i%2)*10)+'" r="2.6" fill="#fff" fill-opacity=".8"/>');
+ o+=mBeaker(350,100,100,100,"#CFE3F5",c[0]+1.2,"",.3,13,{bub:3})+G(c[0]+1.4,mX('<path d="M372 196 Q390 150 404 180 Q414 200 430 160" style="fill:none;stroke:#B8C0C8;stroke-width:5;stroke-linecap:round"/>'));
+ for(i=0;i<3;i++)o+=G(c[0]+1.4+i*.4,'<g class="mv" style="--d:'+(c[0]+1.4+i*.4)+'s;--dur:2.4s;--mx:'+(i*6-6)+'px;--my:-26px"><path d="M'+(380+i*20)+' 126 q6 -8 0 -16 q-6 -8 0 -16" style="fill:none;stroke:#fff;stroke-opacity:.45;stroke-width:3"/></g>');
  o+=tt(400,76,"Mg + 熱水",c[0]+1.4,16,"hv")+tt(400,236,"Mg + 2H₂O",c[0]+1.6,14,"nm")+tt(400,260,"→ Mg(OH)₂ + H₂",c[0]+1.8,14,"nm");
- o+=G(c[1]+.4,'<circle cx="654" cy="148" r="48" style="fill:#fff;fill-opacity:.18"/><circle cx="654" cy="148" r="30" style="fill:#fff;fill-opacity:.9"/><rect x="618" y="184" width="72" height="8" style="fill:#7F8C9A;stroke:var(--ink);stroke-width:1.2"/>');
+ o+=G(c[1]+.4,MDEF+'<circle cx="640" cy="150" r="56" style="fill:url(#mgGw)"/><circle cx="640" cy="150" r="22" style="fill:#fff;fill-opacity:.95"/>'+mX('<path d="M640 158 L700 204" style="stroke:#B8C0C8;stroke-width:4;stroke-linecap:round"/><path d="M700 204 L744 200 M700 204 L740 214" style="stroke:#5A4636;stroke-width:4;stroke-linecap:round"/>'));
  o+=tt(654,76,"Mg の燃焼",c[1]+.4,16,"hv")+tt(654,236,"2Mg + O₂ → 2MgO",c[1]+.8,14,"nm")+tt(654,260,"2Mg + CO₂ → 2MgO + C",c[1]+1,13,"hv");return o;}),
 MS("水酸化物と硫酸塩の溶解性",["水酸化物は、原子番号が大きいほど、水に溶けやすくなります。水酸化マグネシウムは難溶、水酸化カルシウムは少し溶け、水酸化バリウムはよく溶けます。","反対に、硫酸塩は、原子番号が大きいほど、溶けにくくなります。硫酸バリウムは、ほとんど溶けません。"],function(c){var o="",P=[[24,"水酸化物 M(OH)₂",["Mg(OH)₂","Ca(OH)₂","Ba(OH)₂"],[18,80,150],["難溶","やや溶ける","溶けやすい"],c[0]],[408,"硫酸塩 MSO₄",["MgSO₄","CaSO₄","BaSO₄"],[150,50,8],["溶けやすい","微溶","ほぼ溶けない"],c[1]]];
  P.forEach(function(p){o+=cd10(p[0],48,368,236,p[5]+.3)+tt(p[0]+184,76,p[1],p[5]+.4,16,"hv");for(var i=0;i<3;i++){var x=p[0]+34+i*114,h=p[3][i];o+=G(p[5]+.6+i*.3,'<rect x="'+x+'" y="'+(248-h)+'" width="70" height="'+h+'" style="fill:'+(p[1][0]==="水"?"#6FA8D8":"#E8793B")+';fill-opacity:.85;stroke:var(--ink);stroke-width:1.2"/>')+tt(x+35,240-h,p[4][i],p[5]+.8+i*.3,12,"hv")+tt(x+35,268,p[2][i],p[5]+.6+i*.3,13,"nm");}});
  o+=pill13(110,296,580,"水酸化物は 下ほど溶けやすく 硫酸塩は 下ほど溶けにくい",c[1]+1,14,OR13);return o;}),
-MS("Ca²⁺ ・ Ba²⁺ の沈殿",["カルシウムイオンは、炭酸イオンと反応して、白色の炭酸カルシウムが沈殿します。硫酸イオンとは、硫酸カルシウムが、少し沈殿します。","バリウムイオンは、硫酸イオンと反応して、白色の硫酸バリウムが沈殿します。この沈殿は、酸にも溶けません。クロム酸イオンとは、黄色のクロム酸バリウムが沈殿します。"],function(c){var o="",R=[["Ca²⁺ + CO₃²⁻","CaCO₃ ↓ 白色","#F4F0E6",c[0]],["Ca²⁺ + SO₄²⁻","CaSO₄ 微溶 (石こう)","#F4F0E6",c[0]+1.6],["Ba²⁺ + SO₄²⁻","BaSO₄ ↓ 白色 (酸にも不溶)","#F4F0E6",c[1]],["Ba²⁺ + CrO₄²⁻","BaCrO₄ ↓ 黄色","#F2C230",c[1]+2]];
- R.forEach(function(r,i){var x=24+(i%2)*388,y=50+Math.floor(i/2)*124;o+=cardR(x,y,376,112,r[3])+tt(x+188,y+34,r[0],r[3]+.2,19,"hv")+G(r[3]+.5,'<circle cx="'+(x+40)+'" cy="'+(y+80)+'" r="13" style="fill:'+r[2]+';stroke:var(--ink);stroke-width:1.4"/>')+tt(x+70,y+86,r[1],r[3]+.6,i===2?14:15,"nm","start");});return o;}),
+MS("Ca²⁺ ・ Ba²⁺ の沈殿",["カルシウムイオンは、炭酸イオンと反応して、白色の炭酸カルシウムが沈殿します。硫酸イオンとは、硫酸カルシウムが、少し沈殿します。","バリウムイオンは、硫酸イオンと反応して、白色の硫酸バリウムが沈殿します。この沈殿は、酸にも溶けません。クロム酸イオンとは、黄色のクロム酸バリウムが沈殿します。"],function(c){var o="",R=[["Ca²⁺ + CO₃²⁻","CaCO₃ ↓ 白色","#F6F6F2",c[0]],["Ca²⁺ + SO₄²⁻","CaSO₄ 微溶 (石こう)","#F6F6F2",c[0]+1.6],["Ba²⁺ + SO₄²⁻","BaSO₄ ↓ 白色 (酸にも不溶)","#F6F6F2",c[1]],["Ba²⁺ + CrO₄²⁻","BaCrO₄ ↓ 黄色","#F2D020",c[1]+2]];
+ R.forEach(function(r,i){var x=24+(i%2)*388,y=50+Math.floor(i/2)*124;o+=cardR(x,y,376,112,r[3])+tt(x+188,y+34,r[0],r[3]+.2,19,"hv")+mTube(x+22,y+44,"#E8F1F8",r[3]+.5,"",62,.25,r[2],12,{ph:i===1?6:12,sus:i===1?3:5})+tt(x+70,y+86,r[1],r[3]+.6,i===2?14:15,"nm","start");});return o;}),
 MS("石灰石の変化",["石灰石の主成分は、炭酸カルシウムです。強熱すると、酸化カルシウム、生石灰になります。","生石灰に水を加えると、発熱して、水酸化カルシウム、消石灰になります。消石灰の水溶液、石灰水に二酸化炭素を通すと、炭酸カルシウムが沈殿して、白く濁ります。","さらに二酸化炭素を通し続けると、炭酸水素カルシウムになって溶け、透明に戻ります。鍾乳洞は、この反応でできます。"],function(c){var o="",B=[["石灰石","CaCO₃",c[0]+.3],["生石灰","CaO",c[0]+1.2],["消石灰","Ca(OH)₂",c[1]]];
- B.forEach(function(b,i){var x=24+i*262;o+=cd10(x,48,236,86,b[2])+tt(x+118,80,b[0],b[2]+.2,15,"nm")+tt(x+118,116,b[1],b[2]+.4,24,"hv");if(i<2)o+=tt(x+249,100,"→",b[2]+.6,24,"hv");});
+ B.forEach(function(b,i){var x=24+i*262;o+=cd10(x,48,236,86,b[2])+tt(x+150,80,b[0],b[2]+.2,15,"nm")+tt(x+150,116,b[1],b[2]+.4,22,"hv");if(i<2)o+=tt(x+249,100,"→",b[2]+.6,24,"hv");
+  if(i===0)o+=mMetal(x+16,68,58,48,"#D8D4C8",b[2]+.3,"blk");
+  if(i===1)o+=mMetal(x+14,78,30,26,"#F6F6F2",b[2]+.3,"blk")+mMetal(x+44,86,30,24,"#F2F2EE",b[2]+.4,"blk");
+  if(i===2)o+=mDish(x+46,122,66,null,b[2]+.3)+mPowder(x+46,118,48,"#F6F6F2",b[2]+.4,false);});
  o+=mStroke("M668 138 V154 H150 V138",c[1]+.8,2.2)+tt(400,176,"+ CO₂ (石灰水の白濁)",c[1]+1,14,"hv");
  o+=tt(400,200,"CaCO₃ → CaO + CO₂ (強熱)",c[0]+1.6,15,"nm")+tt(400,224,"CaO + H₂O → Ca(OH)₂ (発熱)",c[0]+2,15,"nm")+tt(400,254,"Ca(OH)₂ + CO₂ → CaCO₃ + H₂O",c[1]+1.4,17,"hv")+tt(400,288,"CaCO₃ + CO₂ + H₂O ⇌ Ca(HCO₃)₂ (溶ける)",c[2],17,"hv");return o;}),
 MS("石こうと硫酸バリウム",["硫酸カルシウム二水和物を、石こうといいます。加熱すると、焼きセッコウになり、水を加えると、再び固まります。像やギプスに使われます。","硫酸バリウムは、水にも酸にも溶けず、X 線を通しにくいので、胃の X 線撮影の造影剤に使われます。バリウムイオンは有毒ですが、硫酸バリウムは溶けないので、安全です。"],function(c){var o="",B=[["石こう","CaSO₄・2H₂O",c[0]+.3],["焼きセッコウ","2CaSO₄・H₂O",c[0]+1.2],["再び固まる","CaSO₄・2H₂O",c[0]+2]];
- B.forEach(function(b,i){var x=24+i*262;o+=cd10(x,52,236,92,b[2])+tt(x+118,86,b[0],b[2]+.2,16,"nm")+tt(x+118,124,b[1],b[2]+.4,i===1?19:20,"hv");if(i<2)o+=tt(x+249,106,"→",b[2]+.6,24,"hv");});
+ B.forEach(function(b,i){var x=24+i*262;o+=cd10(x,52,236,92,b[2])+tt(x+150,86,b[0],b[2]+.2,16,"nm")+tt(x+150,124,b[1],b[2]+.4,i===1?16:17,"hv");if(i<2)o+=tt(x+249,106,"→",b[2]+.6,24,"hv");
+  if(i===0)o+=mCrys(x+36,104,30,"#F4F2EC",b[2]+.3,"rhomb")+mCrys(x+62,112,22,"#EFEDE6",b[2]+.4,"rhomb");
+  if(i===1)o+=mDish(x+46,128,66,null,b[2]+.3)+mPowder(x+46,124,48,"#F6F6F2",b[2]+.4,false);
+  if(i===2)o+=G(b[2]+.3,mX('<path d="M'+(x+20)+' 128 V84 Q'+(x+46)+' 66 '+(x+72)+' 84 V128 Z" style="fill:#F2F0EA;stroke:#000;stroke-opacity:.3"/><path d="M'+(x+30)+' 96 Q'+(x+46)+' 84 '+(x+62)+' 96" style="fill:none;stroke:#C8C4BA;stroke-width:2"/>'));});
  o+=tt(143,166,"加熱",c[0]+1.2,14,"hv")+tt(405,166,"+ 水",c[0]+2,14,"hv");
- o+=cd10(24,196,752,88,c[1]+.3)+tt(48,230,"BaSO₄",c[1]+.4,24,"hv","start")+tt(170,226,"水にも酸にも溶けない ・ X 線を通しにくい",c[1]+.6,17,"nm","start")+tt(170,258,"→ 胃の X 線撮影の造影剤 (安全)",c[1]+1.2,17,"hv","start");return o;})
+ o+=cd10(24,196,752,88,c[1]+.3)+tt(48,230,"BaSO₄",c[1]+.4,24,"hv","start")+tt(170,226,"水にも酸にも溶けない ・ X 線を通しにくい",c[1]+.6,17,"nm","start")+tt(170,258,"→ 胃の X 線撮影の造影剤 (安全)",c[1]+1.2,17,"hv","start")+mBeaker(690,208,58,64,"#F4F4F0",c[1]+.4,"",.25);return o;})
 ];
 askAdd(M8,ask({ans:"透明に戻る",q:"石灰水に二酸化炭素を通し続けると、どうなるか。|白濁したまま ・ 透明に戻る ・ 変化しない",cap:"石灰水に、二酸化炭素を通し続けると、どうなるでしょうか。",
  ac:"答えは、透明に戻る、です。最初は、炭酸カルシウムが沈殿して白く濁りますが、さらに通すと、水に溶ける炭酸水素カルシウムになるからです。",
@@ -639,8 +849,9 @@ askAdd(M8,ask({ans:"透明に戻る",q:"石灰水に二酸化炭素を通し続�
 M8.push(MS("まとめ",["第 8 回のまとめです。","2 族元素は 2 価の陽イオンになり、Ca は橙赤、Sr は紅、Ba は黄緑の炎色反応を示します。","水酸化物は下ほど溶けやすく、硫酸塩は下ほど溶けにくくなります。","石灰石は、生石灰、消石灰、炭酸カルシウムと変化します。硫酸バリウムは、造影剤に使われます。"],function(c){var o="",R=[["2 族元素","2 価の陽イオン ・ 炎色: Ca 橙赤 / Sr 紅 / Ba 黄緑",c[1]],["溶解性","水酸化物は下ほど溶けやすい ・ 硫酸塩は下ほど溶けにくい",c[2]],["石灰石","CaCO₃ → CaO → Ca(OH)₂ → CaCO₃",c[3]],["BaSO₄","水にも酸にも溶けない ・ X 線造影剤",c[3]+1.6]];
  R.forEach(function(r,i){var y=44+i*62;o+=cardR(24,y,752,52,r[2])+tt(40,y+33,r[0],r[2]+.2,17,"nm","start")+tt(190,y+32,r[1],r[2]+.5,15,"hv","start");});return o;}));
 /* ========== 無機化学 第9回 アルミニウムと両性金属 ========== */
-function mTb(cx,y,h,col,op,t,ppt){var o='<path d="M'+(cx-20)+' '+y+' V'+(y+h)+' A20 20 0 0 0 '+(cx+20)+' '+(y+h)+' V'+y+'" style="fill:none;stroke:var(--ink);stroke-width:2.6"/><path d="M'+(cx-18)+' '+(y+34)+' V'+(y+h)+' A18 18 0 0 0 '+(cx+18)+' '+(y+h)+' V'+(y+34)+' Z" style="fill:'+col+';fill-opacity:'+op+'"/>';
- if(ppt)o+='<ellipse cx="'+cx+'" cy="'+(y+h+8)+'" rx="14" ry="7" style="fill:#F4F0E6;fill-opacity:.95"/><path d="M'+(cx-16)+' '+(y+h-6)+' Q'+cx+' '+(y+h-26)+' '+(cx+16)+' '+(y+h-6)+' Z" style="fill:#F4F0E6;fill-opacity:.9"/>';return G(t,o);}
+function mMix(a,b,k){var p=function(c,i){return parseInt(c.substr(1+i*2,2),16);},r=[0,1,2].map(function(i){return Math.round(p(a,i)*(1-k)+p(b,i)*k).toString(16).padStart(2,"0");});return "#"+r.join("");}
+/* 試験管(中心 cx, 上端 y, 長さ h): 液色 col、濃さ op(0〜1)、ppt=true でゲル状の沈殿 */
+function mTb(cx,y,h,col,op,t,ppt){var cc=op>=.7?col:mMix(col,"#E8F1F8",Math.max(0,.75-op));return mTube(cx-17,y,cc,t,"",h+17,34/(h+17),ppt?mMix(col,"#FFFFFF",.25):null,14,{pk:"gel",ph:Math.max(12,h*.45),sus:ppt?6:0});}
 var M9=[
 {d:6,caps:[[0,"無機化学の第9回は、アルミニウムと、両性金属です。"]],svg:title1("Al ・ Zn ・ Sn ・ Pb ・ 溶融塩電解")},
 MS("アルミニウムの単体",["アルミニウムは、銀白色の軽い金属です。展性、延性が大きく、電気や熱をよく通します。","空気中では、表面に、緻密な酸化被膜ができて、内部を守ります。濃硝酸には、この被膜のため、溶けません。このような状態を、不動態といいます。鉄やニッケルも、不動態になります。"],function(c){var o="",R=[["性質",["銀白色の軽い金属","密度 2.7 g/cm³","展性 ・ 延性が大きい","電気 ・ 熱をよく通す"],c[0]+.3],["酸化被膜",["4Al + 3O₂ → 2Al₂O₃","表面に 緻密な被膜","内部を保護","人工的に厚く → アルマイト"],c[1]],["不動態",["濃硝酸には溶けない","表面の酸化被膜が保護","Al ・ Fe ・ Ni","(希硝酸には溶ける)"],c[1]+2]];
@@ -648,8 +859,8 @@ MS("アルミニウムの単体",["アルミニウムは、銀白色の軽い金
 MS("両性金属",["アルミニウム、亜鉛、スズ、鉛は、酸とも、強塩基の水溶液とも反応して、水素を発生します。これらを、両性金属といいます。","強塩基との反応では、錯イオンができます。アルミニウムは、テトラヒドロキシドアルミン酸イオン、亜鉛は、テトラヒドロキシド亜鉛酸イオンになります。"],function(c){var o="";
  o+=tt(400,80,"両性金属 : Al ・ Zn ・ Sn ・ Pb",c[0]+.2,22,"hv");
  o+=cd10(24,104,376,180,c[0]+.5)+cd10(408,104,368,180,c[1]);
- o+=tt(212,138,"酸と反応 (H₂ 発生)",c[0]+.6,17,"hv")+tt(212,188,"2Al + 6HCl → 2AlCl₃ + 3H₂",c[0]+.9,16,"nm")+tt(212,236,"Zn + 2HCl → ZnCl₂ + H₂",c[0]+1.2,16,"nm");
- o+=tt(592,138,"強塩基と反応 (H₂ 発生)",c[1]+.2,17,"hv")+tt(592,174,"2Al + 2NaOH + 6H₂O",c[1]+.5,15,"nm")+tt(592,196,"→ 2Na[Al(OH)₄] + 3H₂",c[1]+.7,15,"hv")+tt(592,232,"Zn + 2NaOH + 2H₂O",c[1]+1.2,15,"nm")+tt(592,254,"→ Na₂[Zn(OH)₄] + H₂",c[1]+1.4,15,"hv");return o;}),
+ o+=tt(212,138,"酸と反応 (H₂ 発生)",c[0]+.6,17,"hv")+tt(212,188,"2Al + 6HCl → 2AlCl₃ + 3H₂",c[0]+.9,16,"nm")+tt(212,236,"Zn + 2HCl → ZnCl₂ + H₂",c[0]+1.2,16,"nm")+mTube(350,150,"#E8F1F8",c[0]+.8,"",100,.3,null,14,{bub:7})+mMetal(354,222,26,14,"#C8CED6",c[0]+1,"foil");
+ o+=tt(592,138,"強塩基と反応 (H₂ 発生)",c[1]+.2,17,"hv")+tt(592,174,"2Al + 2NaOH + 6H₂O",c[1]+.5,15,"nm")+tt(592,196,"→ 2Na[Al(OH)₄] + 3H₂",c[1]+.7,15,"hv")+tt(592,232,"Zn + 2NaOH + 2H₂O",c[1]+1.2,15,"nm")+tt(592,254,"→ Na₂[Zn(OH)₄] + H₂",c[1]+1.4,15,"hv")+mTube(718,150,"#E8F1F8",c[1]+.4,"",100,.3,null,14,{bub:7})+mMetal(722,222,26,14,"#C8CED6",c[1]+.6,"foil");return o;}),
 MS("水酸化アルミニウム",["アルミニウムイオンに、水酸化ナトリウム水溶液を少し加えると、白色ゲル状の、水酸化アルミニウムが沈殿します。","さらに、水酸化ナトリウム水溶液を過剰に加えると、錯イオンになって、沈殿が溶けます。水酸化アルミニウムは、酸にも強塩基にも溶ける、両性水酸化物です。"],function(c){var o="";
  for(var i=0;i<3;i++)o+=cd10(24+i*254,48,244,236,c[0]+.3+i*.2);
  o+=mTb(146,84,120,"#9CCBEA",.3,c[0]+.5,false)+mTb(400,84,120,"#F4F0E6",.55,c[0]+1.2,true)+mTb(654,84,120,"#9CCBEA",.3,c[1]+.4,false);
@@ -657,12 +868,13 @@ MS("水酸化アルミニウム",["アルミニウムイオンに、水酸化ナ
  o+=tt(146,246,"無色透明",c[0]+.7,14,"nm")+tt(400,236,"Al³⁺ + 3OH⁻",c[0]+1.4,14,"nm")+tt(400,260,"→ Al(OH)₃ ↓ 白色",c[0]+1.6,14,"hv")+tt(654,236,"Al(OH)₃ + OH⁻",c[1]+.6,14,"nm")+tt(654,260,"→ [Al(OH)₄]⁻ 溶ける",c[1]+.8,14,"hv");
  o+=pill13(110,296,580,"Al(OH)₃ は 酸にも 強塩基にも溶ける (両性水酸化物)",c[1]+1.2,14,OR13);return o;}),
 MS("アルミニウムの製法",["アルミニウムは、ボーキサイトから、酸化アルミニウムを取り出し、溶融塩電解で、つくります。","酸化アルミニウムは融点が高いので、氷晶石を加えて、融点を下げて融かします。陰極では、アルミニウムイオンが還元されて、アルミニウムが析出します。","陽極の炭素は、酸素と反応して、少しずつ消耗します。"],function(c){var o="";
- o+=G(c[0]+.3,'<path d="M50 110 V262 H410 V110" style="fill:none;stroke:var(--ink);stroke-width:3"/><rect x="52" y="140" width="356" height="120" style="fill:#E8A060;fill-opacity:.4"/><rect x="52" y="240" width="356" height="20" style="fill:#596573;fill-opacity:.95"/>');
- o+=G(c[1]+.2,'<rect x="130" y="76" width="44" height="130" style="fill:#4A4F58;stroke:var(--ink);stroke-width:1.6"/><rect x="286" y="76" width="44" height="130" style="fill:#4A4F58;stroke:var(--ink);stroke-width:1.6"/>');
- o+=tt(152,68,"陽極 C (+)",c[1]+.4,13,"hv")+tt(308,68,"陽極 C (+)",c[1]+.4,13,"hv")+tt(230,226,"融解した氷晶石 + Al₂O₃",c[1]+.6,13,"nm")+tt(230,254,"Al (融解)",c[1]+.8,14,"hv")+tt(230,284,"陰極 C (−) (槽の内側)",c[1]+.8,13,"nm");
+ o+=G(c[0]+.3,MDEF+mX('<rect x="42" y="104" width="376" height="164" rx="6" style="fill:#4A535E;stroke:#000;stroke-opacity:.4"/><rect x="52" y="112" width="356" height="148" style="fill:#1E2126"/><rect x="60" y="150" width="340" height="104" style="fill:#F08A2A;fill-opacity:.85"/><rect x="60" y="150" width="340" height="104" style="fill:url(#mgGs)"/><rect x="60" y="232" width="340" height="22" style="fill:#C8CED6"/><rect x="60" y="232" width="340" height="22" style="fill:url(#mgMt)"/>'));
+ o+=G(c[1]+.2,mX('<rect x="126" y="72" width="52" height="134" rx="3" style="fill:#3A3E45;stroke:#000;stroke-opacity:.5"/><rect x="282" y="72" width="52" height="134" rx="3" style="fill:#3A3E45;stroke:#000;stroke-opacity:.5"/><rect x="132" y="76" width="8" height="126" style="fill:#fff;fill-opacity:.12"/><rect x="288" y="76" width="8" height="126" style="fill:#fff;fill-opacity:.12"/>'));
+ o+=mBub(130,200,44,46,c[2],5)+mBub(286,200,44,46,c[2]+.3,5);
+ o+=tt(152,64,"陽極 C (+)",c[1]+.4,13,"hv")+tt(308,64,"陽極 C (+)",c[1]+.4,13,"hv")+G(c[1]+.6,'<text x="230" y="186" text-anchor="middle" style="font-size:13px;font-weight:700;fill:rgb(40,20,8)">融解した氷晶石</text><text x="230" y="204" text-anchor="middle" style="font-size:13px;font-weight:700;fill:rgb(40,20,8)">+ Al₂O₃</text><text x="230" y="248" text-anchor="middle" style="font-size:14px;font-weight:700;fill:rgb(20,28,40)">Al (融解)</text>')+tt(230,290,"陰極 C (−) (槽の内側)",c[1]+.8,13,"nm");
  o+=cd10(440,52,336,232,c[0]+.5)+tt(608,86,"ボーキサイト → Al₂O₃",c[0]+.6,15,"nm")+tt(608,124,"氷晶石 Na₃AlF₆ を加え",c[1]+.2,15,"nm")+tt(608,148,"融点を下げる",c[1]+.4,15,"nm")+tt(608,188,"陰極: Al³⁺ + 3e⁻ → Al",c[1]+.9,16,"hv")+tt(608,232,"陽極: C + O²⁻ → CO + 2e⁻",c[2],16,"hv")+tt(608,262,"→ 炭素が消耗する",c[2]+.6,15,"nm");return o;}),
 MS("亜鉛 ・ スズ ・ 鉛",["亜鉛は、鉄にめっきしたトタンに使われます。傷がついても、亜鉛が先に溶けるので、鉄は腐食しにくくなります。銅との合金は、黄銅です。","スズは、鉄にめっきしたブリキに使われます。傷がつくと、鉄が先に溶けるので、トタンとは反対に、腐食しやすくなります。","鉛のイオンは、塩化物、硫酸塩、クロム酸塩などが沈殿します。鉛は、鉛蓄電池の電極に使われます。"],function(c){var o="",R=[["Zn",["トタン","Fe に Zn めっき","傷つくと Zn が先に溶け","Fe は腐食しにくい","黄銅 = Cu + Zn"],c[0]],["Sn",["ブリキ","Fe に Sn めっき","傷つくと Fe が先に溶け","腐食しやすい","はんだ = Sn + Pb"],c[1]],["Pb",["Pb²⁺ の沈殿","PbCl₂ 白 (熱水に溶ける)","PbSO₄ 白 ・ PbS 黒","PbCrO₄ 黄","鉛蓄電池の電極"],c[2]]];
- R.forEach(function(r,i){var x=24+i*254;o+=cd10(x,48,244,236,r[2]+.2)+tt(x+122,90,r[0],r[2]+.3,30,"hv")+tt(x+122,122,r[1][0],r[2]+.5,16,"hv");for(var j=1;j<5;j++)o+=tt(x+122,154+(j-1)*30,r[1][j],r[2]+.7+j*.25,13,"nm");});return o;})
+ R.forEach(function(r,i){var x=24+i*254;o+=cd10(x,48,244,236,r[2]+.2)+mMetal(x+26,62,48,36,["#B8C4CC","#D8DCE0","#7C838C"][i],r[2]+.3,"blk")+tt(x+122,90,r[0],r[2]+.3,30,"hv")+tt(x+122,122,r[1][0],r[2]+.5,16,"hv");for(var j=1;j<5;j++)o+=tt(x+122,154+(j-1)*30,r[1][j],r[2]+.7+j*.25,13,"nm");});return o;})
 ];
 askAdd(M9,ask({ans:"Al",q:"水酸化ナトリウム水溶液に溶けて H₂ を発生する金属はどれか。|Fe ・ Cu ・ Al ・ Mg",cap:"水酸化ナトリウム水溶液に溶けて、水素を発生する金属は、どれでしょうか。鉄、銅、アルミニウム、マグネシウムです。",
  ac:"答えは、アルミニウムです。アルミニウムは両性金属なので、酸だけでなく、強塩基の水溶液にも溶けます。",

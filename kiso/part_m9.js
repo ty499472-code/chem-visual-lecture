@@ -1,6 +1,7 @@
 /* ========== 無機化学 第9回 アルミニウムと両性金属 ========== */
-function mTb(cx,y,h,col,op,t,ppt){var o='<path d="M'+(cx-20)+' '+y+' V'+(y+h)+' A20 20 0 0 0 '+(cx+20)+' '+(y+h)+' V'+y+'" style="fill:none;stroke:var(--ink);stroke-width:2.6"/><path d="M'+(cx-18)+' '+(y+34)+' V'+(y+h)+' A18 18 0 0 0 '+(cx+18)+' '+(y+h)+' V'+(y+34)+' Z" style="fill:'+col+';fill-opacity:'+op+'"/>';
- if(ppt)o+='<ellipse cx="'+cx+'" cy="'+(y+h+8)+'" rx="14" ry="7" style="fill:#F4F0E6;fill-opacity:.95"/><path d="M'+(cx-16)+' '+(y+h-6)+' Q'+cx+' '+(y+h-26)+' '+(cx+16)+' '+(y+h-6)+' Z" style="fill:#F4F0E6;fill-opacity:.9"/>';return G(t,o);}
+function mMix(a,b,k){var p=function(c,i){return parseInt(c.substr(1+i*2,2),16);},r=[0,1,2].map(function(i){return Math.round(p(a,i)*(1-k)+p(b,i)*k).toString(16).padStart(2,"0");});return "#"+r.join("");}
+/* 試験管(中心 cx, 上端 y, 長さ h): 液色 col、濃さ op(0〜1)、ppt=true でゲル状の沈殿 */
+function mTb(cx,y,h,col,op,t,ppt){var cc=op>=.7?col:mMix(col,"#E8F1F8",Math.max(0,.75-op));return mTube(cx-17,y,cc,t,"",h+17,34/(h+17),ppt?mMix(col,"#FFFFFF",.25):null,14,{pk:"gel",ph:Math.max(12,h*.45),sus:ppt?6:0});}
 var M9=[
 {d:6,caps:[[0,"無機化学の第9回は、アルミニウムと、両性金属です。"]],svg:title1("Al ・ Zn ・ Sn ・ Pb ・ 溶融塩電解")},
 MS("アルミニウムの単体",["アルミニウムは、銀白色の軽い金属です。展性、延性が大きく、電気や熱をよく通します。","空気中では、表面に、緻密な酸化被膜ができて、内部を守ります。濃硝酸には、この被膜のため、溶けません。このような状態を、不動態といいます。鉄やニッケルも、不動態になります。"],function(c){var o="",R=[["性質",["銀白色の軽い金属","密度 2.7 g/cm³","展性 ・ 延性が大きい","電気 ・ 熱をよく通す"],c[0]+.3],["酸化被膜",["4Al + 3O₂ → 2Al₂O₃","表面に 緻密な被膜","内部を保護","人工的に厚く → アルマイト"],c[1]],["不動態",["濃硝酸には溶けない","表面の酸化被膜が保護","Al ・ Fe ・ Ni","(希硝酸には溶ける)"],c[1]+2]];
@@ -8,8 +9,8 @@ MS("アルミニウムの単体",["アルミニウムは、銀白色の軽い金
 MS("両性金属",["アルミニウム、亜鉛、スズ、鉛は、酸とも、強塩基の水溶液とも反応して、水素を発生します。これらを、両性金属といいます。","強塩基との反応では、錯イオンができます。アルミニウムは、テトラヒドロキシドアルミン酸イオン、亜鉛は、テトラヒドロキシド亜鉛酸イオンになります。"],function(c){var o="";
  o+=tt(400,80,"両性金属 : Al ・ Zn ・ Sn ・ Pb",c[0]+.2,22,"hv");
  o+=cd10(24,104,376,180,c[0]+.5)+cd10(408,104,368,180,c[1]);
- o+=tt(212,138,"酸と反応 (H₂ 発生)",c[0]+.6,17,"hv")+tt(212,188,"2Al + 6HCl → 2AlCl₃ + 3H₂",c[0]+.9,16,"nm")+tt(212,236,"Zn + 2HCl → ZnCl₂ + H₂",c[0]+1.2,16,"nm");
- o+=tt(592,138,"強塩基と反応 (H₂ 発生)",c[1]+.2,17,"hv")+tt(592,174,"2Al + 2NaOH + 6H₂O",c[1]+.5,15,"nm")+tt(592,196,"→ 2Na[Al(OH)₄] + 3H₂",c[1]+.7,15,"hv")+tt(592,232,"Zn + 2NaOH + 2H₂O",c[1]+1.2,15,"nm")+tt(592,254,"→ Na₂[Zn(OH)₄] + H₂",c[1]+1.4,15,"hv");return o;}),
+ o+=tt(212,138,"酸と反応 (H₂ 発生)",c[0]+.6,17,"hv")+tt(212,188,"2Al + 6HCl → 2AlCl₃ + 3H₂",c[0]+.9,16,"nm")+tt(212,236,"Zn + 2HCl → ZnCl₂ + H₂",c[0]+1.2,16,"nm")+mTube(350,150,"#E8F1F8",c[0]+.8,"",100,.3,null,14,{bub:7})+mMetal(354,222,26,14,"#C8CED6",c[0]+1,"foil");
+ o+=tt(592,138,"強塩基と反応 (H₂ 発生)",c[1]+.2,17,"hv")+tt(592,174,"2Al + 2NaOH + 6H₂O",c[1]+.5,15,"nm")+tt(592,196,"→ 2Na[Al(OH)₄] + 3H₂",c[1]+.7,15,"hv")+tt(592,232,"Zn + 2NaOH + 2H₂O",c[1]+1.2,15,"nm")+tt(592,254,"→ Na₂[Zn(OH)₄] + H₂",c[1]+1.4,15,"hv")+mTube(718,150,"#E8F1F8",c[1]+.4,"",100,.3,null,14,{bub:7})+mMetal(722,222,26,14,"#C8CED6",c[1]+.6,"foil");return o;}),
 MS("水酸化アルミニウム",["アルミニウムイオンに、水酸化ナトリウム水溶液を少し加えると、白色ゲル状の、水酸化アルミニウムが沈殿します。","さらに、水酸化ナトリウム水溶液を過剰に加えると、錯イオンになって、沈殿が溶けます。水酸化アルミニウムは、酸にも強塩基にも溶ける、両性水酸化物です。"],function(c){var o="";
  for(var i=0;i<3;i++)o+=cd10(24+i*254,48,244,236,c[0]+.3+i*.2);
  o+=mTb(146,84,120,"#9CCBEA",.3,c[0]+.5,false)+mTb(400,84,120,"#F4F0E6",.55,c[0]+1.2,true)+mTb(654,84,120,"#9CCBEA",.3,c[1]+.4,false);
@@ -17,12 +18,13 @@ MS("水酸化アルミニウム",["アルミニウムイオンに、水酸化ナ
  o+=tt(146,246,"無色透明",c[0]+.7,14,"nm")+tt(400,236,"Al³⁺ + 3OH⁻",c[0]+1.4,14,"nm")+tt(400,260,"→ Al(OH)₃ ↓ 白色",c[0]+1.6,14,"hv")+tt(654,236,"Al(OH)₃ + OH⁻",c[1]+.6,14,"nm")+tt(654,260,"→ [Al(OH)₄]⁻ 溶ける",c[1]+.8,14,"hv");
  o+=pill13(110,296,580,"Al(OH)₃ は 酸にも 強塩基にも溶ける (両性水酸化物)",c[1]+1.2,14,OR13);return o;}),
 MS("アルミニウムの製法",["アルミニウムは、ボーキサイトから、酸化アルミニウムを取り出し、溶融塩電解で、つくります。","酸化アルミニウムは融点が高いので、氷晶石を加えて、融点を下げて融かします。陰極では、アルミニウムイオンが還元されて、アルミニウムが析出します。","陽極の炭素は、酸素と反応して、少しずつ消耗します。"],function(c){var o="";
- o+=G(c[0]+.3,'<path d="M50 110 V262 H410 V110" style="fill:none;stroke:var(--ink);stroke-width:3"/><rect x="52" y="140" width="356" height="120" style="fill:#E8A060;fill-opacity:.4"/><rect x="52" y="240" width="356" height="20" style="fill:#596573;fill-opacity:.95"/>');
- o+=G(c[1]+.2,'<rect x="130" y="76" width="44" height="130" style="fill:#4A4F58;stroke:var(--ink);stroke-width:1.6"/><rect x="286" y="76" width="44" height="130" style="fill:#4A4F58;stroke:var(--ink);stroke-width:1.6"/>');
- o+=tt(152,68,"陽極 C (+)",c[1]+.4,13,"hv")+tt(308,68,"陽極 C (+)",c[1]+.4,13,"hv")+tt(230,226,"融解した氷晶石 + Al₂O₃",c[1]+.6,13,"nm")+tt(230,254,"Al (融解)",c[1]+.8,14,"hv")+tt(230,284,"陰極 C (−) (槽の内側)",c[1]+.8,13,"nm");
+ o+=G(c[0]+.3,MDEF+mX('<rect x="42" y="104" width="376" height="164" rx="6" style="fill:#4A535E;stroke:#000;stroke-opacity:.4"/><rect x="52" y="112" width="356" height="148" style="fill:#1E2126"/><rect x="60" y="150" width="340" height="104" style="fill:#F08A2A;fill-opacity:.85"/><rect x="60" y="150" width="340" height="104" style="fill:url(#mgGs)"/><rect x="60" y="232" width="340" height="22" style="fill:#C8CED6"/><rect x="60" y="232" width="340" height="22" style="fill:url(#mgMt)"/>'));
+ o+=G(c[1]+.2,mX('<rect x="126" y="72" width="52" height="134" rx="3" style="fill:#3A3E45;stroke:#000;stroke-opacity:.5"/><rect x="282" y="72" width="52" height="134" rx="3" style="fill:#3A3E45;stroke:#000;stroke-opacity:.5"/><rect x="132" y="76" width="8" height="126" style="fill:#fff;fill-opacity:.12"/><rect x="288" y="76" width="8" height="126" style="fill:#fff;fill-opacity:.12"/>'));
+ o+=mBub(130,200,44,46,c[2],5)+mBub(286,200,44,46,c[2]+.3,5);
+ o+=tt(152,64,"陽極 C (+)",c[1]+.4,13,"hv")+tt(308,64,"陽極 C (+)",c[1]+.4,13,"hv")+G(c[1]+.6,'<text x="230" y="186" text-anchor="middle" style="font-size:13px;font-weight:700;fill:rgb(40,20,8)">融解した氷晶石</text><text x="230" y="204" text-anchor="middle" style="font-size:13px;font-weight:700;fill:rgb(40,20,8)">+ Al₂O₃</text><text x="230" y="248" text-anchor="middle" style="font-size:14px;font-weight:700;fill:rgb(20,28,40)">Al (融解)</text>')+tt(230,290,"陰極 C (−) (槽の内側)",c[1]+.8,13,"nm");
  o+=cd10(440,52,336,232,c[0]+.5)+tt(608,86,"ボーキサイト → Al₂O₃",c[0]+.6,15,"nm")+tt(608,124,"氷晶石 Na₃AlF₆ を加え",c[1]+.2,15,"nm")+tt(608,148,"融点を下げる",c[1]+.4,15,"nm")+tt(608,188,"陰極: Al³⁺ + 3e⁻ → Al",c[1]+.9,16,"hv")+tt(608,232,"陽極: C + O²⁻ → CO + 2e⁻",c[2],16,"hv")+tt(608,262,"→ 炭素が消耗する",c[2]+.6,15,"nm");return o;}),
 MS("亜鉛 ・ スズ ・ 鉛",["亜鉛は、鉄にめっきしたトタンに使われます。傷がついても、亜鉛が先に溶けるので、鉄は腐食しにくくなります。銅との合金は、黄銅です。","スズは、鉄にめっきしたブリキに使われます。傷がつくと、鉄が先に溶けるので、トタンとは反対に、腐食しやすくなります。","鉛のイオンは、塩化物、硫酸塩、クロム酸塩などが沈殿します。鉛は、鉛蓄電池の電極に使われます。"],function(c){var o="",R=[["Zn",["トタン","Fe に Zn めっき","傷つくと Zn が先に溶け","Fe は腐食しにくい","黄銅 = Cu + Zn"],c[0]],["Sn",["ブリキ","Fe に Sn めっき","傷つくと Fe が先に溶け","腐食しやすい","はんだ = Sn + Pb"],c[1]],["Pb",["Pb²⁺ の沈殿","PbCl₂ 白 (熱水に溶ける)","PbSO₄ 白 ・ PbS 黒","PbCrO₄ 黄","鉛蓄電池の電極"],c[2]]];
- R.forEach(function(r,i){var x=24+i*254;o+=cd10(x,48,244,236,r[2]+.2)+tt(x+122,90,r[0],r[2]+.3,30,"hv")+tt(x+122,122,r[1][0],r[2]+.5,16,"hv");for(var j=1;j<5;j++)o+=tt(x+122,154+(j-1)*30,r[1][j],r[2]+.7+j*.25,13,"nm");});return o;})
+ R.forEach(function(r,i){var x=24+i*254;o+=cd10(x,48,244,236,r[2]+.2)+mMetal(x+26,62,48,36,["#B8C4CC","#D8DCE0","#7C838C"][i],r[2]+.3,"blk")+tt(x+122,90,r[0],r[2]+.3,30,"hv")+tt(x+122,122,r[1][0],r[2]+.5,16,"hv");for(var j=1;j<5;j++)o+=tt(x+122,154+(j-1)*30,r[1][j],r[2]+.7+j*.25,13,"nm");});return o;})
 ];
 askAdd(M9,ask({ans:"Al",q:"水酸化ナトリウム水溶液に溶けて H₂ を発生する金属はどれか。|Fe ・ Cu ・ Al ・ Mg",cap:"水酸化ナトリウム水溶液に溶けて、水素を発生する金属は、どれでしょうか。鉄、銅、アルミニウム、マグネシウムです。",
  ac:"答えは、アルミニウムです。アルミニウムは両性金属なので、酸だけでなく、強塩基の水溶液にも溶けます。",
