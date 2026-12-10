@@ -224,6 +224,7 @@ h1.logo{margin:6px auto 0;width:min(100%,500px);aspect-ratio:1000/410;background
 .pearl span::after{content:"";position:absolute;right:16%;bottom:14%;width:26%;height:14%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,236,246,.85),rgba(255,236,246,0) 70%);transform:rotate(-30deg);pointer-events:none}
 .pearl:hover{transform:translateY(-4px);box-shadow:0 20px 36px rgba(70,60,70,.26),0 4px 10px rgba(70,60,70,.14),inset 0 -14px 26px rgba(120,105,120,.22),inset 0 8px 18px rgba(255,255,255,.9)}
 .pearl span{font-family:var(--serif);font-size:32px;font-weight:700;letter-spacing:.08em;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+@media(max-width:600px){.pearls{gap:16px;flex-wrap:nowrap;margin:26px 0 20px}.pearl{width:min(42vw,180px);height:min(42vw,180px);border-width:6px}.pearl span{font-size:clamp(18px,5.6vw,26px)}}
 .orn{display:none!important}
 body[data-v=video] .mast{position:relative}
 body[data-v=video] .mast::after{content:var(--bt);grid-area:1/1/2/-1;align-self:center;justify-self:start;margin-left:clamp(14px,3vw,28px);z-index:2;padding:.12em .55em .12em .77em;border-radius:14px;background:rgba(10,16,20,.52);font-family:var(--serif);font-weight:900;font-size:clamp(28px,7vw,46px);letter-spacing:.22em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none}
