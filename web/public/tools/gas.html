@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>気体の状態方程式ツール</title>
+<style>
+:root{--bg:#0b1322;--card:#14213a;--line:#2a3b5e;--ink:#eef2f7;--mu:#9fb0c8;--ac:#4FB3E8;--y:#FFD166}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;font-size:15px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:8px 10px;display:grid;grid-template-columns:430px 1fr;gap:10px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.panel h2{font-size:15px;margin:0 0 6px;color:var(--ac)}
+.eq{font-size:24px;font-weight:800;text-align:center;margin:0 0 4px;letter-spacing:.04em}
+.eq i{font-family:"Times New Roman",serif;font-size:27px}
+.fl{display:grid;grid-template-columns:104px 1fr 82px;align-items:center;gap:6px;margin:4px 0;padding:3px 6px;border-radius:9px;border:1px solid transparent}
+.fl.unk{border-color:var(--y);background:rgba(255,209,102,.08)}
+.fl label{font-weight:800;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:4px}
+.fl label i{font-family:"Times New Roman",serif;font-size:19px}
+.fl input[type=text]{font:inherit;font-size:17px;width:100%;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:#0f1a2e;color:var(--ink);text-align:right}
+.fl.unk input[type=text]{color:var(--y);font-weight:800;background:#1a2440}
+.fl .u{font-size:13px;color:var(--mu);font-weight:700}
+.fl select{font:inherit;font-size:13px;background:#0f1a2e;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:2px}
+.sub{font-size:12px;color:var(--mu);margin:2px 0 0 4px}
+.ex{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.ex button,.btn{font:inherit;font-size:12px;font-weight:700;border-radius:8px;border:1px solid var(--line);background:#1b2a48;color:var(--ink);padding:3px 8px;cursor:pointer}
+.btn.del{background:#7a2a2a;border-color:#b04848;color:#fff}
+.res{background:#0f1a2e;border-radius:10px;padding:8px 10px;margin-top:6px;font-size:14.5px;line-height:1.8;min-height:60px}
+.res b{color:var(--y);font-size:17px}
+.err{color:#FF7B6E;font-weight:700}
+canvas{width:100%;display:block;border-radius:10px;background:#0f1a2e}
+.leg{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin-top:4px}
+@media (max-width:620px){.wrap{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<div class="panel">
+ <div class="eq"><i>PV</i> = <i>nRT</i></div>
+ <div class="sub" style="text-align:center;margin-bottom:4px">求めたいものの ◉ を選び、ほかの値を入れる</div>
+ <div id="fs"></div>
+ <div class="fl" style="margin-top:2px"><label><i>R</i></label><input type="text" id="R" value="8.3×10^3"><span class="u">Pa·L/(K·mol)</span></div>
+ <div class="ex" id="ex"></div>
+ <div class="ex"><button class="btn del" id="del">Delete</button><span class="sub" style="align-self:center">入力を全部消す(R はそのまま)</span></div>
+</div>
+<div class="panel">
+ <h2>容器のようす</h2>
+ <canvas id="cv" width="400" height="300"></canvas>
+ <div class="leg"><span>粒子の数 ∝ 物質量</span><span>速さ ∝ √温度</span><span>高さ ∝ 体積</span></div>
+ <div class="res" id="res"></div>
+</div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);};
+var F=[["P","P","圧力","Pa"],["V","V","体積","L"],["n","n","物質量","mol"],["T","T","温度","K"],["w","w","質量","g"],["M","M","モル質量","g/mol"]];
+var unk="V";
+$("fs").innerHTML=F.map(function(f){var k=f[0];var tu=k==="T"?'<select id="tu"><option value="K">K</option><option value="C">℃</option></select>':'<span class="u">'+f[3]+'</span>';
+ return '<div class="fl" id="r_'+k+'"><label><input type="radio" name="u" value="'+k+'"'+(k===unk?' checked':'')+'><i>'+f[1]+'</i>'+'<span style="font-size:11px;color:var(--mu);white-space:nowrap">'+f[2]+'</span></label><input type="text" id="'+k+'" inputmode="decimal">'+tu+'</div>';}).join("")+
+ '<div class="sub"><i>n</i> の代わりに <i>w</i> と <i>M</i> を入れてもよい(<i>n</i> = <i>w</i> / <i>M</i>)</div>';
+function num(v){v=(v||"").trim().replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248);}).replace(/\s/g,"").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g,function(c){return "0123456789-"["⁰¹²³⁴⁵⁶⁷⁸⁹⁻".indexOf(c)];}).replace(/[×x*]10\^?/i,"e").replace(/－|−/g,"-");return v===""?NaN:+v;}
+function plain(x){if(x===0)return "0";var e=Math.floor(Math.log10(Math.abs(x)));if(e>=-3&&e<4)return String(+x.toPrecision(3));return (x/Math.pow(10,e)).toFixed(2)+"×10^"+e;}
+function fmt(x){if(!isFinite(x))return "?";var e=Math.floor(Math.log10(Math.abs(x)));if(x===0)return "0";if(e>=-2&&e<3)return String(+x.toPrecision(3));var m=+(x/Math.pow(10,e)).toPrecision(4);return m+" × 10<sup>"+e+"</sup>";}
+var V={P:NaN,V:NaN,n:NaN,T:NaN,w:NaN,M:NaN};
+function setU(k){unk=k;F.forEach(function(f){$("r_"+f[0]).classList.toggle("unk",f[0]===k);$(f[0]).readOnly=(f[0]===k);if(f[0]===k)$(f[0]).value="";});calc();}
+function calc(){var R=num($("R").value),g={};F.forEach(function(f){g[f[0]]=num($(f[0]).value);});
+ var Tk=g.T;if(!isNaN(Tk)&&$("tu").value==="C")Tk=g.T+273;
+ var n=g.n,how="";if(unk!=="n"&&isNaN(n)&&!isNaN(g.w)&&!isNaN(g.M)&&unk!=="M"&&unk!=="w"){n=g.w/g.M;how="<i>n</i> = <i>w</i>/<i>M</i> = "+fmt(g.w)+" ÷ "+fmt(g.M)+" = "+fmt(n)+" mol<br>";}
+ var out="",x,s;
+ var need=function(a){for(var i=0;i<a.length;i++)if(isNaN(a[i][1]))return a[i][0];return "";};
+ var miss="";
+ if(unk==="P"){miss=need([["V",g.V],["n(または w と M)",n],["T",Tk]]);if(!miss){x=n*R*Tk/g.V;s="<i>P</i> = <i>nRT</i> / <i>V</i> = "+fmt(n)+" × "+fmt(R)+" × "+fmt(Tk)+" ÷ "+fmt(g.V)+" = <b>"+fmt(x)+" Pa</b>";V={P:x,V:g.V,n:n,T:Tk};}}
+ if(unk==="V"){miss=need([["P",g.P],["n(または w と M)",n],["T",Tk]]);if(!miss){x=n*R*Tk/g.P;s="<i>V</i> = <i>nRT</i> / <i>P</i> = "+fmt(n)+" × "+fmt(R)+" × "+fmt(Tk)+" ÷ "+fmt(g.P)+" = <b>"+fmt(x)+" L</b>";V={P:g.P,V:x,n:n,T:Tk};}}
+ if(unk==="T"){miss=need([["P",g.P],["V",g.V],["n(または w と M)",n]]);if(!miss){x=g.P*g.V/(n*R);s="<i>T</i> = <i>PV</i> / <i>nR</i> = "+fmt(g.P)+" × "+fmt(g.V)+" ÷ ("+fmt(n)+" × "+fmt(R)+") = <b>"+fmt(x)+" K</b>(= "+fmt(x-273)+" ℃)";V={P:g.P,V:g.V,n:n,T:x};}}
+ if(unk==="n"){miss=need([["P",g.P],["V",g.V],["T",Tk]]);if(!miss){x=g.P*g.V/(R*Tk);s="<i>n</i> = <i>PV</i> / <i>RT</i> = "+fmt(g.P)+" × "+fmt(g.V)+" ÷ ("+fmt(R)+" × "+fmt(Tk)+") = <b>"+fmt(x)+" mol</b>";
+   if(!isNaN(g.M))s+="<br>質量 <i>w</i> = <i>nM</i> = "+fmt(x)+" × "+fmt(g.M)+" = <b>"+fmt(x*g.M)+" g</b>";
+   else if(!isNaN(g.w))s+="<br>モル質量 <i>M</i> = <i>w</i>/<i>n</i> = "+fmt(g.w)+" ÷ "+fmt(x)+" = <b>"+fmt(g.w/x)+" g/mol</b>(分子量 "+fmt(g.w/x)+")";
+   V={P:g.P,V:g.V,n:x,T:Tk};}}
+ if(unk==="M"){miss=need([["w",g.w],["P",g.P],["V",g.V],["T",Tk]]);if(!miss){x=g.w*R*Tk/(g.P*g.V);s="<i>PV</i> = (<i>w</i>/<i>M</i>)<i>RT</i> より <i>M</i> = <i>wRT</i> / <i>PV</i><br>= "+fmt(g.w)+" × "+fmt(R)+" × "+fmt(Tk)+" ÷ ("+fmt(g.P)+" × "+fmt(g.V)+") = <b>"+fmt(x)+" g/mol</b><br>分子量は <b>"+fmt(x)+"</b>";V={P:g.P,V:g.V,n:g.w/x,T:Tk};}}
+ if(unk==="w"){miss=need([["M",g.M],["P",g.P],["V",g.V],["T",Tk]]);if(!miss){var nn=g.P*g.V/(R*Tk);x=nn*g.M;s="<i>n</i> = <i>PV</i>/<i>RT</i> = "+fmt(nn)+" mol<br><i>w</i> = <i>nM</i> = "+fmt(nn)+" × "+fmt(g.M)+" = <b>"+fmt(x)+" g</b>";V={P:g.P,V:g.V,n:nn,T:Tk};}}
+ if(isNaN(R))miss="R";
+ if(miss){$("res").innerHTML='<span class="err">'+miss+' を入れてください</span>';$(unk).value="";return;}
+ if(!isFinite(x)||x<=0){$("res").innerHTML='<span class="err">値を見直してください(0 や負の数になっています)</span>';$(unk).value="";return;}
+ var sh=(unk==="T"&&$("tu").value==="C")?x-273:x;$(unk).value=plain(sh);
+ var tnote=($("tu").value==="C"&&unk!=="T"&&!isNaN(g.T))?"温度は "+fmt(g.T)+" ℃ → "+fmt(Tk)+" K で計算<br>":"";
+ $("res").innerHTML=tnote+how+s;}
+F.forEach(function(f){$(f[0]).addEventListener("input",calc);});$("R").addEventListener("input",calc);$("tu").addEventListener("change",calc);
+document.querySelectorAll('input[name=u]').forEach(function(r){r.addEventListener("change",function(){setU(r.value);});});
+var EX=[
+ ["標準状態 1 mol の体積","V",{P:"1.013×10^5",n:"1",T:"0"},"C"],
+ ["27 ℃・3.0 L・0.10 mol の圧力","P",{V:"3.0",n:"0.10",T:"27"},"C"],
+ ["分子量を求める","M",{w:"1.0",P:"8.3×10^4",V:"0.50",T:"27"},"C"],
+ ["CO₂ 4.4 g の体積","V",{w:"4.4",M:"44",P:"1.0×10^5",T:"300"},"K"],
+ ["何 mol 入っている?","n",{P:"2.0×10^5",V:"8.3",T:"400"},"K"]];
+$("ex").innerHTML=EX.map(function(e,i){return '<button data-i="'+i+'">'+e[0]+'</button>';}).join("");
+$("ex").onclick=function(ev){var b=ev.target.closest("button");if(!b)return;var e=EX[+b.dataset.i];F.forEach(function(f){$(f[0]).value=e[2][f[0]]||"";});$("tu").value=e[3];document.querySelector('input[name=u][value='+e[1]+']').checked=true;setU(e[1]);};
+$("del").onclick=function(){F.forEach(function(f){$(f[0]).value="";});V={P:NaN,V:NaN,n:NaN,T:NaN};calc();};
+/* 容器のアニメーション(目安) */
+var cv=$("cv"),cx=cv.getContext("2d"),ps=[];
+function cl(v,a,b){return Math.max(a,Math.min(b,v));}
+function target(){var n=V.n,t=V.T,v=V.V,p=V.P;
+ return {N:isFinite(n)?Math.round(cl(14+20*Math.log10(n*1),3,90)):0,sp:isFinite(t)?Math.sqrt(cl(t,20,3000)/300):1,
+  h:isFinite(v)?cl(150+70*Math.log10(v/10),45,250):150,p:isFinite(p)?cl((Math.log10(p)-3)/3.3,0,1):0};}
+var H=150,G=0;
+function frame(){var tg=target();H+=(tg.h-H)*.08;G+=(tg.p-G)*.08;
+ while(ps.length<tg.N)ps.push({x:60+Math.random()*200,y:290-Math.random()*H,a:Math.random()*6.283});
+ if(ps.length>tg.N)ps.length=tg.N;
+ cx.clearRect(0,0,400,300);
+ var L=50,Rr=290,B=290,Tp=B-H;
+ cx.fillStyle="#16243f";cx.fillRect(L,Tp,Rr-L,H);
+ cx.strokeStyle="#7f97bd";cx.lineWidth=3;cx.beginPath();cx.moveTo(L,20);cx.lineTo(L,B);cx.lineTo(Rr,B);cx.lineTo(Rr,20);cx.stroke();
+ cx.fillStyle="#8aa0c4";cx.fillRect(L+2,Tp-12,Rr-L-4,12);cx.fillRect((L+Rr)/2-6,Tp-40,12,28);
+ ps.forEach(function(q){var s=1.6*tg.sp;q.x+=Math.cos(q.a)*s;q.y+=Math.sin(q.a)*s;
+  if(q.x<L+6){q.x=L+6;q.a=Math.PI-q.a;}if(q.x>Rr-6){q.x=Rr-6;q.a=Math.PI-q.a;}
+  if(q.y<Tp+6){q.y=Tp+6;q.a=-q.a;}if(q.y>B-6){q.y=B-6;q.a=-q.a;}
+  cx.fillStyle="#4FB3E8";cx.beginPath();cx.arc(q.x,q.y,5,0,6.283);cx.fill();});
+ // 圧力計
+ var gx=345,gy=110;cx.strokeStyle="#7f97bd";cx.lineWidth=2;cx.beginPath();cx.arc(gx,gy,40,Math.PI*.75,Math.PI*2.25);cx.stroke();
+ var an=Math.PI*.75+G*Math.PI*1.5;cx.strokeStyle="#FF7B6E";cx.lineWidth=3;cx.beginPath();cx.moveTo(gx,gy);cx.lineTo(gx+34*Math.cos(an),gy+34*Math.sin(an));cx.stroke();
+ cx.fillStyle="#9fb0c8";cx.font="bold 13px sans-serif";cx.textAlign="center";cx.fillText("圧力",gx,gy+62);
+ cx.fillStyle="#FFD166";cx.font="bold 12px sans-serif";
+ cx.fillText(isFinite(V.P)?(V.P/1e5).toFixed(2)+"×10⁵ Pa":"—",gx,gy+80);
+ cx.fillStyle="#9fb0c8";cx.fillText(isFinite(V.T)?"温度 "+Math.round(V.T)+" K":"",gx,230);
+ cx.fillText(isFinite(V.V)?"体積 "+(+V.V.toPrecision(3))+" L":"",gx,250);
+ cx.fillText(isFinite(V.n)?"物質量 "+(+V.n.toPrecision(3))+" mol":"",gx,270);
+ requestAnimationFrame(frame);}
+setU("V");$("ex").querySelector("button").click();frame();
+try{if(window.frameElement&&window.ResizeObserver){new ResizeObserver(function(){window.frameElement.style.height=(document.body.offsetHeight+6)+"px";}).observe(document.body);}}catch(e){}
+})();
+</script></body></html>

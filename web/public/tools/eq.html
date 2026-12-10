@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>平衡状態観察ツール</title>
+<style>
+:root{--bg:#0b1322;--card:#14213a;--line:#2a3b5e;--ink:#eef2f7;--mu:#9fb0c8;--ac:#7BD389;--y:#FFD166}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;font-size:14px;line-height:1.45}
+.wrap{max-width:860px;margin:0 auto;padding:8px 10px;display:grid;grid-template-columns:380px 1fr;gap:10px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.panel h2{font-size:14px;margin:0 0 5px;color:var(--ac)}
+input,select{font:inherit;border-radius:8px;border:1px solid var(--line);background:#0f1a2e;color:var(--ink);padding:3px 6px}
+#eq{font-size:18px;width:100%;padding:5px 9px}
+.kb{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.kb button,.ex button,.btn,.tg button{font:inherit;font-size:12px;font-weight:700;border-radius:8px;border:1px solid var(--line);background:#1b2a48;color:var(--ink);padding:3px 8px;cursor:pointer}
+.btn.del{background:#7a2a2a;border-color:#b04848;color:#fff}
+.btn.go{background:#2f7a45;border-color:#4fb06b;color:#fff;font-size:13.5px;padding:5px 12px}
+.tg{display:flex;gap:4px;margin:6px 0 4px}
+.tg button.on{background:var(--ac);border-color:var(--ac);color:#0d2214}
+.ex{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+table{width:100%;border-collapse:collapse;margin-top:6px}
+th{font-size:11.5px;color:var(--mu);font-weight:700;text-align:center;padding:2px}
+td{padding:2px;text-align:center}
+td.f{font-weight:800;font-size:15px;text-align:left;white-space:nowrap}
+td input{width:100%;text-align:right;font-size:14px}
+td input.nu{width:42px;text-align:center}
+td input.out{color:var(--y);font-weight:800;background:#1a2440}
+tr.sep td{border-top:1px dashed var(--line);font-size:11px;color:var(--mu);text-align:left;padding-top:3px}
+.ln{display:flex;align-items:center;gap:6px;margin:5px 0;flex-wrap:wrap}
+.ln .k{font-weight:800}
+.ok{color:var(--ac);font-weight:700}.ng{color:#FF7B6E;font-weight:700}
+.sub{font-size:11.5px;color:var(--mu)}
+.res{background:#0f1a2e;border-radius:10px;padding:6px 9px;margin-top:6px;font-size:13.5px;line-height:1.75;min-height:46px}
+.res b{color:var(--y);font-size:15px}
+canvas{width:100%;display:block;border-radius:10px;background:#0f1a2e}
+@media (max-width:620px){.wrap{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<div class="panel">
+ <h2>① 反応式(化学式と係数)</h2>
+ <input id="eq" autocomplete="off" spellcheck="false">
+ <div class="kb" id="kb"></div>
+ <div class="ex" id="ex"></div>
+ <div class="ln" style="margin-top:6px"><span id="bal"></span></div>
+ <div class="tg" id="mode"><button data-m="K" class="on">平衡の量 → K を決める</button><button data-m="E">K を決めて → 平衡の量</button></div>
+ <table><thead><tr><th style="text-align:left">物質</th><th>係数</th><th>初め mol</th><th>平衡 mol</th></tr></thead><tbody id="tb"></tbody></table>
+ <div class="sub" id="hint"></div>
+ <div class="ln"><span class="k">容器の体積</span><input id="V" value="1.0" style="width:70px;text-align:right"> L
+  <span class="k" id="kLab" style="margin-left:8px;display:none">平衡定数 <i>K</i></span><input id="K" style="width:96px;text-align:right;display:none"></div>
+ <div class="ln"><button class="btn go" id="go">▶ 容器で見る</button><button class="btn" id="pz">⏸ 止める</button></div>
+</div>
+<div class="panel">
+ <h2>② 容器の中のようす</h2>
+ <canvas id="cv" width="450" height="292"></canvas>
+ <canvas id="gr" width="450" height="104" style="margin-top:6px"></canvas>
+ <div class="res" id="res"></div>
+</div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);};
+var AW={H:1.0,He:4.0,Li:6.9,Be:9.0,B:10.8,C:12,N:14,O:16,F:19,Ne:20,Na:23,Mg:24,Al:27,Si:28,P:31,S:32,Cl:35.5,Ar:40,K:39,Ca:40,Ti:48,Cr:52,Mn:55,Fe:56,Co:59,Ni:59,Cu:64,Zn:65,Br:80,Ag:108,Sn:119,I:127,Ba:137,Pt:195,Au:197,Hg:201,Pb:207};
+var SUB={"0":"₀","1":"₁","2":"₂","3":"₃","4":"₄","5":"₅","6":"₆","7":"₇","8":"₈","9":"₉"};
+function pretty(s){return s.replace(/[.*]/g,"・").replace(/([A-Za-z)])(\d+)/g,function(m,a,d){return a+d.replace(/\d/g,function(z){return SUB[z];});});}
+function norm(s){return s.replace(/[０-９]/g,function(z){return String.fromCharCode(z.charCodeAt(0)-0xFEE0);}).replace(/[₀-₉]/g,function(z){return String(z.charCodeAt(0)-0x2080);}).replace(/[（]/g,"(").replace(/[）]/g,")").replace(/[·•･]/g,"・").replace(/\s+/g,"");}
+/* 化学式を読む: {元素:個数} */
+function parse(s){var parts=s.split(/[・.*]/),tot={},order=[];
+ parts.forEach(function(p){if(!p)throw "空の部分があります";var m=p.match(/^(\d+)(.*)$/),k=1;if(m){k=+m[1];p=m[2];}var r=group(p);
+  Object.keys(r.c).forEach(function(e){if(order.indexOf(e)<0)order.push(e);tot[e]=(tot[e]||0)+r.c[e]*k;});});
+ return {c:tot,o:order};}
+function group(p){var st=[{}],i=0;
+ while(i<p.length){var ch=p[i];
+  if(ch==="("){st.push({});i++;continue;}
+  if(ch===")"){i++;var m=p.slice(i).match(/^\d+/),k=m?+m[0]:1;if(m)i+=m[0].length;if(st.length<2)throw "かっこの数が合いません";var top=st.pop(),u=st[st.length-1];Object.keys(top).forEach(function(e){u[e]=(u[e]||0)+top[e]*k;});continue;}
+  var m2=p.slice(i).match(/^([A-Z][a-z]?)(\d*)/);if(!m2)throw "「"+ch+"」が読めません(元素記号は大文字で始める)";
+  var el=m2[1];if(!(el in AW))throw el+" は登録されていない元素記号です";var n=m2[2]?+m2[2]:1;st[st.length-1][el]=(st[st.length-1][el]||0)+n;i+=m2[0].length;}
+ if(st.length!==1)throw "かっこの数が合いません";return {c:st[0]};}
+
+var COL=["#5DA9FF","#7BD389","#C59BFF","#4FD1C5","#FF9F5A","#FF6FA0","#FFD166","#F38BFF"];
+var S=[],mode="K",lastE=-1;
+function num(v){v=(v||"").trim().replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248);}).replace(/\s/g,"").replace(/[×x*]10\^?/i,"e").replace(/－|−/g,"-");return v===""?NaN:+v;}
+function fmt(x){if(!isFinite(x))return "—";if(x===0)return "0";var a=Math.abs(x);if(a>=1e4||a<1e-2){var e=Math.floor(Math.log10(a)),m=x/Math.pow(10,e);return m.toFixed(2)+" × 10<sup>"+e+"</sup>";}return String(+x.toPrecision(3));}
+function plain(x){if(!isFinite(x))return "";if(Math.abs(x)<1e-12)return "0";var a=Math.abs(x),e=Math.floor(Math.log10(a));if(e>=-2&&e<4)return String(+x.toPrecision(3));return (x/Math.pow(10,e)).toFixed(2)+"×10^"+e;}
+function sup(n){return String(n).replace(/[0-9-]/g,function(c){return "⁰¹²³⁴⁵⁶⁷⁸⁹"["0123456789".indexOf(c)]||"⁻";});}
+function readEq(){var t=norm2($("eq").value),sp=t.split(/⇄|⇌|<=>|<->|→|->|=/);var old={};S.forEach(function(s){old[s.f+s.side]=s;});
+ if(sp.length!==2){S=[];return "矢印(⇄)で左辺と右辺に分けてください";}
+ var L=[];[-1,1].forEach(function(side,k){sp[k].split("+").forEach(function(term){term=term.trim();if(!term)return;var m=term.match(/^(\d*\.?\d*)\s*(.+)$/);var nu=m[1]?+m[1]:1,f=m[2];
+   var o=old[f+side]||{};L.push({f:f,nu:nu,side:side,n0:o.n0===undefined?"":o.n0,ne:o.ne===undefined?"":o.ne});});});
+ S=L;if(!S.some(function(s){return s.side<0;})||!S.some(function(s){return s.side>0;}))return "左辺と右辺の両方に物質を書いてください";return "";}
+function norm2(s){return s.replace(/[０-９]/g,function(z){return String.fromCharCode(z.charCodeAt(0)-0xFEE0);}).replace(/[₀-₉]/g,function(z){return String(z.charCodeAt(0)-0x2080);}).replace(/＋/g,"+");}
+function eqText(){var l=[],r=[];S.forEach(function(s){(s.side<0?l:r).push((s.nu===1?"":s.nu)+s.f);});return l.join(" + ")+" ⇄ "+r.join(" + ");}
+function balance(){try{var c={};S.forEach(function(s){var p=parse(s.f);Object.keys(p.c).forEach(function(e){c[e]=(c[e]||0)+s.side*s.nu*p.c[e];});});
+  var bad=Object.keys(c).filter(function(e){return Math.abs(c[e])>1e-9;});return bad.length?'<span class="ng">✗ 原子の数が合っていない('+bad.join("・")+')。係数を見直そう</span>':'<span class="ok">✓ 係数 OK(両辺の原子の数が等しい)</span>';}
+ catch(e){return '<span class="sub">('+e+')</span>';}}
+function table(){var h="",side=-1;S.forEach(function(s,i){if(s.side!==side){side=s.side;h+='<tr class="sep"><td colspan="4">'+(side<0?"左辺(反応物)":"右辺(生成物)")+'</td></tr>';}
+  h+='<tr><td class="f" style="color:'+COL[i%8]+'">'+pretty(s.f)+'</td><td><input class="nu" data-i="'+i+'" data-k="nu" value="'+s.nu+'" inputmode="numeric"></td><td><input data-i="'+i+'" data-k="n0" value="'+s.n0+'" inputmode="decimal"></td><td><input data-i="'+i+'" data-k="ne" value="'+s.ne+'" inputmode="decimal"></td></tr>';});
+ $("tb").innerHTML=h;styleOut();}
+function styleOut(){[].forEach.call($("tb").querySelectorAll('input[data-k=ne]'),function(x){x.readOnly=mode==="E";x.classList.toggle("out",mode==="E");});}
+$("tb").addEventListener("input",function(e){var x=e.target,i=+x.dataset.i,k=x.dataset.k;if(!S[i])return;
+ if(k==="nu"){var v=parseInt(x.value,10);if(v>0){S[i].nu=v;$("eq").value=eqText();$("bal").innerHTML=balance();}}else{S[i][k]=x.value;if(k==="ne"){S[i].auto=false;lastE=i;S.forEach(function(q,m){if(m!==i)q.auto=true;});}}calc();});
+function onEq(){var e=readEq();$("bal").innerHTML=e?'<span class="ng">'+e+'</span>':balance();table();calc();}
+$("eq").addEventListener("input",onEq);
+var K0=["⇄","+","2","3","4","H2","O2","N2","⌫","Delete"];
+$("kb").innerHTML=K0.map(function(k){return '<button data-k="'+k+'"'+(k==="Delete"?' class="btn del"':"")+'>'+(k==="⌫"||k==="Delete"||k==="⇄"||k==="+"?k:pretty(k))+'</button>';}).join("");
+$("kb").onclick=function(e){var b=e.target.closest("button");if(!b)return;var k=b.dataset.k,f=$("eq");
+ if(k==="Delete"){f.value="";S=[];$("res").innerHTML="";$("K").value="";stop(true);}else if(k==="⌫")f.value=f.value.slice(0,-1);else if(k==="⇄"||k==="+")f.value=f.value.replace(/\s+$/,"")+" "+k+" ";else f.value+=k;onEq();f.focus();};
+function setMode(m){mode=m;[].forEach.call($("mode").children,function(b){b.classList.toggle("on",b.dataset.m===m);});
+ $("kLab").style.display=$("K").style.display=m==="E"?"":"none";styleOut();
+ $("hint").innerHTML=m==="K"?"初めの量(空欄は 0)を入れて、平衡の量を 1 つ入れると残りが自動で決まる。平衡の量を全部入れてもよい":"初めの量(空欄は 0)と K を入れると、平衡の量が出る";calc();}
+$("mode").onclick=function(e){var b=e.target.closest("button");if(b)setMode(b.dataset.m);};
+$("V").addEventListener("input",calc);$("K").addEventListener("input",calc);
+var R=null;/* 計算結果 */
+function Kexpr(){var top=[],bot=[];S.forEach(function(s){var t="["+pretty(s.f)+"]"+(s.nu>1?"<sup>"+s.nu+"</sup>":"");(s.side>0?top:bot).push(t);});
+ return "<i>K</i> = "+top.join("")+" / "+(bot.length>1?"("+bot.join("")+")":bot.join(""));}
+function dnu(){var d=0;S.forEach(function(s){d+=s.side*s.nu;});return d;}
+function unit(){var d=dnu();return d===0?"(単位なし)":"(mol/L)"+sup(d);}
+function lnQ(ne,V){var q=0;for(var i=0;i<S.length;i++){var c=ne[i]/V;if(c<=0)return S[i].side>0?-Infinity:Infinity;q+=S[i].side*S[i].nu*Math.log(c);}return q;}
+function calc(){R=null;var V=num($("V").value);if(!S.length||!(V>0)){$("res").innerHTML=S.length?'<span class="ng">体積を入れてください</span>':"";return;}
+ var n0=S.map(function(s){return num(s.n0);}),has0=S.some(function(s){return !isNaN(num(s.n0));}),ne=S.map(function(s){return mode==="K"&&s.auto&&has0?NaN:num(s.ne);}),xi,out="";
+ if(mode==="K"){if(n0.some(function(x){return !isNaN(x);}))n0=n0.map(function(x){return isNaN(x)?0:x;});
+  var allE=ne.every(function(x){return !isNaN(x);}),all0=n0.every(function(x){return !isNaN(x);});
+  if(!allE){var j=(lastE>=0&&!isNaN(ne[lastE]))?lastE:ne.findIndex(function(x){return !isNaN(x);});
+   if(!all0||j<0){$("res").innerHTML='<span class="sub">'+$("hint").innerHTML+'</span>';return;}
+   xi=(ne[j]-n0[j])/(S[j].side*S[j].nu);ne=S.map(function(s,i){return n0[i]+s.side*s.nu*xi;});
+   S.forEach(function(s,i){if(isNaN(num(s.ne))||s.auto){s.ne=plain(ne[i]);s.auto=true;}});[].forEach.call($("tb").querySelectorAll("input[data-k=ne]"),function(x,i){x.value=S[i].ne;});}
+  else if(all0){xi=(ne[0]-n0[0])/(S[0].side*S[0].nu);}
+  if(ne.some(function(x){return x<0;})){$("res").innerHTML='<span class="ng">平衡の量が負になります。数を見直してください</span>';return;}
+  if(ne.some(function(x){return x===0;})){$("res").innerHTML='<span class="ng">平衡では、どの物質も 0 より多く残ります</span>';return;}
+  var K=Math.exp(lnQ(ne,V));
+  out=(isFinite(xi)&&!allE?pretty(S[j].f)+" の変化から、反応した量 <i>x</i> = <b>"+fmt(xi)+" mol</b> → 平衡: "+S.map(function(s,i){return pretty(s.f)+" "+fmt(ne[i]);}).join(" , ")+" mol<br>":"")+Kexpr()+"<br>= "+S.map(function(s,i){return "["+pretty(s.f)+"] = "+fmt(ne[i])+"÷"+fmt(V)+" = "+fmt(ne[i]/V);}).join(" , ")+" mol/L<br>平衡定数 <i>K</i> = <b>"+fmt(K)+"</b> "+unit();
+  R={K:K,V:V,ne:ne,n0:all0?n0:ne.slice()};}
+ else{var K2=num($("K").value);if(!(K2>0)){$("res").innerHTML='<span class="ng">平衡定数 K を入れてください</span>';return;}
+  n0=n0.map(function(x){return isNaN(x)?0:x;});if(n0.some(function(x){return x<0;})){$("res").innerHTML='<span class="ng">初めの量は 0 以上</span>';return;}
+  var lo=-Infinity,hi=Infinity;S.forEach(function(s,i){var b=n0[i]/s.nu;if(s.side<0)hi=Math.min(hi,b);else lo=Math.max(lo,-b);});
+  if(!(hi>lo)){$("res").innerHTML='<span class="ng">反応できる物質がありません(左辺か右辺の物質が足りない)</span>';return;}
+  var lk=Math.log(K2),a=lo,b2=hi;for(var it=0;it<200;it++){var md=(a+b2)/2,q=lnQ(S.map(function(s,i){return n0[i]+s.side*s.nu*md;}),V);if(q<lk)a=md;else b2=md;}
+  xi=(a+b2)/2;ne=S.map(function(s,i){return n0[i]+s.side*s.nu*xi;});
+  S.forEach(function(s,i){s.ne=plain(ne[i]);});[].forEach.call($("tb").querySelectorAll('input[data-k=ne]'),function(x,i){x.value=S[i].ne;});
+  out="反応した量を <i>x</i> とおくと、平衡では "+S.map(function(s,i){return pretty(s.f)+" "+(n0[i]===0&&s.side>0?"":plain(n0[i])+(s.side<0?" − ":" + "))+(s.nu>1?s.nu:"")+"<i>x</i>";}).join(" , ")+" mol<br>"+Kexpr()+" = "+fmt(K2)+" を解くと <i>x</i> = <b>"+fmt(xi)+" mol</b><br>平衡: "+S.map(function(s,i){return pretty(s.f)+" <b>"+fmt(ne[i])+"</b>";}).join(" , ")+" mol";
+  R={K:K2,V:V,ne:ne,n0:n0};}
+ $("res").innerHTML=out;clearTimeout(calc.t);calc.t=setTimeout(function(){if(R)start();},700);}
+var EX=[["N₂ + 3H₂ ⇄ 2NH₃","N2 + 3H2 ⇄ 2NH3","E",{n0:["1.0","3.0",""],K:"0.50"}],
+ ["H₂ + I₂ ⇄ 2HI","H2 + I2 ⇄ 2HI","E",{n0:["1.0","1.0",""],K:"64"}],
+ ["2NO₂ ⇄ N₂O₄","2NO2 ⇄ N2O4","K",{n0:["1.0",""],ne:["0.40",""]}],
+ ["酢酸 + エタノール ⇄ エステル + 水","CH3COOH + C2H5OH ⇄ CH3COOC2H5 + H2O","K",{n0:["1.0","1.0","0","0"],ne:["","","0.67",""]}],
+ ["H₂ + I₂ (平衡の量から K)","H2 + I2 ⇄ 2HI","K",{ne:["0.20","0.20","1.6"]}]];
+$("ex").innerHTML=EX.map(function(e,i){return '<button data-i="'+i+'">'+e[0]+'</button>';}).join("");
+$("ex").onclick=function(ev){var b=ev.target.closest("button");if(!b)return;var e=EX[+b.dataset.i];$("eq").value=e[1];S=[];readEq();
+ S.forEach(function(s,i){s.n0=(e[3].n0||[])[i]||"";s.ne=(e[3].ne||[])[i]||"";});$("K").value=e[3].K||"";$("V").value="1.0";
+ $("bal").innerHTML=balance();table();setMode(e[2]);start();};
+/* ===== 容器のシミュレーション ===== */
+var cv=$("cv"),cx=cv.getContext("2d"),gr=$("gr"),gx=gr.getContext("2d");
+var P=[],sim=null,run=false,last=0,hist=[];
+function stop(clear){run=false;if(clear){sim=null;P=[];hist=[];}}
+function start(){if(!R){draw();return;}
+ var src=R.n0,tot=Math.max(sum(src),sum(R.ne));var U=[1000,500,200,100,50,20,10,5,2,1,0.5,0.2,0.1],u=0.1;for(var k=0;k<U.length;k++){if(tot*U[k]<=64){u=U[k];break;}}
+ var cnt=src.map(function(n){return Math.round(n*u);});
+ /* 平衡での片方向の速さが 1 秒に 0.9 回ほどになるように時間を決める */
+ var ve=Math.exp(Math.log(R.K)+S.reduce(function(a,s,i){return s.side<0?a+s.nu*Math.log(Math.max(R.ne[i],1e-9)/R.V):a;},0));
+ sim={u:u,cnt:cnt,K:R.K,V:R.V,tau:0.9/(ve*R.V*u||1),aF:0,aR:0,nF:0,nR:0,t:0,ymax:Math.max.apply(null,src.concat(R.ne))*1.12||1};
+ P=[];cnt.forEach(function(c,i){for(var j=0;j<c;j++)P.push(newP(i));});hist=[];run=true;$("pz").textContent="⏸ 止める";}
+function sum(a){return a.reduce(function(x,y){return x+y;},0);}
+var BX={l:12,t:66,r:438,b:286};
+function rad(i){try{var p=parse(S[i].f),n=0;Object.keys(p.c).forEach(function(e){n+=p.c[e];});return Math.min(13,6+n*0.7);}catch(e){return 8;}}
+function newP(i,x,y){return {s:i,x:x===undefined?BX.l+20+Math.random()*(BX.r-BX.l-40):x,y:y===undefined?BX.t+20+Math.random()*(BX.b-BX.t-40):y,a:Math.random()*6.283,born:0,die:-1};}
+function rates(){var c=sim.cnt,vf=sim.K,vr=1,okF=true,okR=true;S.forEach(function(s,i){var x=c[i]/sim.u/sim.V;if(s.side<0){vf*=Math.pow(x,s.nu);if(c[i]<s.nu)okF=false;}else{vr*=Math.pow(x,s.nu);if(c[i]<s.nu)okR=false;}});
+ return {f:okF?vf*sim.V*sim.u*sim.tau:0,r:okR?vr*sim.V*sim.u*sim.tau:0};}
+function react(dir){var pick=[],cxs=0,cys=0;
+ for(var i=0;i<S.length;i++){if(S[i].side!==(dir>0?-1:1))continue;var pool=P.filter(function(p){return p.s===i&&p.die<0;});for(var k=0;k<S[i].nu;k++){var q=pool.splice(Math.floor(Math.random()*pool.length),1)[0];if(!q)return;pick.push(q);}}
+ pick.forEach(function(q){q.die=0;cxs+=q.x;cys+=q.y;});cxs/=pick.length;cys/=pick.length;
+ S.forEach(function(s,i){if(s.side!==(dir>0?1:-1))return;for(var k=0;k<s.nu;k++){var q=newP(i,cxs+(Math.random()-.5)*14,cys+(Math.random()-.5)*14);q.born=1;P.push(q);}});
+ S.forEach(function(s,i){sim.cnt[i]+=dir*s.side*s.nu;});
+ if(dir>0)sim.nF++;else sim.nR++;}
+function step(dt){var r=rates();var cap=2.5;sim.aF+=Math.min(r.f,cap)*dt*(0.6+0.8*Math.random());sim.aR+=Math.min(r.r,cap)*dt*(0.6+0.8*Math.random());
+ var g=0;while(sim.aF>=1&&g<3){sim.aF-=1;react(1);g++;}g=0;while(sim.aR>=1&&g<3){sim.aR-=1;react(-1);g++;}
+ sim.t+=dt;if(!hist.length||sim.t-hist[hist.length-1].t>=0.2){hist.push({t:sim.t,c:sim.cnt.slice(),f:r.f,r:r.r});if(hist.length>400)hist.shift();}}
+function draw(){cx.clearRect(0,0,450,292);
+ cx.strokeStyle="#7f97bd";cx.lineWidth=2.5;cx.fillStyle="#13223d";cx.beginPath();cx.rect(BX.l,BX.t,BX.r-BX.l,BX.b-BX.t);cx.fill();cx.stroke();
+ if(!sim){cx.fillStyle="#9fb0c8";cx.font="bold 14px sans-serif";cx.textAlign="center";cx.fillText("反応式と量を入れて「▶ 容器で見る」",225,176);return;}
+ var spd=1.1;P.forEach(function(p){if(p.die>=0){p.die+=0.09;}if(p.born>0)p.born=Math.max(0,p.born-0.04);
+  p.x+=Math.cos(p.a)*spd;p.y+=Math.sin(p.a)*spd;var r=rad(p.s);
+  if(p.x<BX.l+r){p.x=BX.l+r;p.a=Math.PI-p.a;}if(p.x>BX.r-r){p.x=BX.r-r;p.a=Math.PI-p.a;}if(p.y<BX.t+r){p.y=BX.t+r;p.a=-p.a;}if(p.y>BX.b-r){p.y=BX.b-r;p.a=-p.a;}});
+ P=P.filter(function(p){return p.die<1;});
+ P.forEach(function(p){var r=rad(p.s),al=p.die>=0?1-p.die:1;cx.globalAlpha=al;cx.fillStyle=COL[p.s%8];cx.beginPath();cx.arc(p.x,p.y,r*(p.die>=0?1+p.die*.6:1),0,6.283);cx.fill();
+  if(p.born>0){cx.strokeStyle="rgba(255,255,255,"+p.born+")";cx.lineWidth=2;cx.beginPath();cx.arc(p.x,p.y,r+10*(1-p.born)+2,0,6.283);cx.stroke();}cx.globalAlpha=1;});
+ /* 凡例 */
+ var x=BX.l;cx.font="bold 12px sans-serif";cx.textAlign="left";S.forEach(function(s,i){var t=pretty(s.f)+" "+sim.cnt[i];cx.fillStyle=COL[i%8];cx.beginPath();cx.arc(x+6,16,6,0,6.283);cx.fill();cx.fillStyle="#eef2f7";cx.fillText(t,x+15,20);x+=cx.measureText(t).width+28;});
+ cx.fillStyle="#9fb0c8";cx.font="11px sans-serif";cx.textAlign="right";cx.fillText("1 粒 = "+(+(1/sim.u).toPrecision(2))+" mol ・ V = "+sim.V+" L",BX.r-4,BX.b-6);
+ /* 速さのバー */
+ var r=rates(),mx=Math.max(r.f,r.r,0.5),bw=120;cx.textAlign="left";cx.font="bold 11px sans-serif";
+ [["正反応 →",r.f,"#7BD389"],["← 逆反応",r.r,"#FF9F5A"]].forEach(function(b,k){var y=32+k*16;cx.fillStyle=b[2];cx.fillText(b[0],BX.l+8,y+9);cx.fillRect(BX.l+66,y+1,Math.min(bw,bw*b[1]/mx),8);});
+ var st=r.f>r.r*1.25?"右へ進んでいる":r.r>r.f*1.25?"左へ進んでいる":"平衡状態(正反応と逆反応の速さが等しい)";
+ cx.fillStyle=st[0]==="平"?"#FFD166":"#cdd8ea";cx.font="bold 12px sans-serif";cx.textAlign="right";cx.fillText(st,BX.r,42);
+ cx.fillStyle="#9fb0c8";cx.font="11px sans-serif";cx.fillText("正反応 "+sim.nF+" 回 ・ 逆反応 "+sim.nR+" 回",BX.r,57);}
+function graph(){gx.clearRect(0,0,450,104);var L=34,Rr=444,T=8,B=88;gx.strokeStyle="#2a3b5e";gx.lineWidth=1;gx.strokeRect(L,T,Rr-L,B-T);
+ gx.fillStyle="#9fb0c8";gx.font="10px sans-serif";gx.textAlign="right";
+ if(!sim){gx.fillText("物質量の変化",Rr,100);return;}
+ var ym=sim.ymax;gx.fillText(plain(ym/1.12),L-3,T+10);gx.fillText("0",L-3,B);gx.save();gx.translate(9,(T+B)/2);gx.rotate(-Math.PI/2);gx.textAlign="center";gx.fillText("mol",0,0);gx.restore();
+ gx.textAlign="right";gx.fillText("時間 →",Rr,100);
+ var t0=hist.length?hist[0].t:0,t1=Math.max(t0+20,sim.t),sx=function(t){return L+(t-t0)/(t1-t0)*(Rr-L);},sy=function(v){return B-v/ym*(B-T);};
+ if(R&&R.ne){gx.setLineDash([3,4]);S.forEach(function(s,i){gx.strokeStyle=COL[i%8];gx.globalAlpha=.55;gx.beginPath();gx.moveTo(L,sy(R.ne[i]));gx.lineTo(Rr,sy(R.ne[i]));gx.stroke();});gx.setLineDash([]);gx.globalAlpha=1;}
+ S.forEach(function(s,i){gx.strokeStyle=COL[i%8];gx.lineWidth=2;gx.beginPath();hist.forEach(function(h,k){var X=sx(h.t),Y=sy(h.c[i]/sim.u);if(k)gx.lineTo(X,Y);else gx.moveTo(X,Y);});gx.stroke();});
+ gx.fillStyle="#9fb0c8";gx.textAlign="left";gx.fillText("点線 = 計算した平衡の量",L+4,T+10);}
+function loop(ts){var dt=Math.min(0.05,(ts-last)/1000||0);last=ts;if(run&&sim)step(dt);draw();graph();requestAnimationFrame(loop);}
+$("go").onclick=function(){calc();start();};
+$("pz").onclick=function(){if(!sim)return;run=!run;$("pz").textContent=run?"⏸ 止める":"▶ 続ける";};
+$("ex").querySelector("button").click();requestAnimationFrame(loop);
+try{if(window.frameElement&&window.ResizeObserver){new ResizeObserver(function(){window.frameElement.style.height=(document.body.offsetHeight+6)+"px";}).observe(document.body);}}catch(e){}
+})();
+</script></body></html>
