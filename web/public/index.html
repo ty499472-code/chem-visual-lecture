@@ -1077,10 +1077,44 @@ function addShiryo(){
     box.parentNode.insertAdjacentHTML("beforeend",'<div class="shiryo"><div class="shh">資料</div>'+a.map(function(x,i){return '<button class="shbtn" data-sh="'+i+'" style="border-left:7px solid '+(x.c||"#3F7FD0")+'">'+x.t+'<small>'+x.sub+'</small></button>';}).join("")+'</div>');
   });
 }
+/* ミニゲームは 1 画面: 画面いっぱいに開き、中身を画面に収まる大きさに縮める。スマホの縦向きでは横向きをすすめる */
+var GW=860;
+function gmFit(){var d=document.getElementById("chal");if(!d||!d.querySelector(".gm"))return;var f=d.querySelector(".gfit"),st=d.querySelector(".gstage");if(!f||!st||gmFit.busy)return;
+  gmFit.busy=1;var w=f.clientWidth,h=f.clientHeight,best=null;
+  /* 画面の縦横比に合わせて、いちばん大きく見える横幅を選ぶ(横長のスマホでは広く組んで、縮小を少なくする) */
+  [GW,1000,1150,1300].forEach(function(W){if(W>GW&&w/h<1.6)return;var sw=Math.min(W,Math.max(w,320));st.style.width=sw+"px";var nh=st.scrollHeight||1,sc=Math.min(1,w/sw,h/nh);if(!best||sc>best.sc+.02)best={sw:sw,sc:sc};});
+  st.style.width=best.sw+"px";st.style.transform="translateX(-50%) scale("+best.sc.toFixed(4)+")";setTimeout(function(){gmFit.busy=0;},50);}
+/* 横長の画面で 2 列に組み直す: [箱, 右列の先頭, 左:右の幅] */
+var GSPLIT=[["cgbox",".cgst","2fr 3fr"],["nmbox",".nmst","2fr 3fr"],["embox",".emq","9fr 11fr"],["rg_ali",".rgq","3fr 2fr"],["rg_aro",".rgq","3fr 2fr"]];
+function gmSplit(st){GSPLIT.forEach(function(g){var box=st.querySelector("#"+g[0]);if(!box)return;
+  var kids=Array.prototype.slice.call(box.children);if(kids.length===2&&kids[0].className==="gL")return;
+  var k=-1;kids.forEach(function(c,i){if(k<0&&c.matches&&c.matches(g[1]))k=i;});if(k<1)return;
+  var L=document.createElement("div"),R=document.createElement("div");L.className="gL";R.className="gR";
+  kids.forEach(function(c,i){(i<k?L:R).appendChild(c);});box.appendChild(L);box.appendChild(R);box.classList.add("gsp");box.style.gridTemplateColumns=g[2];});}
+function gmOpen(d,x){
+  d.innerHTML='<div class="chp shp gm" role="dialog" aria-label="ミニゲーム" style="border-top:5px solid '+(x.c||"#3F7FD0")+'"><div class="gmh"><b>'+x.t+'</b><button class="chx" data-chx>閉じる ✕</button></div><div class="gfit"><div class="gstage">'+x.html+'</div></div>'
+   +'<div class="gport"><div><div style="font-size:44px">📱↻</div><b>スマホは横向きにしてね</b><br><span>横にすると、1 画面で遊べます</span><br><button class="chx" data-gport>このまま遊ぶ</button></div></div></div>';
+  document.body.appendChild(d);document.body.style.overflow="hidden";
+  var st=d.querySelector(".gstage");gmFit();setTimeout(gmFit,60);setTimeout(gmFit,400);
+  try{var ro=new ResizeObserver(function(){gmFit();});ro.observe(st);ro.observe(d.querySelector(".gfit"));}catch(e){}
+  try{new MutationObserver(function(){gmFit();}).observe(st,{childList:true,subtree:true,attributes:true,attributeFilter:["style","class"]});}catch(e){}
+  gmSplit(st);try{new MutationObserver(function(){gmSplit(st);}).observe(st,{childList:true,subtree:true});}catch(e){}
+  d.querySelector("[data-gport]").onclick=function(){d.querySelector(".gm").classList.add("gpok");};}
+window.addEventListener("resize",function(){gmFit();});
+window.addEventListener("orientationchange",function(){setTimeout(gmFit,300);});
+(function(){var st=document.createElement("style");st.textContent="#chal .chp.gm{position:fixed;inset:0;max-width:none;width:100vw;height:100vh;height:100dvh;margin:0;border-radius:0;padding:0;display:flex;flex-direction:column;overflow:hidden;box-shadow:none}"
+ +"#chal .gmh{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 12px;font-size:15px;border-bottom:1px solid var(--line)}#chal .gmh .chx{padding:4px 12px}"
+ +"#chal .gfit{flex:1;position:relative;overflow:hidden}#chal .gstage{position:absolute;left:50%;top:0;transform-origin:top center;padding:6px 8px}"
+ +"#chal .gm .shn{margin:0 0 4px!important;font-size:13px}"
+ +"#chal .gm .gsp{display:grid;column-gap:18px;align-items:start}#chal .gm .gsp>.gL,#chal .gm .gsp>.gR{min-width:0}"
+ +"#chal .gport{display:none}@media (orientation:portrait) and (max-width:700px){#chal .gm:not(.gpok) .gport{display:flex;position:absolute;inset:0;z-index:5;background:rgba(10,16,28,.94);color:#fff;align-items:center;justify-content:center;text-align:center;line-height:2;padding:20px}}";
+ document.head.appendChild(st);})();
 function openSh(btn){
   var s=btn.closest(".chap"),h=s.querySelector("h2").textContent.trim(),x=SHIRYO[h][+btn.getAttribute("data-sh")];
   closeCh();
-  var d=document.createElement("div");d.id="chal";d.innerHTML='<div class="chp shp" role="dialog" aria-label="資料" style="border-top:7px solid '+(x.c||"#3F7FD0")+'"><div class="chh"><h2>資料 ― '+x.t+'</h2><button class="chx" data-chx>閉じる ✕</button></div><p class="chs">'+x.sub+'</p>'+x.html+'</div>';
+  var d=document.createElement("div");d.id="chal";
+  if(/ゲーム|クイズ|バトル|マスター/.test(x.t)){gmOpen(d,x);return;}
+  d.innerHTML='<div class="chp shp" role="dialog" aria-label="資料" style="border-top:7px solid '+(x.c||"#3F7FD0")+'"><div class="chh"><h2>資料 ― '+x.t+'</h2><button class="chx" data-chx>閉じる ✕</button></div><p class="chs">'+x.sub+'</p>'+x.html+'</div>';
   document.body.appendChild(d);document.body.style.overflow="hidden";d.scrollTop=0;
 }
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-sh]");if(t){e.stopImmediatePropagation();e.preventDefault();openSh(t);}},true);
