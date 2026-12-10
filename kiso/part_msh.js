@@ -100,5 +100,4 @@ SH["金属イオンの分離と確認"]=[
  {t:"系統分離の流れ",sub:"第13回で紹介",c:"#8A6FD0",html:sepHtml},
  {t:"沈殿分離ミニゲーム",sub:"Lv1〜7 ・ 金属イオンを分けよう",c:"#E8793B",html:""}];
 (function(){var x=SH["金属イオンの分離と確認"][2];delete x.html;Object.defineProperty(x,"html",{get:function(){return sgHtml();},enumerable:true});})();
-SH["工業と材料"]=[{t:"工業的製法のまとめ",sub:"第16回で紹介",c:"#C9A227",html:indHtml}];
 })();

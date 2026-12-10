@@ -1129,6 +1129,143 @@ SH["金属イオンの分離と確認"]=[
  {t:"系統分離の流れ",sub:"第13回で紹介",c:"#8A6FD0",html:sepHtml},
  {t:"沈殿分離ミニゲーム",sub:"Lv1〜7 ・ 金属イオンを分けよう",c:"#E8793B",html:""}];
 (function(){var x=SH["金属イオンの分離と確認"][2];delete x.html;Object.defineProperty(x,"html",{get:function(){return sgHtml();},enumerable:true});})();
-SH["工業と材料"]=[{t:"工業的製法のまとめ",sub:"第16回で紹介",c:"#C9A227",html:indHtml}];
+})();
+
+/* ========== 無機化学: 工業的製法(1つずつ・動く装置図) ========== */
+(function(){
+var SH=(typeof SHIRYO!=="undefined")?SHIRYO:(window.SHIRYO=window.SHIRYO||{});
+var W=760,H=330;
+var ST={g:"☁",l:"💧",aq:"💧",s:"□"};
+/* ---- 部品 ---- */
+var DEF='<defs>'+
+ '<linearGradient id="ipSt" x1="0" x2="1"><stop offset="0" stop-color="#55606C"/><stop offset=".3" stop-color="#C9D2DB"/><stop offset=".55" stop-color="#97A3AF"/><stop offset="1" stop-color="#46505B"/></linearGradient>'+
+ '<linearGradient id="ipBr" x1="0" x2="1"><stop offset="0" stop-color="#6E3524"/><stop offset=".4" stop-color="#B0583A"/><stop offset="1" stop-color="#5A2A1C"/></linearGradient>'+
+ '<linearGradient id="ipMolt" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset=".5" stop-color="#FF9A2E"/><stop offset="1" stop-color="#D2481A"/></linearGradient>'+
+ '<linearGradient id="ipAl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F2F5F8"/><stop offset="1" stop-color="#9AA6B2"/></linearGradient>'+
+ '<radialGradient id="ipFire" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".5" stop-color="#FF9A2E" stop-opacity=".9"/><stop offset="1" stop-color="#D2481A" stop-opacity="0"/></radialGradient>'+
+ '<pattern id="ipPk" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.4" fill="#C9B48A" stroke="#7A6A4A" stroke-width=".6"/></pattern>'+
+ '<pattern id="ipCat" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.6" fill="#3A3A40" stroke="#888" stroke-width=".5"/></pattern>'+
+ '<pattern id="ipMesh" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0L6 6M6 0L0 6" stroke="#E8E2C8" stroke-width=".9"/></pattern>'+
+ '<marker id="ipAr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9AA6B2"/></marker></defs>';
+function T(x,y,s,z,col,a,w){return '<text x="'+x+'" y="'+y+'" font-size="'+(z||12)+'" text-anchor="'+(a||"middle")+'" fill="'+(col||"currentColor")+'"'+(w===0?'':' font-weight="700"')+'>'+s+'</text>';}
+function V(x,y,w,h,col,lab,sub){/* 縦の容器(鋼鉄の塔) */var r=Math.min(14,w*.18);
+ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="url(#ipSt)" stroke="#2A3038"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+col+'" fill-opacity=".28"/><ellipse cx="'+(x+w/2)+'" cy="'+(y+4)+'" rx="'+(w/2-3)+'" ry="4" fill="#fff" fill-opacity=".25"/>'+
+  (lab?'<rect x="'+(x+w/2-Math.max(30,lab.length*7.5))+'" y="'+(y+h+4)+'" width="'+Math.max(60,lab.length*15)+'" height="18" rx="9" fill="'+col+'"/>'+T(x+w/2,y+h+17,lab,11.5,"#fff"):"")+(sub?T(x+w/2,y+h+34,sub,10,"currentColor","middle",0):"");}
+function P(d){return '<path d="'+d+'" fill="none" stroke="#2A3038" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="#7D8894" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="#C9D2DB" stroke-width="1.6" stroke-opacity=".7" stroke-linejoin="round"/>';}
+function F(x,y,s){s=s||1;return '<g transform="translate('+x+' '+y+') scale('+s+')"><ellipse cx="0" cy="-6" rx="16" ry="20" fill="url(#ipFire)"/><path d="M0 4 C-10 -4 -8 -16 0 -28 C8 -16 10 -4 0 4Z" fill="#FF8A2A" fill-opacity=".9"/><path d="M0 3 C-5 -2 -4 -9 0 -16 C4 -9 5 -2 0 3Z" fill="#FFE38A"/></g>';}
+function COIL(x,y,w,h){var d="M"+(x+6)+" "+y,i,n=8;for(i=1;i<=n;i++)d+=" L"+(x+(i%2?w-6:6))+" "+(y+h*i/n);return '<path d="'+d+'" fill="none" stroke="#5BB8F0" stroke-width="3"/>';}
+function BUB(x,y,w,h,n,col){var o="",i;for(i=0;i<n;i++){var cx=x+((i*37)%w),cy=y+((i*53)%h);o+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(2+(i%3))+'" fill="none" stroke="'+(col||"#E8F4FF")+'" stroke-width="1.2"><animate attributeName="cy" values="'+cy+';'+(y-4)+'" dur="'+(1.6+(i%4)*.4)+'s" repeatCount="indefinite"/></circle>';}return o;}
+function TANK(x,y,w,h,liq,lab){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="url(#ipSt)" stroke="#2A3038"/>'+(liq?'<rect x="'+(x+5)+'" y="'+(y+h*.35)+'" width="'+(w-10)+'" height="'+(h*.65-5)+'" rx="5" fill="'+liq+'"/>':'')+(lab?T(x+w/2,y+h+15,lab,11.5):"");}
+function PILE(x,y,w,col){var o="",i;for(i=0;i<14;i++)o+='<rect x="'+(x+(i*13)%w)+'" y="'+(y-(i%3)*6-((i*7)%5))+'" width="9" height="7" rx="1.5" fill="'+col+'" stroke="#222" stroke-width=".5" transform="rotate('+((i*23)%40-20)+' '+(x+(i*13)%w)+' '+y+')"/>';return o;}
+
+/* ---- 9つの製法: svg(背景の装置) ・ p(流れの道筋 [d, 中=1 は配管を描かない]) ・ e(反応式・説明) ・ s(流れ: [道筋, 物質, 状態, 式, 秒]) ---- */
+var IP={};
+IP.haber={t:"ハーバー・ボッシュ法",sub:"アンモニア NH₃",c:"#3F7FD0",
+ p:[["M110 85 H160 V150 H172"],["M110 215 H160 V150 H172"],["M228 150 H262 V292 H345 V270"],["M345 268 V58",1],["M345 40 V30 H505 V62"],["M505 64 V196",1],["M505 210 V236 H570 V140 H600"],["M645 196 V252"],["M645 60 V14 H200 V122"]],
+ svg:function(){return V(20,40,90,90,"#3F7FD0","N₂","空気を液化・分留")+V(20,170,90,90,"#E8793B","H₂","天然ガス + 水蒸気")+
+  '<circle cx="200" cy="150" r="28" fill="url(#ipSt)" stroke="#2A3038"/><g><path d="M200 128 L207 150 L200 172 L193 150Z M178 150 L200 143 L222 150 L200 157Z" fill="#3A4450"><animateTransform attributeName="transform" type="rotate" from="0 200 150" to="360 200 150" dur="1.2s" repeatCount="indefinite"/></path></g>'+T(200,194,"圧縮機",11)+
+  V(290,40,110,230,"#D0453A","反応塔","Fe₃O₄ 触媒 ・ 約500 ℃ ・ 2〜3×10⁷ Pa")+'<rect x="302" y="90" width="86" height="140" rx="6" fill="url(#ipCat)"/>'+T(345,82,"触媒層",10)+
+  V(460,70,90,140,"#5BB8F0","冷却器")+COIL(470,80,70,118)+
+  V(600,60,90,136,"#8A6FD0","分離器")+'<rect x="606" y="160" width="78" height="30" rx="5" fill="#9CCBEA"/>'+
+  TANK(612,252,66,60,"#9CCBEA","液体の NH₃")+T(430,9,"未反応の N₂・H₂ を循環",10,"#9AA6B2","middle",0);},
+ e:["原料: N₂ は空気を液化して分留、H₂ は天然ガス(CH₄)と水蒸気からつくる","N₂ + 3H₂ ⇄ 2NH₃ (発熱反応。四酸化三鉄 Fe₃O₄ を主成分とする触媒・約 500 ℃・2×10⁷〜3×10⁷ Pa)","冷却すると、沸点の高い NH₃ だけが液体になって分かれる","反応しなかった N₂・H₂ は、もう一度反応塔へもどす(循環)"],
+ s:[[0,"N₂","g",0,1.6],[1,"H₂","g",0,1.6],[2,"N₂ + H₂(圧縮)","g",0,1.8],[3,"N₂ + 3H₂ → 2NH₃","g",1,2.8],[4,"NH₃ ・ N₂ ・ H₂","g",1,1.8],[5,"NH₃ が液体に","l",2,2],[6,"NH₃ + N₂・H₂","l",2,1.6],[7,"NH₃","l",2,1.4],[8,"N₂ ・ H₂(未反応)","g",3,2.8]]};
+IP.ostwald={t:"オストワルト法",sub:"硝酸 HNO₃",c:"#2AA198",
+ p:[["M100 100 H140 V160 H170"],["M100 230 H140 V160 H170"],["M172 160 H278",1],["M280 160 H310 V285 H390 V266"],["M390 264 V82",1],["M390 60 V40 H470 V262 H512"],["M565 4 V40"],["M565 262 V64",1],["M565 280 V300 H650"],["M600 40 V16 H420 V60"]],
+ svg:function(){return V(20,60,80,80,"#3F7FD0","NH₃")+V(20,190,80,80,"#9AA6B2","空気(O₂)")+
+  V(170,60,110,200,"#E8793B","反応器","白金網 Pt ・ 約 800 ℃")+'<rect x="216" y="72" width="18" height="176" fill="url(#ipMesh)" stroke="#E8E2C8"/><rect x="210" y="72" width="30" height="176" fill="#FFB84A" opacity=".25"><animate attributeName="opacity" values=".15;.45;.15" dur="1.4s" repeatCount="indefinite"/></rect>'+
+  V(340,60,100,200,"#C9A227","酸化塔","NO + O₂ → NO₂")+'<rect x="352" y="80" width="76" height="160" rx="6" fill="#B0562C" fill-opacity=".35"/>'+
+  V(512,40,110,240,"#2AA198","吸収塔","上から水を流す")+'<rect x="524" y="66" width="86" height="186" rx="6" fill="url(#ipPk)"/>'+T(574,12,"H₂O 💧",11,"#5BB8F0","start")+
+  TANK(650,250,90,50,"#F2E6A0","硝酸 HNO₃")+T(410,12,"NO を酸化塔へもどす",10,"#9AA6B2","end",0);},
+ e:["4NH₃ + 5O₂ → 4NO + 6H₂O (白金 Pt 網を触媒にして、約 800 ℃ で一瞬だけ接触させる)","2NO + O₂ → 2NO₂ (空気中ですぐに酸化され、赤褐色の NO₂ になる)","3NO₂ + H₂O → 2HNO₃ + NO (吸収塔で水に吸収させる)","残った NO は酸化塔にもどして、また NO₂ にする。全体: NH₃ + 2O₂ → HNO₃ + H₂O"],
+ s:[[0,"NH₃","g",0,1.4],[1,"O₂(空気)","g",0,1.4],[2,"NH₃ + O₂ → NO","g",0,2.4],[3,"NO","g",0,1.8],[4,"NO + O₂ → NO₂","g",1,2.4],[5,"NO₂","g",1,2],[6,"H₂O","l",2,1.2],[7,"NO₂ + H₂O → HNO₃","aq",2,2.6],[8,"HNO₃","aq",2,1.4],[9,"NO(残り)","g",3,2.4]]};
+IP.contact={t:"接触法",sub:"硫酸 H₂SO₄",c:"#C9A227",
+ p:[["M80 30 V98"],["M140 160 H180"],["M182 170 H248",1],["M250 170 H268 V296 H345 V282"],["M345 280 V58",1],["M345 40 V26 H440 V262 H460"],["M510 262 V74",1],["M510 280 V300 H630 V276"],["M672 240 H692"]],
+ svg:function(){return '<path d="M20 100 H140 V250 H20Z" fill="url(#ipBr)" stroke="#2A1810"/><rect x="34" y="150" width="92" height="86" rx="6" fill="#2A1810"/>'+F(80,232,1.3)+'<rect x="54" y="208" width="52" height="16" fill="#F2D12E" stroke="#8A6A10"/>'+T(80,268,"燃焼炉",11.5)+T(80,22,"S □",11,"#F2D12E")+
+  V(180,120,70,110,"#9AA6B2","精製・乾燥")+
+  V(290,40,110,240,"#C9A227","転化器","V₂O₅ 触媒 ・ 約 450 ℃")+[70,140,210].map(function(y){return '<rect x="302" y="'+y+'" width="86" height="40" rx="5" fill="url(#ipCat)"/>';}).join("")+
+  V(460,50,100,230,"#D0453A","吸収塔","濃硫酸に吸収")+'<rect x="472" y="74" width="76" height="182" rx="6" fill="url(#ipPk)"/>'+T(510,40,"濃硫酸 💧",10.5,"#F2E6A0")+
+  TANK(600,206,72,68,"#E8D9A0","発煙硫酸")+TANK(692,206,62,68,"#F2E6A0","H₂SO₄")+T(721,198,"希硫酸でうすめる",9.5,"currentColor","middle",0);},
+ e:["S + O₂ → SO₂ (硫黄を燃やす。不純物を除き、乾燥させる)","2SO₂ + O₂ ⇄ 2SO₃ (酸化バナジウム(Ⅴ) V₂O₅ 触媒・約 450 ℃)","SO₃ を濃硫酸に吸収させて発煙硫酸にする(水に直接吸収させると霧になる)","発煙硫酸を希硫酸でうすめて濃硫酸にする。SO₃ + H₂O → H₂SO₄"],
+ s:[[0,"S","s",0,1.4],[1,"SO₂","g",0,1.4],[2,"SO₂(精製・乾燥)","g",0,1.6],[3,"SO₂ + O₂","g",1,1.8],[4,"2SO₂ + O₂ → 2SO₃","g",1,2.6],[5,"SO₃","g",1,2],[6,"SO₃ → 濃硫酸に吸収","l",2,2.2],[7,"発煙硫酸","l",2,1.6],[8,"H₂SO₄","l",3,1.6]]};
+IP.solvay={t:"アンモニアソーダ法(ソルベー法)",sub:"炭酸ナトリウム Na₂CO₃",c:"#E8793B",
+ p:[["M75 22 V64"],["M75 70 V250",1],["M120 240 H150 V70 H182"],["M230 74 V252",1],["M280 250 H306 V232 H330"],["M375 206 V132"],["M440 80 H482"],["M385 42 V12 H162 V272 H182"],["M530 148 V174"],["M482 236 H458 V314 H200 V280"],["M580 246 H622"],["M656 212 V172"],["M420 246 H446 V160 H622"],["M672 60 V6 H12 V240 H30"]],
+ svg:function(){return V(30,60,90,200,"#3F7FD0","NH₃ 吸収塔")+'<rect x="40" y="110" width="70" height="140" rx="6" fill="#9CCBEA" opacity=".7"/>'+T(84,40,"NaCl 飽和水溶液 💧",10,"#9CCBEA","start")+
+  V(180,40,100,240,"#E8793B","炭酸化塔","CO₂ を通す")+'<rect x="190" y="90" width="80" height="180" rx="6" fill="#CFE6F5" opacity=".6"/>'+BUB(196,120,68,140,10)+
+  '<rect x="330" y="206" width="90" height="56" rx="6" fill="url(#ipSt)" stroke="#2A3038"/><path d="M340 214 H410 L375 248Z" fill="#F4F2EC" stroke="#999"/>'+T(375,278,"ろ過",11)+
+  '<rect x="330" y="40" width="110" height="90" rx="8" fill="url(#ipBr)" stroke="#2A1810"/>'+F(385,122,.9)+T(385,30,"焼成炉(加熱)",10.5)+
+  TANK(482,40,90,78,null,"")+PILE(492,106,70,"#F4F4F0")+T(527,134,"Na₂CO₃ □",11)+
+  '<path d="M482 170 H582 V280 H482Z" fill="url(#ipBr)" stroke="#2A1810"/>'+F(532,272,1)+T(532,186,"石灰炉",10.5,"#fff")+T(532,296,"CaCO₃ → CaO",9.5,"#fff","middle",0)+
+  TANK(622,212,68,62,"#E8E2D0","")+T(656,290,"CaO + H₂O",9.5,"currentColor","middle",0)+
+  V(622,60,100,110,"#8A6FD0","NH₃ 回収塔")+T(738,190,"CaCl₂",10,"#9AA6B2","middle",0)+'<path d="M722 150 H738 V176" fill="none" stroke="#9AA6B2" marker-end="url(#ipAr)"/>';},
+ e:["NaCl + H₂O + NH₃ + CO₂ → NaHCO₃ + NH₄Cl (溶けにくい NaHCO₃ が沈殿する)","2NaHCO₃ → Na₂CO₃ + H₂O + CO₂ (焼いて Na₂CO₃。CO₂ は炭酸化塔へもどす)","CaCO₃ → CaO + CO₂ (石灰石を焼き、CO₂ を炭酸化塔へ)","CaO + H₂O → Ca(OH)₂","2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2H₂O + 2NH₃ (NH₃ を回収して再利用)。全体: 2NaCl + CaCO₃ → Na₂CO₃ + CaCl₂"],
+ s:[[0,"NaCl","aq",0,1.2],[1,"NaCl + NH₃","aq",0,1.8],[2,"NaCl ・ NH₃","aq",0,1.8],[3,"+ CO₂ → NaHCO₃","s",0,2.4],[4,"NaHCO₃ □ + NH₄Cl 💧","s",0,1.8],[5,"NaHCO₃","s",1,1.4],[6,"Na₂CO₃","s",1,1.4],[7,"CO₂(もどす)","g",1,2.4],[8,"CaCO₃","s",2,1.2],[9,"CO₂","g",2,2.4],[10,"CaO","s",3,1.2],[11,"Ca(OH)₂","s",3,1.2],[12,"NH₄Cl","aq",4,2],[13,"NH₃(回収)","g",4,2.8]]};
+IP.membrane={t:"イオン交換膜法",sub:"水酸化ナトリウム NaOH ・ 塩素 Cl₂",c:"#8A6FD0",
+ p:[["M20 280 H134"],["M300 220 H184",1],["M176 160 V30 H70"],["M300 240 H520",1],["M740 280 H626"],["M596 160 V30 H700"],["M520 150 H740"]],
+ svg:function(){return '<rect x="290" y="6" width="180" height="26" rx="6" fill="#2A3038" stroke="#9AA6B2"/>'+T(330,24,"＋",14,"#E85A5A")+T(430,24,"−",16,"#5BB8F0")+T(380,24,"直流電源",11,"#fff")+
+  '<path d="M300 32 V44 H176 V70 M460 32 V44 H596 V70" fill="none" stroke="#C9A227" stroke-width="2.4"/>'+
+  '<rect x="120" y="60" width="520" height="250" rx="10" fill="url(#ipSt)" stroke="#2A3038"/><rect x="130" y="100" width="245" height="200" fill="#E9F5D0" opacity=".85"/><rect x="385" y="100" width="245" height="200" fill="#CFE6F5" opacity=".85"/>'+
+  '<rect x="376" y="70" width="8" height="234" fill="#C9A227" opacity=".85"/><path d="M380 74 V300" stroke="#2A3038" stroke-dasharray="6 4"/>'+T(380,322,"陽イオン交換膜(Na⁺ だけ通す)",11,"#C9A227")+
+  '<rect x="170" y="70" width="12" height="230" fill="#7A8694" stroke="#2A3038"/><rect x="590" y="70" width="12" height="230" fill="#9AA6B2" stroke="#2A3038"/>'+T(176,92,"陽極",10,"#fff")+T(596,92,"陰極",10,"#fff")+
+  BUB(186,110,40,180,8,"#C9E86A")+BUB(560,110,30,180,8,"#fff")+T(252,120,"NaCl 水溶液",11,"#3A5A1A")+T(507,120,"水(NaOH 水溶液)",11,"#1A3A5A")+T(20,272,"NaCl 水溶液 💧",10.5,"#C9E86A","start")+T(70,22,"Cl₂ ☁",11,"#C9E86A","start")+T(700,22,"H₂ ☁",11,"#fff","start")+T(740,272,"H₂O 💧",10.5,"#9CCBEA","end")+T(740,142,"NaOH 💧",10.5,"#9CCBEA","end");},
+ e:["陽極: 2Cl⁻ → Cl₂ + 2e⁻ (黄緑色の Cl₂ が出る)","Na⁺ だけが陽イオン交換膜を通って陰極側へ移る(Cl⁻ は通らない)","陰極: 2H₂O + 2e⁻ → H₂ + 2OH⁻ (陰極側に Na⁺ と OH⁻ → NaOH)","全体: 2NaCl + 2H₂O → 2NaOH + H₂ + Cl₂ (膜のおかげで、純度の高い NaOH が得られる)"],
+ s:[[0,"NaCl","aq",3,1.4],[1,"Cl⁻","aq",0,1.6],[2,"Cl₂","g",0,2],[3,"Na⁺","aq",1,2.4],[4,"H₂O","l",2,1.4],[5,"H₂","g",2,2],[6,"NaOH","aq",3,1.8]]};
+IP.blast={t:"溶鉱炉(高炉)と転炉",sub:"鉄 Fe ・ 鋼",c:"#A0422A",
+ p:[["M230 4 V58"],["M84 230 H162"],["M230 232 V76",1],["M214 84 V258",1],["M312 260 H352"],["M300 284 H428 V256"],["M590 24 V160"],["M640 250 H710"]],
+ svg:function(){return '<path d="M190 40 H270 L312 190 L292 300 H168 L148 190Z" fill="url(#ipBr)" stroke="#2A1810"/><path d="M200 50 H260 L298 188 L282 292 H178 L162 188Z" fill="#2A1810"/>'+
+  [60,82,104,126,148].map(function(y,i){var w=60+(y-50)*.6;return '<rect x="'+(230-w/2)+'" y="'+y+'" width="'+w+'" height="11" fill="'+(i%2?"#2E2E32":"#8A4A34")+'"/>';}).join("")+
+  '<path d="M164 200 H296 L288 262 H172Z" fill="url(#ipFire)" opacity=".9"/><rect x="176" y="256" width="108" height="12" fill="#C8B86A"/><rect x="172" y="268" width="116" height="24" fill="url(#ipMolt)"/>'+T(230,264,"スラグ",9,"#3A3010")+T(230,286,"銑鉄(液体)",10,"#5A1A00")+
+  '<rect x="186" y="0" width="88" height="14" fill="#55606C"/>'+T(310,14,"鉄鉱石 Fe₂O₃ □ ・ コークス C □ ・ 石灰石 CaCO₃ □",10,"currentColor","start",0)+
+  '<rect x="128" y="222" width="34" height="14" fill="#7A8694"/><rect x="298" y="222" width="34" height="14" fill="#7A8694"/>'+T(96,212,"熱風(O₂)",10,"#FFB84A")+
+  '<path d="M520 120 L540 270 Q590 300 640 270 L660 120 Z" fill="url(#ipSt)" stroke="#2A3038"/><path d="M536 200 L544 262 Q590 288 636 262 L644 200Z" fill="url(#ipMolt)"/>'+T(664,128,"転炉",11.5,"currentColor","start")+'<rect x="586" y="10" width="8" height="150" fill="#9AA6B2"/>'+T(600,20,"O₂",11,"#5BB8F0","start")+
+  '<path d="M700 240 L708 290 H750 L758 240Z" fill="url(#ipSt)" stroke="#2A3038"/><rect x="706" y="256" width="46" height="30" fill="url(#ipMolt)"/>'+T(729,308,"鋼",11.5)+'<path d="M428 256 H440 Q470 240 500 230 H520" fill="none" stroke="#FF9A2E" stroke-width="3" stroke-dasharray="4 3"/>';},
+ e:["C + O₂ → CO₂ ・ CO₂ + C → 2CO (下から熱風を送り、コークスを燃やして CO をつくる)","3Fe₂O₃ + CO → 2Fe₃O₄ + CO₂ → FeO → Fe (CO で段階的に還元。まとめると Fe₂O₃ + 3CO → 2Fe + 3CO₂)","CaCO₃ → CaO + CO₂ ・ CaO が不純物の SiO₂ と結びつきスラグ CaSiO₃ になる(銑鉄の上に浮く)","銑鉄(C を約 4 % 含み、もろい) → 転炉で O₂ を吹きこみ C を燃やして減らす → ねばり強い鋼"],
+ s:[[0,"Fe₂O₃ ・ C ・ CaCO₃","s",1,1.6],[1,"O₂(熱風)","g",0,1.6],[2,"C → CO","g",0,2.4],[3,"Fe₂O₃ → Fe","s",1,2.8],[4,"スラグ","l",2,1.6],[5,"銑鉄 Fe","l",3,2],[6,"O₂","g",3,2],[7,"鋼","l",3,1.6]]};
+IP.hall={t:"溶融塩電解(ホール・エルー法)",sub:"アルミニウム Al",c:"#5A6B7A",
+ p:[["M100 90 H132"],["M170 64 V134",1],["M210 100 H242"],["M285 64 V134",1],["M330 110 H356 V42 H550 V152"],["M500 196 V266",1],["M620 232 V186",1],["M620 120 V60 H740"],["M712 278 H756"]],
+ svg:function(){return PILE(24,116,70,"#B8704A")+T(60,140,"ボーキサイト □",10.5)+
+  V(132,50,76,90,"#3F7FD0","NaOH に溶かす")+'<rect x="140" y="80" width="60" height="54" rx="5" fill="#CFE6F5" opacity=".8"/>'+
+  '<rect x="242" y="50" width="86" height="90" rx="8" fill="url(#ipBr)" stroke="#2A1810"/>'+F(285,134,.8)+T(285,160,"加熱して Al₂O₃",10.5)+
+  '<path d="M360 140 H720 V300 H360Z" fill="url(#ipSt)" stroke="#2A3038"/><rect x="372" y="150" width="336" height="140" fill="#2A2A30"/><rect x="380" y="168" width="320" height="86" fill="#F2B86A" opacity=".8"/><rect x="380" y="254" width="320" height="30" fill="url(#ipAl)"/>'+
+  T(540,212,"融解した氷晶石 Na₃AlF₆ + Al₂O₃(約 1000 ℃)",11,"#5A2A00")+T(540,274,"融解した Al(陰極側)",10.5,"#2A3038")+
+  '<rect x="420" y="76" width="260" height="12" fill="#C9A227"/>'+[440,540,630].map(function(x){return '<rect x="'+(x-4)+'" y="88" width="8" height="34" fill="#9AA6B2"/><rect x="'+(x-30)+'" y="120" width="60" height="70" rx="3" fill="#2E2E34" stroke="#555"/>';}).join("")+T(424,70,"陽極(炭素) ＋",10.5,"#E85A5A","start")+T(540,318,"陰極(炭素の内張り) −",10.5,"#5BB8F0")+BUB(600,160,60,30,6,"#fff");},
+ e:["ボーキサイトを NaOH 水溶液に溶かし、不純物(Fe₂O₃ など)を除く: Al₂O₃ + 2NaOH + 3H₂O → 2Na[Al(OH)₄]","Na[Al(OH)₄] から Al(OH)₃ を沈殿させ、加熱して酸化アルミニウム Al₂O₃(アルミナ)にする","融点の高い Al₂O₃ を、融解した氷晶石 Na₃AlF₆ に溶かして電気分解する(水溶液では H₂ が出て Al は得られない)","陰極: Al³⁺ + 3e⁻ → Al (液体の Al が底にたまる)","陽極: C + O²⁻ → CO + 2e⁻ ・ C + 2O²⁻ → CO₂ + 4e⁻ (陽極の炭素が消耗する)"],
+ s:[[0,"ボーキサイト","s",0,1.4],[1,"Na[Al(OH)₄]","aq",0,1.6],[2,"Al(OH)₃","s",1,1.4],[3,"Al₂O₃","s",1,1.6],[4,"Al₂O₃","s",2,2.4],[5,"Al³⁺ → Al","l",3,2.4],[6,"O²⁻","l",4,1.8],[7,"CO ・ CO₂","g",4,2.2],[8,"Al","l",3,1.4]]};
+IP.copper={t:"銅の電解精錬",sub:"純銅 Cu",c:"#D98B4C",
+ p:[["M240 130 V196",1],["M248 206 H322",1],["M322 206 V140",1],["M232 236 V284",1],["M440 170 H496 V226",1]],
+ svg:function(){return '<rect x="300" y="8" width="160" height="26" rx="6" fill="#2A3038" stroke="#9AA6B2"/>'+T(380,26,"直流電源",11,"#fff")+'<rect x="180" y="58" width="420" height="10" fill="#C9A227"/>'+T(170,66,"＋",14,"#E85A5A","end")+'<rect x="180" y="78" width="420" height="10" fill="#9AA6B2"/>'+T(170,88,"−",16,"#5BB8F0","end")+
+  '<path d="M150 100 H610 V300 H150Z" fill="url(#ipSt)" stroke="#2A3038"/><rect x="160" y="110" width="440" height="180" fill="#5AA6E0" opacity=".75"/>'+T(620,200,"CuSO₄ 水溶液",11,"currentColor","start")+T(620,216,"(硫酸酸性)",10,"currentColor","start",0)+
+  [[232,0],[322,1],[432,0],[522,1]].map(function(a){var x=a[0];return a[1]?'<rect x="'+(x-4)+'" y="78" width="8" height="40" fill="#9AA6B2"/><rect x="'+(x-5)+'" y="112" width="10" height="150" fill="#E07B3A" stroke="#8A3A10"/>':'<rect x="'+(x-4)+'" y="58" width="8" height="60" fill="#C9A227"/><rect x="'+(x-10)+'" y="112" width="20" height="150" fill="#A0623A" stroke="#4A2A10"/>';}).join("")+
+  T(232,318,"粗銅(陽極)",10)+T(322,318,"純銅(陰極)",10)+'<path d="M206 290 Q232 280 258 290Z" fill="#5A5A50"/><path d="M406 290 Q432 280 458 290Z" fill="#5A5A50"/>'+T(640,288,"陽極泥(Ag・Au)",10,"currentColor","start",0);},
+ e:["陽極(粗銅): Cu → Cu²⁺ + 2e⁻ (不純物の Zn・Fe・Ni もイオンになって溶ける)","陰極(純銅): Cu²⁺ + 2e⁻ → Cu (純度 99.99 % 以上の銅)","Ag・Au はイオンにならず、陽極の下に沈む(陽極泥)","Zn²⁺・Fe²⁺・Ni²⁺ は水溶液に残る(イオン化傾向が Cu より大きく、陰極に析出しない)"],
+ s:[[0,"Cu → Cu²⁺","s",0,2],[1,"Cu²⁺","aq",0,2],[2,"Cu²⁺ → Cu","s",1,2],[3,"Ag ・ Au","s",2,2],[4,"Zn²⁺(残る)","aq",3,2.2]]};
+IP.si={t:"ケイ素の製法",sub:"ケイ素 Si",c:"#6D5BD0",
+ p:[["M110 60 H262 V140"],["M330 150 V262",1],["M498 132 V40 H600"],["M522 284 H650"],["M652 284 H724"]],
+ svg:function(){return PILE(30,74,70,"#E8E2C8")+PILE(46,92,60,"#2E2E32")+T(70,112,"ケイ砂 SiO₂ □ + コークス C □",10.5,"currentColor","start",0)+
+  '<path d="M220 120 H520 L500 300 H240Z" fill="url(#ipBr)" stroke="#2A1810"/><path d="M236 132 H504 L488 290 H252Z" fill="#2A1810"/><path d="M246 170 H494 L486 250 H254Z" fill="url(#ipFire)"/><rect x="254" y="258" width="232" height="30" fill="url(#ipMolt)"/>'+T(370,278,"液体の Si",10.5,"#5A1A00")+
+  [300,370,440].map(function(x){return '<rect x="'+(x-12)+'" y="20" width="24" height="170" fill="#2E2E34" stroke="#666"/><path d="M'+(x-8)+' 192 L'+x+' 214 L'+(x+8)+' 192" fill="none" stroke="#FFF3B0" stroke-width="2"><animate attributeName="opacity" values="1;.3;1" dur=".5s" repeatCount="indefinite"/></path>';}).join("")+T(370,14,"炭素電極(アーク放電 ・ 約 2000 ℃)",10.5)+T(604,36,"CO ☁",11,"#9AA6B2","start")+
+  TANK(650,262,74,40,null,"Si □(固体)")+'<rect x="658" y="276" width="58" height="20" fill="#8A93A8"/>';},
+ e:["原料: ケイ砂(二酸化ケイ素 SiO₂)とコークス C を電気炉に入れる","SiO₂ + 2C → Si + 2CO (アーク放電の熱で約 2000 ℃。C が SiO₂ を還元する)","液体の Si を取り出し、冷やして固体にする(さらに精製して、半導体・太陽電池用の高純度 Si にする)"],
+ s:[[0,"SiO₂ + C","s",0,1.8],[1,"SiO₂ + 2C → Si","l",1,2.6],[2,"CO","g",1,2],[3,"Si","l",2,1.6],[4,"Si","s",2,1.4]]};
+
+function ipHtml(id){var d=IP[id];
+ var svg='<svg class="ipsvg" viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" font-family="inherit">'+DEF+d.p.map(function(p,k){return p[1]?"":P(p[0]);}).join("")+d.svg()+
+  d.p.map(function(p,k){return '<path data-p="'+k+'" d="'+p[0]+'" fill="none" stroke="'+d.c+'" stroke-width="2.4" stroke-dasharray="5 5" opacity="0"/>';}).join("")+
+  '<g class="iptk"><rect x="-60" y="-13" width="120" height="26" rx="13" fill="#fff" stroke="'+d.c+'" stroke-width="2.4"/><text x="0" y="5" font-size="13" font-weight="800" text-anchor="middle" fill="#1A2030"></text></g></svg>';
+ var eq='<div class="ipeq">'+d.e.map(function(e,i){return '<div class="ipe" data-i="'+i+'" onclick="__ip.jump(this)"><span class="ipn">'+"①②③④⑤⑥"[i]+'</span>'+e+'</div>';}).join("")+'</div>';
+ return '<style>.ipw{border-radius:14px;padding:8px;background:rgba(127,140,160,.08)}.iplg{font-size:13px;text-align:right;margin:0 0 4px}.ipeq{margin-top:10px}.ipe{cursor:pointer;padding:8px 12px;margin:5px 0;border-radius:10px;border:1.5px solid rgba(127,140,160,.35);font-size:15.5px;line-height:1.7;transition:background .25s,border-color .25s,transform .25s}.ipe .ipn{font-weight:800;margin-right:8px;color:'+d.c+'}.ipe.on{background:'+d.c+'33;border-color:'+d.c+';transform:translateX(4px);font-weight:700}</style>'+
+  '<p class="iplg">☁ 気体 ・ 💧 液体・水溶液 ・ □ 固体 ・ 下の式を押すと、その段階に移ります</p><div class="ipw" data-ip="'+id+'">'+svg+'</div>'+eq;}
+/* 動かす(資料の画面に .ipw があるあいだだけ) */
+window.__ip={jump:function(el){var w=document.querySelector(".ipw");if(!w)return;var d=IP[w.getAttribute("data-ip")],i=+el.getAttribute("data-i"),t=0,k;for(k=0;k<d.s.length;k++){if(d.s[k][3]===i)break;t+=d.s[k][4];}w._t0=performance.now()-t*1000;}};
+if(!window.__ipTick)window.__ipTick=setInterval(function(){var w=document.querySelector(".ipw");if(!w)return;var d=IP[w.getAttribute("data-ip")];if(!d)return;
+ if(!w._t0)w._t0=performance.now();var tot=d.s.reduce(function(a,b){return a+b[4];},0),t=((performance.now()-w._t0)/1000)%tot,k=0;while(k<d.s.length-1&&t>=d.s[k][4]){t-=d.s[k][4];k++;}
+ var st=d.s[k],path=w.querySelector('[data-p="'+st[0]+'"]'),tk=w.querySelector(".iptk");if(!path||!tk)return;var L=path.getTotalLength(),f=Math.min(1,t/(st[4]*.85)),pt=path.getPointAtLength(L*f);
+ tk.setAttribute("transform","translate("+pt.x.toFixed(1)+" "+pt.y.toFixed(1)+")");
+ if(w._k!==k){w._k=k;var tx=tk.querySelector("text"),lab=ST[st[2]]+" "+st[1],wd=Math.max(56,lab.length*12.5+14);tx.textContent=lab;var r=tk.querySelector("rect");r.setAttribute("x",-wd/2);r.setAttribute("width",wd);
+  w.querySelectorAll("[data-p]").forEach(function(p){p.setAttribute("opacity",+p.getAttribute("data-p")===st[0]?".9":"0");});
+  var eqs=w.parentNode.querySelectorAll(".ipe");eqs.forEach(function(e){e.classList.toggle("on",+e.getAttribute("data-i")===st[3]);});}},40);
+
+var order=["haber","ostwald","contact","solvay","membrane","blast","hall","copper","si"];
+SH["工業と材料"]=order.map(function(id){var d=IP[id],x={t:d.t+" ― "+d.sub,sub:"第16回で紹介 ・ 動く装置図",c:d.c};Object.defineProperty(x,"html",{get:function(){return ipHtml(id);},enumerable:true});return x;});
 })();
 
