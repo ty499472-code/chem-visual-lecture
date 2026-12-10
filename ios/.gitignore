@@ -1,3 +1,4 @@
 ChemVisual/Web/
 *.xcodeproj/
 xcuserdata/
+.cache/
