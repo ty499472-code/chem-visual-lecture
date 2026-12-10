@@ -1270,15 +1270,32 @@ IP.hall={t:"溶融塩電解(ホール・エルー法)",sub:"アルミニウム A
  e:["ボーキサイトを NaOH 水溶液に溶かし、不純物(Fe₂O₃ など)を除く: Al₂O₃ + 2NaOH + 3H₂O → 2Na[Al(OH)₄]","Na[Al(OH)₄] から Al(OH)₃ を沈殿させ、加熱して酸化アルミニウム Al₂O₃(アルミナ)にする","融点の高い Al₂O₃ を、融解した氷晶石 Na₃AlF₆ に溶かして電気分解する(水溶液では H₂ が出て Al は得られない)","陰極: Al³⁺ + 3e⁻ → Al (液体の Al が底にたまる)","陽極: C + O²⁻ → CO + 2e⁻ ・ C + 2O²⁻ → CO₂ + 4e⁻ (陽極の炭素が消耗する)"],
  s:[[0,"ボーキサイト","s",0,1.4],[1,"Na[Al(OH)₄]","aq",0,1.6],[2,"Al(OH)₃","s",1,1.4],[3,"Al₂O₃","s",1,1.6],[4,"Al₂O₃","s",2,2.4],[5,"Al³⁺ → Al","l",3,2.4],[6,"O²⁻","l",4,1.8],[7,"CO ・ CO₂","g",4,2.2],[8,"Al","l",3,1.4]],
  k:[[1,170,112,["□ Al₂O₃","💧 NaOH"]],[2,170,112,""],[3,285,108,"□ Al(OH)₃"],[4,285,108,"□ Al₂O₃"],[5,285,108,""],[5,432,238,"💧 Al³⁺ ・ O²⁻"]]};
-IP.copper={t:"銅の電解精錬",sub:"純銅 Cu",c:"#D98B4C",
- p:[["M240 130 V196",1],["M248 206 H322",1],["M322 206 V140",1],["M232 236 V284",1],["M440 170 H496 V226",1]],
- svg:function(){return '<rect x="300" y="8" width="160" height="26" rx="6" fill="#2A3038" stroke="#9AA6B2"/>'+T(380,26,"直流電源",11,"#fff")+'<rect x="180" y="58" width="420" height="10" fill="#C9A227"/>'+T(170,66,"＋",14,"#E85A5A","end")+'<rect x="180" y="78" width="420" height="10" fill="#9AA6B2"/>'+T(170,88,"−",16,"#5BB8F0","end")+
-  '<path d="M144 96 H616 V306 H144Z" fill="#3A4450" stroke="#2A3038"/><path d="M150 100 H610 V300 H150Z" fill="url(#ipSt)" stroke="#2A3038"/><path d="M150 280 H118 V318" fill="none" stroke="#7D8894" stroke-width="6"/>'+T(110,316,"電解液を循環",8.5,"currentColor","end",0)+'<rect x="160" y="110" width="440" height="180" fill="#5AA6E0" opacity=".75"/>'+T(620,200,"CuSO₄ 水溶液",11,"currentColor","start")+T(620,216,"(硫酸酸性)",10,"currentColor","start",0)+
-  [[232,0],[322,1],[432,0],[522,1]].map(function(a){var x=a[0];return (a[1]?'<path d="M'+(x-9)+' 112 q0 -8 9 -8 q9 0 9 8" fill="none" stroke="#9AA6B2" stroke-width="2.4"/>':'<path d="M'+(x-14)+' 112 q0 -10 14 -10 q14 0 14 10" fill="none" stroke="#C9A227" stroke-width="2.4"/>')+(function(){return a[1]?'<rect x="'+(x-4)+'" y="78" width="8" height="40" fill="#9AA6B2"/><rect x="'+(x-5)+'" y="112" width="10" height="150" fill="#E07B3A" stroke="#8A3A10"/>':'<rect x="'+(x-4)+'" y="58" width="8" height="60" fill="#C9A227"/><rect x="'+(x-10)+'" y="112" width="20" height="150" fill="#A0623A" stroke="#4A2A10"/><path d="M'+(x-6)+' 130 v120 M'+(x+3)+' 140 v100" stroke="#6A3A1A" stroke-width="1"/>';})();}).join("")+
-  T(232,318,"粗銅(陽極)",10)+T(322,318,"純銅(陰極)",10)+'<path d="M206 290 Q232 280 258 290Z" fill="#5A5A50"/><path d="M406 290 Q432 280 458 290Z" fill="#5A5A50"/>'+T(640,288,"陽極泥(Ag・Au)",10,"currentColor","start",0);},
+IP.copper={t:"銅の電解精錬",sub:"純銅 Cu",c:"#D98B4C",still:1,
+ p:[],
+ svg:function(){var D="10s",o='<rect x="300" y="8" width="160" height="26" rx="6" fill="#2A3038" stroke="#9AA6B2"/>'+T(380,26,"直流電源",11,"#fff")+'<rect x="180" y="58" width="420" height="10" fill="#C9A227"/>'+T(170,66,"＋",14,"#E85A5A","end")+'<rect x="180" y="78" width="420" height="10" fill="#9AA6B2"/>'+T(170,88,"−",16,"#5BB8F0","end")+
+  '<path d="M144 96 H616 V306 H144Z" fill="#3A4450" stroke="#2A3038"/><path d="M150 100 H610 V300 H150Z" fill="url(#ipSt)" stroke="#2A3038"/><rect x="160" y="110" width="440" height="180" fill="#5AA6E0" opacity=".75"/>'+T(620,236,"CuSO₄ 水溶液",11,"currentColor","start")+T(620,252,"(硫酸酸性)",10,"currentColor","start",0);
+  function an(at,v){return '<animate attributeName="'+at+'" values="'+v+'" keyTimes="0;.85;1" dur="'+D+'" repeatCount="indefinite"/>';}
+  /* 粗銅(陽極)はやせる・純銅(陰極)は太る */
+  [[232,0],[322,1],[432,0],[522,1]].forEach(function(a){var x=a[0];
+   o+=a[1]?'<path d="M'+(x-9)+' 112 q0 -8 9 -8 q9 0 9 8" fill="none" stroke="#9AA6B2" stroke-width="2.4"/><rect x="'+(x-4)+'" y="78" width="8" height="40" fill="#9AA6B2"/><rect y="112" height="150" fill="#E07B3A" stroke="#8A3A10" x="'+(x-4)+'" width="8">'+an("x",(x-4)+";"+(x-13)+";"+(x-13))+an("width","8;26;26")+'</rect>'
+    :'<path d="M'+(x-14)+' 112 q0 -10 14 -10 q14 0 14 10" fill="none" stroke="#C9A227" stroke-width="2.4"/><rect x="'+(x-4)+'" y="58" width="8" height="60" fill="#C9A227"/><rect y="112" height="150" fill="#A0623A" stroke="#4A2A10" x="'+(x-13)+'" width="26">'+an("x",(x-13)+";"+(x-4)+";"+(x-4))+an("width","26;8;8")+'</rect>';
+   o+=T(x,316,a[1]?"純銅(陰極)":"粗銅(陽極)",10)+T(x,329,a[1]?"だんだん太る":"だんだんやせる",8.5,a[1]?"#F2A66A":"#C9A27A","middle",0);});
+  /* 陽極泥: Ag・Au が下に積もる */
+  [232,432].forEach(function(x){o+='<path fill="#6A6450" stroke="#3A3428" d="M'+(x-8)+' 290 Q'+x+' 289 '+(x+8)+' 290Z">'+'<animate attributeName="d" values="M'+(x-8)+' 290 Q'+x+' 289 '+(x+8)+' 290Z;M'+(x-30)+' 290 Q'+x+' 270 '+(x+30)+' 290Z;M'+(x-30)+' 290 Q'+x+' 270 '+(x+30)+' 290Z" keyTimes="0;.85;1" dur="'+D+'" repeatCount="indefinite"/></path>';
+   [[-6,"#E8C547",0],[4,"#D8DDE3",.7],[-2,"#E8C547",1.4],[7,"#D8DDE3",2.1],[0,"#E8C547",2.8]].forEach(function(q){o+='<circle r="2.6" cy="262" opacity="0" fill="'+q[1]+'" stroke="#5A4A20" stroke-width=".6" cx="'+(x+q[0])+'"><animate attributeName="cy" values="262;286" dur="1.6s" begin="'+q[2]+'s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="1.6s" begin="'+q[2]+'s" repeatCount="indefinite"/></circle>';});});
+  /* Cu²⁺: 陽極から陰極へ */
+  function ion(x1,x2,y,b,lab,col){return '<g opacity="0"><circle r="9" fill="'+col+'" stroke="#fff" stroke-width="1.2"/><text y="2.6" font-size="7.5" font-weight="800" text-anchor="middle" fill="#fff">'+lab+'</text><animateMotion path="M'+x1+' '+y+' Q'+((x1+x2)/2)+' '+(y-10)+' '+x2+' '+y+'" dur="2.6s" begin="'+b+'s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" dur="2.6s" begin="'+b+'s" repeatCount="indefinite"/></g>';}
+  [[246,309],[418,335],[446,509]].forEach(function(g,i){[[140,0],[185,.9],[230,1.7]].forEach(function(q,j){o+=ion(g[0],g[1],q[0]+(i%2)*12,q[1]+i*.4,"Cu²⁺","#2F7FD8");});});
+  /* Zn²⁺・Ni²⁺: 溶け出すだけで陰極へは行かない */
+  function drift(x,y,dx,lab,col,b){return '<g opacity="0"><circle r="9" fill="'+col+'" stroke="#fff" stroke-width="1.2"/><text y="2.6" font-size="7.5" font-weight="800" text-anchor="middle" fill="#1A2030">'+lab+'</text><animateMotion path="M'+x+' '+y+' q'+(dx*.5)+' -14 '+dx+' -6 t'+(dx*.4)+' 8" dur="4s" begin="'+b+'s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="4s" begin="'+b+'s" repeatCount="indefinite"/></g>';}
+  o+=drift(218,170,-34,"Zn²⁺","#C9D1DA",.3)+drift(218,236,-30,"Ni²⁺","#7BD88F",2.2)+drift(446,250,40,"Zn²⁺","#C9D1DA",1.2)+drift(418,124,-36,"Ni²⁺","#7BD88F",3);
+  /* 凡例 */
+  o+='<circle cx="628" cy="126" r="5.5" fill="#2F7FD8" stroke="#fff"/>'+T(638,130,"Cu²⁺ → 陰極で Cu に",9.5,"currentColor","start")+
+   '<circle cx="628" cy="152" r="5.5" fill="#C9D1DA" stroke="#fff"/><circle cx="640" cy="152" r="5.5" fill="#7BD88F" stroke="#fff"/>'+T(650,148,"Zn²⁺・Ni²⁺",9.5,"currentColor","start")+T(650,160,"溶けたまま残る",9,"currentColor","start",0)+
+   '<circle cx="628" cy="182" r="4" fill="#E8C547" stroke="#5A4A20"/><circle cx="638" cy="182" r="4" fill="#D8DDE3" stroke="#5A4A20"/>'+T(648,178,"Ag・Au",9.5,"currentColor","start")+T(648,190,"下に沈む(陽極泥)",9,"currentColor","start",0);
+  return o;},
  e:["陽極(粗銅): Cu → Cu²⁺ + 2e⁻ (不純物の Zn・Fe・Ni もイオンになって溶ける)","陰極(純銅): Cu²⁺ + 2e⁻ → Cu (純度 99.99 % 以上の銅)","Ag・Au はイオンにならず、陽極の下に沈む(陽極泥)","Zn²⁺・Fe²⁺・Ni²⁺ は水溶液に残る(イオン化傾向が Cu より大きく、陰極に析出しない)"],
- s:[[0,"Cu → Cu²⁺","s",0,2],[1,"Cu²⁺","aq",0,2],[2,"Cu²⁺ → Cu","s",1,2],[3,"Ag ・ Au","s",2,2],[4,"Zn²⁺(残る)","aq",3,2.2]],
- k:[[1,540,268,"💧 Cu²⁺"],[5,540,268,["💧 Cu²⁺","💧 Zn²⁺(残る)"]]]};
+ s:[],k:[]};
 IP.si={t:"ケイ素の製法",sub:"ケイ素 Si",c:"#6D5BD0",
  p:[["M110 60 H262 V140"],["M330 150 V262",1],["M498 132 V40 H600"],["M522 284 H650",0,1],["M652 284 H724"]],
  svg:function(){return PILE(30,74,70,"#E8E2C8")+PILE(46,92,60,"#2E2E32")+T(70,112,"ケイ砂 SiO₂ □ + コークス C □",10.5,"currentColor","start",0)+
@@ -1318,9 +1335,9 @@ function ipChips(w,d){var g=w.querySelector(".ipin");if(!g||!d.k)return;var k=w.
    L.map(function(t,j){return '<text y="'+(-h/2+15+j*16)+'" font-size="11.5" font-weight="800" text-anchor="middle" fill="#1A2030">'+t+'</text>';}).join("")+'</g>';}
  g.innerHTML=o;cubeify(g);}
 /* 動かす(資料の画面に .ipw があるあいだだけ) */
-window.__ip={tot:function(w){return IP[w.getAttribute("data-ip")].s.reduce(function(a,b){return a+b[4];},0);},jump:function(el){var w=document.querySelector(".ipw");if(!w)return;var d=IP[w.getAttribute("data-ip")],i=+el.getAttribute("data-i"),t=0,k;for(k=0;k<d.s.length;k++){if(d.s[k][3]===i)break;t+=d.s[k][4];}w._t0=performance.now()-t*1000;}};
+window.__ip={tot:function(w){return IP[w.getAttribute("data-ip")].s.reduce(function(a,b){return a+b[4];},0);},jump:function(el){var w=document.querySelector(".ipw");if(!w)return;var d=IP[w.getAttribute("data-ip")];if(d.still)return;var i=+el.getAttribute("data-i"),t=0,k;for(k=0;k<d.s.length;k++){if(d.s[k][3]===i)break;t+=d.s[k][4];}w._t0=performance.now()-t*1000;}};
 if(!window.__ipTick)window.__ipTick=setInterval(function(){var w=document.querySelector(".ipw");if(!w)return;var d=IP[w.getAttribute("data-ip")];if(!d)return;
- if(!w._t0)w._t0=performance.now();if(!w._cbd){w._cbd=1;cubeify(w.querySelector("svg"));}var tot=d.s.reduce(function(a,b){return a+b[4];},0),t=((performance.now()-w._t0)/1000)%tot,k=0;while(k<d.s.length-1&&t>=d.s[k][4]){t-=d.s[k][4];k++;}
+ if(!w._t0)w._t0=performance.now();if(!w._cbd){w._cbd=1;cubeify(w.querySelector("svg"));}if(d.still){if(!w._st){w._st=1;var t0=w.querySelector(".iptk");if(t0)t0.style.display="none";w.parentNode.querySelectorAll(".ipe").forEach(function(e){e.classList.add("on");});}return;}var tot=d.s.reduce(function(a,b){return a+b[4];},0),t=((performance.now()-w._t0)/1000)%tot,k=0;while(k<d.s.length-1&&t>=d.s[k][4]){t-=d.s[k][4];k++;}
  var st=d.s[k],path=w.querySelector('[data-p="'+st[0]+'"]'),tk=w.querySelector(".iptk");if(!path||!tk)return;var L=path.getTotalLength(),f=Math.min(1,t/(st[4]*.85)),pt=path.getPointAtLength(L*f);
  tk.setAttribute("transform","translate("+pt.x.toFixed(1)+" "+pt.y.toFixed(1)+")");
  if(w._k!==k){w._k=k;var tx=tk.querySelector("text"),lab=ST[st[2]]+" "+st[1],wd=Math.max(56,lab.length*12.5+14);tx.textContent=lab;tx._cb=0;cubeify(tk);var r=tk.querySelector("rect");r.setAttribute("x",-wd/2);r.setAttribute("width",wd);
