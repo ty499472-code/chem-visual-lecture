@@ -474,14 +474,40 @@ function kwBtn(k,withDef){
   if(!h)return '<button class="kw ref" disabled>#'+esc(k[0])+'</button>';
   return '<button class="kw ref" data-kwref="'+esc(k[0])+'" title="'+esc(h.def)+'(第'+h.tag+'回で説明)">#'+esc(k[0])+' ↩</button>';
 }
+/* ---- 再登場したキーワード: 字幕に、前の回(前の章を含む)で説明した言葉が出てきたら ↩ で自動的に並べる ---- */
+var KW_STOP={"問いかけ":1,"まとめ":1,"答え":1,"挑戦問題":1},KW_JP=/[\u4E00-\u9FFF\u30A0-\u30FF\u3005\u30FC]/;
+function kwHits(txt,w){var n=0,i=txt.indexOf(w);while(i>=0){var a=txt.charAt(i-1),z=txt.charAt(i+w.length);
+  if(!(KW_JP.test(w.charAt(0))&&KW_JP.test(a))&&!(KW_JP.test(w.charAt(w.length-1))&&KW_JP.test(z)))n++;i=txt.indexOf(w,i+w.length);}return n;}
+var KW_AUTO={},KW_TX={},KW_DF={},KW_NL=0;
+function kwTxt(b,tag){var key=b.id+":"+tag;if(key in KW_TX)return KW_TX[key];var v=b.vid&&b.vid[tag],txt="";
+  if(v)(v.sc||v).forEach(function(x){(x.caps||[]).forEach(function(c){txt+=c[1]+"\n";});});return KW_TX[key]=txt;}
+/* その言葉が出てくる回の数(多くの回に出る一般的な言葉は後回し) */
+function kwDf(w){if(w in KW_DF)return KW_DF[w];var n=0,L=0;BOOKS.forEach(function(bk){if(bk.soon||!bk.vid)return;Object.keys(bk.vid).forEach(function(t){var x=kwTxt(bk,t);if(!x)return;L++;if(kwHits(x,w))n++;});});KW_NL=L;return KW_DF[w]=n;}
+function kwAuto(b,tag){var key=b.id+":"+tag;if(KW_AUTO[key])return KW_AUTO[key];
+  var txt=kwTxt(b,tag);
+  if(!txt)return [];
+  var own={},mine=b.kw[tag]||[];mine.forEach(function(k){own[k[0]]=1;});
+  var cand=[],seen={},stop=false,ord=0;
+  for(var bi=0;bi<BOOKS.length&&!stop;bi++){var bk=BOOKS[bi];if(bk.soon||!bk.kw)continue;
+    for(var ci=0;ci<bk.ch.length&&!stop;ci++){var pg=bk.ch[ci].pages;
+      for(var pi=0;pi<pg.length;pi++){var t=pg[pi][0];if(bk===b&&t===tag){stop=true;break;}
+        (bk.kw[t]||[]).forEach(function(k){if(k[1]<0||seen[k[0]]||KW_STOP[k[0]]||k[0].length<2)return;seen[k[0]]=1;cand.push({w:k[0],o:ord++});});}}}
+  var hit=[];cand.forEach(function(c){if(own[c.w])return;var n=kwHits(txt,c.w);if(n)hit.push({w:c.w,o:c.o,n:n});});
+  hit.forEach(function(h){h.df=kwDf(h.w);h.s=Math.min(h.n,4)/h.df;});
+  hit=hit.filter(function(h){return h.df<KW_NL*.3;});
+  hit.sort(function(x,y){return y.s-x.s||y.w.length-x.w.length;});
+  hit=hit.slice(0,8).sort(function(x,y){return x.o-y.o;});
+  return KW_AUTO[key]=hit.map(function(h){return [h.w,-1,""];});}
+window.__kwAuto=function(t){return kwAuto(BK,t);};
+function kwAll(p){var a=KWS[p.tag];if(!a)return null;return a.concat(kwAuto(BK,p.tag));}
 kwChips=function(p){
-  var a=KWS[p.tag];if(!a)return '';
+  var a=kwAll(p);if(!a)return '';
   return '<div class="kws">'+a.map(function(k){return kwBtn(k);}).join("")+'</div>';
 };
 kwGloss=function(p){
-  var a=KWS[p.tag];if(!a)return '';
+  var a=kwAll(p);if(!a)return '';
   return '<section class="gloss"><h3>この回のキーワード(押すと説明の場面へ。↩は、前に説明した回へ戻ります)</h3><dl>'+a.map(function(k){
-    var d=k[2];if(k[1]<0){var h=kwHome(k[0]);d=h?h.def+'('+(typeof h.tag==='number'?'第'+h.tag+'回':h.tag)+'「'+h.title+'」で説明)':'';}
+    var d=k[2];if(k[1]<0){var h=kwHome(k[0]);d=h?h.def+'('+(h.book!==BK?h.book.name+' ':'')+(typeof h.tag==='number'?'第'+h.tag+'回':h.tag)+'「'+h.title+'」で説明)':'';}
     return '<dt>'+kwBtn(k)+'</dt><dd>'+esc(d)+'</dd>';}).join("")+'</dl></section>';
 };
 var _ph=playerHTML;
