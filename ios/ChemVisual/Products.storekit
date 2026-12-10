@@ -6,13 +6,25 @@
       "displayPrice": "1500",
       "familyShareable": false,
       "internalID": "A1B2C3D4",
-      "localizations": [ { "description": "全回の動画を買い切りで", "displayName": "動画で見る参考書 全回", "locale": "ja" } ],
+      "localizations": [
+        {
+          "description": "全回の動画を買い切りで",
+          "displayName": "動画で見る参考書 全回",
+          "locale": "ja"
+        }
+      ],
       "productID": "com.kagakubansyou.chemvisual.full",
       "referenceName": "全回 買い切り",
       "type": "NonConsumable"
     }
   ],
-  "settings": {},
+  "settings": {
+    "_locale": "ja_JP",
+    "_storefront": "JPN"
+  },
   "subscriptionGroups": [],
-  "version": { "major": 3, "minor": 0 }
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
 }
