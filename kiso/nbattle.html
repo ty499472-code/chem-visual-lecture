@@ -47,6 +47,7 @@ h1{font-size:18px;margin:0;text-align:center}
 .order{font-size:17px;font-weight:900;color:#FFD166}
 .tm{display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:16px}.tm .b{width:120px;height:8px;border-radius:4px;background:#0f1a2e;overflow:hidden}.tm .b i{display:block;height:100%;background:#5ED39A}.tm.hurry{color:#FF7B6E}.tm.hurry .b i{background:#FF7B6E}
 .card.sm{width:68px;cursor:default}
+.card.solid{background:linear-gradient(160deg,#B98A55,#6E4A22)}.card.gas{background:linear-gradient(160deg,#7FA7B8,#3E6577)}.card .mw{font-size:9.5px;font-weight:800;color:#8a5a2b}
 .card.sm .big{font-size:13px}.card.sm .big.lg{font-size:10.5px}
 .field{display:grid;grid-template-columns:1fr 34px 1fr;gap:6px;align-items:stretch}
 .side{background:#0f1a2e;border-radius:10px;padding:5px;text-align:center;min-height:128px;display:flex;flex-direction:column;justify-content:center}
@@ -85,11 +86,11 @@ table.rec th{background:#0f1a2e;color:var(--mu)}
   </ol>
   <div class="formula">ポイント = 価数 × 濃度 [mol/L] × 体積 [mL] = H⁺(OH⁻)の物質量 [<b>mmol</b>] → 同じなら、ちょうど中和</div>
   <div class="formula" style="font-weight:400;color:var(--mu)">物質カードは酸も塩基も同じ組み合わせ:1 価の強・2 価の強・1 価の弱・2 価の弱・3 価の弱</div>
-  <div class="formula" style="font-weight:400"><b>指令モード</b>:CPU のカードと、あなたのカード 2 枚が場に出ている。残り 1 枚を選んで <b>pH 7 で中和</b>させよう(5 指令)。<br>よわい = 15 秒・相手の計算あり / ふつう = 10 秒・計算なし / つよい = 7 秒・計算なし</div>
+  <div class="formula" style="font-weight:400"><b>指令モード</b>:CPU のカードと、あなたのカード 2 枚が場に出ている。残り 1 枚を選んで <b>pH 7 で中和</b>させよう(5 指令)。<br>よわい = 15 秒・相手の計算あり / ふつう = 10 秒・計算なし / つよい = 7 秒・計算なし<br>さいきょう = 12 秒・計算なし。相手が<b>固体の g</b>(式量つき)や<b>気体の mL</b>(標準状態)で出してくる</div>
  </div>
  <div class="panel opt">
   <div class="l">あなたのチーム</div><div class="seg" id="sSide"><button class="btn on" data-v="acid">酸 side</button><button class="btn" data-v="base">塩基 side</button></div>
-  <div class="l">強さ</div><div class="seg" id="sLv"><button class="btn" data-v="0">よわい</button><button class="btn on" data-v="1">ふつう</button><button class="btn" data-v="2">つよい</button></div>
+  <div class="l">強さ</div><div class="seg" id="sLv"><button class="btn" data-v="0">よわい</button><button class="btn on" data-v="1">ふつう</button><button class="btn" data-v="2">つよい</button><button class="btn" data-v="3">さいきょう</button></div>
   <div class="l">あそび方</div><div class="seg" id="sMode"><button class="btn on" data-v="battle">バトル(ポイント勝負)</button><button class="btn" data-v="mission">指令:pH 7 で中和せよ!</button></div>
  </div>
  <div style="text-align:center;margin:8px 0"><button class="btn go" id="bStart">バトル開始</button></div>
@@ -189,7 +190,7 @@ function cpuChoose(){var c=G.cpu,a=avail(c),p=G.me,b=avail(p),cand=[],best=null;
  (G.meA?ACIDS:BASES).forEach(function(sl){var x=sl[0],k=usedV.indexOf(x.v+"/"+x.s);if(k>=0){usedV.splice(k,1);return;}pool.push(x);});
  var opp=[];pool.forEach(function(sx){b.C.forEach(function(j){b.V.forEach(function(k){opp.push({p:pts(sx,p.C[j].c,p.V[k].v),s:sx.s});});});});
  var mx=0;cand.forEach(function(t){mx=Math.max(mx,pts(c.S[t[0]],c.C[t[1]].c,c.V[t[2]].v));});
- var lam=cfg.lv===1?.5:.25,jit=cfg.lv===1?.08:.02;if(cfg.lv===2&&(G.wc===2||G.wm===2))lam=.05;
+ var lam=cfg.lv===1?.5:.25,jit=cfg.lv===1?.08:.02;if(cfg.lv>=2&&(G.wc===2||G.wm===2))lam=.05;
  cand.forEach(function(t){var sc=c.S[t[0]],pp=pts(sc,c.C[t[1]].c,c.V[t[2]].v),w=0;opp.forEach(function(o){w+=cmp(pp,sc.s,o.p,o.s);});
   var val=w/opp.length-lam*pp/mx+(Math.random()-.5)*jit;if(!best||val>best.v)best={v:val,t:t};});
  return best.t;}
@@ -225,17 +226,37 @@ function janken(){G.phase="jk";$("jk").classList.remove("hide");$("ban").textCon
 /* ---------- 指令:pH 7 で中和せよ! ----------
    CPU のカード 3 枚(物質は強酸・強塩基)と、あなたのカード 2 枚が場に出ている。足りない 1 枚を選ぶ。
    pH 7 になるのは、強酸と強塩基がちょうど中和したとき(弱いほうを選ぶと、量が合っても pH 7 にならない) */
+/* さいきょう: 相手が固体(g)・気体(mL)で出してくる。最初の指令は通常、残り 4 つのうち 3 つで使う */
+var SOLID=[{f:"NaOH",n:"水酸化ナトリウム",v:1,s:1,M:40,e:"NaOH → Na⁺ + OH⁻"},{f:"KOH",n:"水酸化カリウム",v:1,s:1,M:56,e:"KOH → K⁺ + OH⁻"},{f:"Ca(OH)₂",n:"水酸化カルシウム",v:2,s:1,M:74,e:"Ca(OH)₂ → Ca²⁺ + 2OH⁻"},{f:"Ba(OH)₂",n:"水酸化バリウム",v:2,s:1,M:171,e:"Ba(OH)₂ → Ba²⁺ + 2OH⁻"}],
+ GASA={f:"HCl",n:"塩化水素",v:1,s:1,e:"HCl → H⁺ + Cl⁻"};
+function amtTxt(a){if(a.t==="g")return a.val.toPrecision(3)+" g";return a.val>=1000?(a.val/1000).toPrecision(3)+" L":a.val.toPrecision(3)+" mL";}
+function amtCard(a){return a.t==="g"?'<div class="card sm solid"><div class="hd"><span>固体</span></div><div class="in"><div class="big">'+a.val.toPrecision(3)+'</div><div class="u">g</div><div class="mw">式量 '+a.M+'</div></div></div>'
+ :'<div class="card sm gas"><div class="hd"><span>気体</span></div><div class="in"><div class="big">'+(a.val>=1000?(a.val/1000).toPrecision(3):a.val.toPrecision(3))+'</div><div class="u">'+(a.val>=1000?"L":"mL")+'</div><div class="mw" style="color:#3E6577">標準状態</div></div></div>';}
+function oppTrio(ms){var o=ms.o;return ms.a?subCard(o[0],!G.meA,"sm")+'<span class="x">×</span>'+amtCard(ms.a):trio(o[0],o[1],o[2],!G.meA);}
+function oppCalc(ms){var o=ms.o,a=ms.a,ot=G.meA?"OH⁻":"H⁺";
+ if(!a)return '☆'+o[0].v+' × '+cs(o[1].c)+' × '+o[2].v+' = <span class="pt">'+fp(ms.P)+'</span> mmol '+ot;
+ var n=ms.P/o[0].v;return (a.t==="g"?amtTxt(a)+' ÷ '+a.M+' g/mol':amtTxt(a)+' ÷ 22.4 L/mol')+' = '+fp(n)+' mmol → ☆'+o[0].v+' × '+fp(n)+' = <span class="pt">'+fp(ms.P)+'</span> mmol '+ot;}
+function oppStr(ms){var o=ms.o;return ms.a?o[0].f+" "+amtTxt(ms.a)+(ms.a.t==="g"?"(式量 "+ms.a.M+")":"(標準状態)"):o[0].f+" "+o[0].v+" × "+cs(o[1].c)+" × "+o[2].v;}
 function newMission(){var me=G.me,c=G.cpu,tries=0,ms=null,last=G.ms?G.ms.key:"";
- while(!ms&&tries++<500){var os=pick(c.S.filter(function(x){return x.s;})),oc=pick(c.C),ov=pick(c.V),P=pts(os,oc.c,ov.v),sols=[];
+ if(G.r===1)G.spec=shuffle([2,3,4,5]).slice(0,3);
+ var sp=cfg.lv===3&&G.spec.indexOf(G.r)>=0;
+ if(sp){var all=[];me.S.forEach(function(s,i){if(!s.s)return;me.C.forEach(function(cc,j){me.V.forEach(function(vv,k){all.push({P:pts(s,cc.c,vv.v),t:[i,j,k]});});});});
+  while(!ms&&tries++<500){var x=pick(all),P=x.P,os,a;
+   if(G.meA){os=pick(SOLID);var n=P/os.v;if(n!==Math.round(n*10)/10)continue;a={t:"g",val:n*os.M/1000,M:os.M};}
+   else{os=GASA;a={t:"mL",val:P*22.4};}
+   if(Math.abs(Number(a.val.toPrecision(3))-a.val)>1e-9)continue;
+   var sols=all.filter(function(y){return y.P===P;}).map(function(y){return y.t;}),sol=pick(sols),m=pick(["S","C","V"]),key=os.f+P+m;
+   if(key===last)continue;ms={o:[os],a:a,sol:sol,m:m,P:P,key:key};}}
+ while(!ms&&tries++<1000){var os=pick(c.S.filter(function(x){return x.s;})),oc=pick(c.C),ov=pick(c.V),P=pts(os,oc.c,ov.v),sols=[];
   me.S.forEach(function(s,i){if(!s.s)return;me.C.forEach(function(cc,j){me.V.forEach(function(vv,k){if(pts(s,cc.c,vv.v)===P)sols.push([i,j,k]);});});});
   if(!sols.length)continue;var sol=pick(sols),m=pick(["S","C","V"]),key=os.f+oc.c+ov.v+m;
   if(key===last)continue;ms={o:[os,oc,ov],sol:sol,m:m,P:P,key:key};}
  G.ms=ms;G.sel={S:-1,C:-1,V:-1};G.phase="pick";
  ["S","C","V"].forEach(function(k,n){if(k!==ms.m)G.sel[k]=ms.sol[n];});
- $("rnd").textContent="指令 "+G.r+" / "+NM;$("fCpu").innerHTML=trio(ms.o[0],ms.o[1],ms.o[2],!G.meA);
- $("cCpu").innerHTML=cfg.lv===0?'☆'+ms.o[0].v+' × '+cs(ms.o[1].c)+' × '+ms.o[2].v+' = <span class="pt">'+fp(ms.P)+'</span> mmol '+(G.meA?"OH⁻":"H⁺"):'<span class="why">'+(G.meA?"OH⁻":"H⁺")+' は何 mmol? 自分で計算!</span>';
+ $("rnd").textContent="指令 "+G.r+" / "+NM;$("fCpu").innerHTML=oppTrio(ms);
+ $("cCpu").innerHTML=cfg.lv===0?oppCalc(ms):'<span class="why">'+(G.meA?"OH⁻":"H⁺")+' は何 mmol? 自分で計算!</span>';
  $("cMe").innerHTML="";$("ban").innerHTML='<span class="order">指令:pH 7 で中和せよ!</span> <span class="tm" id="tm"><span id="tmN"></span><span class="b"><i id="tmB"></i></span></span>';
- startTimer([15,10,7][cfg.lv]);
+ startTimer([15,10,7,12][cfg.lv]);
  $("why").textContent="足りない"+({S:"物質",C:"濃度",V:"体積"})[ms.m]+"カードを 1 枚選ぼう";
  $("bGo").textContent="中和!";$("bGo").classList.remove("hide");$("bNext").classList.add("hide");$("bAgain").classList.add("hide");$("jk").classList.add("hide");
  draw();}
@@ -247,11 +268,11 @@ function startTimer(sec){stopTimer();G.t0=Date.now();G.lim=sec;var tick=function
 function stopTimer(){if(G&&G.tmr){clearInterval(G.tmr);G.tmr=null;}}
 function judge(timeout){if(G.phase!=="pick")return;if(!timeout&&(G.sel.S<0||G.sel.C<0||G.sel.V<0))return;stopTimer();
  var h=G.me,ms=G.ms,o=ms.o,P=ms.P,mi=G.meA?"H⁺":"OH⁻",ot=G.meA?"OH⁻":"H⁺";G.phase="show";
- $("cCpu").innerHTML='☆'+o[0].v+' × '+cs(o[1].c)+' × '+o[2].v+' = <span class="pt">'+fp(P)+'</span> mmol '+ot;
+ $("cCpu").innerHTML=oppCalc(ms);
  var tl=$("tm");if(tl)tl.remove();
  var sl=ms.sol,ans=ms.m==="S"?h.S[sl[0]].n+"("+h.S[sl[0]].f+")":ms.m==="C"?cs(h.C[sl[1]].c)+" mol/L":h.V[sl[2]].v+" mL";
  if(timeout&&(G.sel.S<0||G.sel.C<0||G.sel.V<0)){$("ban").innerHTML='<span class="ng">時間切れ</span>';$("why").textContent="正解: "+ans+"(ちょうど "+fp(P)+" mmol)";
-  recRow(G.r,"(時間切れ)",0,o[0].f+" "+o[0].v+" × "+cs(o[1].c)+" × "+o[2].v,P,"×");return after(false);}
+  recRow(G.r,"(時間切れ)",0,oppStr(ms),P,"×");return after(false);}
  var s=h.S[G.sel.S],cc=h.C[G.sel.C],vv=h.V[G.sel.V],pm=pts(s,cc.c,vv.v);
  $("cMe").innerHTML='☆'+s.v+' × '+cs(cc.c)+' × '+vv.v+' = <span class="pt">'+fp(pm)+'</span> mmol '+mi;
  var ok=false,why;
@@ -260,7 +281,7 @@ function judge(timeout){if(G.phase!=="pick")return;if(!timeout&&(G.sel.S<0||G.se
  else{var acidMore=G.meA?pm>P:P>pm;why=(pm>P?mi:ot)+" が "+fp(Math.abs(pm-P))+" mmol 余る → "+(acidMore?"酸性":"塩基性")+"。ちょうど "+fp(P)+" mmol にしよう";}
  if(ok){G.ok++;$("ban").innerHTML='<span class="ok">指令達成! pH 7</span>';}else $("ban").innerHTML='<span class="ng">指令失敗</span>';
  $("why").textContent=why;
- recRow(G.r,s.f+" "+s.v+" × "+cs(cc.c)+" × "+vv.v,pm,o[0].f+" "+o[0].v+" × "+cs(o[1].c)+" × "+o[2].v,P,ok?"pH 7 ○":"×");
+ recRow(G.r,s.f+" "+s.v+" × "+cs(cc.c)+" × "+vv.v,pm,oppStr(ms),P,ok?"pH 7 ○":"×");
  if(!ok)$("why").textContent=why+" ・ 正解: "+ans;
  after(ok);}
 function after(ok){$("wMe").textContent=marks(G.ok,NM);
