@@ -20,7 +20,7 @@ patch('function openPage(i,auto){', 'function openPage(i,auto){if(!window.__PAID
 patch('function showKyozai(){', 'function showKyozai(){' + PAY)
 patch('function openCh(i){', 'function openCh(i){' + PAY)
 assert "shim.js" in h, "config.js のタグが見つかりません"
-h = '<meta charset="utf-8">\n' + h   # 文字コードの指定(WebView が file で読むと推測を誤り文字化けする)
+h = '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n' + h   # 文字コードの指定(WebView が file で読むと推測を誤り文字化けする)
 (OUT / "index.html").write_text(h, encoding="utf8")
 
 packs = {n: (W / "content" / f"{n}.pack").read_text(encoding="utf8") for n in ["kiso", "riron", "yuki", "muki"] if (W / "content" / f"{n}.pack").exists()}
