@@ -1060,7 +1060,7 @@ function spLiebig(ox,oy,ang,water,t0){
   var o='<g transform="translate('+ox+' '+oy+') rotate('+ang+')">';
   /* 外筒(ガラス) */
   o+='<rect x="14" y="-17" width="272" height="34" rx="5" style="fill:#EAF4F8;fill-opacity:.55"/>';
-  o+=water===2?G(30,'<rect x="15.5" y="-15.5" width="269" height="31" rx="4" style="fill:url(#spW);opacity:.9"/>'):water?'<rect x="15.5" y="-15.5" width="269" height="31" rx="4" style="fill:url(#spW);opacity:.9"/>':'<rect x="15.5" y="4" width="269" height="11.5" rx="3" style="fill:url(#spW);opacity:.9"/>';
+  o+=water===3?lvl('<rect x="15.5" y="-15.5" width="269" height="31" rx="4" style="fill:url(#spW);opacity:.9"/>',32.4,3.2,.03,1):water===4?lvl('<rect x="15.5" y="4" width="269" height="11.5" rx="3" style="fill:url(#spW);opacity:.9"/>',12.6,2.4,.05,1):water===2?G(30,'<rect x="15.5" y="-15.5" width="269" height="31" rx="4" style="fill:url(#spW);opacity:.9"/>'):water?'<rect x="15.5" y="-15.5" width="269" height="31" rx="4" style="fill:url(#spW);opacity:.9"/>':'<rect x="15.5" y="4" width="269" height="11.5" rx="3" style="fill:url(#spW);opacity:.9"/>';
   /* 内管(蒸気の通り道) */
   o+='<rect x="-18" y="-5.5" width="338" height="11" rx="2" style="fill:#fff;stroke:var(--ink);stroke-width:2.2"/><rect x="-16" y="-3.4" width="334" height="2" style="fill:#DCEFF4;opacity:.9"/>';
   /* 外筒のふち・つや */
@@ -1086,14 +1086,14 @@ L2[5].svg=function(){
     return s+'</g>';
   }
   o+=cardR(14,44,380,262,.4)+cardR(406,44,380,262,.4);
-  o+=spLiebig(40,134,10,0,.8)+spLiebig(432,134,10,1,.8)+an(40,134,0)+an(432,134,1);
+  o+=spLiebig(40,134,10,4,.8)+spLiebig(432,134,10,3,.8)+an(40,134,0)+an(432,134,1);
   o+=tt(204,80,"上から入れる",.9,19,"hv")+tt(596,80,"下から入れる",.9,19,"hv");
   o+=G(10,'<circle cx="360" cy="80" r="14" style="fill:#C8203F"/><text x="360" y="87" text-anchor="middle" style="font:700 20px var(--sans);fill:#fff">×</text>');
   o+=G(30,'<circle cx="752" cy="80" r="14" style="fill:var(--accent)"/><text x="752" y="87" text-anchor="middle" style="font:700 20px var(--sans);fill:#fff">○</text>');
   o+=lab(108,102,"冷却水 入(上)",10,"start",14)+lab(250,276,"冷却水 出(下)",12,"start",14);
-  o+=lab(130,222,"空気がたまる",20,"start",14)+lab(110,252,"気体のまま出る",22,"start",14);
+  o+=lab(130,222,"空気がたまる",20,"start",14)+lab(110,252,"気体が十分に冷えない",22,"start",14);
   o+=lab(500,102,"冷却水 出(上)",30,"start",14)+lab(642,276,"冷却水 入(下)",30,"start",14);
-  o+=lab(520,222,"水で満たされる",34,"start",14)+lab(500,252,"液体になる",40,"start",14);
+  o+=lab(520,222,"水で満たされる",34,"start",14)+lab(500,252,"気体が十分冷やされ液体に戻る",40,"start",14);
   o+=tg("出題ポイント",47);
   return o;};
 
@@ -9275,6 +9275,8 @@ CHAL["yuki:24"]=[
 
 })();
 /*CHVID4END*/
+
+
 
 
 
