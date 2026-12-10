@@ -1107,6 +1107,44 @@ window.__rg={st:{},
 var RGCSS='<style>.rgbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 6px}.rgm{font:inherit;font-weight:700;font-size:13px;padding:6px 14px;border-radius:99px;border:1.5px solid #E8793B;background:#fff;color:#E8793B;cursor:pointer}.rgm.on{background:#E8793B;color:#fff}.rgs{margin-left:auto;font-size:14px}.rgq{text-align:center;margin:4px 0 8px;font-size:15px}.rgch{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.rgc{font:inherit;font-size:14px;padding:8px 14px;border-radius:10px;border:1.5px solid #8A94A0;background:#fff;cursor:pointer}.rgc:hover{border-color:#E8793B;background:#FFF7E0}.rgn{border-color:#3FA57A;color:#2E8B57;font-weight:700}</style>';
 function rgHtml(id){__rg.nw(id,"n");return RGCSS+'<p class="shn" style="margin-top:0">経路図の「?」に入る物質(または条件)を当てよう。6問ずつ、毎回ちがう場所が出ます。</p><div id="rg_'+id+'">'+__rg.box(id)+'</div>';}
 
+/* ---------- 構造特定ミニゲーム: 「この反応でわかるものを すべて選ぼう」 ---------- */
+var KG_C=[["エタノール","CH₃−CH₂−OH"],["メタノール","CH₃−OH"],["2-プロパノール","CH₃−CH(OH)−CH₃"],["アセトアルデヒド","CH₃−CHO"],["ホルムアルデヒド","H−CHO"],["アセトン","CH₃−CO−CH₃"],
+ ["酢酸","CH₃−COOH"],["ギ酸","H−COOH"],["酢酸エチル","CH₃−COO−CH₂−CH₃"],["ギ酸メチル","H−COO−CH₃"],["ジエチルエーテル","CH₃−CH₂−O−CH₂−CH₃"],["エチレン","CH₂=CH₂"],["アセチレン","CH≡CH"],
+ ["フェノール","C₆H₅−OH"],["安息香酸","C₆H₅−COOH"],["サリチル酸","C₆H₄(OH)COOH"],["アニリン","C₆H₅−NH₂"],["トルエン","C₆H₅−CH₃"],["ニトロベンゼン","C₆H₅−NO₂"]];
+var KG_T=[["銀鏡反応を示す",["アセトアルデヒド","ホルムアルデヒド","ギ酸","ギ酸メチル"],"ホルミル基 −CHO をもつもの。ギ酸 H−COOH・ギ酸メチル H−COO−CH₃ も −CHO の形を含む。"],
+ ["フェーリング液を還元する(赤色沈殿)",["アセトアルデヒド","ホルムアルデヒド","ギ酸","ギ酸メチル"],"銀鏡反応と同じく −CHO をもつもの。"],
+ ["ヨードホルム反応を示す(黄色沈殿)",["エタノール","2-プロパノール","アセトアルデヒド","アセトン"],"CH₃−CO−R または CH₃−CH(OH)−R の形をもつもの。メタノールは C が足りず、示さない。"],
+ ["ナトリウムと反応して H₂ が出る",["エタノール","メタノール","2-プロパノール","酢酸","ギ酸","フェノール","安息香酸","サリチル酸"],"−OH または −COOH をもつもの。エーテル・エステルは出ない。"],
+ ["NaHCO₃ と反応して CO₂ が出る",["酢酸","ギ酸","安息香酸","サリチル酸"],"カルボン酸(炭酸より強い酸)。フェノールは炭酸より弱いので出ない。"],
+ ["NaOH 水溶液に塩をつくって溶ける",["酢酸","ギ酸","フェノール","安息香酸","サリチル酸"],"酸性のもの(カルボン酸とフェノール類)。"],
+ ["FeCl₃ 水溶液で青紫〜赤紫",["フェノール","サリチル酸"],"ベンゼン環に −OH が直接ついたもの(フェノール類)。"],
+ ["臭素が付加して、臭素水の色が消える",["エチレン","アセチレン"],"C=C や C≡C をもつもの(付加反応)。"],
+ ["塩酸に塩をつくって溶ける",["アニリン"],"塩基性のアミノ基 −NH₂ をもつもの。"],
+ ["さらし粉水溶液で赤紫",["アニリン"],"アニリンの検出反応。"],
+ ["NaOH 水溶液で加水分解(けん化)される",["酢酸エチル","ギ酸メチル"],"エステル −COO− をもつもの。"]];
+window.__kg={st:null,score:0,round:0,
+ nw:function(){var t=KG_T[Math.floor(Math.random()*KG_T.length)],ok=t[1].slice(),others=KG_C.map(function(c){return c[0];}).filter(function(n){return ok.indexOf(n)<0;}),i,j,x;
+  for(i=others.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));x=others[i];others[i]=others[j];others[j]=x;}
+  for(i=ok.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));x=ok[i];ok[i]=ok[j];ok[j]=x;}
+  var nOk=Math.min(ok.length,Math.max(1,Math.min(5,ok.length))),pick=ok.slice(0,nOk).concat(others.slice(0,9-nOk));
+  for(i=pick.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));x=pick[i];pick[i]=pick[j];pick[j]=x;}
+  this.st={t:t,c:pick,sel:{},done:false};},
+ box:function(){var s=this.st,t=s.t,h='<div class="kgtop"><span>第 <b>'+(this.round+(s.done?0:1))+'</b> 問</span><span>全問正解 <b>'+this.score+'</b> / '+this.round+'</span></div>';
+  h+='<div class="kgq">'+t[0]+'</div><p class="kgsub">この反応でわかるものを、<b>すべて</b>選ぼう</p><div class="kggrid">';
+  s.c.forEach(function(n,i){var f=KG_C.filter(function(c){return c[0]===n;})[0],on=s.sel[n],cls="kgc";
+   if(s.done){var r=t[1].indexOf(n)>=0;cls+=r&&on?" ok":(r&&!on?" miss":(!r&&on?" ng":""));}else if(on)cls+=" on";
+   h+='<button class="'+cls+'" '+(s.done?'disabled':'onclick="__kg.tg('+i+')"')+'><b>'+n+'</b><small>'+f[1]+'</small>'+(s.done?'<i>'+(t[1].indexOf(n)>=0?(on?"○ 正解":"△ 見落とし"):(on?"× ちがう":""))+'</i>':'')+'</button>';});
+  h+='</div>';
+  if(!s.done)h+='<div class="kgbt"><button class="kgb" onclick="__kg.jd()">判定する</button></div>';
+  else h+='<div class="kgres '+(s.perfect?"p":"")+'">'+(s.perfect?"全問正解!":"おしい!")+'</div><p class="kgexp">'+t[2]+'</p><div class="kgbt"><button class="kgb" onclick="__kg.nx()">次の問題</button></div>';
+  return h;},
+ draw:function(){var e=document.getElementById("kgbox");if(e)e.innerHTML=this.box();},
+ tg:function(i){var n=this.st.c[i];this.st.sel[n]=!this.st.sel[n];this.draw();},
+ jd:function(){var s=this.st,t=s.t,p=true;s.c.forEach(function(n){if((t[1].indexOf(n)>=0)!==!!s.sel[n])p=false;});s.done=true;s.perfect=p;this.round++;if(p)this.score++;this.draw();},
+ nx:function(){this.nw();this.draw();}};
+var KGCSS='<style>.kgtop{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}.kgq{font-size:22px;font-weight:800;text-align:center;padding:14px;border-radius:12px;background:rgba(208,69,58,.08);border:2px solid #D0453A;color:#B0322A}.kgsub{text-align:center;margin:8px 0 12px;font-size:15px}.kggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media (max-width:640px){.kggrid{grid-template-columns:repeat(2,1fr)}}.kgc{font:inherit;text-align:center;padding:12px 8px;border-radius:12px;border:2px solid #C8CDD3;background:#fff;cursor:pointer;display:flex;flex-direction:column;gap:3px;color:inherit}.kgc b{font-size:16px}.kgc small{font-size:13px;color:#555}.kgc i{font-style:normal;font-size:13px;font-weight:800}.kgc.on{border-color:#3F7FD0;background:#E8F0FC}.kgc.ok{border-color:#3FA57A;background:#E4F4EC}.kgc.ok i{color:#2E8B57}.kgc.miss{border-color:#E8793B;background:#FFF2E6;border-style:dashed}.kgc.miss i{color:#D0601E}.kgc.ng{border-color:#D0453A;background:#FBE6E4}.kgc.ng i{color:#B0322A}.kgbt{text-align:center;margin-top:14px}.kgb{font:inherit;font-weight:800;font-size:16px;padding:10px 28px;border-radius:99px;border:0;background:#D0453A;color:#fff;cursor:pointer}.kgres{text-align:center;font-size:20px;font-weight:800;margin-top:14px;color:#D0601E}.kgres.p{color:#2E8B57}.kgexp{text-align:center;font-size:15px;margin:6px 0 0}</style>';
+function kgHtml(){__kg.score=0;__kg.round=0;__kg.nw();return KGCSS+'<p class="shn" style="margin-top:0">反応・性質を読んで、それを示す物質をすべて選び、「判定する」を押そう。○ 正解 ・ △ 見落とし ・ × ちがう</p><div id="kgbox">'+__kg.box()+'</div>';}
+
 /* ---------- 6 必見★構造特定キーワード ---------- */
 var kwTab=SHT2("#D0453A",{},["問題文のキーワード","わかること(構造)","注意"],[
  ["銀鏡反応・フェーリング液を還元","<b style=\"color:#D0453A\">ホルミル基 −CHO</b>","ギ酸 HCOOH・ギ酸エステル HCOOR もあてはまる"],
@@ -1138,6 +1176,7 @@ SH["酸素を含む化合物"]=[{t:"脂肪族の反応集(経路図)",sub:"第4�
 SH["芳香族化合物"]=[{t:"芳香族の反応集(経路図)",sub:"第11〜14回",c:"#3FA57A",html:arMap},{t:"反応経路ミニゲーム(芳香族)",sub:"経路図の ? を当てよう",c:"#E8793B",html:"",gm:"aro"}];
 /* ゲームは開くたびに新しい問題(html を getter にする) */
 ["酸素を含む化合物","芳香族化合物"].forEach(function(c){SH[c].forEach(function(x){if(x.gm){var g=x.gm;delete x.html;Object.defineProperty(x,"html",{get:function(){return rgHtml(g);},enumerable:true});}});});
-SH["入試で差がつく整理"]=[{t:"必見★構造特定キーワード",sub:"第24回 構造決定の演習",c:"#D0453A",html:'<p class="shn" style="margin-top:0">問題文にこの言葉が出たら、すぐに構造が決まる。</p>'+kwTab}];
+SH["入試で差がつく整理"]=[{t:"必見★構造特定キーワード",sub:"第24回 構造決定の演習",c:"#D0453A",html:'<p class="shn" style="margin-top:0">問題文にこの言葉が出たら、すぐに構造が決まる。</p>'+kwTab},{t:"構造特定ミニゲーム",sub:"わかるものをすべて選ぼう",c:"#E8793B",gk:1}];
+(function(){var x=SH["入試で差がつく整理"][1];Object.defineProperty(x,"html",{get:function(){return kgHtml();},enumerable:true});})();
 })();
 
