@@ -1371,11 +1371,29 @@ function kFix(root){try{var svg=root&&root.querySelector("svg");if(!svg)return;
   function L(c){var a=[c[0],c[1],c[2]].map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});return .2126*a[0]+.7152*a[1]+.0722*a[2];}
   for(i=0;i<els.length;i++){var e=els[i],cs=getComputedStyle(e);
    if(e.tagName.toLowerCase()!=="text"){if(e.closest("defs,mask,clipPath,pattern,marker,symbol"))continue;var f=rgb(cs.fill)||grad(cs.fill);if(!f||cs.display==="none"||cs.visibility==="hidden")continue;var fo=(+cs.fillOpacity)*f[3]*sop(e,svg);if(fo<.35)continue;var r=e.getBoundingClientRect();if(r.width<4||r.height<4)continue;
-     var bg=[15,27,51],c=[f[0]*fo+bg[0]*(1-fo),f[1]*fo+bg[1]*(1-fo),f[2]*fo+bg[2]*(1-fo)];sh.push({r:r,L:L(c),circ:/circle|ellipse/i.test(e.tagName),w:win(e)});continue;}
-   var tf=rgb(cs.fill);if(!tf)continue;var tr=e.getBoundingClientRect();if(tr.width<2)continue;var cx=tr.left+tr.width/2,cy=tr.top+tr.height/2,Lb=.012,tw=win(e);
-   for(j=sh.length-1;j>=0;j--){var q=sh[j].r;if(cx<q.left||cx>q.right||cy<q.top||cy>q.bottom)continue;if(q.width*q.height<.6*tr.width*tr.height)continue;if(Math.min(tw[1],sh[j].w[1])-Math.max(tw[0],sh[j].w[0])<.3)continue;if(sh[j].circ){var dx=(cx-(q.left+q.width/2))/(q.width/2),dy=(cy-(q.top+q.height/2))/(q.height/2);if(dx*dx+dy*dy>1)continue;}Lb=sh[j].L;break;}
-   var Lt=L(tf),cr=(Math.max(Lt,Lb)+.05)/(Math.min(Lt,Lb)+.05);
-   if(cr<3){var tgt=Lb>=.3?[20,26,36]:[244,247,252],k,nc=tf;for(k=1;k<=10;k++){nc=[0,1,2].map(function(z){return Math.round(tf[z]+(tgt[z]-tf[z])*k/10);});var Ln=L(nc);if((Math.max(Ln,Lb)+.05)/(Math.min(Ln,Lb)+.05)>=4.5)break;}e.style.fill="rgb("+nc[0]+","+nc[1]+","+nc[2]+")";}}
+     var bg=[15,27,51],c=[f[0]*fo+bg[0]*(1-fo),f[1]*fo+bg[1]*(1-fo),f[2]*fo+bg[2]*(1-fo)],ci=/circle|ellipse/i.test(e.tagName);
+     if(ci&&r.width>=12)c=c.map(function(z){return z*.82+255*.18;}); /* 球は光沢(kSph)で明るく見える */
+     var fc=[f[0],f[1],f[2]];if(ci&&r.width>=12)fc=fc.map(function(z){return z*.82+255*.18;});
+     sh.push({r:r,L:L(c),circ:ci,w:win(e),el:e,fo:fo,fc:fc});continue;}
+   var tf=rgb(cs.fill);if(!tf)continue;var tr=e.getBoundingClientRect();if(tr.width<2)continue;var cx=tr.left+tr.width/2,cy=tr.top+tr.height/2,tw=win(e),LB=[],first=1e9,cov=0;
+   for(j=sh.length-1;j>=0;j--){var q=sh[j].r;if(cx<q.left||cx>q.right||cy<q.top||cy>q.bottom)continue;
+    var ov=Math.max(0,Math.min(q.right,tr.right)-Math.max(q.left,tr.left))*Math.max(0,Math.min(q.bottom,tr.bottom)-Math.max(q.top,tr.top));if(ov<(sh[j].circ?.3:.55)*tr.width*tr.height)continue;
+    if(Math.min(tw[1],sh[j].w[1])-Math.max(tw[0],sh[j].w[0])<.3)continue;
+    /* 形の中に文字が本当に入っているか(パスの外枠だけで判断しない) */
+    var el=sh[j].el;if(el.isPointInFill&&el.getScreenCTM){try{var M=el.getScreenCTM().inverse(),pt=svg.createSVGPoint(),inn=0,P=[[.5,.5],[.25,.3],[.75,.3],[.25,.7],[.75,.7]];
+     P.forEach(function(a){pt.x=tr.left+tr.width*a[0];pt.y=tr.top+tr.height*a[1];if(el.isPointInFill(pt.matrixTransform(M)))inn++;});if(inn<(sh[j].circ?1:3))continue;}catch(x){}}
+    LB.push(sh[j]);first=Math.min(first,sh[j].w[0]);if(sh[j].w[0]<=tw[0]+.3){cov=1;if(sh[j].fo>=.85)break;}}
+   /* 半透明の形は、下にある形の色と重ねて見え方を求める */
+   (function(){var eff=[15,27,51],out=[],q,x,a,late=[];
+    for(q=LB.length-1;q>=0;q--){x=LB[q];if(x.w[0]>tw[0]+.3){late.push(x);continue;}a=Math.min(1,x.fo);eff=[0,1,2].map(function(z){return x.fc[z]*a+eff[z]*(1-a);});}
+    out.push(L(eff));late.forEach(function(x){var a=Math.min(1,x.fo);eff=[0,1,2].map(function(z){return x.fc[z]*a+eff[z]*(1-a);});out.push(L(eff));});LB=out;})();
+   /* 文字が出たときに下に形がなければ、紺の背景も考える(下の形は、上の不透明な形に隠れていれば数えない) */
+   if(!LB.length)LB.push(.012);
+   function worst(c){var Lc=L(c);return Math.min.apply(null,LB.map(function(b){return (Math.max(Lc,b)+.05)/(Math.min(Lc,b)+.05);}));}
+   var w0=worst(tf);if(w0>=4.2)continue;
+   /* 濃い色(紺・青など)の上は白っぽい文字、薄い色(灰・薄ピンクなど)の上は黒っぽい文字。背景が時間で変わるときは、いちばん見にくい場面で比べる */
+   var best=null;[[244,247,252],[20,26,36]].forEach(function(tgt){var k,nc=tf;for(k=1;k<=10;k++){nc=[0,1,2].map(function(z){return Math.round(tf[z]+(tgt[z]-tf[z])*k/10);});if(worst(nc)>=7)break;}var w=worst(nc);if(!best||w>best.w)best={w:w,c:nc};});
+   if(best&&best.w>w0+.3)e.style.fill="rgb("+best.c[0]+","+best.c[1]+","+best.c[2]+")";}
  }catch(err){}}
 var K0SUP={"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"−","⁺":"+"},K0RE=/[⁻⁺]?[¹²³⁴⁵⁶⁷⁸⁹]*⁰[⁰¹²³⁴⁵⁶⁷⁸⁹]*/g;
 function k0dig(m){return m.split("").map(function(c){return K0SUP[c]||c;}).join("");}
