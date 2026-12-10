@@ -9681,6 +9681,10 @@ CHAL["yuki:24"]=[
 
 
 
+
+
+
+
 /* ========== 第20回 身近な化学(合金と高分子) ========== */
 var CN19={C:"#9AA0A6",O:"#F0875A",H:"#F4F4F0"};
 function at19(x,y,lab,t,r,col){r=r||10;col=col||CN19[lab]||"#fff";return G(t,'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.4"/><text x="'+x+'" y="'+(y+r*.38)+'" text-anchor="middle" style="font:700 '+Math.round(r*1.1)+'px var(--sans);fill:var(--ink)">'+lab+'</text>');}
@@ -10023,8 +10027,14 @@ var OR13c="#E8793B",RDc="#D9534F",GRc="#3FA57A",ORc="#E08A3C",BLc="#3D6FD1";
 function pill(x,y,w,t,f,z){return rc(x,y,w,24,f||"#E7E4DC","#0004",12)+tx(x+w/2,y+17,t,z||12);}
 function ionGrid(cx,cy,n,sp,r){var s="";for(var j=0;j<n;j++)for(var i=0;i<n;i++){var p=(i+j)%2;s+=cc(cx+(i-(n-1)/2)*sp,cy+(j-(n-1)/2)*sp,r,p?GRc:ORc,p?"−":"+");}return s;}
 function covPair(x,y){return cc(x,y,9,"#8FA3B8")+cc(x+18,y,9,"#8FA3B8")+'<line x1="'+(x+4)+'" y1="'+y+'" x2="'+(x+14)+'" y2="'+y+'" stroke="#333" stroke-width="2"/>';}
-function metalFig(cx,cy,cols,rows,sp,r){var s="",k=0;for(var j=0;j<rows;j++)for(var i=0;i<cols;i++)s+=cc(cx+(i-(cols-1)/2)*sp,cy+(j-(rows-1)/2)*sp*1.3,r,ORc,"+");
-  for(j=0;j<rows+1;j++)for(i=0;i<cols;i++){k++;s+='<circle cx="'+(cx+(i-(cols-1)/2)*sp+((j%2)?sp/2.6:-sp/2.6)+(k%3-1)*3)+'" cy="'+(cy+(j-rows/2)*sp*1.3)+'" r="3.6" fill="'+BLc+'"/>';}return s;}
+function metalFig(cx,cy,cols,rows,sp,r){var s="",i,j,X=function(i){return cx+(i-(cols-1)/2)*sp;},Y=function(j){return cy+(j-(rows-1)/2)*sp*1.3;};
+  for(j=0;j<rows;j++)for(i=0;i<cols;i++)s+=cc(X(i),Y(j),r,ORc,"+");
+  /* 自由電子: 陽イオンと重ならないすき間(行と行の間・上下のふち)に置く */
+  var E=[],top=Y(0)-r-8,bot=Y(rows-1)+r+8;
+  for(j=0;j<rows-1;j++){var ym=(Y(j)+Y(j+1))/2;for(i=0;i<cols;i++)E.push([X(i)+((i+j)%2?sp*.28:-sp*.28),ym+((i%2)?4:-4)]);}
+  for(i=0;i<cols-1;i++){E.push([(X(i)+X(i+1))/2,top]);E.push([(X(i)+X(i+1))/2+(i%2?5:-5),bot]);}
+  E.forEach(function(e){s+='<circle cx="'+e[0].toFixed(1)+'" cy="'+e[1].toFixed(1)+'" r="3.6" fill="'+BLc+'"/>';});
+  return s;}
 /* A 強酸/弱酸の電離 */
 var FA=(function(){var s=tx(180,26,"強酸 HCl(ほぼ全部が電離)",15,0,0,1)+tx(540,26,"弱酸 CH₃COOH(ごく一部だけ電離)",15,0,0,1)+rc(20,40,320,165,"none")+rc(380,40,320,165,"none");
  [[50,80],[130,105],[210,78],[270,125],[75,150],[170,158]].forEach(function(p){s+=cc(p[0],p[1],12,RDc,"H⁺")+cc(p[0]+36,p[1]+20,13,GRc,"Cl⁻");});
@@ -10064,7 +10074,7 @@ var FD=(function(){var s=rc(20,70,170,52,"#E7E4DC")+tx(105,102,"弱酸の塩 CH�
 var FE=(function(){var s=tx(120,24,"イオン結合",16,0,0,1)+tx(360,24,"共有結合",16,0,0,1)+tx(600,24,"金属結合",16,0,0,1);
  s+=ionGrid(120,110,3,44,16)+tx(120,196,"陽イオン と 陰イオンが",13)+tx(120,214,"静電気力で引き合う",13);
  s+=cc(334,100,32,"#8FA3B880")+cc(386,100,32,"#8FA3B880")+cc(360,90,6,RDc)+cc(360,110,6,RDc)+'<line x1="360" y1="116" x2="360" y2="150" stroke="#555" marker-end="url(#shar)"/>'+tx(360,166,"共有電子対",14,0,RDc,1)+tx(360,196,"非金属の原子どうしが",13)+tx(360,214,"電子を出し合って共有する",13);
- s+=metalFig(600,88,4,2,40,15)+tx(600,150,"● 自由電子",13,0,BLc,1)+tx(600,196,"金属の陽イオンの間を",13)+tx(600,214,"自由電子が動きまわる",13);
+ s+=metalFig(600,88,4,2,40,15)+tx(600,164,"● 自由電子",13,0,BLc,1)+tx(600,196,"金属の陽イオンの間を",13)+tx(600,214,"自由電子が動きまわる",13);
  return SF(720,232,s);})();
 var FE2=(function(){var s=tx(360,22,"結びつきの強さ(目安)",15,0,0,1),B=[["ファンデルワールス力",16,"#BFD3F2"],["双極子間の力",36,"#90B1E6"],["水素結合",62,"#5E8CD6"],["共有・イオン・金属結合",110,"#2B5AB5"]];
  B.forEach(function(b,i){var x=40+i*170;s+=rc(x,140-b[1],110,b[1],b[2])+tx(x+55,160,b[0],i==3?12:13);});
