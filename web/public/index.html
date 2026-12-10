@@ -1088,9 +1088,12 @@ function gmFit(){var d=document.getElementById("chal");if(!d||!d.querySelector("
 var GSPLIT=[["cgbox",".cgst","2fr 3fr"],["nmbox",".nmst","2fr 3fr"],["embox",".emq","9fr 11fr"],["rg_ali",".rgq","3fr 2fr"],["rg_aro",".rgq","3fr 2fr"]];
 function gmSplit(st){GSPLIT.forEach(function(g){var box=st.querySelector("#"+g[0]);if(!box)return;
   var kids=Array.prototype.slice.call(box.children);if(kids.length===2&&kids[0].className==="gL")return;
-  var k=-1;kids.forEach(function(c,i){if(k<0&&c.matches&&c.matches(g[1]))k=i;});if(k<1)return;
   var L=document.createElement("div"),R=document.createElement("div");L.className="gL";R.className="gR";
-  kids.forEach(function(c,i){(i<k?L:R).appendChild(c);});box.appendChild(L);box.appendChild(R);box.classList.add("gsp");box.style.gridTemplateColumns=g[2];});}
+  /* 問題モードの電気分解: 右列は選択肢(.emlr)だけ。判定後の答えは図の下(左列)に出す */
+  var only=g[0]==="embox"&&kids.some(function(c){return c.classList&&c.classList.contains("emlr");});
+  if(only){kids.forEach(function(c){(c.classList.contains("emlr")?R:L).appendChild(c);});}
+  else{var k=-1;kids.forEach(function(c,i){if(k<0&&c.matches&&c.matches(g[1]))k=i;});if(k<1)return;
+   kids.forEach(function(c,i){(i<k?L:R).appendChild(c);});}box.appendChild(L);box.appendChild(R);box.classList.add("gsp");box.style.gridTemplateColumns=g[2];});}
 function gmOpen(d,x){
   d.innerHTML='<div class="chp shp gm" role="dialog" aria-label="ミニゲーム" style="border-top:5px solid '+(x.c||"#3F7FD0")+'"><div class="gmh"><b>'+x.t+'</b><button class="chx" data-chx>閉じる ✕</button></div><div class="gfit"><div class="gstage">'+x.html+'</div></div>'
    +'<div class="gport"><div><div style="font-size:44px">📱↻</div><b>スマホは横向きにしてね</b><br><span>横にすると、1 画面で遊べます</span><br><button class="chx" data-gport>このまま遊ぶ</button></div></div></div>';
