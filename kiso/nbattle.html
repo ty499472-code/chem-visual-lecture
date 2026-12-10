@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中和カードバトル</title>
+<style>
+:root{--bg:#0b1322;--card:#14213a;--line:#2a3b5e;--ink:#eef2f7;--mu:#9fb0c8;--ac:#E8793B;--acid:#D0453A;--base:#3F7FD0;--conc:#2E9E8F;--vol:#8A5CC4;--ok:#3FA57A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;font-size:15px;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+h1{font-size:22px;margin:0 0 4px;text-align:center}
+.lead{text-align:center;color:var(--mu);margin:0 0 10px;font-size:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.panel h2{font-size:16px;margin:0 0 8px;color:var(--ac)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg button,.btn{font:inherit;font-weight:700;border-radius:10px;border:1px solid var(--line);background:#1b2a48;color:var(--ink);padding:7px 14px;cursor:pointer}
+.seg button.on{background:var(--ac);border-color:var(--ac)}
+.btn.go{background:var(--ac);border-color:var(--ac);font-size:17px;padding:9px 26px}
+.btn:disabled{opacity:.4;cursor:default}
+.rules{font-size:14px;margin:0;padding-left:20px}
+.rules li{margin:2px 0}
+.formula{background:#0f1a2e;border-radius:10px;padding:8px 12px;text-align:center;font-weight:700;margin-top:8px}
+.formula b{color:var(--ac)}
+.score{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sbox{flex:1;text-align:center;background:#0f1a2e;border-radius:12px;padding:6px}
+.sbox .n{font-size:13px;color:var(--mu)}
+.sbox .w{font-size:24px;font-weight:800;letter-spacing:4px}
+.mid{text-align:center;font-weight:700;color:var(--mu);font-size:14px}
+.lab{font-weight:700;color:var(--mu);font-size:13px;margin:6px 0 4px}
+.hand{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch}
+.card .big.lg{font-size:14px}.card.sm .big.lg{font-size:11.5px}
+.card{width:100px;border-radius:10px;padding:5px;display:flex;flex-direction:column;cursor:pointer;user-select:none;position:relative;transition:transform .12s,box-shadow .12s;border:3px solid transparent}
+.card .in{background:#f7f3ea;color:#1c2333;border-radius:6px;padding:4px 5px;text-align:center;flex:1}
+.card .hd{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#fff;margin:-1px 0 4px;padding:0 2px}
+.card .big{font-size:18px;font-weight:800;padding:8px 0 4px;white-space:nowrap}
+.card .st{color:#E0A100;font-size:13px;letter-spacing:1px;min-height:18px}
+.card .eq{font-size:9.5px;color:#4a5568;border-top:1px solid #d6cfbf;margin-top:4px;padding-top:3px;line-height:1.35;min-height:28px}
+.card .tag{display:inline-block;border-radius:6px;padding:0 5px;font-size:11px;font-weight:800}
+.tag.s{background:#fff;color:#C0392B}.tag.w{background:#fff;color:#2E6DB4}
+.card.acid{background:linear-gradient(160deg,#E2654F,#9E2F25)}
+.card.base{background:linear-gradient(160deg,#5B97E3,#2A578F)}
+.card.conc{background:linear-gradient(160deg,#3DB7A5,#1F6F64)}
+.card.vol{background:linear-gradient(160deg,#A57BDB,#5E3A93)}
+.card.sel{transform:translateY(-6px);border-color:#FFD166;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.card.used{opacity:.22;cursor:default;filter:grayscale(.6)}
+.card.sm{width:78px;padding:3px;cursor:default}
+.card.sm .big{font-size:14px;padding:4px 0 2px}
+.card.sm .eq{display:none}
+.card.sm .st{font-size:11px;min-height:14px}
+.field{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.side{background:#0f1a2e;border-radius:12px;padding:8px;text-align:center;min-height:150px}
+.side .who{font-weight:800;font-size:14px;margin-bottom:4px}
+.trio{display:flex;justify-content:center;align-items:center;gap:3px}
+.trio .x{color:var(--mu);font-weight:800}
+.calc{margin-top:6px;font-weight:800;font-size:15px}
+.calc .pt{font-size:22px;color:#FFD166}
+.vs{font-size:26px;font-weight:900;color:var(--ac)}
+.banner{text-align:center;font-size:22px;font-weight:900;margin:8px 0 2px;min-height:34px}
+.why{text-align:center;color:var(--mu);font-size:14px;min-height:22px}
+.ans{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.ans input{font:inherit;font-size:18px;width:110px;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:#0f1a2e;color:var(--ink);text-align:center}
+.chk{font-weight:800}
+.ok{color:#5ED39A}.ng{color:#FF7B6E}
+table.rec{width:100%;border-collapse:collapse;font-size:13px}
+table.rec th,table.rec td{border:1px solid var(--line);padding:4px 6px;text-align:center}
+table.rec th{background:#0f1a2e;color:var(--mu)}
+.jk{display:flex;gap:10px;justify-content:center;margin-top:8px}
+.jk button{font-size:30px;padding:6px 16px}
+.hide{display:none}
+.cpuNote{color:var(--mu);font-size:13px;text-align:center;margin-top:4px}
+@media (max-width:560px){.card{width:62px;padding:3px}.card .big{font-size:13px}.card .eq{display:none}.card .hd{font-size:9px}.field{grid-template-columns:1fr}.vs{text-align:center}}
+</style></head><body><div class="wrap">
+<h1>中和カードバトル</h1>
+<p class="lead">物質・濃度・体積のカードを 1 枚ずつ出して、ポイントで勝負!(CPU 対戦)</p>
+
+<div id="setup">
+ <div class="panel"><h2>ルール</h2>
+  <ol class="rules">
+   <li>物質・濃度・体積のカードを、それぞれ 1 枚ずつ出す。</li>
+   <li>ポイント = <b>価数(☆の数) × 濃度 × 体積</b>。多いほうが勝ち。</li>
+   <li>同じポイントなら、<b>強</b>酸・<b>強</b>塩基のほうが優勢。</li>
+   <li>強弱も同じなら『中和!』で引き分け。</li>
+   <li>3 本先取。一度使ったカードは、もう使えない。</li>
+   <li>5 回戦っても勝ち数が同じなら、じゃんけんで決着。</li>
+  </ol>
+  <div class="formula">ポイント = 価数 × 濃度 [mol/L] × 体積 [mL] = H⁺(OH⁻)の物質量 [<b>mmol</b>]<br><span style="color:var(--mu);font-weight:400;font-size:13px">酸と塩基のポイントが同じとき、ちょうど中和する</span></div>
+ </div>
+ <div class="panel"><h2>設定</h2>
+  <div class="lab">あなたのチーム</div><div class="seg row" id="sSide"><button data-v="acid" class="on">酸 side</button><button data-v="base">塩基 side</button></div>
+  <div class="lab">CPU の強さ</div><div class="seg row" id="sLv"><button data-v="0">よわい</button><button data-v="1" class="on">ふつう</button><button data-v="2">つよい</button></div>
+  <div class="lab">計算モード</div><div class="seg row" id="sCalc"><button data-v="1" class="on">自分のポイントを計算して入力する</button><button data-v="0">自動で計算する</button></div>
+  <div style="text-align:center;margin-top:12px"><button class="btn go" id="bStart">バトル開始</button></div>
+ </div>
+</div>
+
+<div id="game" class="hide">
+ <div class="panel score">
+  <div class="sbox"><div class="n" id="nMe">あなた</div><div class="w" id="wMe">○○○</div></div>
+  <div class="mid" id="rnd">第 1 回戦</div>
+  <div class="sbox"><div class="n" id="nCpu">CPU</div><div class="w" id="wCpu">○○○</div></div>
+ </div>
+ <div class="panel"><div class="lab">CPU の残りカード</div><div id="cpuHand"></div><div class="cpuNote" id="cpuNote"></div></div>
+ <div class="panel">
+  <div class="field">
+   <div class="side"><div class="who" id="fMeT">あなた</div><div class="trio" id="fMe"></div><div class="calc" id="cMe"></div></div>
+   <div class="vs">VS</div>
+   <div class="side"><div class="who" id="fCpuT">CPU</div><div class="trio" id="fCpu"></div><div class="calc" id="cCpu"></div></div>
+  </div>
+  <div class="banner" id="ban"></div><div class="why" id="why"></div>
+  <div id="jk" class="hide"><div class="why">じゃんけんで決着!</div><div class="jk"><button class="btn" data-h="0">✊</button><button class="btn" data-h="1">✌️</button><button class="btn" data-h="2">✋</button></div></div>
+ </div>
+ <div class="panel" id="myPanel">
+  <div class="lab">あなたのカード(各列から 1 枚ずつ選ぶ)</div>
+  <div class="lab">物質カード</div><div class="hand" id="hS"></div>
+  <div class="lab">濃度カード</div><div class="hand" id="hC"></div>
+  <div class="lab">体積カード</div><div class="hand" id="hV"></div>
+  <div class="ans" id="ansRow"><span id="ansLab">あなたのポイントは?</span><input id="inPt" inputmode="decimal" placeholder="pt"><button class="btn go" id="bGo" disabled>勝負!</button><button class="btn hide" id="bNext">次の勝負へ</button><button class="btn hide" id="bAgain">もう一度遊ぶ</button></div>
+ </div>
+ <div class="panel"><h2>記録シート</h2>
+  <table class="rec"><thead><tr><th>回</th><th>酸 side<br>価数 × 濃度 × 体積</th><th>pt</th><th>勝敗</th><th>pt</th><th>塩基 side<br>価数 × 濃度 × 体積</th></tr></thead><tbody id="rec"></tbody></table>
+  <div class="cpuNote" id="calcNote"></div>
+ </div>
+</div>
+</div>
+<script>
+(function(){
+var ACIDS=[{f:"HCl",n:"塩酸",v:1,s:1,e:"HCl → H⁺ + Cl⁻"},{f:"HNO₃",n:"硝酸",v:1,s:1,e:"HNO₃ → H⁺ + NO₃⁻"},{f:"H₂SO₄",n:"硫酸",v:2,s:1,e:"H₂SO₄ → 2H⁺ + SO₄²⁻"},
+ {f:"CH₃COOH",n:"酢酸",v:1,s:0,e:"CH₃COOH ⇄ H⁺ + CH₃COO⁻"},{f:"(COOH)₂",n:"シュウ酸",v:2,s:0,e:"(COOH)₂ ⇄ 2H⁺ + C₂O₄²⁻"},{f:"H₃PO₄",n:"リン酸",v:3,s:0,e:"H₃PO₄ ⇄ 3H⁺ + PO₄³⁻"},
+ {f:"H₂S",n:"硫化水素",v:2,s:0,e:"H₂S ⇄ 2H⁺ + S²⁻"},{f:"H₂CO₃",n:"炭酸",v:2,s:0,e:"H₂CO₃ ⇄ 2H⁺ + CO₃²⁻"}];
+var BASES=[{f:"NaOH",n:"水酸化ナトリウム",v:1,s:1,e:"NaOH → Na⁺ + OH⁻"},{f:"KOH",n:"水酸化カリウム",v:1,s:1,e:"KOH → K⁺ + OH⁻"},{f:"Ca(OH)₂",n:"水酸化カルシウム",v:2,s:1,e:"Ca(OH)₂ → Ca²⁺ + 2OH⁻"},
+ {f:"Ba(OH)₂",n:"水酸化バリウム",v:2,s:1,e:"Ba(OH)₂ → Ba²⁺ + 2OH⁻"},{f:"NH₃",n:"アンモニア",v:1,s:0,e:"NH₃ + H₂O ⇄ NH₄⁺ + OH⁻"},{f:"Cu(OH)₂",n:"水酸化銅(Ⅱ)",v:2,s:0,e:"Cu(OH)₂ ⇄ Cu²⁺ + 2OH⁻"},
+ {f:"Mg(OH)₂",n:"水酸化マグネシウム",v:2,s:0,e:"Mg(OH)₂ ⇄ Mg²⁺ + 2OH⁻"},{f:"Fe(OH)₃",n:"水酸化鉄(Ⅲ)",v:3,s:0,e:"Fe(OH)₃ ⇄ Fe³⁺ + 3OH⁻"}];
+var $=function(i){return document.getElementById(i);};
+var cfg={side:"acid",lv:1,calc:1},G;
+function seg(id,key,num){var b=$(id).querySelectorAll("button");b.forEach(function(x){x.onclick=function(){b.forEach(function(y){y.classList.remove("on");});x.classList.add("on");cfg[key]=num?+x.dataset.v:x.dataset.v;};});}
+seg("sSide","side");seg("sLv","lv",1);seg("sCalc","calc",1);
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function deal(pool){var h;do{h=shuffle(pool).slice(0,5);}while(!h.some(function(x){return x.s;})||!h.some(function(x){return !x.s;}));
+ return {S:h.map(function(x){return Object.assign({u:0},x);}),C:[1,2,3,4,5].map(function(c){return {c:c,u:0};}),V:[10,20,30,40,50].map(function(v){return {v:v,u:0};})};}
+function pts(s,c,v){return s.v*c*v/10;}
+function cs(c){return "0."+c;}
+function stars(n){return "★".repeat(n);}
+/* 結果: a から見て 1 勝ち 0.5 中和 0 負け */
+function cmp(pa,sa,pb,sb){if(pa!==pb)return pa>pb?1:0;if(sa!==sb)return sa>sb?1:0;return .5;}
+function subCard(x,isAcid,cls){return '<div class="card '+(isAcid?"acid":"base")+(cls?" "+cls:"")+'"><div class="hd"><span>'+(isAcid?"酸":"塩基")+'</span><span class="tag '+(x.s?"s":"w")+'">'+(x.s?"強":"弱")+'</span></div><div class="in"><div style="font-size:11px;font-weight:700">'+x.n+'</div><div class="big'+(x.f.length>6?" lg":"")+'">'+x.f+'</div><div class="st">'+stars(x.v)+'</div><div class="eq">'+x.e+'<br>'+x.v+' 価の'+(x.s?"強":"弱")+(isAcid?"酸":"塩基")+'</div></div></div>';}
+function concCard(x,cls){return '<div class="card conc'+(cls?" "+cls:"")+'"><div class="hd"><span>濃度</span><span></span></div><div class="in"><div class="big">'+cs(x.c)+'</div><div style="font-size:12px;font-weight:700">mol/L</div><div class="eq">1 L に '+cs(x.c)+' mol 溶けている</div></div></div>';}
+function volCard(x,cls){return '<div class="card vol'+(cls?" "+cls:"")+'"><div class="hd"><span>体積</span><span></span></div><div class="in"><div class="big">'+x.v+'</div><div style="font-size:12px;font-weight:700">mL</div><div class="eq">'+(x.v/1000)+' L</div></div></div>';}
+function start(){var meA=cfg.side==="acid";
+ G={meA:meA,me:deal(meA?ACIDS:BASES),cpu:deal(meA?BASES:ACIDS),wm:0,wc:0,r:1,sel:{S:-1,C:-1,V:-1},phase:"pick",log:[],okN:0,qN:0};
+ $("setup").classList.add("hide");$("game").classList.remove("hide");
+ $("nMe").textContent="あなた("+(meA?"酸":"塩基")+")";$("nCpu").textContent="CPU("+(meA?"塩基":"酸")+")";
+ $("fMeT").textContent="あなた";$("fCpuT").textContent="CPU";$("rec").innerHTML="";$("calcNote").textContent="";
+ $("ansLab").classList.toggle("hide",!cfg.calc);$("inPt").classList.toggle("hide",!cfg.calc);
+ newRound();}
+function newRound(){G.sel={S:-1,C:-1,V:-1};G.phase="pick";G.cpuPick=cpuChoose();
+ $("fMe").innerHTML="";$("fCpu").innerHTML='<div style="color:var(--mu)">? ? ?</div>';$("cMe").innerHTML="";$("cCpu").innerHTML="";
+ $("ban").textContent="";$("why").textContent="カードを選んで「勝負!」";$("inPt").value="";
+ $("bGo").classList.remove("hide");$("bNext").classList.add("hide");$("bAgain").classList.add("hide");$("jk").classList.add("hide");
+ $("rnd").textContent="第 "+G.r+" 回戦";$("cpuNote").textContent="CPU はカードを決めました。";
+ draw();}
+function draw(){var h=G.me,meA=G.meA;
+ $("hS").innerHTML=h.S.map(function(x,i){return subCard(x,meA,(x.u?"used":"")+(G.sel.S===i?" sel":""));}).join("");
+ $("hC").innerHTML=h.C.map(function(x,i){return concCard(x,(x.u?"used":"")+(G.sel.C===i?" sel":""));}).join("");
+ $("hV").innerHTML=h.V.map(function(x,i){return volCard(x,(x.u?"used":"")+(G.sel.V===i?" sel":""));}).join("");
+ ["S","C","V"].forEach(function(k){var cs_=$("h"+k).children;Array.prototype.forEach.call(cs_,function(el,i){el.onclick=function(){if(G.phase!=="pick"||h[k][i].u)return;G.sel[k]=i;draw();};});});
+ var c=G.cpu,o='<div class="hand">';
+ c.S.forEach(function(x){if(!x.u)o+=subCard(x,!meA,"sm");});c.C.forEach(function(x){if(!x.u)o+=concCard(x,"sm");});c.V.forEach(function(x){if(!x.u)o+=volCard(x,"sm");});
+ $("cpuHand").innerHTML=o+'</div>';
+ var w=function(n){return "●".repeat(n)+"○".repeat(3-n);};$("wMe").textContent=w(G.wm);$("wCpu").textContent=w(G.wc);
+ var ready=G.sel.S>=0&&G.sel.C>=0&&G.sel.V>=0;$("bGo").disabled=!ready||G.phase!=="pick";
+ if(ready&&G.phase==="pick"){var s=h.S[G.sel.S];$("fMe").innerHTML=trio(s,h.C[G.sel.C],h.V[G.sel.V],meA);$("cMe").innerHTML=cfg.calc?'<span style="color:var(--mu)">☆'+s.v+' × '+cs(h.C[G.sel.C].c)+' × '+h.V[G.sel.V].v+' = ?</span>':'';}}
+function trio(s,c,v,isA){return subCard(s,isA,"sm")+'<span class="x">×</span>'+concCard(c,"sm")+'<span class="x">×</span>'+volCard(v,"sm");}
+function avail(h){var r={S:[],C:[],V:[]};["S","C","V"].forEach(function(k){h[k].forEach(function(x,i){if(!x.u)r[k].push(i);});});return r;}
+function cpuChoose(){var c=G.cpu,a=avail(c),p=G.me,b=avail(p),cand=[],best=null;
+ a.S.forEach(function(i){a.C.forEach(function(j){a.V.forEach(function(k){cand.push([i,j,k]);});});});
+ if(cfg.lv===0)return cand[Math.floor(Math.random()*cand.length)];
+ var opp=[];b.S.forEach(function(i){b.C.forEach(function(j){b.V.forEach(function(k){opp.push({p:pts(p.S[i],p.C[j].c,p.V[k].v),s:p.S[i].s});});});});
+ var mx=0;cand.forEach(function(t){mx=Math.max(mx,pts(c.S[t[0]],c.C[t[1]].c,c.V[t[2]].v));});
+ var lam=cfg.lv===1?.5:.25,jit=cfg.lv===1?.08:.02;if(cfg.lv===2&&(G.wc===2||G.wm===2))lam=.05;
+ if(cfg.lv===2&&cand.length===1)lam=0;
+ cand.forEach(function(t){var sc=c.S[t[0]],pp=pts(sc,c.C[t[1]].c,c.V[t[2]].v),w=0;opp.forEach(function(o){w+=cmp(pp,sc.s,o.p,o.s);});
+  var val=w/opp.length-lam*pp/mx+(Math.random()-.5)*jit;if(!best||val>best.v)best={v:val,t:t};});
+ return best.t;}
+function fmtPt(x){return (Math.round(x*100)/100).toString();}
+function battle(){if(G.phase!=="pick")return;var h=G.me,c=G.cpu,s=h.S[G.sel.S],cc=h.C[G.sel.C],vv=h.V[G.sel.V],t=G.cpuPick,cs2=c.S[t[0]],cc2=c.C[t[1]],cv2=c.V[t[2]];
+ var pm=pts(s,cc.c,vv.v),pc=pts(cs2,cc2.c,cv2.v),chk="";
+ if(cfg.calc){var raw=$("inPt").value.replace(/[０-９．]/g,function(z){return String.fromCharCode(z.charCodeAt(0)-0xFEE0);}).trim();if(raw===""||isNaN(+raw)){$("why").innerHTML='<span class="ng">ポイントを入力してから「勝負!」</span>';return;}
+  G.qN++;if(Math.abs(+raw-pm)<1e-9){G.okN++;chk=' <span class="chk ok">計算 ○</span>';}else chk=' <span class="chk ng">計算 ×(入力 '+raw+')</span>';}
+ G.phase="show";s.u=cc.u=vv.u=1;cs2.u=cc2.u=cv2.u=1;
+ $("fMe").innerHTML=trio(s,cc,vv,G.meA);$("fCpu").innerHTML=trio(cs2,cc2,cv2,!G.meA);
+ $("cMe").innerHTML='☆'+s.v+' × '+cs(cc.c)+' × '+vv.v+' = <span class="pt">'+fmtPt(pm)+' pt</span>'+chk;
+ $("cCpu").innerHTML='☆'+cs2.v+' × '+cs(cc2.c)+' × '+cv2.v+' = <span class="pt">'+fmtPt(pc)+' pt</span>';
+ var r=cmp(pm,s.s,pc,cs2.s),why="",res;
+ if(pm!==pc)why=fmtPt(pm)+" pt と "+fmtPt(pc)+" pt。ポイントが多いほうの勝ち。";
+ else if(s.s!==cs2.s)why="同じ "+fmtPt(pm)+" pt。"+(s.s?"あなた":"CPU")+"が強"+((s.s?G.meA:!G.meA)?"酸":"塩基")+"なので優勢。";
+ else why="同じ "+fmtPt(pm)+" pt で、強弱も同じ。H⁺ と OH⁻ がちょうど同じ量なので、ちょうど中和する。";
+ if(r===1){G.wm++;res="あなたの勝ち!";$("ban").innerHTML='<span class="ok">'+res+'</span>';}
+ else if(r===0){G.wc++;res="CPU の勝ち";$("ban").innerHTML='<span class="ng">'+res+'</span>';}
+ else{res="中和";$("ban").innerHTML='<span style="color:#FFD166">『中和!』</span>';}
+ $("why").textContent=why;$("cpuNote").textContent="";
+ var mine=s.v+" × "+cs(cc.c)+" × "+vv.v,cpus=cs2.v+" × "+cs(cc2.c)+" × "+cv2.v,mk=r===1?"あなた":r===0?"CPU":"中和";
+ var A=G.meA?[s.f+"  "+mine,fmtPt(pm)]:[cs2.f+"  "+cpus,fmtPt(pc)],B=G.meA?[cs2.f+"  "+cpus,fmtPt(pc)]:[s.f+"  "+mine,fmtPt(pm)];
+ $("rec").insertAdjacentHTML("beforeend","<tr><td>"+G.r+"</td><td>"+A[0]+"</td><td>"+A[1]+"</td><td>"+(r===.5?"中和":(r===1)===G.meA?"酸 ○":"塩基 ○")+"</td><td>"+B[1]+"</td><td>"+B[0]+"</td></tr>");
+ if(cfg.calc)$("calcNote").textContent="計算の正解 "+G.okN+" / "+G.qN;
+ $("bGo").classList.add("hide");draw();
+ if(G.wm>=3||G.wc>=3)return finish();
+ if(G.r>=5){if(G.wm!==G.wc)return finish();return janken();}
+ $("bNext").classList.remove("hide");}
+function finish(){G.phase="end";var win=G.wm>G.wc;$("ban").innerHTML=win?'<span class="ok">🏆 あなたの勝利! ('+G.wm+' − '+G.wc+')</span>':'<span class="ng">CPU の勝利 ('+G.wc+' − '+G.wm+')</span>';
+ $("why").textContent=(G.wm<3&&G.wc<3?"5 回戦が終わり、勝ち数の多いほうの勝ち。":"3 本先取!")+(cfg.calc?" 計算の正解 "+G.okN+" / "+G.qN:"");
+ $("bNext").classList.add("hide");$("bAgain").classList.remove("hide");}
+function janken(){G.phase="jk";$("jk").classList.remove("hide");$("ban").innerHTML='勝ち数が同じ('+G.wm+' − '+G.wc+')';$("why").textContent="";
+ var H=["✊","✌️","✋"];$("jk").querySelectorAll("button").forEach(function(b){b.onclick=function(){var m=+b.dataset.h,c=Math.floor(Math.random()*3);
+  if(m===c){$("why").textContent="あなた "+H[m]+" ・ CPU "+H[c]+" あいこ! もう一回";return;}
+  var w=(m===0&&c===1)||(m===1&&c===2)||(m===2&&c===0);$("jk").classList.add("hide");if(w)G.wm++;else G.wc++;
+  finish();$("why").textContent="じゃんけん: あなた "+H[m]+" ・ CPU "+H[c]+(cfg.calc?" ・ 計算の正解 "+G.okN+" / "+G.qN:"");};});}
+$("bStart").onclick=start;$("bGo").onclick=battle;$("bNext").onclick=function(){G.r++;newRound();};
+$("bAgain").onclick=function(){$("game").classList.add("hide");$("setup").classList.remove("hide");};
+try{if(window.frameElement&&window.ResizeObserver){new ResizeObserver(function(){window.frameElement.style.height=(document.documentElement.scrollHeight+4)+"px";}).observe(document.body);}}catch(e){}
+$("inPt").addEventListener("keydown",function(e){if(e.key==="Enter")battle();});
+})();
+</script></body></html>
