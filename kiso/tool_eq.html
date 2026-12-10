@@ -136,7 +136,7 @@ function calc(){R=null;var V=num($("V").value);if(!S.length||!(V>0)){$("res").in
   S.forEach(function(s,i){s.ne=plain(ne[i]);});[].forEach.call($("tb").querySelectorAll('input[data-k=ne]'),function(x,i){x.value=S[i].ne;});
   out="反応した量を <i>x</i> とおくと、平衡では "+S.map(function(s,i){return pretty(s.f)+" "+(n0[i]===0&&s.side>0?"":plain(n0[i])+(s.side<0?" − ":" + "))+(s.nu>1?s.nu:"")+"<i>x</i>";}).join(" , ")+" mol<br>"+Kexpr()+" = "+fmt(K2)+" を解くと <i>x</i> = <b>"+fmt(xi)+" mol</b><br>平衡: "+S.map(function(s,i){return pretty(s.f)+" <b>"+fmt(ne[i])+"</b>";}).join(" , ")+" mol";
   R={K:K2,V:V,ne:ne,n0:n0};}
- $("res").innerHTML=out;}
+ $("res").innerHTML=out;clearTimeout(calc.t);calc.t=setTimeout(function(){if(R)start();},700);}
 var EX=[["N₂ + 3H₂ ⇄ 2NH₃","N2 + 3H2 ⇄ 2NH3","E",{n0:["1.0","3.0",""],K:"0.50"}],
  ["H₂ + I₂ ⇄ 2HI","H2 + I2 ⇄ 2HI","E",{n0:["1.0","1.0",""],K:"64"}],
  ["2NO₂ ⇄ N₂O₄","2NO2 ⇄ N2O4","K",{n0:["1.0",""],ne:["0.40",""]}],
