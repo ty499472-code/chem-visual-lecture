@@ -16,17 +16,45 @@ var R1=[
   o+=G(28,'<rect x="470" y="150" width="310" height="156" rx="12" class="card"/>')+tc12(625,176,"圧力 P",28.2,16,INK13)+G(30,fe12(500,226,"P =","力 F","面積 S",30,24,"var(--ink)"))+G(32,tc12(625,276,"単位 Pa = N/m²",42,16,OR13))+G(36,tc12(625,300,"",36,10,INK13));
   o+=G(52,tc12(625,66,"分子が多い・速い → 圧力 大",52,14,OR13));
   return o;}},
-/* 2 大気圧 */
-{d:56,caps:[[0,"空気にも、重さがあります。そのため、私たちは、つねに、大気の圧力を、受けています。これを、大気圧といいます。"],[12,"トリチェリは、水銀を満たした管を、水銀の入った皿に、逆さに立てました。すると、水銀は、管の中で、約 760 mm の高さで、止まりました。"],[28,"水銀面を、大気が押す力と、水銀柱の重さが、つり合っているからです。"],[38,"このときの大気圧を、1 気圧、1 atm と表します。1 atm = 760 mmHg = 1.013 × 10⁵ Pa です。"],[48,"たとえば、380 mmHg は、380 を 760 で割って、0.50 atm です。"]],
- svg:function(){var o="";
-  o+=G(.6,'<rect x="60" y="272" width="220" height="34" rx="8" style="fill:#BFC6CD;stroke:var(--ink);stroke-width:2"/><rect x="62" y="274" width="216" height="30" rx="6" style="fill:#9AA3AD"/>')+tc12(170,326,"水銀",.8,13,INK13);
-  o+=G(2,'<rect x="150" y="62" width="40" height="214" style="fill:#fff;fill-opacity:.4;stroke:var(--ink);stroke-width:2.4"/>')+G(4,'<rect x="152" y="110" width="36" height="166" style="fill:#9AA3AD"/>')+tc12(170,92,"真空",4.2,13,"var(--muted)");
-  o+=G(6,'<path d="M110 110 V276 M104 110 H116 M104 276 H116" style="fill:none;stroke:'+OR13+';stroke-width:2"/>')+G(6.5,tc12(96,198,"760",6.5,16,OR13,"end")+tc12(96,218,"mm",6.6,13,OR13,"end"));
-  [76,258].forEach(function(x,i){o+=G(14+i*.4,a10(x+20,246,x+20,270,14+i*.4,RD13,3));});o+=G(14,tc12(110,236,"",14,10,INK13));
-  o+=G(14.4,tc12(228,246,"大気圧",14.4,14,RD13)+tc12(228,264,"が押す",14.6,12,RD13));
-  o+=G(28,tc12(170,52,"重さ = 大気圧",28,14,BL13));
-  o+=G(38,'<rect x="330" y="56" width="450" height="130" rx="12" class="card"/>')+tc12(555,86,"1 atm =",38.2,18,INK13)+tc12(555,118,"760 mmHg",39,22,OR13)+tc12(555,150,"= 1.013 × 10⁵ Pa",40,22,OR13)+tc12(555,176,"≒ 1.0 × 10⁵ Pa",41,15,"var(--muted)");
-  o+=G(48,'<rect x="330" y="204" width="450" height="102" rx="12" style="fill:'+OR13+';fill-opacity:.12;stroke:'+OR13+';stroke-width:1.6"/>')+G(48.4,fe12(360,252,"380 mmHg =","380","760",48.4,22,"var(--ink)"))+tt(546,258,"atm = 0.50 atm",50,20,"hv","start");
+/* 2 大気圧(トリチェリの実験: 水銀に沈めた管を立てると、水銀柱が 760 mm まで下がって止まる) */
+{d:56,caps:[[0,"空気にも、重さがあります。そのため、私たちは、つねに、大気の圧力を、受けています。これを、大気圧といいます。"],[12,"トリチェリは、水銀で満たした管を、水銀の入った容器に沈め、閉じた側を上にして、立てていきました。すると、水銀は、約 760 mm の高さまで下がって止まり、上に、真空ができました。"],[28,"容器の水銀面を、大気が押す力と、管の中の水銀柱の重さが、つり合っているからです。"],[38,"このときの大気圧を、1 気圧、1 atm と表します。1 atm = 760 mmHg = 1.013 × 10⁵ Pa です。"],[48,"たとえば、380 mmHg は、380 を 760 で割って、0.50 atm です。"]],
+ svg:function(){var o="",i,HG="url(#hgG)",ys=276,PX=70,PY=300,L=250,LIM=ys-190;
+  /* a 秒から b 秒のあいだだけ見える */
+  function WIN(a,b,inner){return '<g style="opacity:0;animation:trwin '+(b-a).toFixed(3)+'s linear;animation-delay:calc('+a.toFixed(3)+'s - var(--t,0s))">'+inner+'</g>';}
+  o+='<style>@keyframes trwin{from{opacity:1}to{opacity:1}}</style><defs><linearGradient id="hgG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8B949E"/><stop offset=".35" stop-color="#E4E8EC"/><stop offset=".6" stop-color="#B7BEC6"/><stop offset="1" stop-color="#7C8590"/></linearGradient>'+
+   '<linearGradient id="hgV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6EAEE"/><stop offset="1" stop-color="#8A939D"/></linearGradient><linearGradient id="airG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FA8DC" stop-opacity=".05"/><stop offset="1" stop-color="#6FA8DC" stop-opacity=".22"/></linearGradient></defs>';
+  /* 空気(大気)の層 */
+  o+=G(.3,'<rect x="24" y="34" width="372" height="232" rx="10" fill="url(#airG)"/>');
+  var dots=[[60,60],[120,90],[190,58],[260,84],[330,62],[96,140],[168,124],[236,150],[310,128],[370,100],[140,200],[210,190],[290,210],[360,176],[80,224]];
+  o+=G(1,dots.map(function(d){return '<circle cx="'+d[0]+'" cy="'+d[1]+'" r="3.2" fill="#9CC8F0" fill-opacity=".8"/>';}).join(""))+G(1.4,tc12(380,50,"空気",1.4,13,BL13,"end"));
+  /* 容器と水銀(管が見えるよう、少し透かす) */
+  var dish='<path d="M26 258 V306 Q26 324 44 324 H376 Q394 324 394 306 V258" fill="none" stroke="#C9D2DC" stroke-width="3"/>';
+  /* 管: 回転を 30 コマで表す。水銀は 760 mm の高さ(LIM)より上には上がらない */
+  var N=30,t0=14,t1=24;
+  for(i=0;i<=N;i++){var u=i/N,e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,ph=(3+87*e)*Math.PI/180,sn=Math.sin(ph),sm=Math.min(L,(PY-LIM)/sn),g='';
+   g+='<g transform="translate('+PX+' '+PY+') rotate('+(-ph*180/Math.PI).toFixed(2)+')">';
+   g+='<rect x="0" y="-8" width="'+sm.toFixed(1)+'" height="16" fill="'+HG+'"/>';
+   if(sm<L)g+='<rect x="'+sm.toFixed(1)+'" y="-8" width="'+(L-sm).toFixed(1)+'" height="16" fill="#fff" fill-opacity=".06"/>';
+   g+='<path d="M0 -10 H'+(L-10)+' A10 10 0 0 1 '+(L-10)+' 10 H0" fill="none" stroke="#EEF3F8" stroke-width="2.2"/></g>';
+   var a=i===0?0:t0+(t1-t0)*(i-.5)/N,b=i===N?999:t0+(t1-t0)*(i+.5)/N;o+=WIN(a,b,g);}
+  o+=G(.6,'<path d="M28 '+ys+' H392 V306 Q392 322 376 322 H44 Q28 322 28 306 Z" fill="url(#hgV)" fill-opacity=".62"/><line x1="28" y1="'+ys+'" x2="392" y2="'+ys+'" stroke="#F4F7FA" stroke-width="2"/>'+dish)+tc12(330,316,"水銀",.8,13,"#1F2937");
+  /* 大気が水銀面を押す */
+  /* 管を立てているあいだは、矢印をいったん消す(管と重ならないように) */
+  var arr=function(d){var q='';[180,260,340].forEach(function(x){q+='<line x1="'+x+'" y1="214" x2="'+x+'" y2="'+(ys-14)+'" stroke="'+BL13+'" stroke-width="3"/><path d="M'+(x-7)+' '+(ys-15)+' L'+x+' '+(ys-3)+' L'+(x+7)+' '+(ys-15)+' Z" fill="'+BL13+'"/>';});return q+'<text x="260" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="'+BL13+'">大気圧</text>';};
+  o+=WIN(3,13.6,arr())+G(24.6,arr());
+  /* 760 mm と真空 */
+  o+=G(25,'<path d="M112 '+LIM+' V'+ys+' M106 '+LIM+' H118 M106 '+ys+' H118" fill="none" stroke="'+OR13+'" stroke-width="2"/><line x1="80" y1="'+LIM+'" x2="106" y2="'+LIM+'" stroke="'+OR13+'" stroke-dasharray="3 3"/>')+G(25.3,tc12(122,234,"760",25.3,17,OR13,"start")+tc12(122,254,"mm",25.4,14,OR13,"start"));
+  o+=G(24.5,tc12(88,66,"真空",24.5,13,"var(--muted)","start"));
+  /* つり合い: 水銀柱の重さ ↓ と 大気圧 ↑(同じ高さ = 水銀面) */
+  o+=G(28,'<line x1="40" y1="'+ys+'" x2="390" y2="'+ys+'" stroke="#FFD166" stroke-width="1.6" stroke-dasharray="6 4"/>')+a10(PX,LIM+14,PX,ys-6,28.3,OR13,3.4)+a10(PX,PY+18,PX,ys+5,28.8,BL13,3.4);
+  o+=G(29.2,'<rect x="150" y="44" width="236" height="148" rx="12" style="fill:var(--bg,#0f1a2e);fill-opacity:.88;stroke:#FFD166;stroke-width:1.6"/>');
+  o+=G(29.4,'<path d="M268 76 V148 M226 148 H310" stroke="var(--ink)" stroke-width="3" fill="none"/><path d="M268 70 l-7 10 h14 z" fill="var(--ink)"/><line x1="192" y1="96" x2="344" y2="96" stroke="var(--ink)" stroke-width="3"/>'+
+   '<path d="M192 96 L176 122 H208 Z M344 96 L328 122 H360 Z" fill="none" stroke="var(--ink)" stroke-width="1.6"/>');
+  o+=G(29.8,tc12(192,142,"大気圧",29.8,14,BL13)+tc12(192,160,"(空気の重さ)",30,11,BL13))+G(30.4,tc12(344,142,"水銀柱",30.4,14,OR13)+tc12(344,160,"760 mm の重さ",30.6,11,OR13))+G(31,tc12(268,72,"",31,10,INK13));
+  o+=G(31.2,tc12(268,182,"つり合っている",31.2,15,"#FFD166"));
+  /* 右: 1 atm と換算 */
+  o+=G(38,'<rect x="412" y="56" width="370" height="130" rx="12" class="card"/>')+tc12(597,86,"1 atm =",38.2,18,INK13)+tc12(597,118,"760 mmHg",39,22,OR13)+tc12(597,150,"= 1.013 × 10⁵ Pa",40,22,OR13)+tc12(597,176,"≒ 1.0 × 10⁵ Pa",41,15,"var(--muted)");
+  o+=G(48,'<rect x="412" y="204" width="370" height="102" rx="12" style="fill:'+OR13+';fill-opacity:.12;stroke:'+OR13+';stroke-width:1.6"/>')+G(48.4,fe12(426,252,"380 mmHg =","380","760",48.4,20,"var(--ink)"))+tt(592,258,"atm = 0.50 atm",50,19,"hv","start");
   return o;}},
 /* 3 ボイルの法則 */
 {d:72,caps:[[0,"温度が一定のとき、気体の体積と圧力の関係を、見てみましょう。右のグラフの縦軸は、壁に当たる分子の、衝突の回数です。"],[8,"ピストンを押して、体積を、半分にします。同じ数の分子が、半分の空間に、集まるので、壁への衝突が増えて、圧力は、2倍になります。"],[26,"さらに、体積を、4分の1にすると、圧力は、4倍です。"],[38,"壁への衝突の回数が、圧力の大きさです。そこで、縦軸を、圧力 P に、書き換えます。このように、一定量の気体では、温度が一定のとき、圧力 P は、体積 V に、反比例します。これを、ボイルの法則といいます。"],[54,"式で書くと、P × V = 一定。変化の前後では、P₁ × V₁ = P₂ × V₂ です。"],[64,"グラフは、反比例の曲線になります。"]],
