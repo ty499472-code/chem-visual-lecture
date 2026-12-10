@@ -367,7 +367,7 @@ var KW_K={};
 /* ---- 共通の部品 ---- */
 function tt(x,y,s,d,sz,cls,an){return '<text class="'+(cls||'nm')+' fadein" x="'+x+'" y="'+y+'"'+(an===false?'':' text-anchor="'+(an||'middle')+'"')+' style="--d:'+d+'s;font-size:'+(sz||22)+'px">'+s+'</text>';}
 function cardR(x,y,w,h,d){return '<g class="fadein" style="--d:'+d+'s"><rect class="card" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="12"/></g>';}
-function dotc(x,y,r,fill,d,stroke){return '<g class="fadein" style="--d:'+d+'s"><circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+fill+';stroke:var(--ink);stroke-width:'+(stroke===undefined?1.5:stroke)+'"/></g>';}
+function dotc(x,y,r,fill,d,stroke){if(r<4||fill==="none"||/var\(--(bg|surface)/.test(fill))return '<g class="fadein" style="--d:'+d+'s"><circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+fill+';stroke:var(--ink);stroke-width:'+(stroke===undefined?1.5:stroke)+'"/></g>';return '<g class="fadein" style="--d:'+d+'s"><circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+fill+'"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:url(#kgBl);stroke:#000;stroke-opacity:.4;stroke-width:1"/></g>';}
 function dotl(x,y,r,fill,lab,d,fs){return '<g class="fadein" style="--d:'+d+'s"><circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+fill+';stroke:var(--ink);stroke-width:1.5"/><text class="atxb" x="'+x+'" y="'+(y+(fs||18)*.35)+'" text-anchor="middle" style="font-size:'+(fs||18)+'px">'+lab+'</text></g>';}
 function title1(sub){return function(pg){return titleSVG(pg,'<text class="sub fadein" x="60" y="250" style="--d:1s">'+sub+'</text>');};}
 var CE="var(--accent-soft)",CO="var(--flame2)",CN="#9DB7E8",CK="#C9CED2";
