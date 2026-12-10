@@ -23,12 +23,14 @@ svg{width:100%;height:auto;display:block;background:#0f1a2e;border-radius:10px;t
 .ex{display:flex;flex-wrap:wrap;gap:4px}
 .ex .btn{font-size:11.5px;padding:3px 6px}
 @media (max-width:620px){.wrap{grid-template-columns:1fr}.tl{flex-direction:row;flex-wrap:wrap}}
+.btn.del{background:#7a2a2a;border-color:#b04848;color:#fff}
 </style></head><body><div class="wrap">
 <div class="panel tl">
  <div class="h">原子</div>
  <div class="els" id="els"></div>
  <button class="btn" data-m="ring">ベンゼン環</button>
  <button class="btn" data-m="erase">消しゴム</button>
+ <button class="btn del" id="del" title="選んだ原子(黄色)を消す。キーボードの Delete でも消せる">Delete</button>
  <div class="h">操作</div>
  <button class="btn" id="undo">ひとつ戻す</button>
  <button class="btn" id="clear">全部消す</button>
@@ -160,6 +162,11 @@ $("els").onclick=function(e){var b=e.target.closest("button");if(!b)return;E=b.d
  if(s&&mode==="atom"&&s.el!==E){if(used(s.id)>VAL[E]){msg(E+" にすると手の数をこえます",1);}else{snap();s.el=E;s.ar=0;draw();}}setMode("atom");};
 document.querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){setMode(mode===b.dataset.m?"atom":b.dataset.m);};});
 $("undo").onclick=function(){var h=hist.pop();if(!h)return;var o=JSON.parse(h);A=o.A;B=o.B;sel=o.sel;draw();};
+function delSel(){var a=atom(sel);if(!a){msg("消したい原子を押して選んでから Delete",1);return;}snap();
+ var nb=B.filter(function(b){return b.a===a.id||b.b===a.id;}).map(function(b){return b.a===a.id?b.b:b.a;});
+ A=A.filter(function(q){return q!==a;});B=B.filter(function(b){return b.a!==a.id&&b.b!==a.id;});sel=nb.length?nb[0]:-1;draw();}
+$("del").onclick=delSel;
+document.addEventListener("keydown",function(e){if((e.key==="Delete"||e.key==="Backspace")&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();delSel();}});
 $("clear").onclick=function(){if(!A.length)return;snap();A=[];B=[];sel=-1;draw();};
 $("sv").addEventListener("click",function(e){var t=e.target,sv=$("sv"),pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var p=pt.matrixTransform(sv.getScreenCTM().inverse());
  if(t.dataset&&t.dataset.a){var a=atom(+t.dataset.a);return clickField(a.x,a.y);}

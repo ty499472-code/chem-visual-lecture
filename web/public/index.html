@@ -268,7 +268,8 @@ text.atxb{font-family:var(--sans)}
 .tabs{display:flex;gap:4px;overflow-x:auto;max-width:100%}
 .tabs button{border:0;background:none;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap}
 .tabs button:hover:not(:disabled){background:var(--accent-soft)}
-.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.tabs button[aria-selected="true"],.tabs button[aria-selected="true"]:hover{background:var(--accent);color:var(--accent-ink)}
+body[data-v=video] .mast.tmast::before,body[data-v=video] .mast.tmast::after{display:none}
 .tabs button:disabled{opacity:.45;cursor:default}
 .tabs small{font-size:10px;margin-left:4px}
 
@@ -455,8 +456,12 @@ var BOOKS=[
 ];
 function renderTabs(){
   var t=document.getElementById("tabs");if(!t)return;
-  t.innerHTML=BOOKS.map(function(b){return '<button data-book="'+b.id+'" role="tab" aria-selected="'+(BK&&BK.id===b.id?'true':'false')+'"'+'>'+b.name+(b.soon?'<small>準備中</small>':'')+'</button>';}).join("");
+  t.innerHTML=BOOKS.map(function(b){return '<button data-book="'+b.id+'" role="tab" aria-selected="'+(BK&&BK.id===b.id?'true':'false')+'"'+'>'+b.name+(b.soon?'<small>準備中</small>':'')+'</button>';}).join("")+'<button data-tools role="tab" aria-selected="false">付録</button>';
 }
+/* 付録(便利ツール): 上のタブから開く */
+function showTools(){cancelAnimationFrame(S.raf);S.playing=false;S.view="tools";document.body.setAttribute("data-v","video");
+  Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(x){x.setAttribute("aria-selected",x.hasAttribute("data-tools")?"true":"false");});
+  document.getElementById("app").innerHTML='<main class="wrap"><header class="mast tmast"><div><p class="eyebrow-h">大学受験 化学</p><h1>付録</h1><p class="lead">計算や構造式づくりに使える道具です。</p></div></header>'+toolsHTML()+'</main>';window.scrollTo(0,0);}
 function showSoon(b){cancelAnimationFrame(S.raf);S.playing=false;document.documentElement.setAttribute("data-book",b.id);document.body.setAttribute("data-v","video");
   Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(x){x.setAttribute("aria-selected",x.getAttribute("data-book")===b.id?"true":"false");});
   document.getElementById("app").innerHTML='<main class="wrap"><header class="mast"><div><p class="eyebrow-h">大学受験 化学</p><h1>'+b.name+'</h1><p class="lead">準備中です。公開までしばらくお待ちください。</p></div></header></main>';window.scrollTo(0,0);}
@@ -1310,7 +1315,7 @@ function coverHTML(){
     CHAPTERS.map(function(c,ci){
       var pg=PAGES.filter(function(p){return p.ch===ci});
       return '<section class="chap"><div><div class="roman">第'+c.roman+'章</div><h2>'+esc(c.title)+'</h2><p class="cnt">'+pg.length+'回</p><button class="openchap" data-open="'+pg[0].i+'">この章を再生</button></div><div class="rows">'+pg.map(rowHTML).join("")+'</div></section>';
-    }).join("")+toolsHTML()+
+    }).join("")+
     '<p class="foot">制作中です。</p></main>';
 }
 
@@ -1489,6 +1494,7 @@ function applyEd(){
 
 document.addEventListener("click",function(e){
   var t=e.target.closest("button");if(!t)return;
+  if(t.hasAttribute("data-tools")){showTools();return;}
   if(t.hasAttribute("data-book")){var bb=BOOKS.filter(function(x){return x.id===t.getAttribute("data-book");})[0];if(bb&&bb.soon)showSoon(bb);else{var _bid=t.getAttribute("data-book");GATE.book(_bid,function(){setBook(_bid);});}return;}
   if(t.hasAttribute("data-ed")){S.ed=t.getAttribute("data-ed");try{localStorage.setItem("chem-ed",S.ed);}catch(er){}applyEd();return;}
   if(t.hasAttribute("data-kw")){

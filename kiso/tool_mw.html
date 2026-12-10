@@ -14,6 +14,7 @@ input.sm{font-size:18px;width:130px;text-align:right}
 .ex button,.kb button{font:inherit;font-size:13px;font-weight:700;border-radius:8px;border:1px solid var(--line);background:#1b2a48;color:var(--ink);padding:3px 9px;cursor:pointer}
 .kb{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .kb button{min-width:34px;padding:3px 6px}
+.kb .del{background:#7a2a2a;border-color:#b04848;color:#fff}
 .big{font-size:26px;font-weight:800;text-align:center;margin:4px 0}
 .big b{color:#FFD166}
 .err{color:#FF7B6E;font-weight:700;text-align:center;min-height:22px}
@@ -94,9 +95,9 @@ function conv(from){last=from;var g=num($("g").value),n=num($("n").value);
 $("f").addEventListener("input",calc);$("g").addEventListener("input",function(){conv("g");});$("n").addEventListener("input",function(){conv("n");});
 $("ex").innerHTML=EX.map(function(x){return '<button data-x="'+x+'">'+pretty(x)+'</button>';}).join("");
 $("ex").onclick=function(e){var b=e.target.closest("button");if(!b)return;$("f").value=b.dataset.x;calc();};
-var K=["H","C","N","O","Na","Mg","Al","S","Cl","K","Ca","Fe","Cu","Zn","Ag","(",")","・","2","3","4","5","6","⌫"];
-$("kb").innerHTML=K.map(function(k){return '<button data-k="'+k+'">'+k+'</button>';}).join("");
-$("kb").onclick=function(e){var b=e.target.closest("button");if(!b)return;var k=b.dataset.k,f=$("f");if(k==="⌫")f.value=f.value.slice(0,-1);else f.value+=k;calc();};
+var K=["H","C","N","O","Na","Mg","Al","S","Cl","K","Ca","Fe","Cu","Zn","Ag","(",")","・","2","3","4","5","6","⌫","Delete"];
+$("kb").innerHTML=K.map(function(k){return '<button data-k="'+k+'"'+(k==="Delete"?' class="del" title="式と質量・物質量を全部消す"':k==="⌫"?' title="1文字消す"':'')+'>'+k+'</button>';}).join("");
+$("kb").onclick=function(e){var b=e.target.closest("button");if(!b)return;var k=b.dataset.k,f=$("f");if(k==="Delete"){f.value="";$("g").value="";$("n").value="";$("res").textContent="";f.focus();}else if(k==="⌫")f.value=f.value.slice(0,-1);else f.value+=k;calc();};
 calc();
 try{if(window.frameElement&&window.ResizeObserver){new ResizeObserver(function(){window.frameElement.style.height=(document.body.offsetHeight+6)+"px";}).observe(document.body);}}catch(e){}
 })();
