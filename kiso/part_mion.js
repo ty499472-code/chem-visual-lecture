@@ -84,6 +84,11 @@ var M=[
   ["H₂S",["SnS","褐","p"]],
   ["還元剤として|働くと",["Sn⁴⁺","無色","s"]]],
   pt:["両性金属。SnCl₂ は還元剤(Sn²⁺ → Sn⁴⁺)。"]},
+ {k:"NaK",ion:"Na⁺・K⁺",nm:"ナトリウム・カリウムイオン",sol:"無色",rows:[
+  ["ふつうの|試薬",["沈殿しない","","x"]],
+  ["炎色反応|(Na⁺)",["","黄","f"]],
+  ["炎色反応|(K⁺)",["","赤紫","f"]]],
+  pt:["Na⁺・K⁺ の塩はほとんど水に溶け、沈殿をつくらない → 系統分離の最後に残り、炎色反応で確認する。","NaOH は潮解性があり、空気中の CO₂ を吸収して Na₂CO₃ になる。"]},
  {k:"Fl",ion:"炎色反応",nm:"Na⁺・K⁺ など",sol:"無色",rows:[
   ["Li⁺",["","赤","f"]],["Na⁺",["","黄","f"]],["K⁺",["","赤紫","f"]],["Ca²⁺",["","橙赤","f"]],["Sr²⁺",["","紅","f"]],["Ba²⁺",["","黄緑","f"]],["Cu²⁺",["","青緑","f"]]],
   pt:["Na⁺・K⁺ は、ふつうの試薬では沈殿をつくらない → 炎色反応で確認する。","白金線の先に水溶液をつけて、ガスバーナーの外炎に入れる。"]}
@@ -126,11 +131,16 @@ function sheet(m){var RH=66,top=78,n=m.rows.length,H=top+n*RH+6,W=820,s='';
   for(var k=2;k+1<r.length;k+=2){s+=arrow(x+2,x+104,cy,r[k])+card(x+106,y,r[k+1]);x+=106+148;}});
  return '<div class="misheet"><svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block;font-family:inherit">'+s+'</svg>'+
   '<ul class="mipt">'+m.pt.map(function(t){return '<li>'+t+'</li>';}).join("")+'</ul></div>';}
-window.__mion={i:0,show:function(i){this.i=i;var b=document.getElementById("mionbox");if(!b)return;b.innerHTML=sheet(M[i]);
+function mk(k){for(var i=0;i<M.length;i++)if(M[i].k===k)return M[i];}
+var G=[{t:"鉄・銅・銀イオンのまとめ",sub:"Fe²⁺・Fe³⁺・Cu²⁺・Ag⁺(+ Ni²⁺)",c:"#B5652A",ks:["Fe2","Fe3","Cu","Ag","Ni"]},
+ {t:"亜鉛・アルミニウムイオンのまとめ",sub:"両性金属 Zn²⁺・Al³⁺(+ Pb²⁺・Sn²⁺)",c:"#6F86A6",ks:["Zn","Al","Pb","Sn"]},
+ {t:"ナトリウム・カルシウムイオンのまとめ",sub:"Na⁺・K⁺・Ca²⁺・Ba²⁺ と炎色反応",c:"#E0A12E",ks:["NaK","Ca","Ba","Fl"]},
+ {t:"クロム・マンガンのまとめ",sub:"CrO₄²⁻・Cr₂O₇²⁻・Mn²⁺",c:"#8A4FB0",ks:["Cr","Mn"]}];
+window.__mion={sel:{},show:function(g,i){this.sel[g]=i;var b=document.getElementById("mionbox");if(!b)return;b.innerHTML=sheet(mk(G[g].ks[i]));
  [].forEach.call(document.querySelectorAll(".mitab"),function(e,k){e.classList.toggle("on",k===i);});}};
 var CSS='<style>.mitabs{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}.mitab{font:inherit;font-weight:800;font-size:14px;padding:5px 10px;border-radius:9px;border:1.5px solid #9AA1AC;background:#fff;color:#1F2937;cursor:pointer}.mitab.on{background:#2F6FD0;border-color:#2F6FD0;color:#fff}.misheet{background:#fff;color:#1F2937;border-radius:14px;padding:12px 14px}.mipt{margin:8px 0 0;padding-left:1.3em;font-size:14px;line-height:1.75}.mipt li::marker{color:#2F6FD0}</style>';
-function html(){return CSS+'<p class="shn" style="margin-top:0">イオンを選ぶと、加えるもの → できる物質(色・状態)の流れが 1 枚で見られます。試験管の下に色 = 沈殿、液に色 = 溶液。</p><div class="mitabs">'+
- M.map(function(m,i){return '<button class="mitab'+(i===__mion.i?' on':'')+'" onclick="__mion.show('+i+')">'+m.ion+'</button>';}).join("")+'</div><div id="mionbox">'+sheet(M[__mion.i])+'</div>';}
-var it={t:"金属イオン別 反応まとめ",sub:"イオンごとに 反応の流れ・色・状態を 1 枚に",c:"#2F6FD0"};Object.defineProperty(it,"html",{get:html,enumerable:true});
-var A=SH["金属イオンの分離と確認"]=SH["金属イオンの分離と確認"]||[];A.unshift(it);
+function html(g){var i=__mion.sel[g]||0,ks=G[g].ks;return CSS+'<p class="shn" style="margin-top:0">加えるもの → できる物質(色・状態)の流れ。試験管の下に色 = 沈殿、液に色 = 溶液。</p>'+
+ (ks.length>1?'<div class="mitabs">'+ks.map(function(k,j){return '<button class="mitab'+(j===i?' on':'')+'" onclick="__mion.show('+g+','+j+')">'+mk(k).ion+'</button>';}).join("")+'</div>':'')+'<div id="mionbox">'+sheet(mk(ks[i]))+'</div>';}
+var A=SH["金属イオンの分離と確認"]=SH["金属イオンの分離と確認"]||[];
+G.slice().reverse().forEach(function(x){var g=G.indexOf(x),it={t:x.t,sub:x.sub,c:x.c};Object.defineProperty(it,"html",{get:function(){return html(g);},enumerable:true});A.unshift(it);});
 })();
