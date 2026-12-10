@@ -32,8 +32,8 @@ var fgTab=SHT2("#C9A227",{},["官能基","化合物の分類","例","見分け�
  ["ニトロ基 −NO₂","ニトロ化合物","C₆H₅−NO₂(ニトロベンゼン)","中性。還元するとアミノ基に"],
  ["アミノ基 −NH₂","アミン","C₆H₅−NH₂(アニリン)","塩基性。塩酸に溶ける"],
  ["アミド結合 −NH−CO−","アミド","C₆H₅−NH−CO−CH₃(アセトアニリド)","加水分解でアミンとカルボン酸に"],
- ["スルホ基 −SO₃H","スルホン酸","C₆H₅−SO₃H(ベンゼンスルホン酸)","強い酸性"]],["yn","ya","yn","yn","yn","ya","yn","yn","yb","yn","ya"]);
-var fgLeg='<style>.shtb tr.yn>*{background:rgba(63,165,122,.13)!important}.shtb tr.ya>*{background:rgba(232,90,140,.13)!important}.shtb tr.yb>*{background:rgba(63,127,208,.13)!important}.ylg{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin:0 4px 0 12px}</style><p class="shn" style="margin:0 0 6px">水溶液の性質:<span class="ylg" style="background:rgba(63,165,122,.35)"></span>中性<span class="ylg" style="background:rgba(232,90,140,.35)"></span>酸性<span class="ylg" style="background:rgba(63,127,208,.35)"></span>塩基性</p>';
+ ["スルホ基 −SO₃H","スルホン酸","C₆H₅−SO₃H(ベンゼンスルホン酸)","強い酸性"]],["yn","ya","yn","yn","yn","ya2","yn","yn","yb","yn","ya3"]);
+var fgLeg='<style>.shtb tr.yn>*{background:rgba(63,165,122,.13)!important}.shtb tr.ya>*{background:rgba(232,90,140,.12)!important}.shtb tr.ya2>*{background:rgba(232,90,140,.24)!important}.shtb tr.ya3>*{background:rgba(232,90,140,.4)!important}.shtb tr.yb>*{background:rgba(63,127,208,.26)!important}.ylg{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin:0 4px 0 12px}</style><p class="shn" style="margin:0 0 6px">水溶液の性質:<span class="ylg" style="background:rgba(63,165,122,.35)"></span>中性<span class="ylg" style="background:linear-gradient(90deg,rgba(232,90,140,.2),rgba(232,90,140,.6))"></span>酸性(濃いほど強い)<span class="ylg" style="background:rgba(63,127,208,.45)"></span>塩基性</p>';
 
 /* ---------- 2 元素分析の方法 ---------- */
 var eaFig=(function(){var s="";
