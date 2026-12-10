@@ -1029,7 +1029,10 @@ var arTab='<h4 style="--c:#3F7FD0">ベンゼン</h4>'+SHT2("#3F7FD0",{},["反応
 function BZ(cx,cy,r,sub,ring,col,rot){var o="",P=[],k,R0=-Math.PI/2+(rot||0);col=col||"currentColor";for(k=0;k<6;k++){var a=R0+k*Math.PI/3;P.push([cx+r*Math.cos(a),cy+r*Math.sin(a)]);}
  for(k=0;k<6;k++){var p=P[k],q=P[(k+1)%6];o+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" stroke="'+col+'" stroke-width="1.6"/>';
   if(ring!==0&&k%2===0){var mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,ix=(cx-mx)*.22,iy=(cy-my)*.22,dx=(q[0]-p[0])*.18,dy=(q[1]-p[1])*.18;o+='<line x1="'+(p[0]+ix+dx).toFixed(1)+'" y1="'+(p[1]+iy+dy).toFixed(1)+'" x2="'+(q[0]+ix-dx).toFixed(1)+'" y2="'+(q[1]+iy-dy).toFixed(1)+'" stroke="'+col+'" stroke-width="1.6"/>';}}
- (sub||[]).forEach(function(u){var a=R0+u[0]*Math.PI/3,p=P[u[0]],ex=p[0]+Math.cos(a)*7,ey=p[1]+Math.sin(a)*7,c=Math.cos(a),anc=c>.3?"start":(c<-.3?"end":"middle"),tx2=ex+(anc==="start"?1:(anc==="end"?-1:0)),ty2=ey+(Math.sin(a)<-.5?-2:(Math.sin(a)>.5?10:4));
+ (sub||[]).forEach(function(u){var a=R0+u[0]*Math.PI/3,p=P[u[0]],ex=p[0]+Math.cos(a)*7,ey=p[1]+Math.sin(a)*7,c=Math.cos(a),anc=c>.3?"start":(c<-.3?"end":"middle"),tx2=ex+(anc==="start"?1:(anc==="end"?-1:0));
+  /* 上下に出す置換基は、先頭の原子(C・N・O など)の真上/真下に結合が来るよう、先頭文字を結合の端にそろえる */
+  if(anc==="middle"){anc="start";tx2=ex-3.6;}
+  var ty2=ey+(Math.sin(a)<-.5?-2:(Math.sin(a)>.5?10:4));
   o+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="'+col+'" stroke-width="1.6"/><text x="'+tx2.toFixed(1)+'" y="'+ty2.toFixed(1)+'" font-size="10.5" font-weight="700" text-anchor="'+anc+'" fill="'+col+'">'+u[1]+'</text>';});
  return o;}
 
