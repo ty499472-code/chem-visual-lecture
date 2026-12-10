@@ -45,3 +45,41 @@ for ab,nm,smi,cl,r,pi in AA:
     out.append({"ab":ab,"nm":nm,"cl":cl,"r":r,"pi":pi,"ess":ab in ESS,"cip":cip,"f":f,"mw":round(Descriptors.MolWt(m)),"a":at,"b":bd})
     print(ab,cip,f,len(at),len(bb))
 json.dump(out,open('/tmp/aa/aa.json','w'),ensure_ascii=False,separators=(',',':'))
+
+# ---------- 2D 構造式(炭素はすべて C で書く・ベンゼン環は六角形の略図・OH は必ず書く) ----------
+from rdkit.Geometry import Point2D
+from rdkit.Chem import rdDepictor
+out2=[]
+for k,(ab,nm,smi,cl,r,pi) in enumerate(AA):
+    m=Chem.MolFromSmiles(smi)
+    h=m.GetSubstructMatches(pat)[0];N,CA,C=h[0],h[1],h[2]
+    cb=[nb.GetIdx() for nb in m.GetAtomWithIdx(CA).GetNeighbors() if nb.GetIdx() not in (N,C)]
+    cm={N:Point2D(-1.5,0),CA:Point2D(0,0),C:Point2D(1.5,0)}
+    if cb:cm[cb[0]]=Point2D(0,-1.5)
+    rdDepictor.Compute2DCoords(m,coordMap=cm)
+    P=m.GetConformer().GetPositions()
+    ri=m.GetRingInfo();bz=set()
+    for ring in ri.AtomRings():
+        if len(ring)==6 and all(m.GetAtomWithIdx(i).GetSymbol()=="C" and m.GetAtomWithIdx(i).GetIsAromatic() for i in ring):bz|=set(ring)
+    bb={N,CA,C}|{nb.GetIdx() for nb in m.GetAtomWithIdx(C).GetNeighbors()}
+    mk=Chem.Mol(m);Chem.Kekulize(mk,clearAromaticFlags=True)
+    A=[]
+    for a in m.GetAtoms():
+        i=a.GetIdx();nh=a.GetTotalNumHs();x,y=P[i][0],P[i][1]
+        nbs=[P[n.GetIdx()] for n in a.GetNeighbors()];dx=sum(q[0]-x for q in nbs)
+        pre=1 if (nh and a.GetDegree()==1 and dx>0.3) else 0
+        if i==CA:nh=0
+        A.append([a.GetSymbol(),nh,round(x,3),round(y,3),0 if i in bb else 1,1 if i==CA else 0,1 if i in bz else 0,pre])
+    B=[]
+    for b in mk.GetBonds():
+        i,j=b.GetBeginAtomIdx(),b.GetEndAtomIdx();o=int(b.GetBondTypeAsDouble());cx=cy=None
+        if o==2:
+            for ring in sorted(ri.AtomRings(),key=len):
+                if i in ring and j in ring:cx=round(sum(P[t][0] for t in ring)/len(ring),3);cy=round(sum(P[t][1] for t in ring)/len(ring),3);break
+        B.append([i,j,o]+([cx,cy] if cx is not None else []))
+    # α炭素の H(上)と、グリシンは側鎖の H(下)
+    ca=len(A);A.append(["H",0,round(P[CA][0],3),1.1,0,0,0,0]);B.append([CA,ca,1])
+    if ab=="Gly":A.append(["H",0,round(P[CA][0],3),-1.1,1,0,0,0]);B.append([CA,ca+1,1])
+    out[k]["d2"]={"a":A,"b":B}
+json.dump(out,open('/tmp/aa/aa.json','w'),ensure_ascii=False,separators=(',',':'))
+print('2D ok')
