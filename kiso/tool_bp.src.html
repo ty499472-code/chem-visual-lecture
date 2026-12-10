@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>溶液の温度ツール</title>
+<style>
+:root{--bg:#0b1322;--card:#14213a;--line:#2a3b5e;--ink:#eef2f7;--mu:#9fb0c8;--ac:#E86B8A;--y:#FFD166;--hot:#FF8A5B;--cold:#6EC6FF}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;font-size:15px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:8px 10px;display:grid;grid-template-columns:420px 1fr;gap:10px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.panel h2{font-size:15px;margin:0 0 6px;color:var(--ac)}
+.eq{font-size:19px;font-weight:800;text-align:center;margin:0 0 6px}
+.eq i{font-family:"Times New Roman",serif;font-size:22px}
+.fl{display:grid;grid-template-columns:118px 1fr 64px;align-items:center;gap:6px;margin:4px 0}
+.fl .k{font-weight:800;font-size:13.5px}
+.fl input,.fl select,select{font:inherit;font-size:15px;width:100%;padding:3px 7px;border-radius:8px;border:1px solid var(--line);background:#0f1a2e;color:var(--ink)}
+.fl input{text-align:right}
+.fl input.out{color:var(--y);font-weight:800;background:#1a2440}
+.fl .u{font-size:12.5px;color:var(--mu);font-weight:700}
+.sub{font-size:12px;color:var(--mu)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tg{display:flex;gap:4px;margin:2px 0 6px}
+.tg button,.ex button,.btn{font:inherit;font-size:12px;font-weight:700;border-radius:8px;border:1px solid var(--line);background:#1b2a48;color:var(--ink);padding:3px 8px;cursor:pointer}
+.tg button.on{background:var(--ac);border-color:var(--ac);color:#1a0d12}
+.btn.del{background:#7a2a2a;border-color:#b04848;color:#fff}
+.ex{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.res{background:#0f1a2e;border-radius:10px;padding:7px 10px;margin-top:6px;font-size:14px;line-height:1.75}
+.res b{color:var(--y);font-size:16px}
+.err{color:#FF7B6E;font-weight:700}
+canvas{width:100%;display:block;border-radius:10px;background:#0f1a2e}
+@media (max-width:620px){.wrap{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<div class="panel">
+ <div class="eq">Δ<i>t</i> = <i>K</i> × <i>m</i> × <i>i</i></div>
+ <div class="tg" id="mode"><button data-m="t" class="on">Δt を求める</button><button data-m="M">分子量を求める</button></div>
+ <div class="fl"><span class="k">溶媒</span><select id="sol"></select><span></span></div>
+ <div class="row2"><div class="fl" style="grid-template-columns:44px 1fr"><span class="k"><i>K</i><sub>b</sub></span><input id="Kb"></div><div class="fl" style="grid-template-columns:44px 1fr"><span class="k"><i>K</i><sub>f</sub></span><input id="Kf"></div></div>
+ <div class="sub" style="margin:-2px 0 4px">モル沸点上昇・モル凝固点降下(K·kg/mol)。問題文の値を優先</div>
+ <div class="fl"><span class="k">溶質の化学式</span><input id="f" style="text-align:left" placeholder="例: C6H12O6"><span class="u" id="fm"></span></div>
+ <div class="fl"><span class="k">溶質のモル質量</span><input id="M"><span class="u">g/mol</span></div>
+ <div class="fl"><span class="k">溶質の質量</span><input id="w"><span class="u">g</span></div>
+ <div class="fl"><span class="k">溶媒の質量</span><input id="W"><span class="u">g</span></div>
+ <div class="fl"><span class="k">溶質の種類</span><select id="ion"></select><span></span></div>
+ <div class="fl" id="aRow"><span class="k">電離度 α</span><input id="al" value="1"><span class="u" id="iv"></span></div>
+ <div class="fl" id="tRow" style="display:none"><span class="k" id="tLab">測った Δt</span><input id="dt"><span class="u">K</span></div>
+ <div class="ex" id="ex"></div>
+ <div class="ex"><button class="btn del" id="del">Delete</button><span class="sub" style="align-self:center">入力を全部消す</span></div>
+</div>
+<div class="panel">
+ <h2>温度計(沸点と凝固点のまわりを拡大)</h2>
+ <canvas id="cv" width="450" height="300"></canvas>
+ <div class="res" id="res"></div>
+</div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);};
+/*PARSER*/
+var SOL=[["水",0.52,1.85,100,0],["ベンゼン",2.53,5.12,80.1,5.5],["酢酸",3.07,3.90,118,16.6],["シクロヘキサン",2.79,20.0,80.7,6.5],["ナフタレン",5.8,6.9,218,80.3]];
+var ION=[["非電解質(ブドウ糖・尿素など)",1],["2つのイオンになる(NaCl・KNO₃・MgSO₄)",2],["3つのイオンになる(CaCl₂・Na₂SO₄)",3],["4つのイオンになる(AlCl₃・K₃PO₄)",4],["二量体になる(ベンゼン中の酢酸)",0]];
+$("sol").innerHTML=SOL.map(function(s,i){return '<option value="'+i+'">'+s[0]+'(沸点 '+s[3]+' ℃・凝固点 '+s[4]+' ℃)</option>';}).join("");
+$("ion").innerHTML=ION.map(function(s,i){return '<option value="'+i+'">'+s[0]+'</option>';}).join("");
+var mode="t",which="f";
+function num(v){v=(v||"").trim().replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248);}).replace(/\s/g,"").replace(/[×x*]10\^?/i,"e").replace(/－|−/g,"-");return v===""?NaN:+v;}
+function fmt(x){if(!isFinite(x))return "—";if(x===0)return "0";var a=Math.abs(x);if(a>=1e4||a<1e-3){var e=Math.floor(Math.log10(a)),m=x/Math.pow(10,e);return m.toFixed(2)+" × 10<sup>"+e+"</sup>";}return String(+x.toPrecision(3));}
+function setSol(){var s=SOL[+$("sol").value];$("Kb").value=s[1];$("Kf").value=s[2];}
+function ifac(){var t=ION[+$("ion").value][1],a=num($("al").value);if(isNaN(a))a=1;
+ if(t===1)return {i:1,s:""};if(t===0)return {i:1-a/2,s:"<i>i</i> = 1 − α/2 = "+fmt(1-a/2)+"(2 分子が 1 つにまとまる)"};
+ return {i:1+a*(t-1),s:"<i>i</i> = 1 + α("+t+" − 1) = "+fmt(1+a*(t-1))};}
+var D={dTb:NaN,dTf:NaN,b0:100,f0:0,mi:NaN,ion:1};
+function calc(){var s=SOL[+$("sol").value],Kb=num($("Kb").value),Kf=num($("Kf").value),w=num($("w").value),W=num($("W").value),M=num($("M").value),t=ION[+$("ion").value][1];
+ $("aRow").style.display=t===1?"none":"";var I=ifac();$("iv").innerHTML=t===1?"":"i = "+fmt(I.i);
+ var f=norm($("f").value);$("fm").textContent="";
+ if(f&&mode==="t"){try{var r=parse(f),m=0;r.o.forEach(function(e){m+=AW[e]*r.c[e];});m=Math.round(m*100)/100;$("M").value=m;M=m;$("fm").textContent="自動";}catch(e){$("fm").textContent="?";}}
+ var out="";D.b0=s[3];D.f0=s[4];D.ion=t;
+ if(mode==="t"){
+  if([Kb,Kf,w,W,M].some(isNaN)){$("res").innerHTML='<span class="err">溶質のモル質量・質量と、溶媒の質量を入れてください</span>';D.dTb=D.dTf=NaN;return;}
+  var n=w/M,m=n/(W/1000),mi=m*I.i;D.dTb=Kb*mi;D.dTf=Kf*mi;D.mi=mi;
+  out="質量モル濃度 <i>m</i> = ("+fmt(w)+" ÷ "+fmt(M)+") mol ÷ "+fmt(W/1000)+" kg = <b>"+fmt(m)+" mol/kg</b>"+(I.s?"<br>"+I.s+" → 粒子の濃度 "+fmt(mi)+" mol/kg":"")+
+   "<br>沸点上昇 Δ<i>t</i><sub>b</sub> = "+fmt(Kb)+" × "+fmt(mi)+" = <b>"+fmt(D.dTb)+" K</b> → 沸点 <b>"+(+(s[3]+D.dTb).toFixed(3))+" ℃</b>"+
+   "<br>凝固点降下 Δ<i>t</i><sub>f</sub> = "+fmt(Kf)+" × "+fmt(mi)+" = <b>"+fmt(D.dTf)+" K</b> → 凝固点 <b>"+(+(s[4]-D.dTf).toFixed(3))+" ℃</b>";}
+ else{var dt=num($("dt").value),K=which==="b"?Kb:Kf;
+  if([K,w,W,dt].some(isNaN)){$("res").innerHTML='<span class="err">溶質と溶媒の質量、測った Δt を入れてください</span>';D.dTb=D.dTf=NaN;return;}
+  var mi2=dt/K,m2=mi2/I.i,M2=w/(m2*W/1000);$("M").value=+M2.toPrecision(3);
+  D.mi=mi2;D.dTb=Kb*mi2;D.dTf=Kf*mi2;
+  out=(which==="b"?"沸点上昇":"凝固点降下")+"から: 粒子の濃度 = Δ<i>t</i> ÷ <i>K</i> = "+fmt(dt)+" ÷ "+fmt(K)+" = "+fmt(mi2)+" mol/kg"+(I.s?"<br>"+I.s+" → 溶質の <i>m</i> = "+fmt(m2)+" mol/kg":"")+
+   "<br><i>M</i> = <i>w</i> ÷ (<i>m</i> × 溶媒 kg) = "+fmt(w)+" ÷ ("+fmt(m2)+" × "+fmt(W/1000)+") = <b>"+fmt(M2)+" g/mol</b><br>分子量は <b>"+fmt(M2)+"</b>";}
+ $("res").innerHTML=out;}
+function setMode(m){mode=m;[].forEach.call($("mode").children,function(b){b.classList.toggle("on",b.dataset.m===m);});
+ $("tRow").style.display=m==="M"?"":"none";$("M").readOnly=m==="M";$("M").classList.toggle("out",m==="M");$("f").disabled=m==="M";if(m==="M"){$("f").value="";$("M").value="";}
+ $("tLab").innerHTML=which==="b"?"測った Δt<sub>b</sub>":"測った Δt<sub>f</sub>";calc();}
+$("mode").onclick=function(e){var b=e.target.closest("button");if(b)setMode(b.dataset.m);};
+$("tLab").style.cursor="pointer";$("tLab").title="押すと 沸点 ⇄ 凝固点 を切りかえ";$("tLab").onclick=function(){which=which==="b"?"f":"b";setMode(mode);};
+$("sol").onchange=function(){setSol();calc();};
+["Kb","Kf","w","W","M","al","dt","f"].forEach(function(k){$(k).addEventListener("input",calc);});$("ion").onchange=calc;
+var EX=[["ブドウ糖 18 g / 水 500 g",{sol:0,f:"C6H12O6",w:"18",W:"500",ion:0},"t"],["NaCl 1.17 g / 水 100 g",{sol:0,f:"NaCl",w:"1.17",W:"100",ion:1,al:"1"},"t"],["CaCl₂ 1.11 g / 水 200 g",{sol:0,f:"CaCl2",w:"1.11",W:"200",ion:2,al:"1"},"t"],["酢酸 / ベンゼン(二量体)",{sol:1,f:"CH3COOH",w:"1.2",W:"100",ion:4,al:"1"},"t"],["分子量: 凝固点が 0.37 K 下がった",{sol:0,w:"3.6",W:"100",ion:0,dt:"0.37"},"M","f"]];
+$("ex").innerHTML=EX.map(function(e,i){return '<button data-i="'+i+'">'+e[0]+'</button>';}).join("");
+$("ex").onclick=function(ev){var b=ev.target.closest("button");if(!b)return;var e=EX[+b.dataset.i],o=e[1];
+ $("sol").value=o.sol;setSol();$("ion").value=o.ion;$("al").value=o.al||"1";$("w").value=o.w;$("W").value=o.W;$("dt").value=o.dt||"";if(e[3])which=e[3];setMode(e[2]);if(o.f){$("f").value=o.f;}calc();};
+$("del").onclick=function(){["f","M","w","W","dt"].forEach(function(k){$(k).value="";});$("al").value="1";$("ion").value=0;calc();};
+/* 温度計 */
+var cv=$("cv"),cx=cv.getContext("2d"),ps=[],tk=0;
+function therm(x,top,bot,lo,hi,t,col,lab){cx.fillStyle="#2a3b5e";cx.beginPath();cx.roundRect?cx.roundRect(x-7,top,14,bot-top,7):cx.rect(x-7,top,14,bot-top);cx.fill();
+ cx.beginPath();cx.arc(x,bot+8,12,0,6.283);cx.fillStyle=col;cx.fill();
+ var y=bot-(t-lo)/(hi-lo)*(bot-top);y=Math.max(top+2,Math.min(bot,y));cx.fillStyle=col;cx.fillRect(x-4,y,8,bot-y+6);
+ cx.fillStyle="#eef2f7";cx.font="bold 12px sans-serif";cx.textAlign="center";cx.fillText(lab,x,bot+38);return y;}
+function panel(ox,title,t0,dt,col,up){var top=40,bot=230,span=Math.max(1,Math.abs(dt)*1.8)||1,lo=up?t0-span*.35:t0-span*1.15,hi=up?t0+span*1.15:t0+span*.35;
+ cx.fillStyle="#9fb0c8";cx.font="bold 13px sans-serif";cx.textAlign="center";cx.fillText(title,ox+112,22);
+ var y0=therm(ox+75,top,bot,lo,hi,t0,"#8aa0c4","純溶媒"),t1=isFinite(dt)?(up?t0+dt:t0-dt):t0,y1=therm(ox+150,top,bot,lo,hi,t1,col,"溶液");
+ cx.setLineDash([4,4]);cx.strokeStyle="#8aa0c4";cx.beginPath();cx.moveTo(ox+62,y0);cx.lineTo(ox+165,y0);cx.stroke();cx.strokeStyle=col;cx.beginPath();cx.moveTo(ox+62,y1);cx.lineTo(ox+165,y1);cx.stroke();cx.setLineDash([]);
+ cx.font="bold 11px sans-serif";cx.textAlign="right";cx.fillStyle="#cdd8ea";cx.fillText(fmtT(t0),ox+60,y0+4);cx.fillStyle=col;cx.fillText(isFinite(dt)?fmtT(t1):"",ox+60,y1+(up?-2:10));
+ if(isFinite(dt)&&dt>0){cx.strokeStyle=col;cx.fillStyle=col;cx.lineWidth=2;var xa=ox+172;cx.beginPath();cx.moveTo(xa,y0);cx.lineTo(xa,y1);cx.stroke();
+  cx.beginPath();cx.moveTo(xa-5,y1+(up?6:-6));cx.lineTo(xa,y1);cx.lineTo(xa+5,y1+(up?6:-6));cx.stroke();cx.lineWidth=1;
+  cx.textAlign="left";cx.font="bold 12px sans-serif";cx.fillText((up?"+":"−")+(+dt.toPrecision(3))+" K",xa+6,(y0+y1)/2+4);}}
+function fmtT(t){return (+t.toFixed(3))+" ℃";}
+function frame(){tk++;cx.clearRect(0,0,450,300);
+ panel(0,"沸点のまわり",D.b0,D.dTb,"#FF8A5B",true);panel(225,"凝固点のまわり",D.f0,D.dTf,"#6EC6FF",false);
+ cx.fillStyle="#9fb0c8";cx.font="11px sans-serif";cx.textAlign="center";cx.fillText("溶けている粒子が多いほど、沸点は上がり、凝固点は下がる",225,294);
+ requestAnimationFrame(frame);}
+setSol();$("ex").querySelector("button").click();frame();
+try{if(window.frameElement&&window.ResizeObserver){new ResizeObserver(function(){window.frameElement.style.height=(document.body.offsetHeight+6)+"px";}).observe(document.body);}}catch(e){}
+})();
+</script></body></html>
