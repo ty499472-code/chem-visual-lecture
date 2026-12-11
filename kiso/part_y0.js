@@ -20,6 +20,12 @@ function ymol(ox,oy,A,B,t,o){o=o||{};var L=o.L||YL,hx=o.sq?L:L*0.8660254,vy=o.sq
   s+=G(t+i*dt,'<text x="'+(P[i][0]+(left?kw:-kw))+'" y="'+(P[i][1]+fs*.36)+'" text-anchor="'+(left?"end":"start")+'" font-size="'+fs+'" font-weight="700" style="fill:'+col+';stroke:#0F1B33;stroke-width:3;paint-order:stroke;font-family:var(--sans)">'+a[2]+'</text>');});
  return s;}
 /* 非共有電子対などの点 */
+function yTube(x,y,h,col,t,op){op=op||{};var w=36,b=y+h-18,ly=y+h*(op.f===undefined?.38:op.f),o='',d='M'+x+' '+y+' V'+b+' A18 18 0 0 0 '+(x+w)+' '+b+' V'+y;
+ if(col)o+='<path d="M'+x+' '+ly+' V'+b+' A18 18 0 0 0 '+(x+w)+' '+b+' V'+ly+' Z" style="fill:'+col+';fill-opacity:'+(op.a||.8)+'"/>';
+ if(op.ppt)o+='<path d="M'+(x+1.5)+' '+(b-2)+' Q'+(x+w/2)+' '+(b-12)+' '+(x+w-1.5)+' '+(b-2)+' A16.5 16.5 0 0 1 '+(x+1.5)+' '+(b-2)+' Z" style="fill:'+op.ppt+'"/>';
+ if(op.mir)o+='<path d="M'+(x+2.5)+' '+(ly-26)+' V'+b+' A15.5 15.5 0 0 0 '+(x+w-2.5)+' '+b+' V'+(ly-26)+'" style="fill:none;stroke:rgb(226,232,240);stroke-width:5;stroke-linecap:round"/><path d="M'+(x+3.5)+' '+(ly-18)+' V'+(b-4)+'" style="stroke:rgb(255,255,255);stroke-width:1.8;stroke-linecap:round"/>';
+ o+='<path d="'+d+'" style="fill:rgb(170,205,240);fill-opacity:.1;stroke:rgb(190,214,240);stroke-width:2.2"/><rect x="'+(x-3.5)+'" y="'+(y-3)+'" width="'+(w+7)+'" height="5" rx="2.5" style="fill:rgb(190,214,240)"/><path d="M'+(x+7)+' '+(y+10)+' V'+(b-8)+'" style="stroke:rgb(255,255,255);stroke-opacity:.4;stroke-width:2.2;stroke-linecap:round"/>';
+ return G(t,o);}
 function yDot(x,y,t,col,r){return G(t,'<circle cx="'+x+'" cy="'+y+'" r="'+(r||3.2)+'" style="fill:'+(col||"#7FE0F0")+';stroke:#0F1B33;stroke-width:.8"/>');}
 /* ジグザグ鎖 n 個の炭素: 原子と結合を返す。[A,B] */
 function yZig(n,lab,order){var A=[],B=[],i;for(i=0;i<n;i++){A.push([i-(n-1)/2,(i%2)-.5,lab||"C"]);if(i)B.push([i-1,i,(order&&order[i-1])||1]);}return [A,B];}
