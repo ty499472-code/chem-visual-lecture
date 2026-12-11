@@ -35,8 +35,10 @@ var R3=[
 
 {d:76,caps:[[0,"2つの容器を、コックのついた管で、つなぎます。左の容器 A には、窒素が、2.0 L、3.0 × 10⁵ Pa で入っています。右の容器 B には、酸素が、3.0 L、1.0 × 10⁵ Pa で入っています。温度は、一定とします。"],[22,"コックを開くと、気体は、混ざり合って、全体に、広がります。"],[32,"混ざっても、窒素と酸素は、互いに影響しないので、それぞれの気体が、ボイルの法則で、体積が 5.0 L に、広がったと考えます。"],[48,"窒素の圧力は、3.0 × 10⁵ に、5分の 2 をかけて、1.2 × 10⁵ Pa。酸素は、1.0 × 10⁵ に、5分の 3 をかけて、6.0 × 10⁴ Pa です。"],[66,"全圧は、足して、1.8 × 10⁵ Pa です。"]],
  svg:function(){var o="";
-  o+=G(.6,'<rect x="30" y="56" width="200" height="130" rx="6" style="fill:#EAF3FA;fill-opacity:.55;stroke:var(--ink);stroke-width:3"/><rect x="230" y="108" width="60" height="26" style="fill:#EAF3FA;fill-opacity:.55;stroke:var(--ink);stroke-width:2.4"/><rect x="290" y="56" width="300" height="130" rx="6" style="fill:#EAF3FA;fill-opacity:.55;stroke:var(--ink);stroke-width:3"/>')+tc12(130,208,"A: N₂ 2.0 L",.8,14,GB1)+tc12(130,226,"3.0×10⁵ Pa",.8,13,"var(--muted)")+tc12(440,208,"B: O₂ 3.0 L",.8,14,GC1)+tc12(440,226,"1.0×10⁵ Pa",.8,13,"var(--muted)");
-  o+=WIN0(.8,22.6,'<rect x="252" y="96" width="14" height="50" rx="3" style="fill:#8E9AA6;stroke:var(--ink);stroke-width:1.6"/>')+tc12(259,82,"コック",.9,12,INK13);
+  /* 0〜32 秒: コックでつないだ 2 つの容器 */
+  var two=G(.6,'<rect x="30" y="56" width="200" height="130" rx="6" style="fill:#EAF3FA;fill-opacity:.55;stroke:var(--ink);stroke-width:3"/><rect x="230" y="108" width="60" height="26" style="fill:#EAF3FA;fill-opacity:.55;stroke:var(--ink);stroke-width:2.4"/><rect x="290" y="56" width="300" height="130" rx="6" style="fill:#EAF3FA;fill-opacity:.55;stroke:var(--ink);stroke-width:3"/>')+tc12(130,208,"A: N₂ 2.0 L",.8,14,GB1)+tc12(130,226,"3.0×10⁵ Pa",.8,13,"var(--muted)")+tc12(440,208,"B: O₂ 3.0 L",.8,14,GC1)+tc12(440,226,"1.0×10⁵ Pa",.8,13,"var(--muted)")+tc12(259,82,"コック",.9,12,INK13);
+  o+=WIN0(0,32,two);
+  o+=WIN0(.8,22.6,'<rect x="252" y="96" width="14" height="50" rx="3" style="fill:#8E9AA6;stroke:var(--ink);stroke-width:1.6"/>');
   /* 粒子は必ず容器の中だけを動く。コックを開いたら、管を通って少しずつ行き来し、最後は両方の容器に 2 : 3 で広がる */
   function WIN(a,b,inner){return '<g style="opacity:0;animation:trwin '+(b-a).toFixed(2)+'s linear;animation-delay:calc('+a.toFixed(2)+'s - var(--t,0s))">'+inner+'</g>';}
   o+='<style>@keyframes trwin{from{opacity:1}to{opacity:1}}</style>';
@@ -44,12 +46,14 @@ var R3=[
   var A0=[[GB1,16]],B0=[[GC1,8]],A1=[[GB1,11],[GC1,1]],B1=[[GB1,5],[GC1,7]],A2=[[GB1,6],[GC1,3]],B2=[[GB1,10],[GC1,5]];
   o+=WIN(0,26,P(35,225,A0,.6)+P(295,585,B0,.6));
   o+=WIN(26,32,P(35,225,A1,0)+P(295,585,B1,0));
-  o+=G(32,P(35,225,A2,32)+P(295,585,B2,32));
   /* 管の中を行き来する粒子(コックを開いてから) */
   var fl='';[[GB1,0,70,2.2,0],[GC1,70,-70,2.6,.7],[GB1,0,70,2.4,1.3],[GC1,70,-70,2.0,1.9]].forEach(function(f){fl+='<circle class="mv" cx="'+(226+f[1])+'" cy="121" r="5.5" style="fill:'+f[0]+';--mx:'+f[2]+'px;--my:0px;--dur:'+f[3]+'s;--d:'+(22+f[4])+'s"/>';});
-  o+=G(22,fl);
-  o+=G(23,'<rect x="252" y="96" width="14" height="50" rx="3" transform="rotate(90 259 121)" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>');
-  o+=G(30,tc12(300,250,"全体 5.0 L(A + B)",30,14,INK13));
+  o+=WIN(22,32,G(22,fl));
+  o+=WIN(23,32,G(23,'<rect x="252" y="96" width="14" height="50" rx="3" transform="rotate(90 259 121)" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>'));
+  /* 31.4 秒〜: 1 つの大きな 5.0 L の容器に変わり、N₂ と O₂ がまんべんなく広がる */
+  o+=G(31.4,'<rect x="30" y="56" width="560" height="130" rx="6" style="fill:#EAF3FA;fill-opacity:.55;stroke:var(--ink);stroke-width:3"/>');
+  o+=G(32,P(35,585,[[GB1,16],[GC1,8]],32));
+  o+=tc12(310,208,"全体 5.0 L",32.4,16,INK13)+tc12(150,232,"N₂: 2.0 L → 5.0 L",33,14,GB1)+tc12(470,232,"O₂: 3.0 L → 5.0 L",33.6,14,GC1);
   o+=G(36,'<rect x="30" y="262" width="740" height="56" rx="12" class="card"/>')+G(48,fe12(50,292,"N₂:  3.0×10⁵ ×","2.0","5.0",48,16,"var(--ink)"))+G(50,tt(260,298,"= 1.2×10⁵ Pa",50,16,"hv","start"))+G(52,fe12(400,292,"O₂:  1.0×10⁵ ×","3.0","5.0",52,16,"var(--ink)"))+G(54,tt(610,298,"= 6.0×10⁴ Pa",54,16,"hv","start"));
   o+=G(66,tc12(660,100,"全圧 1.8×10⁵ Pa",66,15,OR13));
   return o;}},
