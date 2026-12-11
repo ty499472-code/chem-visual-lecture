@@ -1452,9 +1452,10 @@ function box4(x,y,w,h,t,r,n,col,sp,dash){var o=G(t,'<rect x="'+x+'" y="'+y+'" wi
   for(var i=0;i<n;i++)o+=bnc(x+5,y+5,x+w-5,y+h-5,r,col,t,(sp||55)+(i%4)*14,(sp||55)*.8+(i%3)*12,x+20+(i*41)%(w-40),y+20+(i*57)%(h-40));return o;}
 /* 分子間力のある粒子: 近づくとヒュッと寄って、くっついたまま動きが鈍くなる(あらかじめ計算して CSS のキーフレームにする) */
 var IPMN=0;
-function ipm(x0,y0,x1,y1,n,r,col,d,seed,T,A){
+function ipm(x0,y0,x1,y1,n,r,col,d,seed,T,A){return ipmDraw(ipmSim(x0,y0,x1,y1,n,r,seed,T,A),r,col,d,T||40);}
+function ipmSim(x0,y0,x1,y1,n,r,seed,T,A){
   /* A: 分子間力の強さ(0 なら力なし)。近づくと少し引き寄せられて曲がるが、くっつかずに離れていく */
-  A=A===undefined?1:A;T=T||40;var rnd=lcg(seed||7),P=[],i,j,k,dt=1/60,st=.2,id="ipm"+(IPMN++),o="",css="";
+  A=A===undefined?1:A;T=T||40;var rnd=lcg(seed||7),P=[],i,j,k,dt=1/60,st=.2;
   for(i=0;i<n;i++){var a=rnd()*6.283,v=60+rnd()*20,px,py,ok=false,tr=0;
     while(!ok&&tr++<200){px=x0+r+2+rnd()*(x1-x0-2*r-4);py=y0+r+2+rnd()*(y1-y0-2*r-4);ok=P.every(function(q){return Math.hypot(q.x-px,q.y-py)>4.5*r;});}
     P.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,tr:[]});}
@@ -1469,10 +1470,31 @@ function ipm(x0,y0,x1,y1,n,r,col,d,seed,T,A){
     P.forEach(function(p){p.vx*=sc;p.vy*=sc;p.x+=p.vx*dt;p.y+=p.vy*dt;
       if(p.x<x0+r){p.x=x0+r;p.vx=Math.abs(p.vx);}if(p.x>x1-r){p.x=x1-r;p.vx=-Math.abs(p.vx);}
       if(p.y<y0+r){p.y=y0+r;p.vy=Math.abs(p.vy);}if(p.y>y1-r){p.y=y1-r;p.vy=-Math.abs(p.vy);}});}
+  return P;
+}
+function ipmDraw(P,r,col,d,T){var id="ipm"+(IPMN++),o="",css="";
   P.forEach(function(p,i){var nm=id+"_"+i,m=p.tr.length-1;css+="@keyframes "+nm+"{";p.tr.forEach(function(c,k){css+=(k/m*100).toFixed(2)+"%{transform:translate("+c[0].toFixed(1)+"px,"+c[1].toFixed(1)+"px)}";});css+="}";
     o+='<g style="--d:'+d+'s;animation:'+nm+' '+T+'s linear both;animation-delay:calc(var(--d,0s) - var(--t,0s))"><circle cx="0" cy="0" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.3"/></g>';});
   return G(d,'<style>'+css+'</style>'+o);
 }
+/* 分子自身の体積を「くり抜いて」集め、容器の体積から引く様子
+   d0: 動き始め、tf: 止める、th: くり抜く、tm: 穴を隅に集める、tl: 名前を付ける */
+function vbx(x,y,w,h,r,n,col,seed,d0,tf,th,tm,tl,lab){
+  var T=Math.max(2,tf-d0+.5),P=ipmSim(x+5,y+5,x+w-5,y+h-5,n,r,seed,T,0),k=Math.min(P[0].tr.length-1,Math.round((tf-d0)/.2)),o="",css="",id="vbx"+(IPMN++);
+  o+=G(d0,'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" style="fill:#EAF3FA;fill-opacity:.55;stroke:var(--ink);stroke-width:3"/>');
+  var P2=P.map(function(p){return {tr:p.tr.slice(0,k+1)};});o+=ko(th,ipmDraw(P2,r,col,d0,Math.max(.2,k*.2)));
+  var still=P.map(function(p){var c=p.tr[k];return '<circle cx="'+c[0].toFixed(1)+'" cy="'+c[1].toFixed(1)+'" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.3"/>';}).join("");
+
+  var cols=Math.ceil(Math.sqrt(n)),rows=Math.ceil(n/cols),bw=cols*2*r,bh=rows*2*r,bx=x+w-6-bw,by=y+h-6-bh,hs="";
+  P.forEach(function(p,i){var c=p.tr[k],tx=bx+r+(i%cols)*2*r,ty=by+r+Math.floor(i/cols)*2*r,nm=id+"_"+i;
+    css+="@keyframes "+nm+"{0%{transform:translate("+c[0].toFixed(1)+"px,"+c[1].toFixed(1)+"px)}100%{transform:translate("+tx.toFixed(1)+"px,"+ty.toFixed(1)+"px)}}";
+    hs+='<g style="--d:'+tm+'s;animation:'+nm+' 1.4s ease-in-out both;animation-delay:calc(var(--d,0s) - var(--t,0s))"><circle cx="0" cy="0" r="'+(r-.5)+'" style="fill:#0B1630;stroke:#fff;stroke-width:1.4;stroke-dasharray:3 2.5"/></g>';});
+  o+=G(th,'<style>'+css+'</style>'+hs);
+  /* 残りの空間(V − nb)と、集めた分子の体積(nb) */
+  o+=G(tl,'<path d="M'+x+' '+y+' h'+w+' v'+h+' h'+(-w)+' Z M'+bx+' '+by+' v'+bh+' h'+bw+' v'+(-bh)+' Z" style="fill:'+BL13+';fill-opacity:.22;fill-rule:evenodd"/><rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="'+bh+'" style="fill:none;stroke:'+OR13+';stroke-width:2.6"/>');
+  o+=G(tl,tt(bx-8,by+bh/2+5,lab&&lab[1]||"nb",tl,Math.min(16,h/6),"hv","end"));
+  o+=G(tl+.6,tt(x+(w-bw)/2,y+h/2-4,lab&&lab[0]||"V − nb",tl+.6,Math.min(18,h/5),"nm"));
+  return o;}
 function box4i(x,y,w,h,t,r,n,col,seed,T,A){return G(t,'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" style="fill:#EAF3FA;fill-opacity:.55;stroke:var(--ink);stroke-width:3"/>')+ipm(x+5,y+5,x+w-5,y+h-5,n,r,col,t,seed,T,A);}
 var R4=[
 {d:6,caps:[[0,"理論化学の第4回は、理想気体と実在気体です。発展的な内容です。理想気体からの、ずれを考えます。"]],svg:title1("理想気体と実在気体【発展】")},
@@ -1498,7 +1520,7 @@ var R4=[
 /* 3 ずれの原因 */
 {d:76,caps:[[0,"ずれの原因は、2つあります。"],[5,"1つ目は、分子自身の、体積です。分子が、大きさを持つと、分子が動き回れる空間は、容器の体積より、せまくなります。"],[22,"そのぶん、壁にぶつかる回数が増え、圧力は、理想気体より、高くなります。Z は、1 より大きくなります。"],[40,"2つ目は、分子間力です。分子どうしが、引き合うと、壁を押す力が、弱まります。"],[54,"そのため、圧力は、理想気体より、低くなります。Z は、1 より小さくなります。"],[66,"体積の影響は、高圧で、強く出ます。"]],
  svg:function(){var o="",i;
-  o+=G(5,tc12(200,46,"① 分子の体積",5.2,17,BL13))+box4i(30,58,340,170,5.4,12,9,GB1,3,72,0);
+  o+=G(5,tc12(200,46,"① 分子の体積",5.2,17,BL13))+vbx(30,58,340,170,12,9,GB1,3,5.4,9,10.5,12,14,["動ける空間","分子の体積"]);
   o+=G(14,'<rect x="30" y="236" width="340" height="40" rx="12" style="fill:'+BL13+';fill-opacity:.12;stroke:'+BL13+';stroke-width:1.6"/>')+tc12(200,262,"動ける空間 V − (分子の体積)",14.2,14.5,BL13);
   o+=G(22,tc12(200,302,"圧力が 高くなる → Z > 1",22.2,16,BL13));
   o+=G(40,tc12(590,46,"② 分子間力",40.2,17,OR13))+box4i(420,58,340,170,40.4,8,8,GC1,5,38,5);
@@ -1532,7 +1554,8 @@ R4.push(
   o+=G(10,'<rect x="380" y="94" width="210" height="70" rx="12" style="fill:'+BL13+';fill-opacity:.14;stroke:'+BL13+';stroke-width:1.8"/>')+tc12(485,138,"( V − nb )",10.2,24,BL13);
   o+=G(44,tc12(660,138,"= nRT",44.2,26,"var(--ink)"));
   o+=G(12,tc12(205,196,"分子間力の補正(圧力を 増やす)",12.2,14,OR13))+G(14,tc12(485,196,"分子の体積の補正(体積を 減らす)",14.2,13,BL13));
-  o+=G(28,'<rect x="40" y="224" width="720" height="62" rx="12" class="card"/>')+tc12(400,250,"a:分子間力が 強いほど 大きい",30,15,OR13)+tc12(400,274,"b:分子が 大きいほど 大きい",32,15,BL13);
+  o+=G(28,'<rect x="40" y="224" width="520" height="62" rx="12" class="card"/>')+tc12(300,250,"a:分子間力が 強いほど 大きい",30,15,OR13)+tc12(300,274,"b:分子が 大きいほど 大きい",32,15,BL13);
+  o+=vbx(590,212,190,100,9,6,GB1,9,15,17,18.5,20,22,["V − nb","nb"]);
   return o;}},
 {d:48,caps:[[0,"第4回のまとめです。"],[4,"理想気体は、分子の大きさがなく、分子間力もない、仮想の気体です。"],[15,"実在気体のずれは、PV を nRT で割った、Z で表します。理想気体では、Z は 1 です。"],[28,"分子の体積は、Z を 1 より大きく、分子間力は、Z を 1 より小さくします。"],[40,"高温・低圧ほど、理想気体に近くなります。"]],
  svg:function(){var R=[["理想気体","分子の大きさ なし・分子間力 なし",4],["Z = PV/nRT","理想気体は 1、実在気体は 1 からずれる",15],["ずれの原因","体積 → Z > 1、分子間力 → Z < 1",28],["近づく条件","高温・低圧・分子が小さく 分子間力が弱い",40]],o="";
@@ -2496,9 +2519,9 @@ CHAL["riron:4"]=[
    o+=G(ts[0],'<rect x="300" y="70" width="200" height="150" rx="8" style="fill:#EAF3FA;fill-opacity:.55;stroke:var(--ink);stroke-width:3"/>')+TX(400,140,"2.00 mol",ts[0]+.3,20)+TX(400,170,"300 K ・ 1.00 L",ts[0]+.5,16);
    o+=NB(650,140,"理想 5.0×10⁶ Pa",ts[1],C.bl,18);return o;}),
   SC("(2) ファンデルワールスの式",[["V − nb = 1.00 − 2.00 × 0.043 = 0.914 L ・ an²/V² = 3.6×10⁵ × 4.00 = 1.44×10⁶","体積からは、分子自身の体積のぶんを引きます。圧力の補正は、a n² 割る V² で、1.44×10⁶ Paです。"],["P = 4.98×10⁶ / 0.914 − 1.44×10⁶ ≒ 4.0×10⁶ Pa","式を P について解くと、約4.0×10⁶ Paです。"]],"(2) 4.0×10⁶ Pa","(2)の答えは、4.0×10⁶ Paです。",function(ts){var o='';
-   o+=BX(70,80,300,56,"体積の補正 V − nb",C.bl,ts[0],17)+BX(430,80,300,56,"圧力の補正 + an²/V²",C.or,ts[0]+.4,17);
-   o+=TX(220,170,"分子の体積で 動ける空間が減る",ts[0]+.8,14,C.bl)+TX(580,170,"分子間力で 壁を押す力が弱まる",ts[0]+1,14,C.or);
-   o+=NB(400,222,"P ≒ 4.0×10⁶ Pa",ts[1],C.rd,20);return o;}),
+   o+=vbx(70,62,280,130,10,8,"#5B9BE0",17,ts[0],ts[0]+1.2,ts[0]+2,ts[0]+2.8,ts[0]+4.3,["V − nb","nb"])+TX(210,218,"体積の補正:分子の体積を 引く",ts[0]+4.3,14,C.bl);
+   o+=BX(440,80,300,56,"圧力の補正 + an²/V²",C.or,ts[0]+.4,17)+TX(590,166,"分子間力で 壁を押す力が弱まる",ts[0]+1,14,C.or);
+   o+=NB(590,220,"P ≒ 4.0×10⁶ Pa",ts[1],C.rd,20);return o;}),
   SC("(3) Z を求める",[["Z = PV/nRT = 4.01×10⁶ × 1.00 / 4.98×10⁶","Zは、実際の圧力を、理想気体の圧力で割った値になります。"],["Z ≒ 0.80 → Z < 1:分子間力の影響が大きい","Zは約0.80で、1より小さいので、分子間力の影響が大きい状態です。"]],"(3) 0.80","(3)の答えは、0.80です。",function(ts){var o='',yb=225,h=function(v){return 150*v/5;};
    o+=GV(ts[0],RC(300,yb-h(5),70,h(5),C.bl,{op:.6}))+GV(ts[0]+.4,RC(430,yb-h(4),70,h(4),C.rd,{op:.85}))+TX(335,yb+18,"理想 5.0",ts[0],14)+TX(465,yb+18,"実在 4.0",ts[0]+.4,14);
    o+=NB(650,130,"Z = 0.80",ts[1],C.or,22);return o;}),
@@ -2535,10 +2558,9 @@ CHAL["riron:4"]=[
   SC("(3) 理想気体の圧力",[["T = 47 + 273 = 320 K ・ P = nRT/V","温度を絶対温度に直し、状態方程式で圧力を求めます。"],["P = 2.00 × 8.3×10³ × 320 / 2.00 ≒ 2.7×10⁶ Pa","理想気体なら、約2.7×10⁶ Paです。"]],"(3) 2.7×10⁶ Pa","(3)の答えは、2.7×10⁶ Paです。",function(ts){var o='';
    o+=G(ts[0],'<rect x="300" y="70" width="200" height="150" rx="8" style="fill:#EAF3FA;fill-opacity:.55;stroke:var(--ink);stroke-width:3"/>')+TX(400,140,"2.00 mol",ts[0]+.3,20)+TX(400,170,"320 K ・ 2.00 L",ts[0]+.5,16);
    o+=NB(660,140,"2.7×10⁶ Pa",ts[1],C.bl,20);return o;}),
-  SC("(4) 体積の補正 nb",[["N₂: nb = 2.00 × 3.87×10⁻² = 7.74×10⁻² L ≒ 77 mL","窒素は、2.00 かける 3.87×10⁻² で、約77 mLです。"],["NH₃: nb = 2.00 × 3.71×10⁻² = 7.42×10⁻² L ≒ 74 mL","アンモニアは、約74 mLです。どちらも、2.00 Lの4 %ほどで、差は小さいです。"]],"(4) N₂ 77 mL ・ NH₃ 74 mL","(4)の答えは、窒素が77 mL、アンモニアが74 mLです。",function(ts){var o='',yb=220,h=function(v){return v*0.06;};
-   o+=GV(ts[0],RC(200,yb-h(2000),90,h(2000),C.gy,{op:.35}))+TX(245,yb+18,"容器 2000 mL",ts[0],13);
-   o+=GV(ts[0]+.3,RC(380,yb-h(77)*8,90,h(77)*8,C.bl,{op:.85}))+TX(425,yb+18,"N₂ 77 mL",ts[0]+.3,13)+GV(ts[1],RC(540,yb-h(74)*8,90,h(74)*8,C.or,{op:.85}))+TX(585,yb+18,"NH₃ 74 mL",ts[1],13);
-   o+=TX(510,96,"(高さは 8 倍に拡大)",ts[0]+.5,12,"var(--muted)");return o;}),
+  SC("(4) 体積の補正 nb",[["N₂: nb = 2.00 × 3.87×10⁻² = 7.74×10⁻² L ≒ 77 mL","窒素は、2.00 かける 3.87×10⁻² で、約77 mLです。"],["NH₃: nb = 2.00 × 3.71×10⁻² = 7.42×10⁻² L ≒ 74 mL","アンモニアは、約74 mLです。どちらも、2.00 Lの4 %ほどで、差は小さいです。"]],"(4) N₂ 77 mL ・ NH₃ 74 mL","(4)の答えは、窒素が77 mL、アンモニアが74 mLです。",function(ts){var o='';
+   o+=vbx(60,62,300,150,10,8,"#5B9BE0",29,ts[0],ts[0]+1.2,ts[0]+2,ts[0]+2.8,ts[0]+4.3,["V − nb","nb"])+TX(210,236,"容器 2000 mL から 分子の体積を 引く",ts[0]+4.3,13,C.bl);
+   o+=TX(570,110,"N₂  nb ≒ 77 mL",ts[0]+4.5,20,C.bl)+TX(570,150,"NH₃ nb ≒ 74 mL",ts[1],20,C.or)+TX(570,192,"どちらも 容器の 約 4 %",ts[1]+.6,15,"var(--ink)");return o;}),
   SC("(5) 必要な圧力の割合",[["V − nb ≒ V ・ P = nRT/V − an²/V² ・ an²/V² = a × (2.00/2.00)² = a","体積の補正を無視すると、必要な圧力は、理想気体の圧力から、aを引いた値になります。"],["N₂: (2.656×10⁶ − 1.37×10⁵) / 2.656×10⁶ ≒ 0.95 → 95 %","窒素は、理想気体の約95 %です。"],["NH₃: (2.656×10⁶ − 4.23×10⁵) / 2.656×10⁶ ≒ 0.84 → 84 %","アンモニアは、約84 %です。分子間力が強いので、理想気体からのずれが大きくなります。"]],"(5) N₂ 95 % ・ NH₃ 84 %","(5)の答えは、窒素が95 %、アンモニアが84 %です。",function(ts){var o='',yb=220,h=function(v){return v*1.5;};
    o+=GV(ts[0],RC(220,yb-h(100),90,h(100),C.gy,{op:.5}))+TX(265,yb+18,"理想 100 %",ts[0],13);
    o+=GV(ts[1],RC(380,yb-h(95),90,h(95),C.bl,{op:.85}))+TX(425,yb+18,"N₂",ts[1],14)+TX(425,yb-h(95)-8,"95 %",ts[1]+.3,15,C.bl);
