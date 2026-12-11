@@ -95,9 +95,13 @@ var R10=[
   o+=tt(670,118,"水分子がぶつかって",21.5,12.5,"nm")+tt(670,138,"光る点が不規則に動く",21.7,12.5,"nm");
   /* 電気泳動(U字管。正のコロイドは陰極へ) */
   o+=cd10(24,198,372,130,32)+tt(40,222,"電気泳動",32.2,15,"nm","start");
-  var U='<path d="M56 236 V290 A41 41 0 0 0 138 290 V236 M74 236 V290 A23 23 0 0 1 120 290 V236" style="fill:none;stroke:var(--ink);stroke-width:2.2"/>';
-  var col='<path d="M57 256 V290 A40 40 0 0 0 137 290 V276 H121 V290 A24 24 0 0 1 73 290 V256 Z" style="fill:#A0522D;fill-opacity:.88"/><path d="M57 242 V256 H73 V242 Z M121 242 V276 H137 V242 Z" style="fill:#CFE6F5;fill-opacity:.7"/>';
-  o+=G(32.4,col+U);
+  /* U字管(内側の曲がりは下向き)。電圧をかけると、正のコロイドの境目が陰極側で上がり、陽極側で下がる */
+  var U='<path d="M56 236 V290 A41 41 0 0 0 138 290 V236 M74 236 V290 A23 23 0 0 0 120 290 V236" style="fill:none;stroke:var(--ink);stroke-width:2.2"/>';
+  var col='<path d="M57 240 V290 A40 40 0 0 0 137 290 V240 H121 V290 A24 24 0 0 1 73 290 V240 Z" style="fill:#A0522D;fill-opacity:.9"/>';
+  var an=function(k){return 'transform-box:fill-box;transform-origin:50% 0;animation:'+k+' 9s ease-in-out both;animation-delay:calc(34s - var(--t,0s))';};
+  var wat='<style>@keyframes ep10a{from{transform:scaleY(1)}to{transform:scaleY(.45)}}@keyframes ep10b{from{transform:scaleY(1)}to{transform:scaleY(1.55)}}</style>'+
+   '<rect x="57" y="240" width="16" height="26" style="fill:rgb(190,220,240);'+an("ep10a")+'"/><rect x="121" y="240" width="16" height="26" style="fill:rgb(190,220,240);'+an("ep10b")+'"/>';
+  o+=G(32.4,col+wat+U);
   o+=G(32.6,'<path d="M65 228 V268 M129 228 V262" style="stroke:#666;stroke-width:3.4"/>')+tc12(48,252,"−",32.7,18,BL13)+tc12(150,252,"+",32.7,18,RD13);
   o+=tt(268,248,"水酸化鉄(Ⅲ)の正コロイドは",34.2,12.5,"nm")+tt(268,268,"陰極(−)のほうへ動く",34.4,12.5,"nm")+tt(268,296,"→ 陰極側の色の境目が上がる",35,12,"cl");
   o+=G(34,'<path d="M40 300 V266" style="stroke:'+RD13+';stroke-width:2.4"/><path d="M35 274 L40 262 L45 274 Z" style="fill:'+RD13+'"/>');
@@ -133,10 +137,11 @@ var R10=[
   for(m=0;m<30;m++){var tx=X0+24+rn10(m,5)*(X1-X0-48),ty=YL+12+rn10(m,6)*186,st=22+m*.42;g3+=W10(st,44,MV10(st,1.8,tx-DX,ty-DY,ci10(DX,DY,6,"+"),"ease-in"));}
   g3+='<path d="M206 40 V60 M196 40 H216 M200 60 L206 70 L212 60" style="fill:none;stroke:#DDE5F0;stroke-width:2.4"/><text x="210" y="92" text-anchor="middle" style="font:800 15px var(--sans);fill:'+OR13+'">Na⁺(1価)をたくさん → ゆっくり</text>';
   o+=W10(21.6,44,g3);
-  /* ④ Al³⁺ を少し、すばやく(5 個入れると、どの粒子もすぐに底へ) */
-  var g4='';
-  P.forEach(function(p,i){g4+=MV10(45.6+(i%7)*.18,3.4,Q[i][0]-p[0],Q[i][1]-p[1],cp10(p[0],p[1],8.5,BR,"−"),"cubic-bezier(.45,0,.75,1)");});
-  for(m=0;m<5;m++){var q=Q[m*5+2],st2=44.2+m*.25;g4+=W10(st2,999,MV10(st2,1.4,P[m*5+2][0]-DX,P[m*5+2][1]-DY,MV10(45.6+((m*5+2)%7)*.18,3.4,q[0]-P[m*5+2][0],q[1]-P[m*5+2][1],ci10(DX,DY,8.5,"3+"),"cubic-bezier(.45,0,.75,1)"),"ease-in"));}
+  /* ④ Al³⁺ を少し、すばやく: 1 つの Al³⁺ のまわりに、負のコロイド粒子が集まって固まり、沈む */
+  var g4='',C=[0,1,2,3,4].map(function(c){return [X0+62+c*64,YB-34];}),cnt=[0,0,0,0,0];
+  P.forEach(function(p,i){var c=i%5,k=cnt[c]++,n=Math.ceil((26-c)/5),ang=-Math.PI/2+k*2*Math.PI/n,tx=C[c][0]+18*Math.cos(ang),ty=Math.min(C[c][1]+18*Math.sin(ang),YB-10);
+   g4+=MV10(45.4+(i%7)*.12,3.4,tx-p[0],ty-p[1],cp10(p[0],p[1],8.5,BR,"−"),"cubic-bezier(.45,0,.75,1)");});
+  for(m=0;m<5;m++){var st2=44.2+m*.2;g4+=W10(st2,999,MV10(st2,3.6,C[m][0]-DX,C[m][1]-DY,ci10(DX,DY,8.5,"3+"),"cubic-bezier(.3,0,.6,1)"));}
   g4+='<path d="M206 40 V60 M196 40 H216 M200 60 L206 70 L212 60" style="fill:none;stroke:#DDE5F0;stroke-width:2.4"/><text x="210" y="92" text-anchor="middle" style="font:800 15px var(--sans);fill:'+OR13+'">Al³⁺(3価)を少し → すばやく沈む</text>';
   o+=W10(44,999,g4);
   /* 右のカード */
