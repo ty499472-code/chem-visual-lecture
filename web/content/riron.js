@@ -364,14 +364,14 @@ var R10=[
   o+=W10(10.2,18,scene(0,[])+Z+tc12(210,92,"拡大",0,15,"#FFD166"));
   /* ③ 多量の電解質で水を奪われて沈む: イオンが入る → 粒子についていた水分子が近くのイオンへ移ってイオンを囲む → 水を失った粒子が集まって沈む */
   var DX=206,DY=74,g3='',m,IP=[],cap=[];
-  for(m=0;m<40;m++){var tx=X0+20+rn10(m,7)*(X1-X0-40),ty=YL+12+rn10(m,8)*186,st=18+m*.12;IP.push([tx,ty]);cap.push(0);g3+=W10(st,30.2,MV10(st,1.5,tx-DX,ty-DY,ci10(DX,DY,6,m%2?"+":"−"),"ease-in"));}
+  for(m=0;m<40;m++){var tx=X0+20+rn10(m,7)*(X1-X0-40),ty=YL+34+rn10(m,8)*96,st=18+m*.12;IP.push([tx,ty]);cap.push(0);g3+=W10(st,30.2,MV10(st,1.5,tx-DX,ty-DY,ci10(DX,DY,6,m%2?"+":"−"),"ease-in"));}
   P.forEach(function(p,i){g3+=MV10(25.4+(i%5)*.3,3.4,Q[i][0]-p[0],Q[i][1]-p[1],cp10(p[0],p[1],11,GN,""),"cubic-bezier(.45,0,.75,1)");});
   /* 水分子: 粒子のまわり(半径 17)→ 近くのイオンのまわり(半径 10)。1 つのイオンに 3 個まで */
   P.forEach(function(p,i){for(var j=0;j<8;j++){var t=j*Math.PI/4,x0=p[0]+17*Math.cos(t),y0=p[1]+17*Math.sin(t),best=-1,bd=1e9;
     IP.forEach(function(q,k){if(cap[k]>=3)return;var d=Math.hypot(q[0]-x0,q[1]-y0);if(d<bd){bd=d;best=k;}});
     var q=IP[best],ta=cap[best]*2.09+(best%3)*.6;cap[best]++;var x1=q[0]+10*Math.cos(ta),y1=q[1]+10*Math.sin(ta);
     g3+=MV10(23.4+(i%5)*.35+j*.05,1.9,x1-x0,y1-y0,'<circle cx="'+x0.toFixed(1)+'" cy="'+y0.toFixed(1)+'" r="3.2" style="fill:'+BL13+';stroke:var(--ink);stroke-width:.6"/>',"ease-in-out");}});
-  g3+='<path d="M206 40 V60 M196 40 H216 M200 60 L206 70 L212 60" style="fill:none;stroke:#DDE5F0;stroke-width:2.4"/><text x="210" y="92" text-anchor="middle" style="font:800 15px var(--sans);fill:'+OR13+'">イオンが水分子を奪う → 粒子が集まって沈む(塩析)</text>';
+  g3+='<path d="M206 40 V60 M196 40 H216 M200 60 L206 70 L212 60" style="fill:none;stroke:#DDE5F0;stroke-width:2.4"/><text x="210" y="92" text-anchor="middle" style="font:800 15px var(--sans);fill:'+OR13+'">イオンが水分子を奪い、粒子が沈む(塩析)</text>';
   g3+='<g><circle cx="300" cy="124" r="3.2" style="fill:'+BL13+'"/><text x="308" y="128" style="font:700 11px var(--sans);fill:#8FC2FF">= 水分子</text></g>';
   o+=W10(18,30.2,g3);
   /* ④ 保護コロイド: 疎水コロイドを親水コロイドが包む → 電解質を入れても沈まない */
