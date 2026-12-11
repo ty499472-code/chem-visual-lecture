@@ -89,7 +89,7 @@ function msk15(x,y,t,stp,lab){var o='',cy=y+102,P=prof15(x,y,y+144,mskhw15(x,y),
 /* メスフラスコの中の液 k:クリップID(重ならない文字列), f0→f1:液面の高さ(0〜1, 1=口まで; 標線は0.806), dur>0 なら f0→f1 へ上昇 */
 function mskl15(x,y,k,f0,f1,t,dur,liq){var c='<clipPath id="'+k+'"><path d="'+prof15(x,y,y+142.6,mskhw15(x,y),1.5,1.5)+'"/></clipPath>',r;
   if(dur&&f0!==f1)r=lvl('<rect x="'+(x-46)+'" y="'+y+'" width="92" height="144" style="fill:url(#'+liq+');opacity:.92"/>',t,dur,f0,f1);
-  else r='<rect x="'+(x-46)+'" y="'+(y+144-f1*144)+'" width="92" height="'+(f1*144)+'" style="fill:url(#'+liq+');opacity:.92"/>';
+  else return G(t,'<path d="'+prof15(x,y+144-f1*144,y+142.6,mskhw15(x,y),1.5,1.5)+'" style="fill:url(#'+liq+');opacity:.92"/>');
   return G(t,c+'<g clip-path="url(#'+k+')">'+r+'</g>');}
 /* 溶質粒子(🟠)の点 pts=[[x,y],…] */
 function sdots15(pts,t,r){return G(t,pts.map(function(p,i){return '<g class="jit" style="--d:0s;--mx:'+((i%2?1:-1)*(2+i%3))+'px;--my:'+((i%3?1:-1)*(2+(i+1)%3))+'px;--dur:'+(.45+((i*37)%5)/10)+'s"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(r||3.2)+'" style="fill:'+OR13+';stroke:#fff;stroke-width:.7"/></g>';}).join(''));}

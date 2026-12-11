@@ -5083,7 +5083,7 @@ var L12S2=[
   o+=tc12(c3,84,"③ フラスコに移す",32,14,"#2F6FB5","middle")+flk12(c3,32.4,'mid',"500 mL")+tt(c3+16,166,"洗液も",32.8,12,"cl","start");
   o+=a10(522,200,590,200,46,"#2E9E8F",3);
   /* ④ */
-  o+=tc12(c4,84,"④ 標線まで水を加える",46,14,"#2F6FB5","middle")+flk12(c4,46.4,'top',"500 mL")+tt(c4+18,144,"標線",47,13,"hv","start")+tt(c4+48,246,"全体で 500 mL",48,12,"hv","start");
+  o+=tc12(c4,84,"④ 標線まで水を加える",46,14,"#2F6FB5","middle")+flk12(c4,46.4,'top',"500 mL")+tt(c4+18,144,"標線",47,13,"hv","start")+tt(c4+60,246,"全体で 500 mL",48,12,"hv","start");
   o+=G(58,'<rect x="250" y="288" width="500" height="28" rx="14" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(500,307,"体積は メスフラスコの標線で決める(水の量は決まっていない)",58.4,14,"hv");
   return o;}},
 /* 6 言い回しのちがい */
@@ -5829,7 +5829,7 @@ function msk15(x,y,t,stp,lab){var o='',cy=y+102,P=prof15(x,y,y+144,mskhw15(x,y),
 /* メスフラスコの中の液 k:クリップID(重ならない文字列), f0→f1:液面の高さ(0〜1, 1=口まで; 標線は0.806), dur>0 なら f0→f1 へ上昇 */
 function mskl15(x,y,k,f0,f1,t,dur,liq){var c='<clipPath id="'+k+'"><path d="'+prof15(x,y,y+142.6,mskhw15(x,y),1.5,1.5)+'"/></clipPath>',r;
   if(dur&&f0!==f1)r=lvl('<rect x="'+(x-46)+'" y="'+y+'" width="92" height="144" style="fill:url(#'+liq+');opacity:.92"/>',t,dur,f0,f1);
-  else r='<rect x="'+(x-46)+'" y="'+(y+144-f1*144)+'" width="92" height="'+(f1*144)+'" style="fill:url(#'+liq+');opacity:.92"/>';
+  else return G(t,'<path d="'+prof15(x,y+144-f1*144,y+142.6,mskhw15(x,y),1.5,1.5)+'" style="fill:url(#'+liq+');opacity:.92"/>');
   return G(t,c+'<g clip-path="url(#'+k+')">'+r+'</g>');}
 /* 溶質粒子(🟠)の点 pts=[[x,y],…] */
 function sdots15(pts,t,r){return G(t,pts.map(function(p,i){return '<g class="jit" style="--d:0s;--mx:'+((i%2?1:-1)*(2+i%3))+'px;--my:'+((i%3?1:-1)*(2+(i+1)%3))+'px;--dur:'+(.45+((i*37)%5)/10)+'s"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(r||3.2)+'" style="fill:'+OR13+';stroke:#fff;stroke-width:.7"/></g>';}).join(''));}
@@ -6417,11 +6417,11 @@ var L16S2=[
 {d:78,caps:[[0,"COD は、逆滴定をふくむ、少し長い手順ではかります。"],[8,"①試料水に硫酸と、濃度のわかった KMnO₄ を、過剰に加えて、沸騰した湯の中で30分間加熱します。有機物が酸化され、KMnO₄ の一部が使われます。"],[28,"②残った KMnO₄ を、濃度のわかったシュウ酸ナトリウム Na₂C₂O₄ を、一定量加えて、すべて還元します。赤紫色が消えます。"],[48,"③余ったシュウ酸ナトリウムを、KMnO₄ で滴定します。うすい赤紫色が消えなくなる点が、終点です。"],[66,"海水のように Cl⁻ が多い試料では、先に硝酸銀水溶液を加えて、AgCl として取りのぞきます。"]],
  svg:function(){var o="";
   o+=chip15(30,48,150,"① 加熱 30 分",OR13,8,17)+chip15(300,48,150,"② 還元",RD13,28,17)+chip15(570,48,170,"③ 滴定",BL13,48,17);
-  o+=defs15()+conical15(105,132,112,.5,"pk15",8.4)+dots16([[86,224],[122,230],[104,212]],8.6,OG16,6)+tc12(105,284,"試料 + H₂SO₄",8.6,13,INK13)+tc12(105,302,"+ KMnO₄(過剰)",8.8,13,PK16)+G(10,'<path d="M70 272 q8 -12 0 -22 M100 272 q8 -12 0 -22 M130 272 q8 -12 0 -22" style="fill:none;stroke:'+RD13+';stroke-width:3;stroke-linecap:round;opacity:.6" class="mv"/>').replace('<path','<path');
+  o+=defs15()+conical15(105,132,112,.5,"pk15",8.4)+dots16([[88,214],[120,220],[104,206]],8.6,OG16,5)+tc12(105,284,"試料 + H₂SO₄",8.6,13,INK13)+tc12(105,302,"+ KMnO₄(過剰)",8.8,13,PK16)+G(10,'<path d="M70 272 q8 -12 0 -22 M100 272 q8 -12 0 -22 M130 272 q8 -12 0 -22" style="fill:none;stroke:'+RD13+';stroke-width:3;stroke-linecap:round;opacity:.6" class="mv"/>').replace('<path','<path');
   o+=a10(185,200,285,200,26,OR13,3);
   o+=conical15(375,132,112,.5,"lq15",28.4)+tc12(375,284,"+ Na₂C₂O₄(一定量)",28.6,13,RD13)+tc12(375,302,"色が消える",30,13,INK13);
   o+=a10(455,200,555,200,46,OR13,3);
-  o+=burette15(645,100,44,8,48.6,null,{liq:"kp15"})+conical15(645,178,92,.5,"pk15",48.4)+tc12(645,284,"KMnO₄ で滴定",48.6,13,PK16)+tc12(645,302,"うすい赤紫色 → 終点",52,13,INK13)+G(50,'<g class="mv" style="--mx:0px;--my:30px;--dur:1.2s;--d:50s"><circle cx="645" cy="190" r="3" style="fill:'+PK16+'"/></g>');
+  o+=burette15(645,96,56,8,48.6,null,{liq:"kp15"})+conical15(645,186,84,.5,"pk15",48.4)+tc12(645,284,"KMnO₄ で滴定",48.6,13,PK16)+tc12(645,302,"うすい赤紫色 → 終点",52,13,INK13)+G(50,'<g class="mv" style="--mx:0px;--my:40px;--dur:1.2s;--d:50s"><circle cx="645" cy="199" r="3" style="fill:'+PK16+'"/></g>');
   return o;}},
 /* 4 計算 */
 {d:86,caps:[[0,"次の例で計算しましょう。試料水 100 mL に、5.00 × 10⁻³ mol/L の KMnO₄ 10.0 mL を加えて加熱し、続いて、1.25 × 10⁻² mol/L のシュウ酸ナトリウム水溶液 10.0 mL を加えました。余ったシュウ酸ナトリウムの滴定に、同じ KMnO₄ が 4.00 mL 必要でした。"],[24,"電子の収支を考えます。KMnO₄ が受け取った電子は、合計 14.0 mL ぶんで、5 × 5.00 × 10⁻³ × 14.0 = 0.350 mmol です。"],[40,"一方、電子を出したのは、シュウ酸ナトリウムと有機物です。シュウ酸ナトリウムが出した電子は、2 × 1.25 × 10⁻² × 10.0 = 0.250 mmol。"],[54,"よって、有機物が出した電子は、0.350 − 0.250 = 0.100 mmol です。"],[64,"酸素は電子を4個受け取るので、O₂ に換算すると、0.100 を 4 でわって 0.0250 mmol。32 mg/mmol をかけて、0.800 mg です。"],[76,"これは試料水 100 mL ぶんなので、1 L あたりにすると、8.00 mg/L。COD は 8.00 mg/L です。"]],
@@ -8830,6 +8830,14 @@ window.__CHX={st:st,C:C,W_:W_,fzz:fzz,GV:GV,GP:GP,GM:GM,GW:GW,RC:RC,TX:TX,CI:CI,
 
 
 
+
+
+
+
+
+
+
+
 /* ========== 第20回 身近な化学(合金と高分子) ========== */
 var CN19={C:"#9AA0A6",O:"#F0875A",H:"#F4F4F0"};
 function at19(x,y,lab,t,r,col){r=r||10;col=col||CN19[lab]||"#fff";return G(t,'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.4"/><text x="'+x+'" y="'+(y+r*.38)+'" text-anchor="middle" style="font:700 '+Math.round(r*1.1)+'px var(--sans);fill:var(--ink)">'+lab+'</text>');}
@@ -10277,6 +10285,8 @@ BOOKS[0].kz={"1":{t:"物質の分類",p:10,c:4,k:"",f:""},"w1":{t:"物質の分�
 
 
 
+
+
 /*K15D*/
 /* ========== 第15回 ドリル 中和滴定の計算(価数 × 濃度 × 体積) ========== */
 var D15A="#D0453A",D15B="#3F7FD0";
@@ -10351,6 +10361,9 @@ SH["物質の変化"]=(SH["物質の変化"]||[]).concat([it]);
 /*KBATEND*/
 BOOKS[0].vid={1:L1,2:L2,"補2":L2S,3:L3,"補3":L3S,4:L4,5:L5,"補5":L5S,6:L6,"ド6":L6D,"基6":L6B,"発6":L6A,7:L7,"補7":L7S,8:L8,"補8":L8S,"補8-2":L8S2,9:L9,"補9":L9S,10:L10,"補10":L10S,"補10-2":L10S2,11:L11,"補11":L11S,12:L12,"補12":L12S,"補12-2":L12S2,13:L13,"補13":L13S,14:L14,"補14":L14S,"補14-2":L14S2,15:L15,"ド15":L15DR,"補15":L15S,"補15-2":L15S2,"補15-3":L15S3,16:L16,17:L17,"補16":L16S,"補16-2":L16S2,"補17":L17S,18:L18,19:L19,20:L20,21:L21};
 window.__EV=function(x){return eval(x);};
+
+
+
 
 
 
