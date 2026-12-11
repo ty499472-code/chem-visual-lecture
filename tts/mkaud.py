@@ -1,6 +1,6 @@
 # 生成した音声(out/*.m4a と durations.json)を、Web版に組み込む
 # 使い方: python3 tts/mkaud.py <book> <captions.json> <outフォルダ>
-import json,sys,os,re,shutil
+import json,sys,os,re,shutil,subprocess
 R='/home/claude/chem-visual-lecture/'
 book,capf,outd=sys.argv[1:4]
 def key(x):
@@ -16,7 +16,7 @@ ad=R+'web/public/audio/'+book+'/';os.makedirs(ad,exist_ok=True)
 mf=R+'tts/aud_'+book+'.json';M=json.load(open(mf)) if os.path.exists(mf) else {}
 for c in caps:
     if c['id'] not in dur:continue
-    k=key(c['text']);shutil.copy(outd+'/'+c['id']+'.m4a',ad+k+'.m4a');M[k]=[k,dur[c['id']]]
+    k=key(c['text']);subprocess.run(['ffmpeg','-v','error','-y','-i',outd+'/'+c['id']+'.m4a','-ac','1','-ar','24000','-b:a','32k',ad+k+'.mp3'],check=True);M[k]=[k,dur[c['id']]]
 json.dump(M,open(mf,'w'),ensure_ascii=False)
 # すべての本の対応表を index.html に書き込む
 A={}
