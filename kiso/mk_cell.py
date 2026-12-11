@@ -1,8 +1,6 @@
-# 単位格子 3D モデル: web/public/tools/cell3d.html(three.min.js も)に置き、理論「物質の状態」の資料から開く
 import shutil,os
 d='/home/claude/chem-visual-lecture/kiso/';W='/home/claude/chem-visual-lecture/web/'
 shutil.copy(d+'cell3d.html',W+'public/tools/cell3d.html')
-if not os.path.exists(W+'public/tools/three.min.js'):shutil.copy('/tmp/th/node_modules/three/build/three.min.js',W+'public/tools/three.min.js')
 out='''/* ========== 理論化学: 単位格子 3D モデル(章「物質の状態」の資料)。中身は tools/cell3d.html ========== */
 (function(){var SH=window.SHIRYO||(window.SHIRYO={});
 var it={t:"単位格子 3D モデル",sub:"第6回 ・ 体心・面心を回す / 1/8・1/2 に切る / 取り出して数える",c:"#4C86D8"};
