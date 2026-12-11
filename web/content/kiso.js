@@ -4665,8 +4665,8 @@ function cloud12(cx,cy,s,t){var d=[[-22,2],[-6,-8],[12,0],[24,8],[-10,10],[4,12]
   d.forEach(function(q,i){o+='<g class="jit" style="--d:'+t+'s;--dur:'+(.5+i*.07).toFixed(2)+'s;--mx:'+(4+i%3*2)+'px;--my:'+(3+i%2*3)+'px"><circle cx="'+q[0]+'" cy="'+q[1]+'" r="3.2" style="fill:#7FB6E0;stroke:var(--ink);stroke-width:.8"/></g>';});
   return G(t,'<g transform="translate('+cx+' '+cy+') scale('+s+')">'+o+'</g>');}
 function wl12(s,sz){s=String(s).replace(/<[^>]*>/g,"");var w=0,i;for(i=0;i<s.length;i++)w+=(s.charCodeAt(i)>255?1:.56)*sz;return w;}
-function fr12(cx,cy,n,d,t,sz,col){var W=Math.max(wl12(n,sz),wl12(d,sz))+8;return G(t,'<line x1="'+(cx-W/2).toFixed(1)+'" y1="'+cy+'" x2="'+(cx+W/2).toFixed(1)+'" y2="'+cy+'" style="stroke:'+col+';stroke-width:1.6"/>')+tc12(cx,cy-4,n,t,sz,col)+tc12(cx,cy+sz,d,t,sz,col);}
-function fe12(x,cy,lead,n,d,t,sz,col){var wl=wl12(lead,sz)+6,W=Math.max(wl12(n,sz),wl12(d,sz))+8;return tc12(x,cy+sz*.35,lead,t,sz,col,"start")+fr12(x+wl+W/2,cy,n,d,t,sz,col);}
+function fr12(cx,cy,n,d,t,sz,col){var W=Math.max(mw12(n,sz),mw12(d,sz))+8;return G(t,'<line x1="'+(cx-W/2).toFixed(1)+'" y1="'+cy+'" x2="'+(cx+W/2).toFixed(1)+'" y2="'+cy+'" style="stroke:'+col+';stroke-width:1.6"/>')+tc12(cx,cy-4,n,t,sz,col)+tc12(cx,cy+sz,d,t,sz,col);}
+function fe12(x,cy,lead,n,d,t,sz,col){var wl=mw12(lead,sz)+6,W=Math.max(mw12(n,sz),mw12(d,sz))+8;return tc12(x,cy+sz*.35,lead,t,sz,col,"start")+fr12(x+wl+W/2,cy,n,d,t,sz,col);}
 /*DIVFR*/
 function dvParts(s){s=s.replace(/\s*÷\s*/g," ÷ ");var out=[],g=0;
  while(g++<4){var i=s.indexOf(" ÷ ");if(i<0)break;var L=s.slice(0,i),R=s.slice(i+3),k,dp=0,st=0,en=R.length,ch;
@@ -8858,6 +8858,8 @@ window.__CHX={st:st,C:C,W_:W_,fzz:fzz,GV:GV,GP:GP,GM:GM,GW:GW,RC:RC,TX:TX,CI:CI,
 
 
 
+
+
 /* ========== 第20回 身近な化学(合金と高分子) ========== */
 var CN19={C:"#9AA0A6",O:"#F0875A",H:"#F4F4F0"};
 function at19(x,y,lab,t,r,col){r=r||10;col=col||CN19[lab]||"#fff";return G(t,'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.4"/><text x="'+x+'" y="'+(y+r*.38)+'" text-anchor="middle" style="font:700 '+Math.round(r*1.1)+'px var(--sans);fill:var(--ink)">'+lab+'</text>');}
@@ -10184,6 +10186,8 @@ Object.keys(QZ).forEach(function(k){QZ[k].mid=[];QZ[k].fin.before=999;});
 
 
 BOOKS[0].kz={"1":{t:"物質の分類",p:10,c:4,k:"",f:""},"w1":{t:"物質の分類",p:2,c:1,k:"ワーク",f:"化学基礎_第1回_ワーク.pdf"},"a1":{t:"物質の分類",p:1,c:1,k:"解答",f:"化学基礎_第1回_解答.pdf"},"2":{t:"混合物の分離",p:10,c:4,k:"",f:""},"w2":{t:"混合物の分離",p:2,c:1,k:"ワーク",f:"化学基礎_第2回_ワーク.pdf"},"a2":{t:"混合物の分離",p:1,c:1,k:"解答",f:"化学基礎_第2回_解答.pdf"},"3":{t:"構成元素の確認",p:8,c:3,k:"",f:""},"w3":{t:"構成元素の確認",p:2,c:1,k:"ワーク",f:"化学基礎_第3回_ワーク.pdf"},"a3":{t:"構成元素の確認",p:1,c:1,k:"解答",f:"化学基礎_第3回_解答.pdf"},"w4":{t:"状態変化と熱運動",p:2,c:1,k:"ワーク",f:"化学基礎_第4回_ワーク.pdf"},"a4":{t:"状態変化と熱運動",p:1,c:1,k:"解答",f:"化学基礎_第4回_解答.pdf"},"w5":{t:"原子の構造",p:3,c:2,k:"ワーク",f:"化学基礎_第5回_ワーク.pdf"},"a5":{t:"原子の構造",p:2,c:1,k:"解答",f:"化学基礎_第5回_解答.pdf"},"w6":{t:"電子配置",p:3,c:2,k:"ワーク",f:"化学基礎_第6回_ワーク.pdf"},"a6":{t:"電子配置",p:2,c:1,k:"解答",f:"化学基礎_第6回_解答.pdf"},"w7":{t:"周期表と元素の性質",p:3,c:2,k:"ワーク",f:"化学基礎_第7回_ワーク.pdf"},"a7":{t:"周期表と元素の性質",p:2,c:1,k:"解答",f:"化学基礎_第7回_解答.pdf"},"w8":{t:"イオンとイオン結合",p:3,c:2,k:"ワーク",f:"化学基礎_第8回_ワーク.pdf"},"a8":{t:"イオンとイオン結合",p:2,c:1,k:"解答",f:"化学基礎_第8回_解答.pdf"},"w9":{t:"共有結合と分子",p:3,c:2,k:"ワーク",f:"化学基礎_第9回_ワーク.pdf"},"a9":{t:"共有結合と分子",p:2,c:1,k:"解答",f:"化学基礎_第9回_解答.pdf"},"w10":{t:"分子の極性と分子間力",p:2,c:1,k:"ワーク",f:"化学基礎_第10回_ワーク.pdf"},"a10":{t:"分子の極性と分子間力",p:1,c:1,k:"解答",f:"化学基礎_第10回_解答.pdf"},"w11":{t:"金属結合と結晶",p:2,c:1,k:"ワーク",f:"化学基礎_第11回_ワーク.pdf"},"a11":{t:"金属結合と結晶",p:1,c:1,k:"解答",f:"化学基礎_第11回_解答.pdf"},"w12":{t:"原子量と物質量",p:4,c:2,k:"ワーク",f:"化学基礎_第12回_ワーク.pdf"},"a12":{t:"原子量と物質量",p:2,c:1,k:"解答",f:"化学基礎_第12回_解答.pdf"},"w13":{t:"化学反応式と量的関係",p:3,c:2,k:"ワーク",f:"化学基礎_第13回_ワーク.pdf"},"a13":{t:"化学反応式と量的関係",p:2,c:1,k:"解答",f:"化学基礎_第13回_解答.pdf"},"w14":{t:"酸と塩基の性質",p:4,c:2,k:"ワーク",f:"化学基礎_第14回_ワーク.pdf"},"a14":{t:"酸と塩基の性質",p:2,c:1,k:"解答",f:"化学基礎_第14回_解答.pdf"},"w15":{t:"中和",p:3,c:2,k:"ワーク",f:"化学基礎_第15回_ワーク.pdf"},"a15":{t:"中和",p:2,c:1,k:"解答",f:"化学基礎_第15回_解答.pdf"},"w16":{t:"酸化還元反応",p:3,c:2,k:"ワーク",f:"化学基礎_第16回_ワーク.pdf"},"a16":{t:"酸化還元反応",p:2,c:1,k:"解答",f:"化学基礎_第16回_解答.pdf"},"w17":{t:"金属のイオン化傾向",p:3,c:2,k:"ワーク",f:"化学基礎_第17回_ワーク.pdf"},"a17":{t:"金属のイオン化傾向",p:2,c:1,k:"解答",f:"化学基礎_第17回_解答.pdf"},"w18":{t:"電池",p:2,c:1,k:"ワーク",f:"化学基礎_第18回_ワーク.pdf"},"a18":{t:"電池",p:1,c:1,k:"解答",f:"化学基礎_第18回_解答.pdf"},"w19":{t:"金属の製錬と精錬",p:2,c:1,k:"ワーク",f:"化学基礎_第19回_ワーク.pdf"},"a19":{t:"金属の製錬と精錬",p:1,c:1,k:"解答",f:"化学基礎_第19回_解答.pdf"},"w20":{t:"身近な化学(合金と高分子)",p:2,c:1,k:"ワーク",f:"化学基礎_第20回_ワーク.pdf"},"a20":{t:"身近な化学(合金と高分子)",p:1,c:1,k:"解答",f:"化学基礎_第20回_解答.pdf"},"w21":{t:"化学の基本法則",p:2,c:1,k:"ワーク",f:"化学基礎_第21回_ワーク.pdf"},"a21":{t:"化学の基本法則",p:1,c:1,k:"解答",f:"化学基礎_第21回_解答.pdf"}};
+
+
 
 
 
