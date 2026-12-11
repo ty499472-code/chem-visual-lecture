@@ -1,6 +1,30 @@
 /* ========== 理論化学 第4回 理想気体と実在気体【発展】 ========== */
 function box4(x,y,w,h,t,r,n,col,sp,dash){var o=G(t,'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" style="fill:#EAF3FA;fill-opacity:.55;stroke:var(--ink);stroke-width:3"/>');
   for(var i=0;i<n;i++)o+=bnc(x+5,y+5,x+w-5,y+h-5,r,col,t,(sp||55)+(i%4)*14,(sp||55)*.8+(i%3)*12,x+20+(i*41)%(w-40),y+20+(i*57)%(h-40));return o;}
+/* 分子間力のある粒子: 近づくとヒュッと寄って、くっついたまま動きが鈍くなる(あらかじめ計算して CSS のキーフレームにする) */
+var IPMN=0;
+function ipm(x0,y0,x1,y1,n,r,col,d,seed,T){
+  T=T||40;var rnd=lcg(seed||7),P=[],i,j,k,dt=1/60,st=.25,fr=[],id="ipm"+(IPMN++),o="",css="";
+  for(i=0;i<n;i++){var a=rnd()*6.283,v=55+rnd()*25,px,py,ok=false,tr=0;
+    while(!ok&&tr++<200){px=x0+r+2+rnd()*(x1-x0-2*r-4);py=y0+r+2+rnd()*(y1-y0-2*r-4);ok=P.every(function(q){return Math.hypot(q.x-px,q.y-py)>4.5*r;});}
+    P.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,tr:[]});}
+  var Rc=5.5*r,ns=Math.round(T/dt),every=Math.round(st/dt);
+  for(k=0;k<=ns;k++){
+    if(k%every===0)P.forEach(function(p){p.tr.push([p.x,p.y]);});
+    for(i=0;i<n;i++)for(j=i+1;j<n;j++){var p=P[i],q=P[j],dx=q.x-p.x,dy=q.y-p.y,dd=Math.hypot(dx,dy)||1e-6,ux=dx/dd,uy=dy/dd;
+      if(dd<Rc&&dd>2*r){var f=9000*r/(dd*dd);p.vx+=f*ux*dt;p.vy+=f*uy*dt;q.vx-=f*ux*dt;q.vy-=f*uy*dt;}
+      if(dd<2.6*r){var rvx=q.vx-p.vx,rvy=q.vy-p.vy,dm=Math.exp(-3.2*dt);var mx=(p.vx+q.vx)/2,my=(p.vy+q.vy)/2;p.vx=mx-rvx/2*dm;p.vy=my-rvy/2*dm;q.vx=mx+rvx/2*dm;q.vy=my+rvy/2*dm;
+        var sl=Math.exp(-.35*dt);p.vx*=sl;p.vy*=sl;q.vx*=sl;q.vy*=sl;}
+      if(dd<2*r){var ov=(2*r-dd)/2;p.x-=ux*ov;p.y-=uy*ov;q.x+=ux*ov;q.y+=uy*ov;var vn=(q.vx-p.vx)*ux+(q.vy-p.vy)*uy;if(vn<0){var e=.3,J=-(1+e)*vn/2;p.vx-=J*ux;p.vy-=J*uy;q.vx+=J*ux;q.vy+=J*uy;}}}
+    P.forEach(function(p){var sp=Math.hypot(p.vx,p.vy);if(sp>140){p.vx*=140/sp;p.vy*=140/sp;}if(sp<9&&sp>0){p.vx*=9/sp;p.vy*=9/sp;}
+      p.x+=p.vx*dt;p.y+=p.vy*dt;
+      if(p.x<x0+r){p.x=x0+r;p.vx=Math.abs(p.vx);}if(p.x>x1-r){p.x=x1-r;p.vx=-Math.abs(p.vx);}
+      if(p.y<y0+r){p.y=y0+r;p.vy=Math.abs(p.vy);}if(p.y>y1-r){p.y=y1-r;p.vy=-Math.abs(p.vy);}});}
+  P.forEach(function(p,i){var nm=id+"_"+i,m=p.tr.length-1;css+="@keyframes "+nm+"{";p.tr.forEach(function(c,k){css+=(k/m*100).toFixed(2)+"%{transform:translate("+c[0].toFixed(1)+"px,"+c[1].toFixed(1)+"px)}";});css+="}";
+    o+='<g style="--d:'+d+'s;animation:'+nm+' '+T+'s linear both;animation-delay:calc(var(--d,0s) - var(--t,0s))"><circle cx="0" cy="0" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.3"/></g>';});
+  return G(d,'<style>'+css+'</style>'+o);
+}
+function box4i(x,y,w,h,t,r,n,col,seed,T){return G(t,'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" style="fill:#EAF3FA;fill-opacity:.55;stroke:var(--ink);stroke-width:3"/>')+ipm(x+5,y+5,x+w-5,y+h-5,n,r,col,t,seed,T);}
 var R4=[
 {d:6,caps:[[0,"理論化学の第4回は、理想気体と実在気体です。発展的な内容です。理想気体からの、ずれを考えます。"]],svg:title1("理想気体と実在気体【発展】")},
 /* 1 理想気体とは */
@@ -8,7 +32,7 @@ var R4=[
  svg:function(){var o="";
   o+=box4(30,56,360,190,.6,3,9,GB1,60)+tc12(210,272,"理想気体(仮想の気体)",.8,15,INK13);
   o+=ko(50,chip17(430,60,340,40,"① 分子自身の大きさが ない",12,GB1,15)+chip17(430,114,340,40,"② 分子間力が はたらかない",26,GB1,15)+G(38,'<rect x="430" y="176" width="340" height="70" rx="12" class="card"/>')+tc12(600,220,"PV = nRT",38.2,28,OR13));
-  o+=G(50,box4(430,56,340,190,50,10,7,GC1,50))+G(50.2,tc12(600,272,"実在気体(大きさ・分子間力あり)",50.2,15,INK13));
+  o+=G(50,box4i(430,56,340,190,50,10,7,GC1,11,16))+G(50.2,tc12(600,272,"実在気体(大きさ・分子間力あり)",50.2,15,INK13));
   o+=pill13(110,294,580,"理想気体は、計算を簡単にするための、モデル",58,15,OR13);
   return o;}},
 /* 2 圧縮因子Z */
@@ -28,7 +52,7 @@ var R4=[
   o+=G(5,tc12(200,46,"① 分子の体積",5.2,17,BL13))+box4(30,58,340,170,5.4,12,9,GB1,45);
   o+=G(14,'<rect x="30" y="236" width="340" height="40" rx="12" style="fill:'+BL13+';fill-opacity:.12;stroke:'+BL13+';stroke-width:1.6"/>')+tc12(200,262,"動ける空間 V − (分子の体積)",14.2,14.5,BL13);
   o+=G(22,tc12(200,302,"圧力が 高くなる → Z > 1",22.2,16,BL13));
-  o+=G(40,tc12(590,46,"② 分子間力",40.2,17,OR13))+box4(420,58,340,170,40.4,8,8,GC1,45);
+  o+=G(40,tc12(590,46,"② 分子間力",40.2,17,OR13))+box4i(420,58,340,170,40.4,8,8,GC1,5,38);
   o+=G(48,'<rect x="420" y="236" width="340" height="40" rx="12" style="fill:'+OR13+';fill-opacity:.12;stroke:'+OR13+';stroke-width:1.6"/>')+tc12(590,262,"引き合うので 壁を押す力が 弱まる",48.2,14.5,OR13);
   o+=G(54,tc12(590,302,"圧力が 低くなる → Z < 1",54.2,16,OR13));
   return o;}},

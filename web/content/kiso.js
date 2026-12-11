@@ -4675,9 +4675,19 @@ function dvParts(s){s=s.replace(/\s*÷\s*/g," ÷ ");var out=[],g=0;
   var nu=L.slice(st).trim(),de=R.slice(0,en).trim(),un=function(v){if(v[0]==="("&&v[v.length-1]===")"){var d=0,j;for(j=0;j<v.length-1;j++){if(v[j]==="(")d++;else if(v[j]===")")d--;if(!d)return v;}return v.slice(1,-1);}return v;};
   if(!nu||!de)return null;var pre=L.slice(0,st).replace(/\s+$/,"");if(pre)out.push(pre);out.push([un(nu),un(de)]);s=R.slice(en).replace(/^\s+/,"");}
  if(s)out.push(s);return out;}
+/* 式の「/」も分数にする(単位どうしの g/mol・mol/L などはそのまま) */
+var UNL=/(mol|g|kg|mg|L|mL|dL|J|kJ|K|s|min|h|Pa|hPa|kPa|m|cm|mm|cm³|m³|dm³|℃|個|分子|粒子|W|A|C|V·s)$/,UNR=/^(mol|g|kg|mg|L|mL|dL|J|kJ|K|s|min|h|Pa|m|cm|mm|cm³|m³|dm³|個|\([^)]*·)/;
+function slParts(s){
+ if(s.indexOf("/")<0)return null;
+ s=s.replace(/\s+\/\s+/g," ÷ ");var out=[],re=/([^\s(÷]+)\/([^\s)÷,、。]+)/g,m,last=0,hit=false;
+ while((m=re.exec(s))){var L=m[1],R=m[2];if(/^https?:/.test(L)||(UNL.test(L)&&UNR.test(R)))continue;
+  hit=true;var pre=s.slice(last,m.index);if(pre)out.push(pre);out.push([L.replace(/^\((.*)\)$/,"$1"),R.replace(/^\((.*)\)$/,"$1")]);last=m.index+m[0].length;}
+ if(!hit&&s.indexOf("÷")<0)return null;if(last<s.length)out.push(s.slice(last));
+ var res=[];out.forEach(function(q){if(typeof q!=="string"){res.push(q);return;}if(q.indexOf("÷")>=0){var P=dvParts(q);if(P){res.push.apply(res,P);return;}}res.push(q);});
+ return res;}
 var tt_0=tt;
-tt=function(x,y,s,d,sz,cls,an){if(typeof s!=="string"||s.indexOf("÷")<0||s.length>70||s.indexOf("<")>=0)return tt_0(x,y,s,d,sz,cls,an);
- var P=dvParts(s);if(!P)return tt_0(x,y,s,d,sz,cls,an);sz=sz||22;cls=cls||"nm";var f=sz*.86,W=0,ws=[],o="",col=cls==="hv"?"var(--accent)":"var(--ink)",cy=y-sz*.34;
+tt=function(x,y,s,d,sz,cls,an){if(typeof s!=="string"||(s.indexOf("÷")<0&&s.indexOf("/")<0)||s.length>70||s.indexOf("<")>=0)return tt_0(x,y,s,d,sz,cls,an);
+ var P=s.indexOf("/")>=0?slParts(s):dvParts(s);if(!P)return tt_0(x,y,s,d,sz,cls,an);sz=sz||22;cls=cls||"nm";var f=sz*.86,W=0,ws=[],o="",col=cls==="hv"?"var(--accent)":"var(--ink)",cy=y-sz*.34;
  P.forEach(function(q){var w=typeof q==="string"?wl12(q,sz):Math.max(wl12(q[0],f),wl12(q[1],f))+8;ws.push(w);W+=w+5;});W-=5;
  var X=an==="start"||an===false?x:an==="end"?x-W:x-W/2;
  P.forEach(function(q,i){if(typeof q==="string")o+=tt_0(X,y,q,d,sz,cls,"start");else{var c=X+ws[i]/2;o+=G(d,'<line x1="'+X.toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+(X+ws[i]).toFixed(1)+'" y2="'+cy.toFixed(1)+'" style="stroke:'+col+';stroke-width:1.5" data-dv="1"/>')+tt_0(c,cy-3.5,q[0],d,f,cls)+tt_0(c,cy+f*.92,q[1],d,f,cls);}X+=ws[i]+5;});return o;};
