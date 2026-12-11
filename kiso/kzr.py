@@ -3,26 +3,31 @@ import re,os,json,base64,subprocess,glob
 R='/home/claude/chem-visual-lecture/'
 PD=R+'kyozai/riron/'
 def key(n): return str(n).replace('補','s')
-def lessons():
+SETS=[('riron','r','理論化学'),('muki','m','無機化学')]
+def lessons(PD=PD,L='r'):
     ks=set()
-    for f in glob.glob(PD+'wsr*.pdf'):
-        ks.add(re.match(r'wsr(.+)\.pdf',os.path.basename(f)).group(1))
+    for f in glob.glob(PD+'ws'+L+'*.pdf'):
+        ks.add(re.match(r'ws'+L+r'(.+)\.pdf',os.path.basename(f)).group(1))
     return sorted(ks,key=lambda k:(int(re.sub(r'\D','',k)),k.startswith('s')))
 def meta_and_pack():
-    items=[];local={};pack={}
-    for k in lessons():
-        for pre,fn,lab in (('rw','wsr','ワーク'),('ra','ansr','解答')):
-            p=PD+fn+k+'.pdf'
-            if not os.path.exists(p):continue
-            pg=int(re.search(r'Pages:\s+(\d+)',subprocess.check_output(['pdfinfo',p]).decode()).group(1))
-            b=base64.b64encode(open(p,'rb').read()).decode()
-            ch=[b[i:i+500000] for i in range(0,len(b),500000)]
-            nm=('補'+k[1:]) if k.startswith('s') else '第'+k+'回'
-            kid=pre+k
-            for i,c in enumerate(ch):pack['kz%s_%d'%(kid,i)]={'d':c}
-            local[kid]=b
-            items.append('%s:{t:"理論化学 %s",p:%d,c:%d,k:%s,f:%s}'%(json.dumps(kid),nm,pg,len(ch),json.dumps(lab,ensure_ascii=False),json.dumps('理論化学_%s_%s.pdf'%(nm,lab),ensure_ascii=False)))
-    return 'BOOKS[1].kz={'+','.join(items)+'};',local,pack
+    local={};pack={};out=''
+    for bid,L,BN in SETS:
+        PDx=R+'kyozai/'+bid+'/';items=[]
+        if not os.path.isdir(PDx):continue
+        for k in lessons(PDx,L):
+            for pre,fn,lab in ((L+'w','ws'+L,'ワーク'),(L+'a','ans'+L,'解答')):
+                p=PDx+fn+k+'.pdf'
+                if not os.path.exists(p):continue
+                pg=int(re.search(r'Pages:\s+(\d+)',subprocess.check_output(['pdfinfo',p]).decode()).group(1))
+                b=base64.b64encode(open(p,'rb').read()).decode()
+                ch=[b[i:i+500000] for i in range(0,len(b),500000)]
+                nm=('補'+k[1:]) if k.startswith('s') else '第'+k+'回'
+                kid=pre+k
+                for i,c in enumerate(ch):pack['kz%s_%d'%(kid,i)]={'d':c}
+                local[kid]=b
+                items.append('%s:{t:"%s %s",p:%d,c:%d,k:%s,f:%s}'%(json.dumps(kid),BN,nm,pg,len(ch),json.dumps(lab,ensure_ascii=False),json.dumps('%s_%s_%s.pdf'%(BN,nm,lab),ensure_ascii=False)))
+        out+='(function(){var b=BOOKS.filter(function(x){return x.id==="%s";})[0];if(b)b.kz={'%bid+','.join(items)+'};})();'
+    return out,local,pack
 SHOW=r'''function kzM(n){return (BOOKS[0].kz&&BOOKS[0].kz[n])||(BOOKS[1].kz&&BOOKS[1].kz[n])||{};}
 function kzSec(CH,kz,pre,all){
   return CH.map(function(c){
@@ -81,6 +86,6 @@ if __name__=='__main__':
     s+='\n/*EXP*/window.CHAL=CHAL;window.SHIRYO=SHIRYO;/*EXPend*/\n'
     open(p,'w',encoding='utf8').write(s)
     kp=R+'web/content/kyozai.pack';d=json.load(open(kp))
-    for k in [k for k in d if re.match(r'kz(rw|ra)',k)]:del d[k]
+    for k in [k for k in d if re.match(r'kz(rw|ra|mw|ma|yw|ya)',k)]:del d[k]
     d.update(pack);json.dump(d,open(kp,'w'))
     print('KZR ok',len(local),'pdfs; pack docs',len(pack))

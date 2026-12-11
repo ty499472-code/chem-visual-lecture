@@ -808,7 +808,9 @@ function showHome(){
     n.innerHTML='<h2>お知らせ</h2>'+items.slice(0,5).map(one).join("")+(items.length>5?'<details><summary>これまでのお知らせ('+(items.length-5)+'件)</summary>'+items.slice(5).map(one).join("")+'</details>':'');
     n.style.display="block";});}catch(e){}
 }
-function kzM(n){return (BOOKS[0].kz&&BOOKS[0].kz[n])||(BOOKS[1].kz&&BOOKS[1].kz[n])||{};}
+function kzM(n){for(var i=0;i<BOOKS.length;i++)if(BOOKS[i].kz&&BOOKS[i].kz[n])return BOOKS[i].kz[n];return {};}
+function kzBk(id){return BOOKS.filter(function(x){return x.id===id;})[0]||{};}
+function kzSup(CH,after,row){return CH.map(function(c){var p=c.pages.slice(),i;for(i=0;i<p.length;i++)if(p[i][0]===after){if(!p.some(function(q){return q[0]===row[0];}))p.splice(i+1,0,row);break;}return {roman:c.roman,title:c.title,pages:p};});}
 function kzSec(CH,kz,pre,all,bk){
   return CH.map(function(c){
     var rows=c.pages.filter(function(p){return all?true:typeof p[0]==="number";}),W=[],A=[];
@@ -824,9 +826,10 @@ function kzSec(CH,kz,pre,all,bk){
 }
 function showKyozai(){
   cancelAnimationFrame(S.raf);S.playing=false;S.view="kyozai";document.body.setAttribute("data-v","kyozai");
-  var h='<main class="wrap"><header class="mast"><div><p class="eyebrow-h">大学受験 化学 ・ 化学基礎 / 理論化学</p><h1>教材</h1><p class="lead">各回のPDF教材です。「ワーク」は、表が穴埋めプリント、裏が類題の、A4 表裏1枚です。「解答」は別のPDFです。ボタンを押すと中身を表示します。確かめてからダウンロードしてください。章ごとにまとめてダウンロードもできます。</p></div></header><div id="kzmsg" class="kzmsg"></div>';
+  var h='<main class="wrap"><header class="mast"><div><p class="eyebrow-h">大学受験 化学 ・ 化学基礎 / 理論化学 / 無機化学</p><h1>教材</h1><p class="lead">各回のPDF教材です。「ワーク」は、表が穴埋めプリント、裏が類題の、A4 表裏1枚です。「解答」は別のPDFです。ボタンを押すと中身を表示します。確かめてからダウンロードしてください。章ごとにまとめてダウンロードもできます。</p></div></header><div id="kzmsg" class="kzmsg"></div>';
   h+='<h2 class="kzbook" style="margin:18px 0 6px;font-size:22px">化学基礎</h2>'+kzSec(CH_K,BOOKS[0].kz||{},"",false,"化学基礎");
   h+='<h2 class="kzbook" style="margin:28px 0 6px;font-size:22px">理論化学</h2>'+kzSec(CH_R,BOOKS[1].kz||{},"r",true,"理論化学");
+  if(typeof CH_M!=="undefined")h+='<h2 class="kzbook" style="margin:28px 0 6px;font-size:22px">無機化学</h2>'+kzSec(kzSup(CH_M,12,["補12","キレートと EDTA【発展】",0]),kzBk("muki").kz||{},"m",true,"無機化学");
   $("#app").innerHTML=h+'<p class="foot">ダウンロードしたPDFには、ご購入者のメールアドレスが透かしで入ります。無断での転載・再配布はご遠慮ください。</p></main>';
   window.scrollTo(0,0);
 }
