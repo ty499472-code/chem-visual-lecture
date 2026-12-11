@@ -35,7 +35,7 @@ for(const n of Object.keys(W).map(Number)){
   const D=Object.assign({},W[n]);D.p=X.PICK[n].map(i=>W[n].p[i]);D.dr=X.DR[n];let k=0;const ans=[];const secAns=[];
   const fill=s=>s.replace(/\{\{(.+?)\}\}/g,(m,a)=>{const i=k++;ans.push(a);const w=Math.max(5.4,strip(a).length*1.5+1.8);return '<span class="bl" style="width:'+w.toFixed(1)+'em"><i>'+cn(i)+'</i></span>';});
   const front=D.sec.map(s=>'<div class="sec">'+s.h+'</div><ol>'+s.items.map(t=>'<li class="it">'+fill(t)+'</li>').join('')+'</ol>').join('');
-  const hd=(sub)=>'<div class="hd"><div><div class="e">大学受験 理論化学 ・ 化学 ビジュアル講義 ワークシート</div><h1'+(D.title.length>9?' style="font-size:14.5pt"':'')+'>第'+n+'回 '+D.title+'<small>'+sub+'</small></h1></div><div class="nm">組<span class="s1"></span>番<span class="s1"></span>名前<span class="s2"></span></div></div>';
+  const hd=(sub)=>'<div class="hd"><div><div class="e">大学受験 理論化学 ・ 化学 ビジュアル講義 ワークシート</div><h1'+(D.title.length>11?' style="font-size:12.5pt"':D.title.length>9?' style="font-size:14.5pt"':'')+'>第'+n+'回 '+D.title+'<small>'+sub+'</small></h1></div><div class="nm">組<span class="s1"></span>番<span class="s1"></span>名前<span class="s2"></span></div></div>';
   const ft=(s)=>'<div class="ft">理論化学 第'+n+'回「'+D.title+'」 ― '+s+'</div>';
   const drill='<div class="dh">ドリル(反復練習) <span>短い答えを、すばやく書こう</span></div><div class="dg">'+D.dr.map((d,j)=>'<div class="dc"><div class="dq"><b>'+(j+1)+'</b>'+d[0]+'</div><div class="dl"></div></div>').join('')+'</div>';
   const back='<div class="top">'+drill+'</div><div class="bot"><div class="dh">文章題・計算問題</div>'+D.p.map((q,j)=>'<div class="pb"><div class="q"><span class="no">問'+(j+1)+'</span>'+q.q+'</div><div class="sp"></div></div>').join('')+'</div>';

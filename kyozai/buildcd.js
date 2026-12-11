@@ -38,7 +38,7 @@ const b=await chromium.launch();
 for(const key of Object.keys(C)){
   if(only.length&&!only.includes(key))continue;
   const D=C[key],n=key.slice(1).replace(/^s/,'補'),lab=/^補/.test(n)?n:'第'+n+'回';
-  const hd=(sub)=>'<div class="hd"><div><div class="e">大学受験 '+D.book+' ・ 化学 ビジュアル講義 ワークシート</div><h1'+(D.title.length>9?' style="font-size:14.5pt"':'')+'>'+lab+' '+D.title+'<small>'+sub+'</small></h1></div><div class="nm">組<span class="s1"></span>番<span class="s1"></span>名前<span class="s2"></span></div></div>';
+  const hd=(sub)=>'<div class="hd"><div><div class="e">大学受験 '+D.book+' ・ 化学 ビジュアル講義 ワークシート</div><h1'+(D.title.length>11?' style="font-size:11.5pt"':D.title.length>9?' style="font-size:14.5pt"':'')+'>'+lab+' '+D.title+'<small>'+sub+'</small></h1></div><div class="nm">組<span class="s1"></span>番<span class="s1"></span>名前<span class="s2"></span></div></div>';
   const ft=(s)=>'<div class="ft">'+D.book+' '+lab+'「'+D.title+'」 ― '+s+'</div>';
   const grp=(g,gi)=>'<div class="gh"><b>'+(gi+1)+'</b><span>'+g.h+'</span></div><div class="gg" style="grid-template-columns:repeat('+g.c+',1fr)">'+g.q.map((q,qi)=>'<div class="gi"><div class="q"><i>('+(qi+1)+')</i>'+q[0]+'</div><div class="ln"></div></div>').join('')+'</div>';
   const pageH=(gs,first,last)=>'<div class="pg">'+hd('計算ドリル')+(first?'<div style="font-size:9pt;color:#586A6F;margin-bottom:2pt">同じ型の問題をくり返して、計算と化学式に慣れよう。</div>'+(D.note?'<div class="note">'+D.note+'</div>':''):'')+gs.map(x=>grp(x[0],x[1])).join('')+ft('計算ドリル')+'</div>';
