@@ -1,14 +1,30 @@
 /* ========== 理論化学 第10回 浸透圧とコロイド ========== */
 function cd10(x,y,w,h,t){return G(t,'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="12" class="card"/>');}
-function sg10(x,y,r,s,t){return G(t,'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:#B9C4D6;stroke:var(--ink);stroke-width:1.5"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" style="font:700 '+Math.round(r*1.2)+'px var(--sans);fill:var(--ink)">'+s+'</text>');}
+function sg10(x,y,r,s,t){return G(t,'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:#B9C4D6;stroke:var(--ink);stroke-width:1.5"/>'+(s==="−"?'<rect x="'+(x-r*.5)+'" y="'+(y-r*.11)+'" width="'+r+'" height="'+(r*.22)+'" style="fill:rgb(20,24,32)"/>':s?'<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" style="font:800 '+Math.round(r*1.2)+'px var(--sans);fill:rgb(20,24,32)">'+s+'</text>':''));}
 /* U字管: 中心 x=200、曲がりの中心 y=220、外半径 80・内半径 40(腕は x 120〜160 と 240〜280)。lL・lR は左右の液面 y。
    左(純水)と右(溶液)は、底の真ん中の半透膜(x=200)で分かれる */
 function ut10(lL,lR){var o='';
   o+='<path d="M120 '+lL+' V220 A80 80 0 0 0 200 300 V260 A40 40 0 0 1 160 220 V'+lL+' Z" style="fill:#CFE6F5;fill-opacity:.78"/>';
   o+='<path d="M280 '+lR+' V220 A80 80 0 0 1 200 300 V260 A40 40 0 0 0 240 220 V'+lR+' Z" style="fill:#F6DDBF;fill-opacity:.85"/>';
-  o+='<path d="M120 60 V220 A80 80 0 0 0 280 220 V60 M160 60 V220 A40 40 0 0 1 240 220 V60" style="fill:none;stroke:var(--ink);stroke-width:2.6"/>';
+  o+='<path d="M120 60 V220 A80 80 0 0 0 280 220 V60 M160 60 V220 A40 40 0 0 0 240 220 V60" style="fill:none;stroke:var(--ink);stroke-width:2.6"/>';
   o+='<path d="M200 258 V302" style="stroke:'+TL13+';stroke-width:4;stroke-dasharray:4 3"/>';
   return o;}
+/* a〜b 秒だけ見える */
+function W10(a,b,inner){return '<g style="opacity:0;animation:trwin '+(b-a).toFixed(2)+'s linear;animation-delay:calc('+a.toFixed(2)+'s - var(--t,0s))">'+inner+'</g>';}
+var W10CSS='<style>@keyframes trwin{from{opacity:1}to{opacity:1}}</style>';
+/* 大きなビーカー(x0〜x1、液面 yl、底 yb) */
+function bkr10(x0,x1,yl,yb){return '<path d="M'+(x0-6)+' 66 Q'+x0+' 66 '+x0+' 74 V'+(yb-10)+' Q'+x0+' '+yb+' '+(x0+10)+' '+yb+' H'+(x1-10)+' Q'+x1+' '+yb+' '+x1+' '+(yb-10)+' V66" style="fill:none;stroke:#DDE5F0;stroke-width:2.6"/>'+
+ '<path d="M'+(x0+1.5)+' '+yl+' H'+(x1-1.5)+' V'+(yb-10)+' Q'+(x1-1.5)+' '+(yb-1.5)+' '+(x1-10)+' '+(yb-1.5)+' H'+(x0+10)+' Q'+(x0+1.5)+' '+(yb-1.5)+' '+(x0+1.5)+' '+(yb-10)+' Z" style="fill:rgb(120,170,215);fill-opacity:.28"/>'+
+ [100,140,180,220].map(function(y){return '<path d="M'+(x1-18)+' '+y+' H'+(x1-4)+'" style="stroke:#DDE5F0;stroke-width:1.2"/>';}).join("");}
+/* コロイド粒子(疎水: 茶色に −) */
+function cp10(x,y,r,col,lab){var c='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.2"/>';
+ /* − は文字ではなく濃い横棒で描く(球の陰影や色の自動調整で見えなくならないように) */
+ if(lab==="−")c+='<rect x="'+(x-r*.5).toFixed(1)+'" y="'+(y-r*.11).toFixed(1)+'" width="'+(r).toFixed(1)+'" height="'+(r*.22).toFixed(1)+'" rx="'+(r*.08).toFixed(1)+'" style="fill:rgb(20,24,32)"/>';
+ else if(lab)c+='<text x="'+x.toFixed(1)+'" y="'+(y+r*.42).toFixed(1)+'" text-anchor="middle" style="font:800 '+Math.round(r*1.25)+'px var(--sans);fill:rgb(20,24,32)">'+lab+'</text>';return c;}
+/* 陽イオン(小さい橙の球に価数) */
+function ci10(x,y,r,lab){var c=lab==="−"?"#C9A8FF":"#F5D547";return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" style="fill:'+c+';stroke:var(--ink);stroke-width:1"/><text x="'+x.toFixed(1)+'" y="'+(y+r*.4).toFixed(1)+'" text-anchor="middle" style="font:800 '+Math.round(r*1.05)+'px var(--sans);fill:rgb(20,24,32)">'+lab+'</text>';}
+function rn10(i,k){var v=Math.sin(i*12.9898+k*78.233)*43758.5453;return v-Math.floor(v);}
+function ez10(u){u=Math.max(0,Math.min(1,u));return u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;}
 var R10=[
 {d:6,caps:[[0,"理論化学の第10回は、浸透圧とコロイドです。溶液の、もう1つの性質と、粒子が大きい、コロイドを考えます。"]],svg:title1("浸透圧とコロイド")},
 /* 1 浸透圧 */
@@ -90,41 +106,72 @@ var R10=[
   [[556,272],[562,298],[454,286]].forEach(function(p,k){o+=sd8(p[0],p[1],3.5,BL13,48+k*.2);});
   o+=G(48,'<path d="M544 282 H556" style="stroke:'+BL13+';stroke-width:2.4"/>')+tc12(510,252,"セロハン",44.6,11,INK13)+tt(680,262,"小さいイオンや分子だけ",48.4,12.5,"nm")+tt(680,282,"膜を通って外へ出る",48.6,12.5,"nm")+tt(680,306,"コロイド粒子は残る",49,12,"cl");
   return o;}},
-/* 6 凝析 */
-{d:52,caps:[[0,"水酸化鉄や粘土のコロイド粒子は、水との結びつきが弱く、疎水コロイドといいます。"],[10,"粒子は、同じ符号の電気を帯びて、反発しあうので、集まらず、安定しています。"],[20,"少量の電解質を加えると、粒子の電荷が、打ち消され、集まって沈みます。これを、凝析といいます。"],[34,"凝析させる力は、粒子と、反対の符号で、価数が大きいイオンほど、強くなります。負のコロイドでは、アルミニウムイオンが、いちばん強く、次にカルシウムイオン、ナトリウムイオンの順です。"]],
- svg:function(){var o="";
-  o+=bk8(40,96,150,160,.72,.6)+tc12(115,282,"加える前",.8,14,INK13);
-  [[80,150],[150,160],[96,206],[160,220]].forEach(function(p,k){o+=sg10(p[0],p[1],14,"−",1+k*.2);});
-  o+=G(10,'<path d="M88 150 H138 M104 206 H150" style="stroke:'+RD13+';stroke-width:2;stroke-dasharray:3 3"/>')+tt(115,92,"反発して 安定",10,13,"hv");
-  o+=G(20,'<path d="M200 170 H228 M220 162 L230 170 L220 178" style="fill:none;stroke:var(--ink);stroke-width:2.6"/>');
-  o+=bk8(240,96,150,160,.72,20)+tc12(315,282,"電解質を加える",20.2,14,INK13);
-  [[290,224],[316,224],[342,224],[303,200],[329,200]].forEach(function(p,k){o+=sg10(p[0],p[1],12,"−",21+k*.1);});
-  [[296,214],[322,214],[316,236],[342,212]].forEach(function(p,k){o+=ion(p[0],p[1],7,"",OR13,22+k*.1,9);});
-  o+=tt(315,92,"沈む(凝析)",24,13,"hv");
+/* 6 凝析(大きなビーカー 1 つ。反発はアップで、沈むようすは元の大きさで。Na⁺ はたくさん・ゆっくり、Al³⁺ は少し・すばやく) */
+{d:66,caps:[[0,"水酸化鉄や粘土のコロイド粒子は、水との結びつきが弱く、疎水コロイドといいます。"],[8,"ここでは、負の電気を帯びた、粘土のコロイドで考えます。拡大すると、どの粒子も同じ負の電気を帯びていて、反発しあうので、集まらず沈みません。"],[22,"少量の電解質を加えると、陽イオンが、粒子の負の電荷を打ち消し、粒子が集まって沈みます。これを凝析といいます。"],[30,"1価のナトリウムイオンでは、たくさん加えても、なかなか沈みません。"],[44,"3価のアルミニウムイオンなら、少し加えるだけで、すばやく沈みます。反対の符号で、価数が大きいイオンほど、凝析させる力が強いのです。負のコロイドでは、Al³⁺ > Ca²⁺ > Na⁺ の順です。"]],
+ svg:function(){var o=W10CSS,i,k,BR="#C08A5A",X0=40,X1=380,YL=104,YB=312;
+  var P=[];for(i=0;i<26;i++)P.push([X0+24+rn10(i,1)*(X1-X0-48),YL+20+rn10(i,2)*(YB-YL-48)]);
+  /* 沈んだあとの位置(底にかたまる) */
+  var Q=P.map(function(p,i){var c=i%5;return [X0+60+c*62+((i*13)%26)-13,YB-14-Math.floor(i/5)*7-((i*7)%10)];});
+  o+=G(.4,bkr10(X0,X1,YL,YB));
+  function scene(u,ions,lab,tag){var g='';P.forEach(function(p,i){var v=ez10(u*1.25-(i%7)*.05);g+=cp10(p[0]+(Q[i][0]-p[0])*v,p[1]+(Q[i][1]-p[1])*v,8.5,BR,"−");});
+   ions.forEach(function(q){g+=ci10(q[0],q[1],q[3],q[2]);});if(lab)g+='<text x="'+((X0+X1)/2)+'" y="92" text-anchor="middle" style="font:800 15px var(--sans);fill:'+OR13+'">'+lab+'</text>';return g;}
+  /* ① 散らばって安定 */
+  o+=W10(0,8.2,scene(0,[],""))+W10(0,8.2,tc12(210,92,"疎水コロイド(粘土)",0,15,INK13));
+  /* ② 拡大して反発を見せる */
+  var Z='<rect x="'+(X0+4)+'" y="'+(YL+4)+'" width="'+(X1-X0-8)+'" height="'+(YB-YL-12)+'" rx="12" style="fill:rgb(20,34,64)"/>';
+  [[110,170],[290,170],[200,262]].forEach(function(p){Z+=cp10(p[0],p[1],34,BR,"−");});
+  Z+='<path d="M148 170 H252 M232 230 L166 198 M168 230 L234 198" style="stroke:'+RD13+';stroke-width:2.4;stroke-dasharray:5 4"/>';
+  Z+='<path d="M148 170 l10 -6 v12 z M252 170 l-10 -6 v12 z" style="fill:'+RD13+'"/>';
+  Z+='<text x="210" y="132" text-anchor="middle" style="font:800 16px var(--sans);fill:'+RD13+'">同じ − どうしで反発</text>';
+  o+=W10(8.2,21.6,scene(0,[],"")+Z+tc12(210,92,"拡大",0,15,"#FFD166"));
+  /* ③ Na⁺ をたくさん、ゆっくり */
+  var N=14,a0=22,a1=43.6;
+  for(k=0;k<=N;k++){var u=k/N,ions=[],m;for(m=0;m<Math.round(u*30);m++){var yy=Math.min(YL+20+((m*53)%170)+ (k-m/30*N)*6,YB-26);ions.push([X0+24+rn10(m,5)*(X1-X0-48),YL+12+rn10(m,6)*186,"+",6]);}
+   o+=W10(a0+(a1-a0)*k/(N+1),a0+(a1-a0)*(k+1)/(N+1),scene(u*.45,ions,"Na⁺(1価)をたくさん → ゆっくり"));}
+  o+=W10(a0,a1,'<path d="M206 40 V60 M196 40 H216 M200 60 L206 70 L212 60" style="fill:none;stroke:#DDE5F0;stroke-width:2.4"/>');
+  /* ④ Al³⁺ を少し、すばやく */
+  var N2=10,b0=43.6,b1=52;
+  for(k=0;k<=N2;k++){var u2=k/N2,io2=[];for(m=0;m<5;m++)io2.push([X0+60+m*60,Math.min(YL+10+u2*160+m*8,YB-30),"3+",8.5]);
+   o+=W10(b0+(b1-b0)*k/(N2+1),k===N2?999:b0+(b1-b0)*(k+1)/(N2+1),scene(u2,io2,"Al³⁺(3価)を少し → すばやく沈む"));}
+  o+=W10(b0,999,'<path d="M206 40 V60 M196 40 H216 M200 60 L206 70 L212 60" style="fill:none;stroke:#DDE5F0;stroke-width:2.4"/>');
+  /* 右のカード */
   o+=cd10(420,54,356,76,.8)+tt(436,84,"疎水コロイド",1,16,"nm","start")+tt(436,112,"水との結びつきが弱い(水酸化鉄・粘土)",1.3,12.5,"cl","start");
-  o+=cd10(420,142,356,76,20)+tt(436,172,"凝析",20.2,16,"nm","start")+tt(436,200,"少量の電解質で 沈殿する",20.5,13,"cl","start");
-  o+=G(34,'<rect x="420" y="230" width="356" height="92" rx="12" style="fill:'+OR13+';fill-opacity:.14;stroke:'+OR13+';stroke-width:1.8"/>')+tt(438,260,"反対符号で 価数が大きいほど 有効",34.2,14,"nm","start")+tt(438,296,"負コロイド: Al³⁺ > Ca²⁺ > Na⁺",38,17,"hv","start");
+  o+=cd10(420,142,356,76,22)+tt(436,172,"凝析",22.2,16,"nm","start")+tt(436,200,"少量の電解質で 集まって沈む",22.5,13,"cl","start");
+  o+=G(44,'<rect x="420" y="230" width="356" height="92" rx="12" style="fill:'+OR13+';fill-opacity:.14;stroke:'+OR13+';stroke-width:1.8"/>')+tt(438,260,"反対符号で 価数が大きいほど 有効",44.2,14,"nm","start")+tt(438,296,"負コロイド: Al³⁺ > Ca²⁺ > Na⁺",46,17,"hv","start");
   return o;}},
-/* 7 塩析と保護コロイド */
-{d:56,caps:[[0,"ゼラチンやデンプン、タンパク質のコロイドは、水と結びつきやすく、親水コロイドといいます。"],[10,"粒子のまわりに、水分子が、集まっているので、少量の電解質では、沈みません。"],[18,"多量の電解質を加えると、水分子が、奪われて、沈みます。これを、塩析といいます。"],[30,"疎水コロイドに、親水コロイドを加えると、まわりを包んで、凝析しにくくなります。このときの、親水コロイドを、保護コロイドといいます。"],[44,"覚え方は、「親の応援で、行政訴訟」。親水コロイドは、塩析。凝析するのは、疎水コロイド、です。"]],
- svg:function(){var o="",i;
-  o+=cd10(24,54,372,134,.6)+tt(40,82,"親水コロイド",.8,15,"nm","start");
-  o+=G(2,'<circle cx="110" cy="136" r="26" style="fill:#B9C4D6;stroke:var(--ink);stroke-width:1.6"/><circle cx="110" cy="136" r="44" style="fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 3"/>');
-  for(i=0;i<8;i++)o+=sd8((110+44*Math.cos(i*Math.PI/4)).toFixed(1),(136+44*Math.sin(i*Math.PI/4)).toFixed(1),5,BL13,3+i*.1);
-  o+=tt(110,198,"",3,12,"nm");o+=G(3,'<rect x="0" y="0" width="0" height="0"/>');
-  o+=G(18,'<path d="M170 136 H206 M198 128 L208 136 L198 144" style="fill:none;stroke:var(--ink);stroke-width:2.6"/>')+tt(186,112,"多量の電解質",18,12,"hv");
-  [[250,150],[290,150],[270,128],[270,172]].forEach(function(p,k){o+=sg10(p[0],p[1],14,"",19+k*.1);});
-  [[236,118],[308,120],[236,176],[310,176],[272,100]].forEach(function(p,k){o+=ion(p[0],p[1],8,k%2?"+":"−",k%2?OR13:BL13,20+k*.1,10);});
-  o+=tt(350,150,"沈殿",22,14,"hv","end");
-  o+=cd10(24,200,372,128,30)+tt(40,228,"保護コロイド",30.2,15,"nm","start");
-  [[78,278],[130,290],[102,252]].forEach(function(p,k){o+=G(31+k*.1,'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="22" style="fill:#6FB58A;fill-opacity:.5;stroke:none"/>')+sg10(p[0],p[1],12,"−",31.2+k*.1);});
-  o+=tt(250,262,"親水コロイドが",32,12.5,"nm")+tt(250,282,"疎水コロイドを包む",32.2,12.5,"nm")+tt(250,308,"→ 凝析しにくい",36,13,"hv");
+/* 7 塩析と保護コロイド(大きなビーカー 1 つ。水和はアップで、塩析は元の大きさで) */
+{d:56,caps:[[0,"ゼラチンやデンプン、タンパク質のコロイドは、水と結びつきやすく、親水コロイドといいます。"],[10,"拡大すると、粒子のまわりに、水分子がたくさんついています。このため、少量の電解質では沈みません。"],[18,"多量の電解質を加えると、イオンに水分子を奪われて、粒子が集まり沈みます。これを塩析といいます。"],[30,"疎水コロイドに、親水コロイドを加えると、まわりを包んで、凝析しにくくなります。このときの、親水コロイドを、保護コロイドといいます。"],[44,"覚え方は、「親の応援で、行政訴訟」。親水コロイドは、塩析。凝析するのは、疎水コロイド、です。"]],
+ svg:function(){var o=W10CSS,i,k,GN="#7CC79A",X0=40,X1=380,YL=104,YB=312;
+  var P=[];for(i=0;i<14;i++)P.push([X0+34+rn10(i,3)*(X1-X0-68),YL+30+rn10(i,4)*(YB-YL-66)]);
+  var Q=P.map(function(p,i){var c=i%4;return [X0+80+c*62+((i*11)%22)-11,YB-18-Math.floor(i/4)*14];});
+  o+=G(.4,bkr10(X0,X1,YL,YB));
+  function hyd(x,y,r,n,a){var g='';for(var j=0;j<n;j++){var t=j*2*Math.PI/n;g+='<circle cx="'+(x+r*Math.cos(t)).toFixed(1)+'" cy="'+(y+r*Math.sin(t)).toFixed(1)+'" r="3" style="fill:'+BL13+';fill-opacity:'+a+'"/>';}return g;}
+  function scene(u,ions){var g='';P.forEach(function(p,i){var v=ez10(u*1.3-(i%5)*.06),x=p[0]+(Q[i][0]-p[0])*v,y=p[1]+(Q[i][1]-p[1])*v;g+=hyd(x,y,17,8,Math.max(0,1-u*1.6))+cp10(x,y,11,GN,"");});
+   ions.forEach(function(q){g+=ci10(q[0],q[1],6,q[2]);});return g;}
+  /* ① 散らばっている */
+  o+=W10(0,10.2,scene(0,[])+tc12(210,92,"親水コロイド(ゼラチン・タンパク質など)",0,14,INK13));
+  /* ② 拡大: 水分子がたくさんついている */
+  var Z='<rect x="'+(X0+4)+'" y="'+(YL+4)+'" width="'+(X1-X0-8)+'" height="'+(YB-YL-12)+'" rx="12" style="fill:rgb(20,34,64)"/>'+cp10(210,206,42,GN,"");
+  for(i=0;i<22;i++){var t=i*2*Math.PI/22;Z+='<circle cx="'+(210+60*Math.cos(t)).toFixed(1)+'" cy="'+(206+60*Math.sin(t)).toFixed(1)+'" r="6.5" style="fill:'+BL13+';stroke:var(--ink);stroke-width:1"/>';}
+  Z+='<text x="210" y="132" text-anchor="middle" style="font:800 15px var(--sans);fill:#8FC2FF">水分子がたくさんついている(水和)</text>';
+  o+=W10(10.2,18,scene(0,[])+Z+tc12(210,92,"拡大",0,15,"#FFD166"));
+  /* ③ 多量の電解質で水を奪われて沈む */
+  var N=14,a0=18,a1=30;
+  for(k=0;k<=N;k++){var u=k/N,ions=[],m;for(m=0;m<Math.round(u*40);m++)ions.push([X0+20+rn10(m,7)*(X1-X0-40),YL+12+rn10(m,8)*186,m%2?"+":"−"]);
+   o+=W10(a0+(a1-a0)*k/(N+1),k===N?30.2:a0+(a1-a0)*(k+1)/(N+1),scene(u,ions)+'<text x="210" y="92" text-anchor="middle" style="font:800 15px var(--sans);fill:'+OR13+'">多量の電解質 → 水を奪われて沈む(塩析)</text>');}
+  o+=W10(a0,30.2,'<path d="M206 40 V60 M196 40 H216 M200 60 L206 70 L212 60" style="fill:none;stroke:#DDE5F0;stroke-width:2.4"/>');
+  /* ④ 保護コロイド: 疎水コロイドを親水コロイドが包む → 電解質を入れても沈まない */
+  var Pp='';[[110,170],[200,150],[300,180],[150,250],[260,250],[330,120]].forEach(function(p){Pp+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="20" style="fill:'+GN+';fill-opacity:.55"/>'+cp10(p[0],p[1],10,"#C08A5A","−");});
+  [[90,130],[240,200],[180,286],[350,240],[60,240]].forEach(function(q){Pp+=ci10(q[0],q[1],6,"+");});
+  o+=W10(30.2,999,Pp+tc12(210,92,"疎水コロイドを親水コロイドが包む → 沈まない",0,14,"#8FE0B0"));
+  /* 右のカード */
   o+=cd10(420,54,356,76,.8)+tt(436,84,"親水コロイド",1,16,"nm","start")+tt(436,112,"ゼラチン・デンプン・タンパク質",1.3,12.5,"cl","start");
   o+=cd10(420,142,356,76,18)+tt(436,172,"塩析",18.2,16,"nm","start")+tt(436,200,"多量の電解質で 水を奪われて沈殿",18.5,13,"cl","start");
   o+=cd10(420,230,356,92,30)+tt(436,260,"保護コロイド",30.2,16,"nm","start")+tt(436,290,"例: 墨汁のにかわ・アラビアゴム",30.5,13,"cl","start");
-  o+=G(44,'<rect x="60" y="96" width="680" height="170" rx="16" style="fill:#0f1a2e;fill-opacity:1;stroke:#FFD166;stroke-width:2"/>')+tc12(400,130,"覚え方",44.2,15,"#FFD166");
-  o+=tc12(400,182,"親 の 応援 で 行政 訴訟",44.6,34,INK13);
-  o+=tc12(180,234,"親 = 親水コロイド",46,15,"#8FE0B0")+tc12(330,234,"応援 = 塩析",46.6,15,"#8FE0B0")+tc12(480,234,"行政 = 凝析",47.2,15,OR13)+tc12(630,234,"訴訟 = 疎水コロイド",47.8,15,OR13);
+  /* 覚え方(背景はグレーにしない) */
+  o+=G(44,'<rect x="60" y="96" width="680" height="170" rx="16" style="fill:rgb(14,24,46);stroke:#FFD166;stroke-width:2"/>')+tc12(400,130,"覚え方",44.2,15,"#FFD166");
+  o+=tc12(400,182,"親 の 応援 で 行政 訴訟",44.6,34,"#FFFFFF");
+  o+=tc12(180,234,"親 = 親水コロイド",46,15,"#8FE0B0")+tc12(330,234,"応援 = 塩析",46.6,15,"#8FE0B0")+tc12(480,234,"行政 = 凝析",47.2,15,"#FFB27A")+tc12(630,234,"訴訟 = 疎水コロイド",47.8,15,"#FFB27A");
   return o;}},
 /* 8 まとめ */
 {d:40,caps:[[0,"第10回のまとめです。"],[4,"半透膜を通して、溶媒が移動する現象が浸透で、液面差をなくす圧力が、浸透圧です。"],[14,"浸透圧は、Π が c R T。電解質は、電離後の粒子で数えます。"],[24,"コロイド粒子は、1 から 100 ナノメートル。チンダル現象、ブラウン運動、電気泳動、透析が、特徴です。"],[34,"疎水コロイドは凝析、親水コロイドは塩析で、沈みます。親の応援で、行政訴訟、と覚えましょう。"]],
@@ -132,7 +179,7 @@ var R10=[
   R.forEach(function(r,i){var y=44+i*62;o+=cardR(24,y,752,52,r[2])+tt(40,y+33,r[0],r[2]+.2,17,"nm","start")+tt(230,y+32,r[1],r[2]+.5,13.5,"cl","start");});
   o+=pill13(150,298,500,"粒子の大きさと数に注目",34,14,OR13);return o;}}
 ];
-addHd2(R10,1,[[0,56,"浸透圧"]]);addHd2(R10,2,[[0,44,"ファントホッフの法則"]]);addHd2(R10,3,[[0,60,"浸透圧の計算"]]);addHd2(R10,4,[[0,44,"コロイドとは"]]);addHd2(R10,5,[[0,56,"コロイドの性質"]]);addHd2(R10,6,[[0,52,"凝析"]]);addHd2(R10,7,[[0,56,"塩析と保護コロイド"]]);addHd2(R10,8,[[0,40,"まとめ"]]);
+addHd2(R10,1,[[0,56,"浸透圧"]]);addHd2(R10,2,[[0,44,"ファントホッフの法則"]]);addHd2(R10,3,[[0,60,"浸透圧の計算"]]);addHd2(R10,4,[[0,44,"コロイドとは"]]);addHd2(R10,5,[[0,56,"コロイドの性質"]]);addHd2(R10,6,[[0,66,"凝析"]]);addHd2(R10,7,[[0,56,"塩析と保護コロイド"]]);addHd2(R10,8,[[0,40,"まとめ"]]);
 askAdd(R10,ask({ans:"Na₃PO₄",q:"水酸化鉄(Ⅲ)の正コロイドを、最も少量で凝析させるのは、次のうちどれか。|NaCl ・ Na₂SO₄ ・ Na₃PO₄(濃度は同じ)",cap:"水酸化鉄の、正のコロイドを、最も少量で、凝析させる電解質は、塩化ナトリウム、硫酸ナトリウム、リン酸ナトリウムの、どれでしょうか。電荷の符号と、価数に、注目しましょう。",
  ac:"答えは、リン酸ナトリウムです。正のコロイドには、反対符号の、陰イオンが有効で、価数が大きいほど強く働きます。塩化物イオンは 1価、硫酸イオンは 2価、リン酸イオンは 3価です。",
  figQ:function(r){var o="";o+=tt(40,146,"正に帯電したコロイド",1,16,"nm","start");[["NaCl",1],["Na₂SO₄",2],["Na₃PO₄",3]].forEach(function(a,k){o+=cd10(40,164+k*44,260,36,2+k*.3)+tt(56,188+k*44,a[0],2.2+k*.3,16,"nm","start");});return ko(r,o);},
