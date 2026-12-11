@@ -185,3 +185,52 @@ CHAL[16]=[
    o+=NB(690,110,"÷ 0.0100 L",ts[2],C.or,16)+TX(690,150,"0.10 mol/L",ts[2]+.6,24,C.tl);return o;})
  ]}}
 ];
+
+/* ---- 第15回 挑戦3 指示薬の色の変わり方から物質を見分ける ---- */
+/* 滴定の装置(小): x:中心, ti:ビュレットの液の名前, ind:指示薬名, c0→c1:液の色, tc:色が変わり始める時刻, dur:変わるのにかかる秒(急激 .25 / 徐々に 4), lab:下の文字 */
+function TSET(x,ti,ind,c0,c1,t,tc,dur,lab,lc){var o=defs15()+burette15(x,54,40,8,t)+TX(x+17,70,ti,t,12,"var(--muted)","start");
+  o+=conical15(x,128,78,.46,c0,t,{ch:[[c1,tc,dur]]});
+  o+=G(t+.4,ko(tc+dur+.6,'<g class="mv" style="--mx:0px;--my:44px;--dur:.7s;--d:'+(t+.4)+'s"><circle cx="'+x+'" cy="140" r="2.6" style="fill:#A5C6F0"/></g><g class="mv" style="--mx:0px;--my:44px;--dur:.7s;--d:'+(t+.75)+'s"><circle cx="'+x+'" cy="140" r="2.6" style="fill:#A5C6F0"/></g>'));
+  o+=TX(x,223,ind,t,12,"var(--ink)",null,600);if(lab)o+=TX(x,240,lab,tc+dur,13,lc||C.or);return o;}
+/* 小さな滴定曲線(変色域の帯・中和点つき) */
+function TCV(x0,y0,w,h,sa,sb,ai,t,eq,xl){var X=function(v){return x0+v*w/30;},Y=function(p){return y0+h-p*h/14;},o='';
+  o+=G(t,'<path d="M'+x0+' '+y0+' V'+(y0+h)+' H'+(x0+w)+'" style="fill:none;stroke:var(--ink);stroke-width:1.8"/><rect x="'+x0+'" y="'+Y(9.8)+'" width="'+w+'" height="'+(Y(8)-Y(9.8))+'" style="fill:#F4A6B8;opacity:.55"/><rect x="'+x0+'" y="'+Y(4.4)+'" width="'+w+'" height="'+(Y(3.1)-Y(4.4))+'" style="fill:#F6C26B;opacity:.6"/>')+TX(x0-6,Y(7)+4,"7",t,11,"var(--muted)","end")+TX(x0,y0-6,"pH",t,12,"var(--muted)","start");
+  o+=TX(x0+w+4,Y(8.9)+4,"フェノールフタレイン",t,10.5,PP15,"start",600)+TX(x0+w+4,Y(3.75)+4,"メチルオレンジ",t,10.5,MO15,"start",600);
+  o+=dr15(pth8(sa,sb,ai,0,19.9,30,X,Y)+" "+pth8(sa,sb,ai,19.9,20.1,10,X,Y).replace("M","L")+" "+pth8(sa,sb,ai,20.1,30,20,X,Y).replace("M","L"),t+.3,2.4,OR13,2.8);
+  o+=eqd15(X(20),Y(ph8(sa,sb,ai,20)),t+2.8,5)+TX(X(20),y0+h+16,eq,t+2.8,12,RD13)+TX(x0+w/2,y0+h+32,xl,t,11,"var(--muted)");return o;}
+CHAL[15].push({t:"挑戦3 指示薬の色の変わり方から物質を見分ける",
+ q:"次の化合物群のいずれか 1 つを水に溶かして、0.010 mol/L の水溶液 A〜C をつくった。それぞれ 50 mL をコニカルビーカーにとり、指示薬としてフェノールフタレインを加えて、0.10 mol/L の塩酸または 0.10 mol/L の水酸化ナトリウム水溶液で中和滴定した。次に、指示薬をメチルオレンジに変えて、同じ実験を行った。結果を表に示す。<br>化合物群:HCl　H<sub>2</sub>SO<sub>4</sub>　CH<sub>3</sub>COOH　NH<sub>3</sub>　NaOH　Ba(OH)<sub>2</sub>"+
+  '<table style="margin:10px auto;border-collapse:collapse;font-size:14px"><tr><th style="border:1px solid currentColor;padding:4px 10px">水溶液</th><th style="border:1px solid currentColor;padding:4px 10px">フェノールフタレインの色の変化</th><th style="border:1px solid currentColor;padding:4px 10px">メチルオレンジの色の変化</th><th style="border:1px solid currentColor;padding:4px 10px">中和に要した液量</th></tr>'+
+  '<tr><td style="border:1px solid currentColor;padding:4px 10px;text-align:center">A</td><td style="border:1px solid currentColor;padding:4px 10px">無色から赤に、急激に変化</td><td style="border:1px solid currentColor;padding:4px 10px">赤から黄に、急激に変化</td><td style="border:1px solid currentColor;padding:4px 10px;text-align:center">10 mL</td></tr>'+
+  '<tr><td style="border:1px solid currentColor;padding:4px 10px;text-align:center">B</td><td style="border:1px solid currentColor;padding:4px 10px">赤から無色に、徐々に変化</td><td style="border:1px solid currentColor;padding:4px 10px">黄から赤に、急激に変化</td><td style="border:1px solid currentColor;padding:4px 10px;text-align:center">5.0 mL</td></tr>'+
+  '<tr><td style="border:1px solid currentColor;padding:4px 10px;text-align:center">C</td><td style="border:1px solid currentColor;padding:4px 10px">赤から無色に、急激に変化</td><td style="border:1px solid currentColor;padding:4px 10px">黄から赤に、急激に変化</td><td style="border:1px solid currentColor;padding:4px 10px;text-align:center">5.0 mL</td></tr></table>'+
+  '<table style="margin:6px auto;border-collapse:collapse;font-size:14px"><tr><th style="border:1px solid currentColor;padding:3px 8px"></th><th style="border:1px solid currentColor;padding:3px 8px">A</th><th style="border:1px solid currentColor;padding:3px 8px">B</th><th style="border:1px solid currentColor;padding:3px 8px">C</th><th style="border:1px solid currentColor;padding:3px 8px"></th><th style="border:1px solid currentColor;padding:3px 8px">A</th><th style="border:1px solid currentColor;padding:3px 8px">B</th><th style="border:1px solid currentColor;padding:3px 8px">C</th></tr>'+
+  [["①","HCl","NH<sub>3</sub>","NaOH","⑤","H<sub>2</sub>SO<sub>4</sub>","NH<sub>3</sub>","NaOH"],["②","HCl","NH<sub>3</sub>","Ba(OH)<sub>2</sub>","⑥","H<sub>2</sub>SO<sub>4</sub>","NH<sub>3</sub>","Ba(OH)<sub>2</sub>"],["③","HCl","CH<sub>3</sub>COOH","NaOH","⑦","H<sub>2</sub>SO<sub>4</sub>","CH<sub>3</sub>COOH","NaOH"],["④","HCl","CH<sub>3</sub>COOH","Ba(OH)<sub>2</sub>","⑧","H<sub>2</sub>SO<sub>4</sub>","CH<sub>3</sub>COOH","Ba(OH)<sub>2</sub>"]].map(function(r){return '<tr>'+r.map(function(c){return '<td style="border:1px solid currentColor;padding:3px 8px;text-align:center">'+c+'</td>';}).join('')+'</tr>';}).join('')+'</table>',
+ sub:["A〜C に入っていた化合物の組合せとして正しいものを、上の ①〜⑧ から 1 つ選べ。","B の滴定の中和点で、水溶液は酸性・中性・塩基性のどれを示すか。理由とともに答えよ。"],
+ hints:["色の変わる向きを見る。フェノールフタレインが無色から赤になるのは、はじめ酸性の水溶液に塩基を加えたとき。","色が急激に変わるのは、指示薬の変色域が、滴定曲線の中和点まわりの急な部分に重なるとき。メチルオレンジだけ急激なら、中和点は酸性側にある。","中和に要した液量で価数がわかる。0.010 × 50 × 価数 = 0.10 × (液量)"],
+ ans:"(1) ⑤　(2) 酸性",
+ sol:["<b>(1)</b> フェノールフタレインが「無色 → 赤」の A は、はじめ酸性 → <b>酸</b>。「赤 → 無色」の B・C は、はじめ塩基性 → <b>塩基</b>。",
+  "A:どちらの指示薬も急激 → 中和点は中性付近 → <b>強酸</b>。0.010 × 50 × <i>a</i> = 0.10 × 10 より <i>a</i> = 2 → 2 価の強酸 <b>H<sub>2</sub>SO<sub>4</sub></b>",
+  "B:メチルオレンジだけ急激 → 中和点は酸性側 → <b>弱塩基</b> → <b>NH<sub>3</sub></b>(0.010 × 50 × 1 = 0.10 × 5.0 で 1 価とも合う)",
+  "C:どちらの指示薬も急激 → <b>強塩基</b>。0.010 × 50 × <i>b</i> = 0.10 × 5.0 より <i>b</i> = 1 → <b>NaOH</b>",
+  "よって <b>⑤</b>",
+  "<b>(2)</b> NH<sub>3</sub> + HCl → NH<sub>4</sub>Cl。中和点の水溶液は塩化アンモニウムで、NH<sub>4</sub><sup>+</sup> + H<sub>2</sub>O ⇄ NH<sub>3</sub> + H<sub>3</sub>O<sup>+</sup> と加水分解するので、<b>弱い酸性</b>を示す。"],
+ vid:{sc:[
+  SC("色の変わる向きで、酸か塩基かがわかる",[["フェノールフタレイン:酸性・中性では無色、塩基性では赤","フェノールフタレインは、酸性と中性では無色、塩基性では赤色です。"],["A は 無色 → 赤 … はじめ酸性 → A は 酸(NaOH を滴下)","Aは、無色から赤に変わりました。はじめが酸性なので、Aは酸です。水酸化ナトリウム水溶液を加えています。"],["B・C は 赤 → 無色 … はじめ塩基性 → B・C は 塩基(塩酸を滴下)","BとCは、赤から無色に変わりました。はじめが塩基性なので、BとCは塩基です。塩酸を加えています。"]],"A は 酸 ・ B と C は 塩基","Aは酸、BとCは塩基とわかります。",function(ts){var o='';
+   o+=TSET(150,"NaOH","A + フェノールフタレイン","lq15","pk15",ts[1],ts[1]+2.4,.25,"無色 → 赤",C.pk);
+   o+=TSET(400,"HCl","B + フェノールフタレイン","pk15","lq15",ts[2],ts[2]+.6,4,"赤 → 無色",C.bl);
+   o+=TSET(650,"HCl","C + フェノールフタレイン","pk15","lq15",ts[2],ts[2]+2.4,.25,"赤 → 無色",C.bl);return o;}),
+  SC("A:どちらの指示薬でも 急激 に変わる",[["フェノールフタレインもメチルオレンジも急激 → 中和点は中性付近","Aは、どちらの指示薬でも、色が急激に変わりました。どちらの変色域も、急な部分に重なっています。中和点は中性付近です。"],["酸が強い → 強酸","強酸と強塩基の組み合わせなので、Aは強酸です。"],["0.010 × 50 × a = 0.10 × 10 → a = 2(2 価)","中和に10 mL必要でした。価数をaとすると、aは2です。"]],"A = H₂SO₄","Aは、2価の強酸の硫酸です。",function(ts){var o='';
+   o+=TSET(90,"NaOH","フェノールフタレイン","lq15","pk15",ts[0],ts[0]+2.6,.25,"急激",C.rd)+TSET(230,"NaOH","メチルオレンジ","mr15","my15",ts[0],ts[0]+2.6,.25,"急激",C.rd);
+   o+=TCV(370,70,210,130,1,1,1,ts[0]+.2,"中和点 pH 7","加えた NaOH 水溶液の体積");return o;}),
+  SC("B:メチルオレンジだけ 急激 に変わる",[["フェノールフタレインは 徐々に … 変色域が ゆるやかな部分","Bでは、フェノールフタレインの色が、じわじわと変わりました。変色域が、ゆるやかな部分にあるからです。"],["メチルオレンジは 急激 … 中和点は酸性側 → 弱塩基","メチルオレンジは、急激に変わりました。急な部分は酸性側にあり、中和点も酸性側です。Bは弱塩基です。"],["0.010 × 50 × 1 = 0.10 × 5.0 … 1 価で合う","中和に5.0 mL必要で、1価のアンモニアと合います。"]],"B = NH₃","Bは、弱塩基のアンモニアです。",function(ts){var o='';
+   o+=TSET(90,"HCl","フェノールフタレイン","pk15","lq15",ts[0],ts[0]+.6,4.5,"徐々に",C.bl)+TSET(230,"HCl","メチルオレンジ","my15","mr15",ts[1],ts[1]+2.4,.25,"急激",C.rd);
+   o+=TCV(370,70,210,130,1,0,0,ts[0]+.2,"中和点 酸性側","加えた塩酸の体積");return o;}),
+  SC("C:どちらの指示薬でも 急激 に変わる",[["どちらも急激 → 中和点は中性付近 → 強塩基","Cは、どちらの指示薬でも急激に変わったので、強塩基です。"],["0.010 × 50 × b = 0.10 × 5.0 → b = 1(1 価)","中和に5.0 mL必要でした。価数bは1です。"]],"C = NaOH","Cは、1価の強塩基の水酸化ナトリウムです。2価の水酸化バリウムなら、10 mL必要です。",function(ts){var o='';
+   o+=TSET(90,"HCl","フェノールフタレイン","pk15","lq15",ts[0],ts[0]+2.6,.25,"急激",C.rd)+TSET(230,"HCl","メチルオレンジ","my15","mr15",ts[0],ts[0]+2.6,.25,"急激",C.rd);
+   o+=TCV(370,70,210,130,1,1,0,ts[0]+.2,"中和点 pH 7","加えた塩酸の体積");return o;}),
+  SC("(2) B の中和点は 酸性",[["NH₃ + HCl → NH₄Cl(塩化アンモニウム)","中和点では、塩化アンモニウムの水溶液になっています。"],["NH₄⁺ + H₂O ⇄ NH₃ + H₃O⁺ … H₃O⁺ ができる","アンモニウムイオンが加水分解して、オキソニウムイオンができます。"]],"(2) 弱い酸性","強酸と弱塩基からできた塩なので、水溶液は弱い酸性です。",function(ts){var o='';
+   o+=BX(110,80,240,56,"強酸 HCl",C.rd,ts[0],18)+BX(450,80,240,56,"弱塩基 NH₃",C.bl,ts[0]+.3,18);
+   o+=NB(400,190,"塩 NH₄Cl → 水溶液は 弱い酸性",ts[1],C.or,19);return o;}),
+  SC("答え",[["(1) ⑤ … A H₂SO₄ ・ B NH₃ ・ C NaOH","答えは、(1)⑤です。AはH₂SO₄、BはNH₃、CはNaOHです。"],["(2) 酸性(NH₄⁺ が加水分解する)","(2)は、酸性です。"],["急激 = 変色域が急な部分に重なる ・ 液量 = 価数","色の変わり方で酸と塩基の強さが、中和に要した液量で価数がわかります。"]])
+ ]}});

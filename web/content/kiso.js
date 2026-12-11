@@ -5740,7 +5740,7 @@ var L15=[
 ];
 /* ===== 実験器具(精巧版)共通パーツ: ビュレット・コニカルビーカー・ホールピペット・スタンド =====
    使い方: defs15() をSVG先頭に1回入れる。各関数は G(t,…) でフェードインする文字列を返す。 */
-function defs15(){return '<defs><linearGradient id="gl15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#DCE8F2" stop-opacity=".72"/><stop offset=".7" stop-color="#F1F6FB" stop-opacity=".62"/><stop offset="1" stop-color="#BFD0E0" stop-opacity=".85"/></linearGradient><linearGradient id="lq15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#D2E4F8"/><stop offset=".5" stop-color="#A5C6F0"/><stop offset="1" stop-color="#86AEE2"/></linearGradient><linearGradient id="lr15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F8DAD6"/><stop offset=".5" stop-color="#F0B3AE"/><stop offset="1" stop-color="#E69A94"/></linearGradient><linearGradient id="pk15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F9D2E0"/><stop offset=".5" stop-color="#F0A3BE"/><stop offset="1" stop-color="#E7819F"/></linearGradient><linearGradient id="vg15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F6E2AE"/><stop offset=".5" stop-color="#EBC468"/><stop offset="1" stop-color="#DDAE4C"/></linearGradient><linearGradient id="va15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#FCF3D8"/><stop offset=".5" stop-color="#F6E5B0"/><stop offset="1" stop-color="#EDD58E"/></linearGradient><linearGradient id="mt15" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E9EEF1"/><stop offset="1" stop-color="#9AA7AF"/></linearGradient><linearGradient id="kp15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#C25A9E"/><stop offset=".5" stop-color="#9A2F7A"/><stop offset="1" stop-color="#7A2060"/></linearGradient><linearGradient id="wr15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#D0608E"/><stop offset=".5" stop-color="#B0306A"/><stop offset="1" stop-color="#8E2252"/></linearGradient><linearGradient id="bu15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#6E9BEA"/><stop offset=".5" stop-color="#3E6CD6"/><stop offset="1" stop-color="#2A52B4"/></linearGradient></defs>';}
+function defs15(){return '<defs><linearGradient id="gl15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#DCE8F2" stop-opacity=".72"/><stop offset=".7" stop-color="#F1F6FB" stop-opacity=".62"/><stop offset="1" stop-color="#BFD0E0" stop-opacity=".85"/></linearGradient><linearGradient id="lq15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#D2E4F8"/><stop offset=".5" stop-color="#A5C6F0"/><stop offset="1" stop-color="#86AEE2"/></linearGradient><linearGradient id="lr15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F8DAD6"/><stop offset=".5" stop-color="#F0B3AE"/><stop offset="1" stop-color="#E69A94"/></linearGradient><linearGradient id="pk15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F9D2E0"/><stop offset=".5" stop-color="#F0A3BE"/><stop offset="1" stop-color="#E7819F"/></linearGradient><linearGradient id="vg15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F6E2AE"/><stop offset=".5" stop-color="#EBC468"/><stop offset="1" stop-color="#DDAE4C"/></linearGradient><linearGradient id="va15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#FCF3D8"/><stop offset=".5" stop-color="#F6E5B0"/><stop offset="1" stop-color="#EDD58E"/></linearGradient><linearGradient id="mt15" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E9EEF1"/><stop offset="1" stop-color="#9AA7AF"/></linearGradient><linearGradient id="kp15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#C25A9E"/><stop offset=".5" stop-color="#9A2F7A"/><stop offset="1" stop-color="#7A2060"/></linearGradient><linearGradient id="wr15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#D0608E"/><stop offset=".5" stop-color="#B0306A"/><stop offset="1" stop-color="#8E2252"/></linearGradient><linearGradient id="mr15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F07A6A"/><stop offset=".5" stop-color="#E0402F"/><stop offset="1" stop-color="#C23222"/></linearGradient><linearGradient id="my15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#FBE58A"/><stop offset=".5" stop-color="#F2D03B"/><stop offset="1" stop-color="#DDB523"/></linearGradient><linearGradient id="bu15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#6E9BEA"/><stop offset=".5" stop-color="#3E6CD6"/><stop offset="1" stop-color="#2A52B4"/></linearGradient></defs>';}
 var GS15='#6F7F89';
 /* 器具の輪郭: 半幅の関数 hw(y) から左右対称の閉じた輪郭を作る。d:内側へのずらし(液の形に使う), y0〜y1:範囲 */
 function sm15(u){return u<=0?0:u>=1?1:(1-Math.cos(Math.PI*u))/2;}
@@ -5773,13 +5773,15 @@ function burette15(x,y0,len,fill,t,an,op){var o='',i,y,lq,yf=y0+fill,yc;op=op||{
   return G(t,o);}
 /* コニカルビーカー x:中心, y:口の上端, w:底の幅, f:液の深さ(0〜1), liq:液のグラデーションID
    口は広め(半幅 0.3w)で短い首と注ぎ口がある。全高 30+0.62w */
-function conical15(x,y,w,f,liq,t){var hb=Math.round(w*.62),yb=y+30+hb;w=w*.8;var nw=Math.max(13,w*.3),yn=y+9,o='',i,
+function conical15(x,y,w,f,liq,t,op){var hb=Math.round(w*.62),yb=y+30+hb;w=w*.8;var nw=Math.max(13,w*.3),yn=y+9,o='',i,
   hw=function(v){var r;if(v<y+2)return nw+1.4*(1-(v-y)/2);if(v<yn)return nw;r=nw+(w/2-nw)*Math.min(1,(v-yn)/(yb-yn))+(-2.6)*(1-sm15((v-yn)/7))*(v<yn+7?1:0);
     if(v>yb-6)r-=6-Math.sqrt(Math.max(0,36-(v-(yb-6))*(v-(yb-6))));return r;},
   yl=yb-f*hb,P=prof15(x,y,yb,hw,0,2);
   o+='<ellipse cx="'+x+'" cy="'+(yb+3)+'" rx="'+(w/2+6)+'" ry="4.5" style="fill:#000;opacity:.10"/>';
   o+='<path d="'+P+'" style="fill:url(#gl15);stroke:none"/>';
-  if(f>0)o+='<path d="'+prof15(x,yl,yb-1.4,hw,1.6,2)+'" style="fill:url(#'+liq+');opacity:.92"/><ellipse cx="'+x+'" cy="'+yl+'" rx="'+(hw(yl)-1.6).toFixed(1)+'" ry="3" style="fill:#fff;opacity:.32;stroke:#fff;stroke-width:.6"/>';
+  if(f>0){var LQ=prof15(x,yl,yb-1.4,hw,1.6,2);o+='<path d="'+LQ+'" style="fill:url(#'+liq+');opacity:.92"/>';
+    if(op&&op.ch)op.ch.forEach(function(c){o+='<g style="animation:swk '+c[2]+'s linear both;animation-delay:calc('+c[1]+'s - var(--t,0s))"><path d="'+LQ+'" style="fill:url(#'+c[0]+');opacity:.95"/></g>';});
+    o+='<ellipse cx="'+x+'" cy="'+yl+'" rx="'+(hw(yl)-1.6).toFixed(1)+'" ry="3" style="fill:#fff;opacity:.32;stroke:#fff;stroke-width:.6"/>';}
   o+='<path d="'+P+'" style="fill:none;stroke:'+GS15+';stroke-width:1.7;stroke-linejoin:round"/>';
   /* 口(開口部) と 注ぎ口 */
   o+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+(nw+1.4)+'" ry="3.6" style="fill:#fff;opacity:.55;stroke:'+GS15+';stroke-width:1.5"/>';
@@ -5852,6 +5854,12 @@ function ph15(k,V){var V0=20,n=V0+V,Ca=.1*V0/n,Cn=.1*V/n,Ka=2.8e-5,Kb=5.6e-10,lo
     if(k==="sa")g=Cn+h-oh-Ca;else if(k==="wa")g=Cn+h-oh-Ca*Ka/(Ka+h);else g=Ca*h/(h+Kb)+h-oh-Cn;
     if(g>0)lo=m;else hi=m;}
   return (lo+hi)/2;}
+function ph8(sa,sb,ai,V){var V0=20,n=V0+V,Ca=.1*(ai?V0:V)/n,Cb=.1*(ai?V:V0)/n,Ka=2.8e-5,Kn=5.6e-10,lo=-1,hi=15,m,h,oh,g,i;
+  for(i=0;i<70;i++){m=(lo+hi)/2;h=Math.pow(10,-m);oh=Math.pow(10,m-14);g=(sb?Cb:Cb*h/(h+Kn))+h-oh-(sa?Ca:Ca*Ka/(Ka+h));if(g>0)lo=m;else hi=m;}
+  return (lo+hi)/2;}
+function pth8(sa,sb,ai,v0,v1,n,X,Y){var a=[],i,v;for(i=0;i<=n;i++){v=v0+(v1-v0)*i/n;a.push(X(v).toFixed(1)+" "+Y(ph8(sa,sb,ai,v)).toFixed(1));}return "M"+a.join(" L");}
+/* 中和点の点 */
+function eqd15(x,y,t,r){return G(t,'<circle cx="'+x+'" cy="'+y+'" r="'+(r||6.5)+'" style="fill:#fff;stroke:'+RD13+';stroke-width:3"/><circle cx="'+x+'" cy="'+y+'" r="'+((r||6.5)*.38)+'" style="fill:'+RD13+'"/>');}
 function pth15(k,v0,v1,n,X,Y,mv){var a=[],i,v;for(i=0;i<=n;i++){v=v0+(v1-v0)*i/n;a.push(X(v).toFixed(1)+" "+Y(ph15(k,v)).toFixed(1));}return (mv===false?"L":"M")+a.join(" L");}
 function dr15(d,t,dur,col,w){return '<path class="draw" pathLength="1" d="'+d+'" style="--d:'+t+'s;--dur:'+dur+'s;fill:none;stroke:'+col+';stroke-width:'+(w||3.4)+';stroke-linecap:round;stroke-linejoin:round"/>';}
 var PP15="#B03060",MO15="#B26A00";
@@ -5886,7 +5894,7 @@ L15.splice(10,0,
   o+=tt(240,322,"加えた NaOH 水溶液の体積 (mL)",.5,12,"cl");
   o+=G(36,'<rect x="'+(X(20)-6)+'" y="'+Y(10.1)+'" width="12" height="'+(Y(3.9)-Y(10.1))+'" style="fill:'+OR13+';opacity:.25"/>');
   o+=G(40,'<path d="M'+X(20)+' 56 V290" style="stroke:'+RD13+';stroke-width:2;stroke-dasharray:5 4"/>')+tc12(X(20)-4,50,"中和点",40.4,13,RD13,"end");
-  o+=dr15(pth15("sa",0,19,40,X,Y),9,15,OR13)+dr15(pth15("sa",19,19.95,20,X,Y),24,4,OR13)+dr15(pth15("sa",19.95,20.05,8,X,Y),28,4,OR13)+dr15(pth15("sa",20.05,30,30,X,Y),32,8,OR13);
+  o+=dr15(pth15("sa",0,19,40,X,Y),9,15,OR13)+dr15(pth15("sa",19,19.95,20,X,Y),24,4,OR13)+dr15(pth15("sa",19.95,20.05,8,X,Y),28,4,OR13)+dr15(pth15("sa",20.05,30,30,X,Y),32,8,OR13)+eqd15(X(20),Y(7),40.2);
   o+=G(.6,ko(40,""));
   o+=tc12(96,242,"H⁺ が多く残る (pH 1〜2)",12,12,RD13,"start");
   o+=tc12(316,148,"0.1 mL (約2滴) で",36,12,INK13,"start")+tc12(316,172,"pH 4 → 10",36.4,18,OR13,"start")+tt(316,194,"ほぼ垂直!",37,14,"hv","start");
@@ -5939,6 +5947,23 @@ addHd2(L15,10,[[0,999,"滴定曲線"]]);
 addHd2(L15,11,[[0,999,"指示薬の条件"]]);
 addHd2(L15,12,[[0,999,"指示薬の使い分け"]]);
 askAdd(L15,askT({"q": "濃度のわからない硫酸 10 mL を中和するのに、|0.10 mol/L の水酸化ナトリウム水溶液が 16 mL 必要だった。硫酸の濃度は?", "ans": "0.080 mol/L", "ac": "答えは、0.080 mol/L です。硫酸は2価の酸なので、2 かける c かける 10 が、1 かける 0.10 かける 16 に等しくなります。", "g": ["H₂SO₄:2 価の酸", "NaOH 0.10 mol/L ・ 16 mL"], "s": ["H⁺ の物質量 = OH⁻ の物質量", "2 × c × 10 = 1 × 0.10 × 16", "c = 1.6 ÷ 20 = 0.080", "→ 0.080 mol/L"], "think": 12}),13);
+/* 滴定曲線 8パターン(中和点・指示薬の変色域) */
+L15.splice(13,0,{d:74,caps:[[0,"酸と塩基の強い・弱いの組み合わせは4通りです。さらに、酸と塩基のどちらをビーカーに入れるかで、滴定曲線は8パターンになります。"],[9,"上の段は、酸に塩基を加えていくグラフです。pH は、低いところから上がっていきます。"],[21,"下の段は、塩基に酸を加えていくグラフです。上の段を、上下にひっくり返した形になります。"],[32,"赤い丸が中和点です。強酸と強塩基では中性、弱酸と強塩基では塩基性側、強酸と弱塩基では酸性側にあります。"],[45,"ピンクの帯がフェノールフタレイン、オレンジの帯がメチルオレンジの変色域です。中和点の前後の急な部分に帯が重なれば、その指示薬が使えます。"],[60,"弱酸と弱塩基の組み合わせは、急な部分がほとんどないので、どちらの指示薬も使えません。"]],
+ svg:function(){var o="",C=[["強酸 ・ 強塩基","HCl ・ NaOH",1,1,"○","○"],["弱酸 ・ 強塩基","CH₃COOH ・ NaOH",0,1,"○","×"],["強酸 ・ 弱塩基","HCl ・ NH₃",1,0,"×","○"],["弱酸 ・ 弱塩基","CH₃COOH ・ NH₃",0,0,"×","×"]],
+  R=[{ai:1,y:74,lab:["酸に","塩基を","加える"],t:9},{ai:0,y:202,lab:["塩基に","酸を","加える"],t:21}],W=150,H=96;
+  C.forEach(function(c,i){var x0=96+i*178;o+=tt(x0+W/2,50,c[0],.6+i*.3,14,"hv")+tc12(x0+W/2,65,c[1],.8+i*.3,11,"var(--muted)");});
+  R.forEach(function(r,j){
+   o+=tt(44,r.y+36,r.lab[0],r.t,13,"hv")+tt(44,r.y+54,r.lab[1],r.t,13,"hv")+tt(44,r.y+72,r.lab[2],r.t,13,"hv");
+   C.forEach(function(c,i){var x0=96+i*178,yb=r.y+H,X=function(v){return x0+v*W/30;},Y=function(p){return yb-p*H/14;},t=r.t+i*1.6,pe=ph8(c[2],c[3],r.ai,20);
+    o+=G(t,'<rect x="'+x0+'" y="'+r.y+'" width="'+W+'" height="'+H+'" style="fill:#fff;fill-opacity:.03"/><path d="M'+x0+' '+(r.y-2)+' V'+yb+' H'+(x0+W)+'" style="fill:none;stroke:var(--ink);stroke-width:1.6"/><path d="M'+x0+' '+Y(7)+' H'+(x0+W)+'" style="stroke:var(--line);stroke-width:1;stroke-dasharray:3 3"/>');
+    if(i===0)o+=tt(x0-6,Y(7)+4,"7",t,10,"cl","end")+tt(x0-6,yb+4,"0",t,10,"cl","end")+tt(x0-6,Y(14)+4,"14",t,10,"cl","end");
+    o+=G(45+i*.3,'<rect x="'+x0+'" y="'+Y(9.8)+'" width="'+W+'" height="'+(Y(8)-Y(9.8))+'" style="fill:#F4A6B8;opacity:.55"/>')+G(47+i*.3,'<rect x="'+x0+'" y="'+Y(4.4)+'" width="'+W+'" height="'+(Y(3.1)-Y(4.4))+'" style="fill:#F6C26B;opacity:.6"/>');
+    o+=dr15(pth8(c[2],c[3],r.ai,0,19,30,X,Y)+" "+pth8(c[2],c[3],r.ai,19,19.95,10,X,Y).replace("M","L")+" "+pth8(c[2],c[3],r.ai,19.95,20.05,8,X,Y).replace("M","L")+" "+pth8(c[2],c[3],r.ai,20.05,30,24,X,Y).replace("M","L"),t+.2,2.4,OR13,2.6);
+    o+=eqd15(X(20),Y(pe),32+i*.6+j*.2,4.6);
+    o+=tc12(x0+W/2-36,yb+15,"フェノール "+c[4],50+i*.6,11.5,c[4]==="○"?TL13:RD13)+tc12(x0+W/2+40,yb+15,"メチル "+c[5],50.3+i*.6,11.5,c[5]==="○"?TL13:RD13);});});
+  o+=G(45,'<rect x="250" y="322" width="22" height="10" style="fill:#F4A6B8;opacity:.75"/>')+tc12(278,331,"フェノールフタレイン 8.0〜9.8",45.2,11,PP15,"start")+G(47,'<rect x="470" y="322" width="22" height="10" style="fill:#F6C26B;opacity:.8"/>')+tc12(498,331,"メチルオレンジ 3.1〜4.4",47.2,11,MO15,"start")+eqd15(110,327,32,4.6)+tc12(122,331,"中和点",32.2,11,RD13,"start");
+  return o;}});
+addHd2(L15,13,[[0,999,"滴定曲線 8 パターン"]]);
 /* ========== 第15回 入試レベル 挑戦問題 ========== */
 var CHAL=CHAL||{};
 CHAL[15]=[
@@ -7806,6 +7831,55 @@ CHAL[16]=[
    o+=NB(690,110,"÷ 0.0100 L",ts[2],C.or,16)+TX(690,150,"0.10 mol/L",ts[2]+.6,24,C.tl);return o;})
  ]}}
 ];
+
+/* ---- 第15回 挑戦3 指示薬の色の変わり方から物質を見分ける ---- */
+/* 滴定の装置(小): x:中心, ti:ビュレットの液の名前, ind:指示薬名, c0→c1:液の色, tc:色が変わり始める時刻, dur:変わるのにかかる秒(急激 .25 / 徐々に 4), lab:下の文字 */
+function TSET(x,ti,ind,c0,c1,t,tc,dur,lab,lc){var o=defs15()+burette15(x,54,40,8,t)+TX(x+17,70,ti,t,12,"var(--muted)","start");
+  o+=conical15(x,128,78,.46,c0,t,{ch:[[c1,tc,dur]]});
+  o+=G(t+.4,ko(tc+dur+.6,'<g class="mv" style="--mx:0px;--my:44px;--dur:.7s;--d:'+(t+.4)+'s"><circle cx="'+x+'" cy="140" r="2.6" style="fill:#A5C6F0"/></g><g class="mv" style="--mx:0px;--my:44px;--dur:.7s;--d:'+(t+.75)+'s"><circle cx="'+x+'" cy="140" r="2.6" style="fill:#A5C6F0"/></g>'));
+  o+=TX(x,223,ind,t,12,"var(--ink)",null,600);if(lab)o+=TX(x,240,lab,tc+dur,13,lc||C.or);return o;}
+/* 小さな滴定曲線(変色域の帯・中和点つき) */
+function TCV(x0,y0,w,h,sa,sb,ai,t,eq,xl){var X=function(v){return x0+v*w/30;},Y=function(p){return y0+h-p*h/14;},o='';
+  o+=G(t,'<path d="M'+x0+' '+y0+' V'+(y0+h)+' H'+(x0+w)+'" style="fill:none;stroke:var(--ink);stroke-width:1.8"/><rect x="'+x0+'" y="'+Y(9.8)+'" width="'+w+'" height="'+(Y(8)-Y(9.8))+'" style="fill:#F4A6B8;opacity:.55"/><rect x="'+x0+'" y="'+Y(4.4)+'" width="'+w+'" height="'+(Y(3.1)-Y(4.4))+'" style="fill:#F6C26B;opacity:.6"/>')+TX(x0-6,Y(7)+4,"7",t,11,"var(--muted)","end")+TX(x0,y0-6,"pH",t,12,"var(--muted)","start");
+  o+=TX(x0+w+4,Y(8.9)+4,"フェノールフタレイン",t,10.5,PP15,"start",600)+TX(x0+w+4,Y(3.75)+4,"メチルオレンジ",t,10.5,MO15,"start",600);
+  o+=dr15(pth8(sa,sb,ai,0,19.9,30,X,Y)+" "+pth8(sa,sb,ai,19.9,20.1,10,X,Y).replace("M","L")+" "+pth8(sa,sb,ai,20.1,30,20,X,Y).replace("M","L"),t+.3,2.4,OR13,2.8);
+  o+=eqd15(X(20),Y(ph8(sa,sb,ai,20)),t+2.8,5)+TX(X(20),y0+h+16,eq,t+2.8,12,RD13)+TX(x0+w/2,y0+h+32,xl,t,11,"var(--muted)");return o;}
+CHAL[15].push({t:"挑戦3 指示薬の色の変わり方から物質を見分ける",
+ q:"次の化合物群のいずれか 1 つを水に溶かして、0.010 mol/L の水溶液 A〜C をつくった。それぞれ 50 mL をコニカルビーカーにとり、指示薬としてフェノールフタレインを加えて、0.10 mol/L の塩酸または 0.10 mol/L の水酸化ナトリウム水溶液で中和滴定した。次に、指示薬をメチルオレンジに変えて、同じ実験を行った。結果を表に示す。<br>化合物群:HCl　H<sub>2</sub>SO<sub>4</sub>　CH<sub>3</sub>COOH　NH<sub>3</sub>　NaOH　Ba(OH)<sub>2</sub>"+
+  '<table style="margin:10px auto;border-collapse:collapse;font-size:14px"><tr><th style="border:1px solid currentColor;padding:4px 10px">水溶液</th><th style="border:1px solid currentColor;padding:4px 10px">フェノールフタレインの色の変化</th><th style="border:1px solid currentColor;padding:4px 10px">メチルオレンジの色の変化</th><th style="border:1px solid currentColor;padding:4px 10px">中和に要した液量</th></tr>'+
+  '<tr><td style="border:1px solid currentColor;padding:4px 10px;text-align:center">A</td><td style="border:1px solid currentColor;padding:4px 10px">無色から赤に、急激に変化</td><td style="border:1px solid currentColor;padding:4px 10px">赤から黄に、急激に変化</td><td style="border:1px solid currentColor;padding:4px 10px;text-align:center">10 mL</td></tr>'+
+  '<tr><td style="border:1px solid currentColor;padding:4px 10px;text-align:center">B</td><td style="border:1px solid currentColor;padding:4px 10px">赤から無色に、徐々に変化</td><td style="border:1px solid currentColor;padding:4px 10px">黄から赤に、急激に変化</td><td style="border:1px solid currentColor;padding:4px 10px;text-align:center">5.0 mL</td></tr>'+
+  '<tr><td style="border:1px solid currentColor;padding:4px 10px;text-align:center">C</td><td style="border:1px solid currentColor;padding:4px 10px">赤から無色に、急激に変化</td><td style="border:1px solid currentColor;padding:4px 10px">黄から赤に、急激に変化</td><td style="border:1px solid currentColor;padding:4px 10px;text-align:center">5.0 mL</td></tr></table>'+
+  '<table style="margin:6px auto;border-collapse:collapse;font-size:14px"><tr><th style="border:1px solid currentColor;padding:3px 8px"></th><th style="border:1px solid currentColor;padding:3px 8px">A</th><th style="border:1px solid currentColor;padding:3px 8px">B</th><th style="border:1px solid currentColor;padding:3px 8px">C</th><th style="border:1px solid currentColor;padding:3px 8px"></th><th style="border:1px solid currentColor;padding:3px 8px">A</th><th style="border:1px solid currentColor;padding:3px 8px">B</th><th style="border:1px solid currentColor;padding:3px 8px">C</th></tr>'+
+  [["①","HCl","NH<sub>3</sub>","NaOH","⑤","H<sub>2</sub>SO<sub>4</sub>","NH<sub>3</sub>","NaOH"],["②","HCl","NH<sub>3</sub>","Ba(OH)<sub>2</sub>","⑥","H<sub>2</sub>SO<sub>4</sub>","NH<sub>3</sub>","Ba(OH)<sub>2</sub>"],["③","HCl","CH<sub>3</sub>COOH","NaOH","⑦","H<sub>2</sub>SO<sub>4</sub>","CH<sub>3</sub>COOH","NaOH"],["④","HCl","CH<sub>3</sub>COOH","Ba(OH)<sub>2</sub>","⑧","H<sub>2</sub>SO<sub>4</sub>","CH<sub>3</sub>COOH","Ba(OH)<sub>2</sub>"]].map(function(r){return '<tr>'+r.map(function(c){return '<td style="border:1px solid currentColor;padding:3px 8px;text-align:center">'+c+'</td>';}).join('')+'</tr>';}).join('')+'</table>',
+ sub:["A〜C に入っていた化合物の組合せとして正しいものを、上の ①〜⑧ から 1 つ選べ。","B の滴定の中和点で、水溶液は酸性・中性・塩基性のどれを示すか。理由とともに答えよ。"],
+ hints:["色の変わる向きを見る。フェノールフタレインが無色から赤になるのは、はじめ酸性の水溶液に塩基を加えたとき。","色が急激に変わるのは、指示薬の変色域が、滴定曲線の中和点まわりの急な部分に重なるとき。メチルオレンジだけ急激なら、中和点は酸性側にある。","中和に要した液量で価数がわかる。0.010 × 50 × 価数 = 0.10 × (液量)"],
+ ans:"(1) ⑤　(2) 酸性",
+ sol:["<b>(1)</b> フェノールフタレインが「無色 → 赤」の A は、はじめ酸性 → <b>酸</b>。「赤 → 無色」の B・C は、はじめ塩基性 → <b>塩基</b>。",
+  "A:どちらの指示薬も急激 → 中和点は中性付近 → <b>強酸</b>。0.010 × 50 × <i>a</i> = 0.10 × 10 より <i>a</i> = 2 → 2 価の強酸 <b>H<sub>2</sub>SO<sub>4</sub></b>",
+  "B:メチルオレンジだけ急激 → 中和点は酸性側 → <b>弱塩基</b> → <b>NH<sub>3</sub></b>(0.010 × 50 × 1 = 0.10 × 5.0 で 1 価とも合う)",
+  "C:どちらの指示薬も急激 → <b>強塩基</b>。0.010 × 50 × <i>b</i> = 0.10 × 5.0 より <i>b</i> = 1 → <b>NaOH</b>",
+  "よって <b>⑤</b>",
+  "<b>(2)</b> NH<sub>3</sub> + HCl → NH<sub>4</sub>Cl。中和点の水溶液は塩化アンモニウムで、NH<sub>4</sub><sup>+</sup> + H<sub>2</sub>O ⇄ NH<sub>3</sub> + H<sub>3</sub>O<sup>+</sup> と加水分解するので、<b>弱い酸性</b>を示す。"],
+ vid:{sc:[
+  SC("色の変わる向きで、酸か塩基かがわかる",[["フェノールフタレイン:酸性・中性では無色、塩基性では赤","フェノールフタレインは、酸性と中性では無色、塩基性では赤色です。"],["A は 無色 → 赤 … はじめ酸性 → A は 酸(NaOH を滴下)","Aは、無色から赤に変わりました。はじめが酸性なので、Aは酸です。水酸化ナトリウム水溶液を加えています。"],["B・C は 赤 → 無色 … はじめ塩基性 → B・C は 塩基(塩酸を滴下)","BとCは、赤から無色に変わりました。はじめが塩基性なので、BとCは塩基です。塩酸を加えています。"]],"A は 酸 ・ B と C は 塩基","Aは酸、BとCは塩基とわかります。",function(ts){var o='';
+   o+=TSET(150,"NaOH","A + フェノールフタレイン","lq15","pk15",ts[1],ts[1]+2.4,.25,"無色 → 赤",C.pk);
+   o+=TSET(400,"HCl","B + フェノールフタレイン","pk15","lq15",ts[2],ts[2]+.6,4,"赤 → 無色",C.bl);
+   o+=TSET(650,"HCl","C + フェノールフタレイン","pk15","lq15",ts[2],ts[2]+2.4,.25,"赤 → 無色",C.bl);return o;}),
+  SC("A:どちらの指示薬でも 急激 に変わる",[["フェノールフタレインもメチルオレンジも急激 → 中和点は中性付近","Aは、どちらの指示薬でも、色が急激に変わりました。どちらの変色域も、急な部分に重なっています。中和点は中性付近です。"],["酸が強い → 強酸","強酸と強塩基の組み合わせなので、Aは強酸です。"],["0.010 × 50 × a = 0.10 × 10 → a = 2(2 価)","中和に10 mL必要でした。価数をaとすると、aは2です。"]],"A = H₂SO₄","Aは、2価の強酸の硫酸です。",function(ts){var o='';
+   o+=TSET(90,"NaOH","フェノールフタレイン","lq15","pk15",ts[0],ts[0]+2.6,.25,"急激",C.rd)+TSET(230,"NaOH","メチルオレンジ","mr15","my15",ts[0],ts[0]+2.6,.25,"急激",C.rd);
+   o+=TCV(370,70,210,130,1,1,1,ts[0]+.2,"中和点 pH 7","加えた NaOH 水溶液の体積");return o;}),
+  SC("B:メチルオレンジだけ 急激 に変わる",[["フェノールフタレインは 徐々に … 変色域が ゆるやかな部分","Bでは、フェノールフタレインの色が、じわじわと変わりました。変色域が、ゆるやかな部分にあるからです。"],["メチルオレンジは 急激 … 中和点は酸性側 → 弱塩基","メチルオレンジは、急激に変わりました。急な部分は酸性側にあり、中和点も酸性側です。Bは弱塩基です。"],["0.010 × 50 × 1 = 0.10 × 5.0 … 1 価で合う","中和に5.0 mL必要で、1価のアンモニアと合います。"]],"B = NH₃","Bは、弱塩基のアンモニアです。",function(ts){var o='';
+   o+=TSET(90,"HCl","フェノールフタレイン","pk15","lq15",ts[0],ts[0]+.6,4.5,"徐々に",C.bl)+TSET(230,"HCl","メチルオレンジ","my15","mr15",ts[1],ts[1]+2.4,.25,"急激",C.rd);
+   o+=TCV(370,70,210,130,1,0,0,ts[0]+.2,"中和点 酸性側","加えた塩酸の体積");return o;}),
+  SC("C:どちらの指示薬でも 急激 に変わる",[["どちらも急激 → 中和点は中性付近 → 強塩基","Cは、どちらの指示薬でも急激に変わったので、強塩基です。"],["0.010 × 50 × b = 0.10 × 5.0 → b = 1(1 価)","中和に5.0 mL必要でした。価数bは1です。"]],"C = NaOH","Cは、1価の強塩基の水酸化ナトリウムです。2価の水酸化バリウムなら、10 mL必要です。",function(ts){var o='';
+   o+=TSET(90,"HCl","フェノールフタレイン","pk15","lq15",ts[0],ts[0]+2.6,.25,"急激",C.rd)+TSET(230,"HCl","メチルオレンジ","my15","mr15",ts[0],ts[0]+2.6,.25,"急激",C.rd);
+   o+=TCV(370,70,210,130,1,1,0,ts[0]+.2,"中和点 pH 7","加えた塩酸の体積");return o;}),
+  SC("(2) B の中和点は 酸性",[["NH₃ + HCl → NH₄Cl(塩化アンモニウム)","中和点では、塩化アンモニウムの水溶液になっています。"],["NH₄⁺ + H₂O ⇄ NH₃ + H₃O⁺ … H₃O⁺ ができる","アンモニウムイオンが加水分解して、オキソニウムイオンができます。"]],"(2) 弱い酸性","強酸と弱塩基からできた塩なので、水溶液は弱い酸性です。",function(ts){var o='';
+   o+=BX(110,80,240,56,"強酸 HCl",C.rd,ts[0],18)+BX(450,80,240,56,"弱塩基 NH₃",C.bl,ts[0]+.3,18);
+   o+=NB(400,190,"塩 NH₄Cl → 水溶液は 弱い酸性",ts[1],C.or,19);return o;}),
+  SC("答え",[["(1) ⑤ … A H₂SO₄ ・ B NH₃ ・ C NaOH","答えは、(1)⑤です。AはH₂SO₄、BはNH₃、CはNaOHです。"],["(2) 酸性(NH₄⁺ が加水分解する)","(2)は、酸性です。"],["急激 = 変色域が急な部分に重なる ・ 液量 = 価数","色の変わり方で酸と塩基の強さが、中和に要した液量で価数がわかります。"]])
+ ]}});
 /* ===== 化学基礎 挑戦問題 第2弾(第7・8・10・11・17・21回)===== */
 function BARS(x0,sp,w,B,vals,labs,sc,t,col,fmt,fs){var o='',i;
  for(i=0;i<vals.length;i++){var h=vals[i]*sc,t0=+(t+i*.25).toFixed(2),c=(typeof col==="string")?col:col[i];
@@ -8089,9 +8163,17 @@ CHAL[20]=[
  ]}}
 ];
 
-window.__CHX={st:st,C:C,W_:W_,fzz:fzz,GV:GV,GP:GP,GM:GM,GW:GW,RC:RC,TX:TX,CI:CI,LN:LN,AR:AR,BX:BX,BK:BK,GRID:GRID,DOTS:DOTS,STK:STK,HB:HB,NB:NB,XX:XX,OK:OK,SC:SC,FG:FG,FGS:FGS,HC:HC,HALF:HALF,DECAY:DECAY,MARK:MARK,FILM:FILM,PHS:PHS,IONS:IONS,CELL:CELL,FLOW:FLOW,FL:FL,BOHR:BOHR,PR:PR,AT:AT,BD:BD,MOL:MOL,MX:MX,MN:MN,PM:PM,EL:EL,BARS:BARS,HLR:HLR,DT:DT,CUBE:CUBE,CORN:CORN,FACE:FACE,EDGE:EDGE,PTS:PTS,CHP:CHP,HCV:HCV};
+window.__CHX={st:st,C:C,W_:W_,fzz:fzz,GV:GV,GP:GP,GM:GM,GW:GW,RC:RC,TX:TX,CI:CI,LN:LN,AR:AR,BX:BX,BK:BK,GRID:GRID,DOTS:DOTS,STK:STK,HB:HB,NB:NB,XX:XX,OK:OK,SC:SC,FG:FG,FGS:FGS,HC:HC,HALF:HALF,DECAY:DECAY,MARK:MARK,FILM:FILM,PHS:PHS,IONS:IONS,CELL:CELL,FLOW:FLOW,FL:FL,BOHR:BOHR,PR:PR,AT:AT,BD:BD,MOL:MOL,MX:MX,MN:MN,PM:PM,EL:EL,TSET:TSET,TCV:TCV,BARS:BARS,HLR:HLR,DT:DT,CUBE:CUBE,CORN:CORN,FACE:FACE,EDGE:EDGE,PTS:PTS,CHP:CHP,HCV:HCV};
 })();
 /*CHVID4END*/
+
+
+
+
+
+
+
+
 
 
 
