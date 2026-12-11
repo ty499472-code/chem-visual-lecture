@@ -328,7 +328,7 @@ function ask(o){
     o.q.split("|").forEach(function(t,k){s+=tt(44,64+k*26,t,.5,17,"nm","start");});
     s+=o.figQ(r);
     var at=o.ans?"答え: "+o.ans:"答え",aw=40;for(var q=0;q<at.length;q++)aw+=at.charCodeAt(q)>0x2000&&at.charCodeAt(q)!=0x2026&&at.charCodeAt(q)!=0x30FB?20:11;aw=Math.max(316,aw);var ax=Math.min(450,776-aw);
-    s+=ko(r,askCue(tq,TH,608,214,64))+G(r,'<rect x="'+ax+'" y="118" width="'+aw+'" height="34" rx="17" style="fill:var(--accent);opacity:.14"/>')+tt(ax+aw/2,142,at,r,20,"hv");
+    s+=ko(r,askCue(tq,TH,608,214,64))+G(r,'<rect x="'+ax+'" y="118" width="'+aw+'" height="34" rx="17" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.85;stroke-width:1.6"/>')+tt(ax+aw/2,142,at,r,20,"hv");
     s+=o.figA(r);
     return s;}};
 }
