@@ -567,7 +567,7 @@ function setClr(p){CLR[clrKey(p)]=1;try{localStorage.setItem(CLR_KEY,JSON.string
 (function(){
   var st=document.createElement("style");
   st.textContent=[
-    ".ib.snd{width:auto;min-width:48px;padding:0 10px;border-radius:99px;font:inherit;font-weight:700;font-size:13px}.ib.spd{width:auto;min-width:48px;padding:0 10px;border-radius:99px;font:inherit;font-weight:700;font-size:13px}.supbar{margin:0 0 10px}.supbtn{font:inherit;font-weight:700;font-size:14px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent);cursor:pointer}.supbtn.back{background:none}",
+    ".vcred{margin:4px 2px 0;font-size:12px;color:var(--muted);text-align:right}.ib.snd{width:auto;min-width:48px;padding:0 10px;border-radius:99px;font:inherit;font-weight:700;font-size:13px}.ib.spd{width:auto;min-width:48px;padding:0 10px;border-radius:99px;font:inherit;font-weight:700;font-size:13px}.supbar{margin:0 0 10px}.supbtn{font:inherit;font-weight:700;font-size:14px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent);cursor:pointer}.supbtn.back{background:none}",
     ".qz{position:absolute;inset:0;z-index:5;background:var(--surface);display:flex;flex-direction:column;padding:clamp(10px,2.2cqw,22px) clamp(12px,3cqw,30px);overflow:auto}",
     ".qz .qh{display:flex;align-items:center;gap:10px;margin-bottom:8px}",
     ".qz .qtag{background:var(--accent-soft);color:var(--accent);border:1.5px solid var(--accent);border-radius:99px;padding:3px 12px;font-weight:700;font-size:clamp(12px,2cqw,15px)}",
@@ -1413,7 +1413,7 @@ function playerHTML(){
     '<div class="ctrl"><button class="ib" data-prev aria-label="前の回"'+(S.pi===0?' disabled':'')+'>'+IC.prev+'</button>'+
     '<button class="ib pl" id="play" data-play aria-label="再生">'+IC.play+'</button>'+
     '<button class="ib" data-next aria-label="次の回"'+(S.pi===PAGES.length-1?' disabled':'')+'>'+IC.next+'</button>'+
-    '<button class="ib spd" id="spd" data-spd aria-label="再生速度">×'+SPD+'</button>'+(BK&&AUD[BK.id]&&S.scenes.some(function(x){return x.caps.some(function(c){return audOf(c);});})?'<button class="ib snd" id="snd" data-snd aria-label="音声">'+(SND?'音声 ON':'音声 OFF')+'</button>':'')+'<input type="range" id="seek" min="0" max="'+Math.round(S.total*10)+'" value="0" step="1" aria-label="再生位置"><span id="time">0:00 / '+fmt(S.RT/SPD)+'</span></div>'+
+    '<button class="ib spd" id="spd" data-spd aria-label="再生速度">×'+SPD+'</button>'+(BK&&AUD[BK.id]&&S.scenes.some(function(x){return x.caps.some(function(c){return audOf(c);});})?'<button class="ib snd" id="snd" data-snd aria-label="音声">'+(SND?'音声 ON':'音声 OFF')+'</button>':'')+'<input type="range" id="seek" min="0" max="'+Math.round(S.total*10)+'" value="0" step="1" aria-label="再生位置"><span id="time">0:00 / '+fmt(S.RT/SPD)+'</span></div>'+(BK&&AUD[BK.id]&&S.scenes.some(function(x){return x.caps.some(function(c){return audOf(c);});})?'<p class="vcred">音声:VOICEVOX:夜語トバリ</p>':'')+
     '<div class="ptitle"><div class="tline"><h2>'+esc(p.title)+'</h2>'+kwChips(p)+'</div><p>第'+c.roman+'章 '+esc(c.title)+'</p>'+kwGloss(p)+'</div></div>'+
     '<nav class="plist" aria-label="この章の回"><h3>第'+c.roman+'章の回</h3>'+list+'</nav></div></main>';
 }
