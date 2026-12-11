@@ -3,7 +3,8 @@ function box4(x,y,w,h,t,r,n,col,sp,dash){var o=G(t,'<rect x="'+x+'" y="'+y+'" wi
   for(var i=0;i<n;i++)o+=bnc(x+5,y+5,x+w-5,y+h-5,r,col,t,(sp||55)+(i%4)*14,(sp||55)*.8+(i%3)*12,x+20+(i*41)%(w-40),y+20+(i*57)%(h-40));return o;}
 /* 分子間力のある粒子: 近づくとヒュッと寄って、くっついたまま動きが鈍くなる(あらかじめ計算して CSS のキーフレームにする) */
 var IPMN=0;
-function ipm(x0,y0,x1,y1,n,r,col,d,seed,T){
+function ipm(x0,y0,x1,y1,n,r,col,d,seed,T,A){
+  A=A===undefined?1:A;
   T=T||40;var rnd=lcg(seed||7),P=[],i,j,k,dt=1/60,st=.25,fr=[],id="ipm"+(IPMN++),o="",css="";
   for(i=0;i<n;i++){var a=rnd()*6.283,v=55+rnd()*25,px,py,ok=false,tr=0;
     while(!ok&&tr++<200){px=x0+r+2+rnd()*(x1-x0-2*r-4);py=y0+r+2+rnd()*(y1-y0-2*r-4);ok=P.every(function(q){return Math.hypot(q.x-px,q.y-py)>4.5*r;});}
@@ -11,12 +12,13 @@ function ipm(x0,y0,x1,y1,n,r,col,d,seed,T){
   var Rc=5.5*r,ns=Math.round(T/dt),every=Math.round(st/dt);
   for(k=0;k<=ns;k++){
     if(k%every===0)P.forEach(function(p){p.tr.push([p.x,p.y]);});
+    var NB=P.map(function(p){return P.filter(function(q){return q!==p&&Math.hypot(q.x-p.x,q.y-p.y)<2.7*r;}).length;});
     for(i=0;i<n;i++)for(j=i+1;j<n;j++){var p=P[i],q=P[j],dx=q.x-p.x,dy=q.y-p.y,dd=Math.hypot(dx,dy)||1e-6,ux=dx/dd,uy=dy/dd;
-      if(dd<Rc&&dd>2*r){var f=9000*r/(dd*dd);p.vx+=f*ux*dt;p.vy+=f*uy*dt;q.vx-=f*ux*dt;q.vy-=f*uy*dt;}
-      if(dd<2.6*r){var rvx=q.vx-p.vx,rvy=q.vy-p.vy,dm=Math.exp(-3.2*dt);var mx=(p.vx+q.vx)/2,my=(p.vy+q.vy)/2;p.vx=mx-rvx/2*dm;p.vy=my-rvy/2*dm;q.vx=mx+rvx/2*dm;q.vy=my+rvy/2*dm;
+      if(A&&dd<Rc&&dd>2*r&&(dd<2.7*r||(NB[i]<2&&NB[j]<2))){var f=A*9000*r/(dd*dd);p.vx+=f*ux*dt;p.vy+=f*uy*dt;q.vx-=f*ux*dt;q.vy-=f*uy*dt;}
+      if(A&&dd<2.6*r){var rvx=q.vx-p.vx,rvy=q.vy-p.vy,dm=Math.exp(-3.2*dt);var mx=(p.vx+q.vx)/2,my=(p.vy+q.vy)/2;p.vx=mx-rvx/2*dm;p.vy=my-rvy/2*dm;q.vx=mx+rvx/2*dm;q.vy=my+rvy/2*dm;
         var sl=Math.exp(-.35*dt);p.vx*=sl;p.vy*=sl;q.vx*=sl;q.vy*=sl;}
-      if(dd<2*r){var ov=(2*r-dd)/2;p.x-=ux*ov;p.y-=uy*ov;q.x+=ux*ov;q.y+=uy*ov;var vn=(q.vx-p.vx)*ux+(q.vy-p.vy)*uy;if(vn<0){var e=.3,J=-(1+e)*vn/2;p.vx-=J*ux;p.vy-=J*uy;q.vx+=J*ux;q.vy+=J*uy;}}}
-    P.forEach(function(p){var sp=Math.hypot(p.vx,p.vy);if(sp>140){p.vx*=140/sp;p.vy*=140/sp;}if(sp<9&&sp>0){p.vx*=9/sp;p.vy*=9/sp;}
+      if(dd<2*r){var ov=(2*r-dd)/2;p.x-=ux*ov;p.y-=uy*ov;q.x+=ux*ov;q.y+=uy*ov;var vn=(q.vx-p.vx)*ux+(q.vy-p.vy)*uy;if(vn<0){var e=A?.3:1,J=-(1+e)*vn/2;p.vx-=J*ux;p.vy-=J*uy;q.vx+=J*ux;q.vy+=J*uy;}}}
+    P.forEach(function(p){var sp=Math.hypot(p.vx,p.vy);if(sp>140){p.vx*=140/sp;p.vy*=140/sp;}if(A&&sp<9&&sp>0){p.vx*=9/sp;p.vy*=9/sp;}
       p.x+=p.vx*dt;p.y+=p.vy*dt;
       if(p.x<x0+r){p.x=x0+r;p.vx=Math.abs(p.vx);}if(p.x>x1-r){p.x=x1-r;p.vx=-Math.abs(p.vx);}
       if(p.y<y0+r){p.y=y0+r;p.vy=Math.abs(p.vy);}if(p.y>y1-r){p.y=y1-r;p.vy=-Math.abs(p.vy);}});}
@@ -24,7 +26,7 @@ function ipm(x0,y0,x1,y1,n,r,col,d,seed,T){
     o+='<g style="--d:'+d+'s;animation:'+nm+' '+T+'s linear both;animation-delay:calc(var(--d,0s) - var(--t,0s))"><circle cx="0" cy="0" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.3"/></g>';});
   return G(d,'<style>'+css+'</style>'+o);
 }
-function box4i(x,y,w,h,t,r,n,col,seed,T){return G(t,'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" style="fill:#EAF3FA;fill-opacity:.55;stroke:var(--ink);stroke-width:3"/>')+ipm(x+5,y+5,x+w-5,y+h-5,n,r,col,t,seed,T);}
+function box4i(x,y,w,h,t,r,n,col,seed,T,A){return G(t,'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" style="fill:#EAF3FA;fill-opacity:.55;stroke:var(--ink);stroke-width:3"/>')+ipm(x+5,y+5,x+w-5,y+h-5,n,r,col,t,seed,T,A);}
 var R4=[
 {d:6,caps:[[0,"理論化学の第4回は、理想気体と実在気体です。発展的な内容です。理想気体からの、ずれを考えます。"]],svg:title1("理想気体と実在気体【発展】")},
 /* 1 理想気体とは */
@@ -49,7 +51,7 @@ var R4=[
 /* 3 ずれの原因 */
 {d:76,caps:[[0,"ずれの原因は、2つあります。"],[5,"1つ目は、分子自身の、体積です。分子が、大きさを持つと、分子が動き回れる空間は、容器の体積より、せまくなります。"],[22,"そのぶん、壁にぶつかる回数が増え、圧力は、理想気体より、高くなります。Z は、1 より大きくなります。"],[40,"2つ目は、分子間力です。分子どうしが、引き合うと、壁を押す力が、弱まります。"],[54,"そのため、圧力は、理想気体より、低くなります。Z は、1 より小さくなります。"],[66,"体積の影響は、高圧で、強く出ます。"]],
  svg:function(){var o="",i;
-  o+=G(5,tc12(200,46,"① 分子の体積",5.2,17,BL13))+box4(30,58,340,170,5.4,12,9,GB1,45);
+  o+=G(5,tc12(200,46,"① 分子の体積",5.2,17,BL13))+box4i(30,58,340,170,5.4,12,9,GB1,3,72,0);
   o+=G(14,'<rect x="30" y="236" width="340" height="40" rx="12" style="fill:'+BL13+';fill-opacity:.12;stroke:'+BL13+';stroke-width:1.6"/>')+tc12(200,262,"動ける空間 V − (分子の体積)",14.2,14.5,BL13);
   o+=G(22,tc12(200,302,"圧力が 高くなる → Z > 1",22.2,16,BL13));
   o+=G(40,tc12(590,46,"② 分子間力",40.2,17,OR13))+box4i(420,58,340,170,40.4,8,8,GC1,5,38);
@@ -90,7 +92,9 @@ R4.push(
   R.forEach(function(r,i){var y=44+i*62;o+=cardR(24,y,752,52,r[2])+tt(40,y+33,r[0],r[2]+.2,17,"nm","start")+tt(230,y+32,r[1],r[2]+.5,13.5,"cl","start");});
   o+=pill13(150,298,500,"高温・低圧 ほど 理想気体に 近い",44,14,OR13);return o;}});
 addHd2(R4,1,[[0,64,"理想気体とは"]]);addHd2(R4,2,[[0,72,"圧縮因子 Z"]]);addHd2(R4,3,[[0,76,"ずれの原因"]]);addHd2(R4,4,[[0,62,"ずれやすい条件"]]);addHd2(R4,5,[[0,72,"Z を求める"]]);addHd2(R4,6,[[0,60,"ファンデルワールスの式【参考】"]]);addHd2(R4,7,[[0,48,"まとめ"]]);
-askAdd(R4,ask({ans:"水素 H₂",q:"同じ温度・同じ圧力のとき、水素 H₂ と アンモニア NH₃ では、|どちらが 理想気体に 近いでしょうか。",cap:"同じ温度、同じ圧力のとき、水素と、アンモニアでは、どちらが、理想気体に、近いでしょうか。分子の大きさと、分子間力から、考えてみましょう。",
- ac:"答えは、水素です。水素は、分子が小さく、分子間力も弱いので、ずれが小さくなります。アンモニアは、水素結合ができ、分子間力が強いので、ずれが大きくなります。",
- figQ:function(r){var o="";o+=box4(40,120,190,150,.8,6,5,GB1,50)+tc12(135,296,"H₂",1,18,BL13)+box4(260,120,190,150,1,6,5,GC1,50)+tc12(355,296,"NH₃",1.2,18,OR13)+tc12(245,200,"?",2,30,INK13).replace('x="245"','x="245"');return ko(r,o);},
- figA:function(r){var o="";o+=pill13(40,150,420,"H₂:分子が小さい・分子間力が弱い → 理想気体に近い",r+1,14,BL13)+pill13(40,198,420,"NH₃:水素結合 → 分子間力が強い → ずれが大きい",r+3,14,OR13);return o;}}),5);
+askAdd(R4,ask({ans:"Z ≒ 0.99(分子間力)",q:"0 ℃・1.013×10⁵ Pa での 1 mol の体積は、理想気体 22.4 L、NH₃ 22.1 L。|NH₃ の Z は いくらか。Z < 1 の原因は、分子の体積・分子間力 のどちらか。",
+ cap:"0 ℃、1.013 × 10 の 5乗 パスカルで、1 mol の体積は、理想気体なら 22.4 L です。ところが、アンモニアでは、22.1 L でした。アンモニアの Z は、いくらでしょうか。また、Z が 1 より小さくなった原因は、分子の体積と、分子間力の、どちらでしょうか。",
+ ac:"答えは、Z はおよそ 0.99 で、原因は分子間力です。P と n と T が同じなので、Z は、実際の体積を、理想気体の体積で割った値になり、22.1 割る 22.4 で、およそ 0.99 です。アンモニアは、水素結合で引き合うので、理想気体より縮み、Z が 1 より小さくなります。",
+ think:12,cx:640,cy:250,
+ figQ:function(r){var o="";o+=box4(40,130,200,140,.8,4,6,GB1,60)+tc12(140,294,"理想気体 22.4 L",1,15,BL13)+box4i(280,150,170,120,1,7,6,GC1,23,30)+tc12(365,294,"NH₃ 22.1 L",1.2,15,OR13);return ko(r,o);},
+ figA:function(r){var o="";o+=G(r+1,'<rect x="40" y="166" width="400" height="74" rx="12" class="card"/>')+G(r+1.2,fe12(56,212,"Z =","22.1 L","22.4 L",r+1.2,17,"var(--ink)"))+tt(160,216,"≒ 0.99",r+2,22,"hv","start")+tt(56,262,"(P・n・T が同じ → Z は 体積の比)",r+2.5,13,"cl","start")+pill13(40,280,520,"NH₃ は 水素結合で 引き合う → 縮む → Z < 1",r+5,14,OR13);return o;}}),5);
