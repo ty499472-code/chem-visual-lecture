@@ -636,7 +636,7 @@ function supUI(){
   document.querySelectorAll(".plist .pi").forEach(function(e){var n=e.querySelector(".no");if(n&&/^[補ド基発]/.test(n.textContent))e.remove();});
   if(!pt)return;
   if(isSup(p)){for(k=0;k<PAGES.length;k++){x=PAGES[k];if(String(x.tag)===p.tag.slice(1).split("-")[0]&&x.ch===p.ch)b='<button class="supbtn back" data-open="'+x.i+'">← 本編にもどる</button>';}}
-  else{[["補","補足(発展)"],["ド","ドリル"],["基","基礎問"],["発","発展問"]].forEach(function(m){if(m[0]!=="補"&&!PQ_ON)return;for(k=0;k<PAGES.length;k++){x=PAGES[k];if((x.tag===m[0]+p.tag||String(x.tag).indexOf(m[0]+p.tag+"-")===0)&&VIDEOS[x.tag])b+='<button class="supbtn" data-open="'+x.i+'">'+m[1]+(x.tag===m[0]+p.tag?"":"②")+(m[0]==="補"?"を見る ▶":" ▶")+'</button> ';}});}
+  else{[["補","補足(発展)"],["ド","ドリル"],["基","基礎問"],["発","発展問"]].forEach(function(m){if(m[0]!=="補"&&!PQ_ON)return;for(k=0;k<PAGES.length;k++){x=PAGES[k];if((x.tag===m[0]+p.tag||String(x.tag).indexOf(m[0]+p.tag+"-")===0)&&VIDEOS[x.tag])b+='<button class="supbtn" data-open="'+x.i+'">'+(m[0]==="補"?"補足:"+String(x.title).replace(/\s*【[^】]*】\s*/g,"")+" ▶":m[1]+(x.tag===m[0]+p.tag?"":"②")+" ▶")+'</button> ';}});}
   if(b&&!pt.querySelector(".supbtn"))pt.insertAdjacentHTML("afterbegin",'<div class="supbar">'+b+'</div>');
 }
 openPage=function(i,auto){
