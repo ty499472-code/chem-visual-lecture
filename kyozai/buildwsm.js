@@ -48,7 +48,7 @@ for(const n of Object.keys(W)){const LB=/^s/.test(n)?'補'+n.slice(1):'第'+n+'�
     const q=await b.newPage({colorScheme:'light'});await q.setContent(full,{waitUntil:'load'});await q.waitForTimeout(300);
     if(id==='ws')await q.evaluate(()=>{const pg=document.querySelector('.pg');let f=10.4;const apply=v=>{pg.style.fontSize=v+'pt';pg.querySelectorAll('li.it').forEach(l=>{l.style.marginBottom=(v*0.95)+'pt';l.style.lineHeight=String(2.1+(v-10.4)*0.05)});};apply(f);while(f>8.6&&pg.scrollHeight>pg.clientHeight+1){f-=0.2;apply(f);}while(f<13.2){apply(f+0.2);if(pg.scrollHeight>pg.clientHeight+1){apply(f);break;}f+=0.2;}});
     await q.pdf({path:'out/'+id+'m'+n+'.pdf',format:'A4',printBackground:true,preferCSSPageSize:true,margin:{top:0,bottom:0,left:0,right:0}});await q.close();
-    cp.execSync('qpdf --object-streams=generate --compression-level=9 --recompress-flate out/'+id+'m'+n+'.pdf out/tmp.pdf && mv out/tmp.pdf out/'+id+'m'+n+'.pdf');
+    cp.execSync('qpdf --object-streams=generate --compression-level=9 --recompress-flate out/'+id+'m'+n+'.pdf out/tmp.pdf && mv out/tmp.pdf out/'+id+'m'+n+'.pdf');cp.execSync('python3 fixpat.py out/'+id+'m'+n+'.pdf');
     const pg=+(cp.execSync('pdfinfo out/'+id+'m'+n+'.pdf').toString().match(/Pages:\s+(\d+)/)[1]),sz=fs.statSync('out/'+id+'m'+n+'.pdf').size;
     meta[(id==='ws'?'w':'a')+n]={t:D.title,k:kind,f:'無機化学_'+LB+'_'+kind+'.pdf',bytes:sz,pages:pg};
     console.log(id,n,'pages',pg,'bytes',sz,'blanks',k);
