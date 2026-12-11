@@ -90,7 +90,7 @@ function adminUI(){
     })();};
   $("upk").onclick=function(){var f=$("fk").files[0];if(!f){say("m1k","ファイルを選んでください。",false);return;}
     var r=new FileReader();r.onload=function(){var o;try{o=JSON.parse(String(r.result));}catch(e){say("m1k","中身のファイルではないようです(kyozai.pack を選んでください)。",false);return;}
-      var ks=Object.keys(o).filter(function(k){return /^kz[wa]?\d+_\d+$/.test(k)&&o[k]&&typeof o[k].d==="string";}),i=0;
+      var ks=Object.keys(o).filter(function(k){return /^kz[rmy]?[wa]?s?\d+_\d+$/.test(k)&&o[k]&&typeof o[k].d==="string";}),i=0;
       if(!ks.length){say("m1k","教材PDFの中身が見つかりません。",false);return;}
       say("m1k","登録中…(0/"+ks.length+")",true);
       (function next(){if(i>=ks.length){say("m1k","登録しました("+ks.length+"件)。",true);return;}
