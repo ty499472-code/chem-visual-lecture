@@ -4,6 +4,9 @@ var GC1="#E8793B",GB1="#3F7FD0",GG1="#3FA57A";
 function cyl1(x,w,yb,h,t,n,sp,col,hw){hw=hw||190;var o=G(t,'<path d="M'+x+' '+(yb-hw)+' V'+yb+' H'+(x+w)+' V'+(yb-hw)+'" style="fill:none;stroke:var(--ink);stroke-width:3"/><rect x="'+(x+3)+'" y="'+(yb-h)+'" width="'+(w-6)+'" height="'+h+'" style="fill:#EAF3FA;fill-opacity:.55"/><rect x="'+(x+2)+'" y="'+(yb-h-14)+'" width="'+(w-4)+'" height="14" rx="3" style="fill:#8E9AA6;stroke:var(--ink);stroke-width:1.8"/><path d="M'+(x+w/2)+' '+(yb-h-14)+' V'+(yb-h-36)+'" style="stroke:var(--ink);stroke-width:4"/>'),i;
   for(i=0;i<n;i++){o+=bnc(x+5,yb-h+2,x+w-5,yb-2,6,col||GC1,t,sp*(1+(i%3)*.35),sp*(.8+(i%2)*.5),x+10+(i*17)%(w-24),yb-h+8+(i*23)%Math.max(10,h-18));}
   return o;}
+/* 例題を、できあがった回の場面列に差し込む(o 番目の場面の前)。キーワード一覧の場面番号もずらす */
+function INSX(key,A,o,sc,title,desc){A.splice(o,0,sc);addHd2(A,o,[[0,sc.d,title]]);
+ try{var K=(typeof KW_R!=="undefined")&&KW_R[key];if(K){K.forEach(function(e){if(e[1]>=o)e[1]++;});K.push([title,o,desc]);K.sort(function(a,b){return a[1]-b[1];});}}catch(e){}}
 /* ===== 例題の場面(理論化学 共通): 問題 → 解き方を順に → 答え ===== */
 /* L: [[時刻, 内容]] 内容は 文字列 か {f:[前, 分子, 分母, 後]}(分数) */
 function EXR(d,caps,title,prob,L,ans,tip,fig){
