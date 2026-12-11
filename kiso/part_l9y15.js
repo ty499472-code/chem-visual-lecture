@@ -78,7 +78,7 @@ var L15=[
   o+=stand15(120,380,296,350,238,104,.6)+burette15(238,58,112,40,.6)+ko(12,conical15(238,199,108,0,"lq15",.6))+G(12,ko(44,conical15(238,199,108,.34,"lr15",0)))+G(44,conical15(238,199,108,.36,"pk15",0));
   o+=pipette15(84,66,12);
   o+=G(12.4,'<path d="M98 240 Q150 224 208 214" style="fill:none;stroke:'+OR13+';stroke-width:3;stroke-dasharray:6 4;marker-end:url(#ar)"/>');
-  o+=tt(84,58,"ホールピペット",12.6,12,"hv")+G(12.6,'<path d="M92 104 H110" style="stroke:#2F3A41;stroke-width:1.2"/>')+tt(114,108,"標線",12.8,11,"cl","start");
+  o+=tt(84,58,"ホールピペット",12.6,12,"hv")+G(12.6,'<path d="M92 104 H110" style="stroke:#AFC0CB;stroke-width:1.2"/>')+tt(114,108,"標線",12.8,11,"cl","start");
   o+=tt(358,78,"ビュレット",32,13,"hv","start")+G(32,'<path d="M352 74 H262" style="stroke:#6F7F89;stroke-width:1;stroke-dasharray:3 3"/>');
   o+=tt(358,178,"コック",32.4,13,"hv","start")+G(32.4,'<path d="M352 174 H284" style="stroke:#6F7F89;stroke-width:1;stroke-dasharray:3 3"/>');
   o+=tt(24,284,"コニカルビーカー",12.4,13,"hv","start")+tt(24,262,"指示薬を数滴",26,12,"cl","start");

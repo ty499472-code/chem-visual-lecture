@@ -5014,7 +5014,8 @@ function wat12(cx,cy,t){return G(t,'<circle cx="'+cx+'" cy="'+cy+'" r="16" style
 
 function beak12(cx,yb,w,h,lv,t,col){return kBeaker(cx-w/2,yb-h,w,h,lv>0?(col||"#D6EAF8"):"none",t,"",lv>0?Math.max(0,1-lv/h):1);}
 function cry12(cx,yb,n,t,s){s=s||9;var o='',i;for(i=0;i<n;i++){o+='<rect x="'+(cx-n*(s+2)/2+i*(s+2))+'" y="'+(yb-s-2)+'" width="'+s+'" height="'+s+'" rx="1.5" style="fill:#4A8FD6;stroke:var(--ink);stroke-width:1.2"/>';}return G(t,o);}
-function flk12(cx,t,lv){var C=' C'+(cx+38)+' 204 '+(cx+40)+' 272 '+cx+' 272 C'+(cx-40)+' 272 '+(cx-38)+' 204 '+(cx-8)+' 196',o='';
+function flk12(cx,t,lv,lab){var k='fk'+cx+lv;return defs15()+G(t,'<g transform="translate('+cx+' 105) scale(1.16)">'+msk15(0,0,0,false,lab)+(lv?mskl15(0,0,k,lv==='top'?.806:.28,lv==='top'?.806:.28,0,0,'lq15'):'')+'</g>');}
+function flk12_old(cx,t,lv){var C=' C'+(cx+38)+' 204 '+(cx+40)+' 272 '+cx+' 272 C'+(cx-40)+' 272 '+(cx-38)+' 204 '+(cx-8)+' 196',o='';
  if(lv==='top')o+='<path d="M'+(cx-8)+' 140 L'+(cx+8)+' 140 L'+(cx+8)+' 196'+C+' Z" style="fill:#BBD9F0"/>';
  if(lv==='mid')o+='<path d="M'+(cx-34)+' 225 L'+(cx+34)+' 225 C'+(cx+40)+' 250 '+(cx+30)+' 272 '+cx+' 272 C'+(cx-30)+' 272 '+(cx-40)+' 250 '+(cx-34)+' 225 Z" style="fill:#BBD9F0"/>';
  o+='<path d="M'+(cx-8)+' 105 L'+(cx-8)+' 196 C'+(cx-38)+' 204 '+(cx-40)+' 272 '+cx+' 272 C'+(cx+40)+' 272 '+(cx+38)+' 204 '+(cx+8)+' 196 L'+(cx+8)+' 105" style="fill:none;stroke:var(--ink);stroke-width:2.6"/><line x1="'+(cx-12)+'" y1="140" x2="'+(cx+12)+'" y2="140" style="stroke:#E8793B;stroke-width:2.6"/>';
@@ -5079,10 +5080,10 @@ var L12S2=[
   o+=tc12(c2,84,"② 小さなビーカーで溶かす",20,14,"#2F6FB5","middle")+beak12(c2,262,60,70,22,20.4)+G(22,'<line x1="'+(c2+6)+'" y1="168" x2="'+(c2-8)+'" y2="246" style="stroke:var(--ink);stroke-width:3;stroke-linecap:round"/>')+cry12(c2,262,4,20.6,8)+G(26,'<rect x="'+(c2-30)+'" y="240" width="60" height="22" style="fill:#9CC9EE"/>');
   o+=a10(332,200,420,200,32,"#2E9E8F",3);
   /* ③ */
-  o+=tc12(c3,84,"③ フラスコに移す",32,14,"#2F6FB5","middle")+flk12(c3,32.4,'mid')+tt(c3+16,166,"洗液も",32.8,12,"cl","start");
+  o+=tc12(c3,84,"③ フラスコに移す",32,14,"#2F6FB5","middle")+flk12(c3,32.4,'mid',"500 mL")+tt(c3+16,166,"洗液も",32.8,12,"cl","start");
   o+=a10(522,200,590,200,46,"#2E9E8F",3);
   /* ④ */
-  o+=tc12(c4,84,"④ 標線まで水を加える",46,14,"#2F6FB5","middle")+flk12(c4,46.4,'top')+tt(c4+18,144,"標線",47,13,"hv","start")+tt(c4+48,246,"全体で 500 mL",48,12,"hv","start");
+  o+=tc12(c4,84,"④ 標線まで水を加える",46,14,"#2F6FB5","middle")+flk12(c4,46.4,'top',"500 mL")+tt(c4+18,144,"標線",47,13,"hv","start")+tt(c4+48,246,"全体で 500 mL",48,12,"hv","start");
   o+=G(58,'<rect x="250" y="288" width="500" height="28" rx="14" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(500,307,"体積は メスフラスコの標線で決める(水の量は決まっていない)",58.4,14,"hv");
   return o;}},
 /* 6 言い回しのちがい */
@@ -5723,7 +5724,7 @@ var L15=[
   o+=stand15(120,380,296,350,238,104,.6)+burette15(238,58,112,40,.6)+ko(12,conical15(238,199,108,0,"lq15",.6))+G(12,ko(44,conical15(238,199,108,.34,"lr15",0)))+G(44,conical15(238,199,108,.36,"pk15",0));
   o+=pipette15(84,66,12);
   o+=G(12.4,'<path d="M98 240 Q150 224 208 214" style="fill:none;stroke:'+OR13+';stroke-width:3;stroke-dasharray:6 4;marker-end:url(#ar)"/>');
-  o+=tt(84,58,"ホールピペット",12.6,12,"hv")+G(12.6,'<path d="M92 104 H110" style="stroke:#2F3A41;stroke-width:1.2"/>')+tt(114,108,"標線",12.8,11,"cl","start");
+  o+=tt(84,58,"ホールピペット",12.6,12,"hv")+G(12.6,'<path d="M92 104 H110" style="stroke:#AFC0CB;stroke-width:1.2"/>')+tt(114,108,"標線",12.8,11,"cl","start");
   o+=tt(358,78,"ビュレット",32,13,"hv","start")+G(32,'<path d="M352 74 H262" style="stroke:#6F7F89;stroke-width:1;stroke-dasharray:3 3"/>');
   o+=tt(358,178,"コック",32.4,13,"hv","start")+G(32.4,'<path d="M352 174 H284" style="stroke:#6F7F89;stroke-width:1;stroke-dasharray:3 3"/>');
   o+=tt(24,284,"コニカルビーカー",12.4,13,"hv","start")+tt(24,262,"指示薬を数滴",26,12,"cl","start");
@@ -5739,40 +5740,68 @@ var L15=[
 ];
 /* ===== 実験器具(精巧版)共通パーツ: ビュレット・コニカルビーカー・ホールピペット・スタンド =====
    使い方: defs15() をSVG先頭に1回入れる。各関数は G(t,…) でフェードインする文字列を返す。 */
-function defs15(){return '<defs><linearGradient id="gl15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#DCE8F2" stop-opacity=".72"/><stop offset=".7" stop-color="#F1F6FB" stop-opacity=".62"/><stop offset="1" stop-color="#BFD0E0" stop-opacity=".85"/></linearGradient><linearGradient id="lq15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#D2E4F8"/><stop offset=".5" stop-color="#A5C6F0"/><stop offset="1" stop-color="#86AEE2"/></linearGradient><linearGradient id="lr15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F8DAD6"/><stop offset=".5" stop-color="#F0B3AE"/><stop offset="1" stop-color="#E69A94"/></linearGradient><linearGradient id="pk15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F9D2E0"/><stop offset=".5" stop-color="#F0A3BE"/><stop offset="1" stop-color="#E7819F"/></linearGradient><linearGradient id="vg15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F6E2AE"/><stop offset=".5" stop-color="#EBC468"/><stop offset="1" stop-color="#DDAE4C"/></linearGradient><linearGradient id="va15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#FCF3D8"/><stop offset=".5" stop-color="#F6E5B0"/><stop offset="1" stop-color="#EDD58E"/></linearGradient><linearGradient id="mt15" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E9EEF1"/><stop offset="1" stop-color="#9AA7AF"/></linearGradient></defs>';}
+function defs15(){return '<defs><linearGradient id="gl15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#DCE8F2" stop-opacity=".72"/><stop offset=".7" stop-color="#F1F6FB" stop-opacity=".62"/><stop offset="1" stop-color="#BFD0E0" stop-opacity=".85"/></linearGradient><linearGradient id="lq15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#D2E4F8"/><stop offset=".5" stop-color="#A5C6F0"/><stop offset="1" stop-color="#86AEE2"/></linearGradient><linearGradient id="lr15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F8DAD6"/><stop offset=".5" stop-color="#F0B3AE"/><stop offset="1" stop-color="#E69A94"/></linearGradient><linearGradient id="pk15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F9D2E0"/><stop offset=".5" stop-color="#F0A3BE"/><stop offset="1" stop-color="#E7819F"/></linearGradient><linearGradient id="vg15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F6E2AE"/><stop offset=".5" stop-color="#EBC468"/><stop offset="1" stop-color="#DDAE4C"/></linearGradient><linearGradient id="va15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#FCF3D8"/><stop offset=".5" stop-color="#F6E5B0"/><stop offset="1" stop-color="#EDD58E"/></linearGradient><linearGradient id="mt15" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E9EEF1"/><stop offset="1" stop-color="#9AA7AF"/></linearGradient><linearGradient id="kp15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#C25A9E"/><stop offset=".5" stop-color="#9A2F7A"/><stop offset="1" stop-color="#7A2060"/></linearGradient><linearGradient id="wr15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#D0608E"/><stop offset=".5" stop-color="#B0306A"/><stop offset="1" stop-color="#8E2252"/></linearGradient><linearGradient id="bu15" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#6E9BEA"/><stop offset=".5" stop-color="#3E6CD6"/><stop offset="1" stop-color="#2A52B4"/></linearGradient></defs>';}
 var GS15='#6F7F89';
-/* ビュレット x:中心, y0:上端, len:管の長さ, fill:液面までの深さ */
-function burette15(x,y0,len,fill,t,an){var o='',i,y,lq;
-  o+='<path d="M'+(x-24)+' '+(y0-16)+' L'+(x-11)+' '+y0+' L'+(x+11)+' '+y0+' L'+(x+24)+' '+(y0-16)+' Z" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.5"/>';
+/* 器具の輪郭: 半幅の関数 hw(y) から左右対称の閉じた輪郭を作る。d:内側へのずらし(液の形に使う), y0〜y1:範囲 */
+function sm15(u){return u<=0?0:u>=1?1:(1-Math.cos(Math.PI*u))/2;}
+function prof15(x,y0,y1,hw,d,st){var L=[],R=[],v,w,f=function(n){return n.toFixed(1);};st=st||1.5;d=d||0;
+  for(v=y0;v<y1;v+=st){w=Math.max(.3,hw(v)-d);L.push(f(x-w)+' '+f(v));R.unshift(f(x+w)+' '+f(v));}
+  w=Math.max(.3,hw(y1)-d);L.push(f(x-w)+' '+f(y1));R.unshift(f(x+w)+' '+f(y1));
+  return 'M'+L.join(' L')+' L'+R.join(' L')+' Z';}
+/* ビュレット x:中心, y0:上端, len:管の長さ, fill:液面までの深さ, an:液面が下がるアニメ [[開始s,長さs,倍率],…], op:{fun:true でロートをのせる}
+   管の下: 絞り(+8) → コック(+12, 取っ手は右 x+16〜x+31) → 先端(+44) */
+function burette15(x,y0,len,fill,t,an,op){var o='',i,y,lq,yf=y0+fill,yc;op=op||{};
+  if(op.fun)o+='<path d="M'+(x-26)+' '+(y0-24)+' L'+(x-6)+' '+(y0-4)+' V'+(y0+10)+' H'+(x+6)+' V'+(y0-4)+' L'+(x+26)+' '+(y0-24)+' Z" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.4;stroke-linejoin:round"/><ellipse cx="'+x+'" cy="'+(y0-24)+'" rx="26" ry="3" style="fill:#fff;opacity:.5;stroke:'+GS15+';stroke-width:1.3"/>';
   o+='<rect x="'+(x-11)+'" y="'+y0+'" width="22" height="'+len+'" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.6"/>';
-  lq='<rect x="'+(x-9.4)+'" y="'+(y0+fill)+'" width="18.8" height="'+(len-fill)+'" style="fill:url(#lq15)"/><ellipse cx="'+x+'" cy="'+(y0+fill)+'" rx="9.4" ry="2.2" style="fill:#7FA7DC;stroke:#6B93C9;stroke-width:.8"/>';
-  if(an)an.slice().reverse().forEach(function(a){lq=lvl(lq,a[0],a[1],1,a[2]);});/* an=[[開始s,長さs,倍率],…] 液面が下がる */
+  o+='<rect x="'+(x-12.6)+'" y="'+(y0-2)+'" width="25.2" height="4" rx="1.6" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.3"/>';
+  lq='<path d="M'+(x-9.4)+' '+(yf-1.6)+' Q'+x+' '+(yf+3.4)+' '+(x+9.4)+' '+(yf-1.6)+' V'+(y0+len)+' H'+(x-9.4)+' Z" style="fill:url(#'+(op.liq||'lq15')+')"/><path d="M'+(x-9.4)+' '+(yf-1.6)+' Q'+x+' '+(yf+3.4)+' '+(x+9.4)+' '+(yf-1.6)+'" style="fill:none;stroke:'+(op.liq?'#6E2558':'#4F7FBF')+';stroke-width:1.4"/>';
+  if(an)an.slice().reverse().forEach(function(a){lq=lvl(lq,a[0],a[1],1,a[2]);});
   o+=lq;
-  for(i=0;i<=Math.floor((len-20)/8);i++){y=y0+12+i*8;o+='<path d="M'+(x-11)+' '+y+' H'+(x-(i%5===0?3:7))+'" style="stroke:#4B575F;stroke-width:'+(i%5===0?1.3:.8)+'"/>';if(i%5===0)o+='<text x="'+(x-14)+'" y="'+(y+2.6)+'" text-anchor="end" style="font:600 7.5px var(--sans);fill:#4B575F">'+(i*2)+'</text>';}
-  o+='<rect x="'+(x+6.2)+'" y="'+(y0+4)+'" width="2.4" height="'+(len-8)+'" rx="1.2" style="fill:#fff;opacity:.7"/>';
-  y=y0+len;
-  o+='<rect x="'+(x-9)+'" y="'+y+'" width="18" height="11" rx="2" style="fill:url(#mt15);stroke:#55616A;stroke-width:1.2"/>';
-  o+='<rect x="'+(x+9)+'" y="'+(y+3)+'" width="28" height="5" rx="2.5" style="fill:#3E4A52"/><circle cx="'+(x+39)+'" cy="'+(y+5.5)+'" r="4.6" style="fill:#2F3A41"/>';
-  o+='<path d="M'+(x-6.5)+' '+(y+11)+' L'+(x-2.4)+' '+(y+44)+' L'+(x+2.4)+' '+(y+44)+' L'+(x+6.5)+' '+(y+11)+' Z" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.3"/><path d="M'+(x-1.6)+' '+(y+12)+' V'+(y+42)+'" style="stroke:#A5C6F0;stroke-width:2.4"/>';
+  for(i=0;i<=Math.floor((len-20)/8);i++){y=y0+12+i*8;
+    o+='<path d="M'+(x-11)+' '+y+' H'+(x+(i%5===0?6:i%5===0?0:-4))+'" style="stroke:#3E4A52;stroke-width:'+(i%5===0?1.2:.75)+'"/>';
+    if(i%5===0)o+='<text x="'+(x-14)+'" y="'+(y+2.6)+'" text-anchor="end" style="font:600 7.5px var(--sans);fill:#4B575F">'+(i*2)+'</text>';}
+  o+='<rect x="'+(x-8.6)+'" y="'+(y0+5)+'" width="2.2" height="'+(len-10)+'" rx="1.1" style="fill:#fff;opacity:.55"/><rect x="'+(x+6.4)+'" y="'+(y0+5)+'" width="1.4" height="'+(len-10)+'" rx=".7" style="fill:#fff;opacity:.45"/>';
+  y=y0+len;yc=y+12;
+  /* 絞り → 細い管 */
+  o+='<path d="M'+(x-11)+' '+y+' C'+(x-11)+' '+(y+5)+' '+(x-3.6)+' '+(y+4)+' '+(x-3.6)+' '+(y+9)+' V'+(y+30)+' L'+(x-1.4)+' '+(y+44)+' H'+(x+1.4)+' L'+(x+3.6)+' '+(y+30)+' V'+(y+9)+' C'+(x+3.6)+' '+(y+4)+' '+(x+11)+' '+(y+5)+' '+(x+11)+' '+y+'" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.3;stroke-linejoin:round"/>';
+  o+='<path d="M'+x+' '+(y+2)+' V'+(y+42)+'" style="stroke:'+(op.liq?'#C46AA6':'#A5C6F0')+';stroke-width:2.2"/>';
+  /* コック: 横向きの栓(胴) + 右の取っ手 */
+  o+='<rect x="'+(x+12)+'" y="'+(yc-2)+'" width="8" height="4" rx="1" style="fill:#C9D2D8;stroke:#55616A;stroke-width:.9"/>';
+  o+='<rect x="'+(x+19)+'" y="'+(yc-9)+'" width="7" height="18" rx="2.6" style="fill:#2F3A41;stroke:#1E272D;stroke-width:1"/><rect x="'+(x+20.6)+'" y="'+(yc-7)+'" width="1.6" height="14" rx=".8" style="fill:#fff;opacity:.28"/>';
+  o+='<path d="M'+(x-14)+' '+(yc-4.6)+' L'+(x+13)+' '+(yc-5.6)+' Q'+(x+16)+' '+yc+' '+(x+13)+' '+(yc+5.6)+' L'+(x-14)+' '+(yc+4.6)+' Q'+(x-17)+' '+yc+' '+(x-14)+' '+(yc-4.6)+' Z" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.3"/>';
+  o+='<path d="M'+(x-12)+' '+(yc-2.2)+' L'+(x+11)+' '+(yc-3)+'" style="stroke:#fff;stroke-width:1.4;opacity:.75;stroke-linecap:round"/><path d="M'+x+' '+(yc-4.4)+' V'+(yc+4.4)+'" style="stroke:'+(op.liq?'#C46AA6':'#A5C6F0')+';stroke-width:2.2"/>';
   return G(t,o);}
-/* コニカルビーカー x:中心, y:口の上端, w:底の幅, f:液の深さ(0〜1), liq:液のグラデーションID */
-function conical15(x,y,w,f,liq,t){var hb=Math.round(w*.62),yb=y+30+hb,hw=function(yy){return 15+(w/2-15)*(yy-(y+30))/hb;},yl=yb-f*hb,o='',i;
+/* コニカルビーカー x:中心, y:口の上端, w:底の幅, f:液の深さ(0〜1), liq:液のグラデーションID
+   口は広め(半幅 0.3w)で短い首と注ぎ口がある。全高 30+0.62w */
+function conical15(x,y,w,f,liq,t){var hb=Math.round(w*.62),yb=y+30+hb,nw=Math.max(15,w*.3),yn=y+9,o='',i,
+  hw=function(v){var r;if(v<y+2)return nw+1.4*(1-(v-y)/2);if(v<yn)return nw;r=nw+(w/2-nw)*Math.min(1,(v-yn)/(yb-yn))+(-2.6)*(1-sm15((v-yn)/7))*(v<yn+7?1:0);
+    if(v>yb-6)r-=6-Math.sqrt(Math.max(0,36-(v-(yb-6))*(v-(yb-6))));return r;},
+  yl=yb-f*hb,P=prof15(x,y,yb,hw,0,2);
   o+='<ellipse cx="'+x+'" cy="'+(yb+3)+'" rx="'+(w/2+6)+'" ry="4.5" style="fill:#000;opacity:.10"/>';
-  o+='<path d="M'+(x-15)+' '+y+' V'+(y+30)+' L'+(x-w/2+5)+' '+(yb-4)+' Q'+(x-w/2)+' '+yb+' '+(x-w/2+9)+' '+yb+' H'+(x+w/2-9)+' Q'+(x+w/2)+' '+yb+' '+(x+w/2-5)+' '+(yb-4)+' L'+(x+15)+' '+(y+30)+' V'+y+'" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.7"/>';
-  o+='<path d="M'+(x-hw(yl))+' '+yl+' H'+(x+hw(yl))+' L'+(x+w/2-5)+' '+(yb-4)+' Q'+(x+w/2)+' '+yb+' '+(x+w/2-9)+' '+yb+' H'+(x-w/2+9)+' Q'+(x-w/2)+' '+yb+' '+(x-w/2+5)+' '+(yb-4)+' Z" style="fill:url(#'+liq+');opacity:.92"/><ellipse cx="'+x+'" cy="'+yl+'" rx="'+hw(yl)+'" ry="3.2" style="fill:#fff;opacity:.35;stroke:#fff;stroke-width:.6"/>';
-  o+='<ellipse cx="'+x+'" cy="'+y+'" rx="17" ry="3.6" style="fill:#fff;opacity:.6;stroke:'+GS15+';stroke-width:1.5"/>';
-  for(i=1;i<=3;i++){var yy=yb-i*hb*.24;o+='<path d="M'+(x-hw(yy)+1)+' '+yy+' h'+(i===2?12:8)+'" style="stroke:#4B575F;stroke-width:1.1"/>';}
-  o+='<path d="M'+(x-hw(y+40))+' '+(y+38)+' L'+(x-w/2+12)+' '+(yb-14)+'" style="fill:none;stroke:#fff;stroke-width:3;opacity:.7;stroke-linecap:round"/>';
+  o+='<path d="'+P+'" style="fill:url(#gl15);stroke:none"/>';
+  if(f>0)o+='<path d="'+prof15(x,yl,yb-1.4,hw,1.6,2)+'" style="fill:url(#'+liq+');opacity:.92"/><ellipse cx="'+x+'" cy="'+yl+'" rx="'+(hw(yl)-1.6).toFixed(1)+'" ry="3" style="fill:#fff;opacity:.32;stroke:#fff;stroke-width:.6"/>';
+  o+='<path d="'+P+'" style="fill:none;stroke:'+GS15+';stroke-width:1.7;stroke-linejoin:round"/>';
+  /* 口(開口部) と 注ぎ口 */
+  o+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+(nw+1.4)+'" ry="3.6" style="fill:#fff;opacity:.55;stroke:'+GS15+';stroke-width:1.5"/>';
+  o+='<path d="M'+(x-nw-1)+' '+(y-1.6)+' Q'+(x-nw-6)+' '+(y-3.4)+' '+(x-nw-8)+' '+(y-1.2)+' Q'+(x-nw-4)+' '+(y+1.4)+' '+(x-nw-1)+' '+(y+4)+'" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.4;stroke-linejoin:round"/>';
+  /* 目盛り(右の斜面) */
+  for(i=1;i<=3;i++){var yy=yb-i*hb*.24;o+='<path d="M'+(x+hw(yy)-1.5).toFixed(1)+' '+yy.toFixed(1)+' h-'+(i===2?12:8)+'" style="stroke:#4B575F;stroke-width:1.1"/>';}
+  /* 光沢 */
+  o+='<path d="M'+(x-hw(yn+10)+5).toFixed(1)+' '+(yn+10)+' L'+(x-w/2+13)+' '+(yb-12)+'" style="fill:none;stroke:#fff;stroke-width:3;opacity:.7;stroke-linecap:round"/><path d="M'+(x-nw+4)+' '+(y+3)+' V'+(yn+2)+'" style="stroke:#fff;stroke-width:2;opacity:.55;stroke-linecap:round"/>';
   return G(t,o);}
-/* ホールピペット x:中心, y:上端 (全長 約176) */
+/* ホールピペット x:中心, y:上端 (全長 176) 標線 y+38, 球部 y+54〜y+112, 先端 y+176 */
 function pipette15(x,y,t,liq){var o='';liq=liq||'lr15';
-  o+='<rect x="'+(x-4.2)+'" y="'+y+'" width="8.4" height="58" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.4"/>';
-  o+='<ellipse cx="'+x+'" cy="'+(y+84)+'" rx="16" ry="26" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.5"/>';
-  o+='<rect x="'+(x-4.2)+'" y="'+(y+108)+'" width="8.4" height="46" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.4"/>';
-  o+='<path d="M'+(x-4.2)+' '+(y+154)+' L'+(x-1.6)+' '+(y+176)+' L'+(x+1.6)+' '+(y+176)+' L'+(x+4.2)+' '+(y+154)+' Z" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.2"/>';
-  o+='<ellipse cx="'+x+'" cy="'+(y+88)+'" rx="14" ry="21" style="fill:url(#'+liq+');opacity:.95"/><rect x="'+(x-3)+'" y="'+(y+108)+'" width="6" height="48" style="fill:url(#'+liq+')"/><rect x="'+(x-3)+'" y="'+(y+38)+'" width="6" height="22" style="fill:url(#'+liq+')"/>';
-  o+='<path d="M'+(x-5.6)+' '+(y+38)+' H'+(x+5.6)+'" style="stroke:#2F3A41;stroke-width:1.8"/>';
-  o+='<path d="M'+(x-9)+' '+(y+72)+' q-2 12 3 22" style="fill:none;stroke:#fff;stroke-width:3;opacity:.75;stroke-linecap:round"/>';
+  var hw=function(v){v-=y;if(v<48)return 3.6;if(v<66)return 3.6+11.4*sm15((v-48)/18);if(v<100)return 15+.6*Math.sin(Math.PI*(v-66)/34);if(v<118)return 15-11.4*sm15((v-100)/18);if(v<152)return 3.6;return 3.6-2.4*(v-152)/24;},
+  P=prof15(x,y,y+176,hw,0,1.5);
+  o+='<path d="'+P+'" style="fill:url(#gl15);stroke:none"/>';
+  o+='<path d="'+prof15(x,y+38,y+175,hw,1.3,1.5)+'" style="fill:url(#'+liq+');opacity:.95"/>';
+  o+='<path d="M'+(x-2.3)+' '+(y+37.4)+' Q'+x+' '+(y+40.2)+' '+(x+2.3)+' '+(y+37.4)+'" style="fill:none;stroke:#8A6A1E;stroke-width:.9;opacity:.8"/>';
+  o+='<path d="'+P+'" style="fill:none;stroke:'+GS15+';stroke-width:1.3;stroke-linejoin:round"/>';
+  /* 標線(管をぐるりと1周) */
+  o+='<path d="M'+(x-4.4)+' '+(y+38)+' Q'+x+' '+(y+40.4)+' '+(x+4.4)+' '+(y+38)+'" style="fill:none;stroke:#1E272D;stroke-width:1.6"/><path d="M'+(x-4.4)+' '+(y+38)+' Q'+x+' '+(y+35.8)+' '+(x+4.4)+' '+(y+38)+'" style="fill:none;stroke:#1E272D;stroke-width:.7;opacity:.5"/>';
+  /* 球部の表示と光沢 */
+  o+='<text x="'+x+'" y="'+(y+86)+'" text-anchor="middle" style="font:700 6.6px var(--sans);fill:#3E4A52;opacity:.85">10 mL</text>';
+  o+='<path d="M'+(x-10.4)+' '+(y+68)+' Q'+(x-12.6)+' '+(y+83)+' '+(x-10.4)+' '+(y+98)+'" style="fill:none;stroke:#fff;stroke-width:2.6;opacity:.75;stroke-linecap:round"/><path d="M'+(x-1.8)+' '+(y+4)+' V'+(y+46)+' M'+(x-1.8)+' '+(y+120)+' V'+(y+150)+'" style="stroke:#fff;stroke-width:1;opacity:.6"/>';
   return G(t,o);}
 /* スタンド: 台座(x0〜x1,y)・支柱(xr)・ビュレットばさみ(xb:ビュレット中心, yc:はさむ高さ) */
 function stand15(x0,x1,y,xr,xb,yc,t){var o='';
@@ -5783,19 +5812,22 @@ function stand15(x0,x1,y,xr,xb,yc,t){var o='';
   o+='<rect x="'+(xr-8)+'" y="'+(yc-7)+'" width="16" height="14" rx="3" style="fill:#3E4A52"/><circle cx="'+(xr+13)+'" cy="'+yc+'" r="4" style="fill:#2F3A41"/>';
   return G(t,o);}
 
-/* ===== メスフラスコ(100 mL) x:中心, y:口の上端 (全高 約144) ===== 標線は y+30、球部は y+64〜y+144 */
-function msk15(x,y,t,stp){var o='',cy=y+104;
-  o+='<ellipse cx="'+x+'" cy="'+(y+147)+'" rx="50" ry="4.5" style="fill:#000;opacity:.10"/>';
-  o+='<path d="M'+(x-6)+' '+y+' V'+(y+64.4)+' A44 40 0 1 0 '+(x+6)+' '+(y+64.4)+' V'+y+' Z" style="fill:url(#gl15);stroke:none"/>';
-  o+='<path d="M'+(x-6)+' '+y+' V'+(y+64.4)+' A44 40 0 1 0 '+(x+6)+' '+(y+64.4)+' V'+y+'" style="fill:none;stroke:'+GS15+';stroke-width:1.7"/>';
-  o+='<ellipse cx="'+x+'" cy="'+y+'" rx="8" ry="2.2" style="fill:#fff;opacity:.6;stroke:'+GS15+';stroke-width:1.4"/>';
-  o+='<ellipse cx="'+x+'" cy="'+(y+30)+'" rx="6.2" ry="1.7" style="fill:none;stroke:#C0392B;stroke-width:1.7"/>';
-  o+='<text x="'+x+'" y="'+(cy+4)+'" text-anchor="middle" style="font:700 10px var(--sans);fill:#55616A">100 mL</text>';
-  o+='<path d="M'+(x-28)+' '+(cy-18)+' q-8 14 -3 32" style="fill:none;stroke:#fff;stroke-width:3.4;opacity:.75;stroke-linecap:round"/>';
-  if(stp)o+='<path d="M'+(x-6)+' '+(y-1)+' L'+(x-9)+' '+(y-15)+' H'+(x+9)+' L'+(x+6)+' '+(y-1)+' Z" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.4"/><rect x="'+(x-11)+'" y="'+(y-21)+'" width="22" height="7" rx="3" style="fill:url(#gl15);stroke:'+GS15+';stroke-width:1.4"/>';
+/* ===== メスフラスコ x:中心, y:口の上端 (全高 144) ===== 標線は y+30、球部は y+60〜y+144(中心 y+102, 半幅 44)、底は平ら。lab:容量の表示(既定 100 mL) */
+function mskhw15(x,y){var cy=y+100;return function(v){var e=0,u,r;if(v<y+2.4)return 6+1.6*(1-(v-y)/2.4);
+  if(v>=cy-46&&v<cy){u=(cy-v)/46;e=44*Math.pow(Math.max(0,1-Math.pow(u,1.75)),1/1.75);}else if(v>=cy){u=(v-cy)/50;e=44*Math.pow(Math.max(0,1-Math.pow(u,2.3)),1/2.3);}
+  r=Math.sqrt(36+e*e);if(v>y+139)r-=5-Math.sqrt(Math.max(0,25-(v-y-139)*(v-y-139)));return r;};}
+function msk15(x,y,t,stp,lab){var o='',cy=y+102,P=prof15(x,y,y+144,mskhw15(x,y),0,1.5);
+  o+='<ellipse cx="'+x+'" cy="'+(y+147)+'" rx="44" ry="4.5" style="fill:#000;opacity:.10"/>';
+  o+='<path d="'+P+'" style="fill:url(#gl15);stroke:none"/>';
+  o+='<path d="'+P+'" style="fill:none;stroke:'+GS15+';stroke-width:1.7;stroke-linejoin:round"/>';
+  o+='<ellipse cx="'+x+'" cy="'+y+'" rx="7.6" ry="2.2" style="fill:#fff;opacity:.6;stroke:'+GS15+';stroke-width:1.3"/>';
+  o+='<path d="M'+(x-6.2)+' '+(y+30)+' Q'+x+' '+(y+32.6)+' '+(x+6.2)+' '+(y+30)+'" style="fill:none;stroke:#C0392B;stroke-width:1.8"/><path d="M'+(x-6.2)+' '+(y+30)+' Q'+x+' '+(y+27.6)+' '+(x+6.2)+' '+(y+30)+'" style="fill:none;stroke:#C0392B;stroke-width:.8;opacity:.55"/>';
+  o+='<text x="'+x+'" y="'+(cy+8)+'" text-anchor="middle" style="font:700 10px var(--sans);fill:#55616A">'+(lab||'100 mL')+'</text><text x="'+x+'" y="'+(cy+19)+'" text-anchor="middle" style="font:600 7px var(--sans);fill:#55616A;opacity:.8">20℃</text>';
+  o+='<path d="M'+(x-31)+' '+(cy-16)+' q-7 15 -2 34" style="fill:none;stroke:#fff;stroke-width:3.4;opacity:.75;stroke-linecap:round"/><path d="M'+(x-2.6)+' '+(y+4)+' V'+(y+56)+'" style="stroke:#fff;stroke-width:1.4;opacity:.6"/>';
+  if(stp)o+='<path d="M'+(x-6)+' '+(y-1)+' L'+(x-8.4)+' '+(y-13)+' H'+(x+8.4)+' L'+(x+6)+' '+(y-1)+' Z" style="fill:#E9EEF3;stroke:'+GS15+';stroke-width:1.3"/><path d="M'+(x-11)+' '+(y-21)+' H'+(x+11)+' V'+(y-15)+' Q'+(x+11)+' '+(y-12.6)+' '+(x+8.6)+' '+(y-12.6)+' H'+(x-8.6)+' Q'+(x-11)+' '+(y-12.6)+' '+(x-11)+' '+(y-15)+' Z" style="fill:#E9EEF3;stroke:'+GS15+';stroke-width:1.3"/><path d="M'+(x-8)+' '+(y-17.5)+' H'+(x+8)+'" style="stroke:#C3CDD5;stroke-width:1"/>';
   return G(t,o);}
 /* メスフラスコの中の液 k:クリップID(重ならない文字列), f0→f1:液面の高さ(0〜1, 1=口まで; 標線は0.806), dur>0 なら f0→f1 へ上昇 */
-function mskl15(x,y,k,f0,f1,t,dur,liq){var c='<clipPath id="'+k+'"><rect x="'+(x-6)+'" y="'+y+'" width="12" height="70"/><ellipse cx="'+x+'" cy="'+(y+104)+'" rx="44" ry="40"/></clipPath>',r;
+function mskl15(x,y,k,f0,f1,t,dur,liq){var c='<clipPath id="'+k+'"><path d="'+prof15(x,y,y+142.6,mskhw15(x,y),1.5,1.5)+'"/></clipPath>',r;
   if(dur&&f0!==f1)r=lvl('<rect x="'+(x-46)+'" y="'+y+'" width="92" height="144" style="fill:url(#'+liq+');opacity:.92"/>',t,dur,f0,f1);
   else r='<rect x="'+(x-46)+'" y="'+(y+144-f1*144)+'" width="92" height="'+(f1*144)+'" style="fill:url(#'+liq+');opacity:.92"/>';
   return G(t,c+'<g clip-path="url(#'+k+')">'+r+'</g>');}
@@ -5942,11 +5974,11 @@ var L15D=[
 /* 逆滴定 */
 {d:62,caps:[[0,"アンモニアのような気体や、水に溶けにくい固体は、そのままでは、滴定しにくいことがあります。"],[10,"そこで、物質量のわかっている、過剰の酸にすべて反応させ、残った酸を、塩基の水溶液で滴定します。これを、逆滴定といいます。"],[26,"例として、0.10 mol/L の塩酸 50 mL に、アンモニアを吸収させ、残った塩酸を、0.10 mol/L の水酸化ナトリウム水溶液で滴定すると、20 mL を要しました。"],[44,"酸が出せる H⁺ の物質量は、アンモニアと水酸化ナトリウムが受け取る分の合計に、等しくなります。"],[54,"5.0 = n + 2.0 より、アンモニアは 3.0 mmol です。"]],
  svg:function(){var o="",k;
-  o+=fl15(110,66,110,"#EAF4FA",1)+G(1.4,tc12(110,206,"塩酸 0.10 mol/L 50 mL",1.4,13,INK13)+tc12(110,224,"(H⁺ 5.0 mmol)",1.5,12,RD13));
+  o+=defs15()+conical15(110,78,110,.5,"lq15",1)+G(1.4,tc12(110,206,"塩酸 0.10 mol/L 50 mL",1.4,13,INK13)+tc12(110,224,"(H⁺ 5.0 mmol)",1.5,12,RD13));
   o+=G(10,tc12(34,70,"NH₃",10,14,"#2F8F5B")+a10(60,84,100,100,10.2,"#2F8F5B",2));
   [0,1.2,2.4].forEach(function(d,i){o+=dot18(50,96+i*6,5,"#7AD0A2",12+d,50,10,2.6,"",0);});
   o+=G(26,a10(180,150,252,150,26,OR13,3)+tc12(216,138,"残った HCl",26.2,12.5,OR13));
-  o+=G(26,'<rect x="326" y="34" width="16" height="70" rx="3" style="fill:#fff;stroke:var(--ink);stroke-width:1.8"/><rect x="327.5" y="52" width="13" height="50" style="fill:'+BL13+';opacity:.55"/><path d="M334 104 v10" style="stroke:var(--ink);stroke-width:2"/>')+tc12(334,28,"NaOH 0.10 mol/L",26.4,12.5,BL13)+fl15(334,118,100,"#F4C9C0",26.3,176)+tc12(334,260,"メチルオレンジ(赤 → 黄)",26.6,12,"var(--muted)")+tc12(334,278,"NaOH 20 mL(OH⁻ 2.0 mmol)",27,12,BL13);
+  o+=burette15(334,44,58,12,26)+tc12(334,28,"NaOH 0.10 mol/L",26.4,12.5,BL13)+conical15(334,136,100,.42,"lr15",26.3)+tc12(334,260,"メチルオレンジ(赤 → 黄)",26.6,12,"var(--muted)")+tc12(334,278,"NaOH 20 mL(OH⁻ 2.0 mmol)",27,12,BL13);
   o+=G(44,'<rect x="440" y="40" width="340" height="38" rx="10" style="fill:'+RD13+';fill-opacity:.12;stroke:'+RD13+';stroke-width:1.6"/>')+tc12(610,64,"酸の H⁺ の総量 = 5.0 mmol",44.2,15,RD13);
   o+=G(44.6,'<rect x="440" y="96" width="204" height="38" rx="10" style="fill:#2F8F5B;fill-opacity:.15;stroke:#2F8F5B;stroke-width:1.6"/><rect x="644" y="96" width="136" height="38" rx="10" style="fill:'+BL13+';fill-opacity:.15;stroke:'+BL13+';stroke-width:1.6"/>')+tc12(542,120,"NH₃ n mmol",44.8,14,"#2F8F5B")+tc12(712,120,"NaOH 2.0",45,14,BL13)+tc12(610,150,"= 合計が等しい",45.2,13,"var(--muted)");
   o+=G(54,'<rect x="440" y="170" width="340" height="96" rx="12" class="card"/>')+tc12(610,200,"0.10 × 50 = n + 0.10 × 20",54.2,16,INK13)+tc12(610,226,"5.0 = n + 2.0",54.6,16,INK13)+tc12(610,254,"n = 3.0 mmol(NH₃)",55,18,OR13);
@@ -5980,9 +6012,9 @@ var L15S=[
 /* 2 4つの器具 */
 {d:48,caps:[[0,"この実験で使う器具は、4つです。それぞれの役割を確認しましょう。"],[8,"ホールピペットは、一定の体積の液体を、正確にはかり取る器具です。標線まで液を入れると、決まった体積になります。"],[18,"メスフラスコは、一定の体積の溶液をつくる器具です。標線まで水を入れると、正確な体積になります。"],[28,"ビュレットは、滴下した液体の体積を、目盛りで読み取る器具です。コックで、少しずつ滴下できます。"],[38,"コニカルビーカーは、中和滴定を行う容器です。ふり混ぜやすい形をしています。"]],
  svg:function(){var o=defs15(),X=[105,290,470,665],N=[["ホールピペット","一定体積を正確にはかり取る",8],["メスフラスコ","一定体積の溶液をつくる",18],["ビュレット","滴下した体積を目盛りで読む",28],["コニカルビーカー","滴定を行う容器",38]];
-  o+=pipette15(X[0],70,8,"vg15")+G(8.5,'<path d="M'+(X[0]+8)+' 108 H'+(X[0]+30)+'" style="stroke:#2F3A41;stroke-width:1.2"/>')+tt(X[0]+34,112,"標線",8.8,11.5,"cl","start");
+  o+=pipette15(X[0],70,8,"vg15")+G(8.5,'<path d="M'+(X[0]+8)+' 108 H'+(X[0]+30)+'" style="stroke:#AFC0CB;stroke-width:1.2"/>')+tt(X[0]+34,112,"標線",8.8,11.5,"cl","start");
   o+=msk15(X[1],100,18)+G(18.5,'<path d="M'+(X[1]+10)+' 130 H'+(X[1]+34)+'" style="stroke:#C0392B;stroke-width:1.2"/>')+tt(X[1]+38,134,"標線",18.8,11.5,"cl","start");
-  o+=burette15(X[2],76,112,50,28)+tt(X[2]+50,194,"コック",28.8,11.5,"cl","start");
+  o+=burette15(X[2],76,112,50,28)+G(28.6,'<path d="M'+(X[2]+28)+' 200 H'+(X[2]+40)+'" style="stroke:#AFC0CB;stroke-width:1.2"/>')+tt(X[2]+44,204,"コック",28.8,11.5,"cl","start");
   o+=conical15(X[3],150,108,.34,"lq15",38);
   N.forEach(function(n,i){o+=tt(X[i],276,n[0],n[2]+.4,15,"hv")+tt(X[i],296,n[1],n[2]+.8,11.5,"cl");});
   return o;}},
@@ -6385,11 +6417,11 @@ var L16S2=[
 {d:78,caps:[[0,"COD は、逆滴定をふくむ、少し長い手順ではかります。"],[8,"①試料水に硫酸と、濃度のわかった KMnO₄ を、過剰に加えて、沸騰した湯の中で30分間加熱します。有機物が酸化され、KMnO₄ の一部が使われます。"],[28,"②残った KMnO₄ を、濃度のわかったシュウ酸ナトリウム Na₂C₂O₄ を、一定量加えて、すべて還元します。赤紫色が消えます。"],[48,"③余ったシュウ酸ナトリウムを、KMnO₄ で滴定します。うすい赤紫色が消えなくなる点が、終点です。"],[66,"海水のように Cl⁻ が多い試料では、先に硝酸銀水溶液を加えて、AgCl として取りのぞきます。"]],
  svg:function(){var o="";
   o+=chip15(30,48,150,"① 加熱 30 分",OR13,8,17)+chip15(300,48,150,"② 還元",RD13,28,17)+chip15(570,48,170,"③ 滴定",BL13,48,17);
-  o+=flask16(40,130,130,130,"#F4B8D6",8.4)+dots16([[80,220],[120,235],[100,200]],8.6,OG16,6)+tc12(105,284,"試料 + H₂SO₄",8.6,13,INK13)+tc12(105,302,"+ KMnO₄(過剰)",8.8,13,PK16)+G(10,'<path d="M60 266 q10 -16 0 -26 M90 266 q10 -16 0 -26 M120 266 q10 -16 0 -26" style="fill:none;stroke:'+RD13+';stroke-width:3;stroke-linecap:round;opacity:.6" class="mv"/>').replace('<path','<path');
+  o+=defs15()+conical15(105,132,112,.5,"pk15",8.4)+dots16([[86,224],[122,230],[104,212]],8.6,OG16,6)+tc12(105,284,"試料 + H₂SO₄",8.6,13,INK13)+tc12(105,302,"+ KMnO₄(過剰)",8.8,13,PK16)+G(10,'<path d="M70 272 q8 -12 0 -22 M100 272 q8 -12 0 -22 M130 272 q8 -12 0 -22" style="fill:none;stroke:'+RD13+';stroke-width:3;stroke-linecap:round;opacity:.6" class="mv"/>').replace('<path','<path');
   o+=a10(185,200,285,200,26,OR13,3);
-  o+=flask16(310,130,130,130,"#EEF4F5",28.4)+tc12(375,284,"+ Na₂C₂O₄(一定量)",28.6,13,RD13)+tc12(375,302,"色が消える",30,13,INK13);
+  o+=conical15(375,132,112,.5,"lq15",28.4)+tc12(375,284,"+ Na₂C₂O₄(一定量)",28.6,13,RD13)+tc12(375,302,"色が消える",30,13,INK13);
   o+=a10(455,200,555,200,46,OR13,3);
-  o+=flask16(580,150,130,110,"#F9D8E8",48.4)+G(48.6,'<rect x="636" y="96" width="18" height="52" rx="4" style="fill:#fff;stroke:var(--ink);stroke-width:1.8"/><rect x="638" y="100" width="14" height="40" style="fill:'+PK16+';fill-opacity:.55"/>')+tc12(645,284,"KMnO₄ で滴定",48.6,13,PK16)+tc12(645,302,"うすい赤紫色 → 終点",52,13,INK13)+G(50,'<circle cx="645" cy="160" r="5" style="fill:'+PK16+'" class="mv"/>');
+  o+=burette15(645,100,44,8,48.6,null,{liq:"kp15"})+conical15(645,178,92,.5,"pk15",48.4)+tc12(645,284,"KMnO₄ で滴定",48.6,13,PK16)+tc12(645,302,"うすい赤紫色 → 終点",52,13,INK13)+G(50,'<g class="mv" style="--mx:0px;--my:30px;--dur:1.2s;--d:50s"><circle cx="645" cy="190" r="3" style="fill:'+PK16+'"/></g>');
   return o;}},
 /* 4 計算 */
 {d:86,caps:[[0,"次の例で計算しましょう。試料水 100 mL に、5.00 × 10⁻³ mol/L の KMnO₄ 10.0 mL を加えて加熱し、続いて、1.25 × 10⁻² mol/L のシュウ酸ナトリウム水溶液 10.0 mL を加えました。余ったシュウ酸ナトリウムの滴定に、同じ KMnO₄ が 4.00 mL 必要でした。"],[24,"電子の収支を考えます。KMnO₄ が受け取った電子は、合計 14.0 mL ぶんで、5 × 5.00 × 10⁻³ × 14.0 = 0.350 mmol です。"],[40,"一方、電子を出したのは、シュウ酸ナトリウムと有機物です。シュウ酸ナトリウムが出した電子は、2 × 1.25 × 10⁻² × 10.0 = 0.250 mmol。"],[54,"よって、有機物が出した電子は、0.350 − 0.250 = 0.100 mmol です。"],[64,"酸素は電子を4個受け取るので、O₂ に換算すると、0.100 を 4 でわって 0.0250 mmol。32 mg/mmol をかけて、0.800 mg です。"],[76,"これは試料水 100 mL ぶんなので、1 L あたりにすると、8.00 mg/L。COD は 8.00 mg/L です。"]],
