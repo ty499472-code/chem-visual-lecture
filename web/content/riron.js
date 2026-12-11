@@ -880,7 +880,7 @@ var R16=[
  svg:function(){var o="",R=[["0〜10 s","0.805","0.039","0.048",10],["10〜20 s","0.490","0.024","0.049",12],["20〜30 s","0.295","0.015","0.051",14],["30〜40 s","0.180","0.008","0.044",16]],i;
   o+=tt(24,60,"2H₂O₂ → 2H₂O + O₂",.4,16,"hv","start");
   o+=tt(24,92,"区間",.6,12.5,"cl","start")+tt(122,92,"平均の濃度 [mol/L]",.6,12.5,"cl","start")+tt(276,92,"平均の反応速度 [mol/(L·s)]",.6,12.5,"cl","start")+tt(480,92,"v ÷ 濃度 [/s]",.6,12.5,"cl","start");
-  o+=G(20,'<rect x="466" y="98" width="106" height="208" rx="10" style="fill:'+OR13+';opacity:.16"/>');
+  o+=G(20,'<rect x="466" y="98" width="106" height="208" rx="10" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>');
   R.forEach(function(r,k){var y=130+k*46,t=r[4]-1;
    o+=G(t+.2,'<path d="M24 '+(y+18)+' H572" style="stroke:var(--line);stroke-width:1.2"/>')+tt(24,y+4,r[0],t+.4,16,"nm","start")+tt(122,y+4,r[1],t+.8,16,"nm","start")+tt(276,y+4,r[2],t+1.2,16,"nm","start")+tt(480,y+4,r[3],20+k*.6,17,"hv","start");});
   o+=tt(519,298,"ほぼ一定",21,14,"hv");
