@@ -5773,7 +5773,7 @@ function burette15(x,y0,len,fill,t,an,op){var o='',i,y,lq,yf=y0+fill,yc;op=op||{
   return G(t,o);}
 /* コニカルビーカー x:中心, y:口の上端, w:底の幅, f:液の深さ(0〜1), liq:液のグラデーションID
    口は広め(半幅 0.3w)で短い首と注ぎ口がある。全高 30+0.62w */
-function conical15(x,y,w,f,liq,t){var hb=Math.round(w*.62),yb=y+30+hb,nw=Math.max(15,w*.3),yn=y+9,o='',i,
+function conical15(x,y,w,f,liq,t){var hb=Math.round(w*.62),yb=y+30+hb;w=w*.8;var nw=Math.max(13,w*.3),yn=y+9,o='',i,
   hw=function(v){var r;if(v<y+2)return nw+1.4*(1-(v-y)/2);if(v<yn)return nw;r=nw+(w/2-nw)*Math.min(1,(v-yn)/(yb-yn))+(-2.6)*(1-sm15((v-yn)/7))*(v<yn+7?1:0);
     if(v>yb-6)r-=6-Math.sqrt(Math.max(0,36-(v-(yb-6))*(v-(yb-6))));return r;},
   yl=yb-f*hb,P=prof15(x,y,yb,hw,0,2);
@@ -8092,6 +8092,8 @@ CHAL[20]=[
 window.__CHX={st:st,C:C,W_:W_,fzz:fzz,GV:GV,GP:GP,GM:GM,GW:GW,RC:RC,TX:TX,CI:CI,LN:LN,AR:AR,BX:BX,BK:BK,GRID:GRID,DOTS:DOTS,STK:STK,HB:HB,NB:NB,XX:XX,OK:OK,SC:SC,FG:FG,FGS:FGS,HC:HC,HALF:HALF,DECAY:DECAY,MARK:MARK,FILM:FILM,PHS:PHS,IONS:IONS,CELL:CELL,FLOW:FLOW,FL:FL,BOHR:BOHR,PR:PR,AT:AT,BD:BD,MOL:MOL,MX:MX,MN:MN,PM:PM,EL:EL,BARS:BARS,HLR:HLR,DT:DT,CUBE:CUBE,CORN:CORN,FACE:FACE,EDGE:EDGE,PTS:PTS,CHP:CHP,HCV:HCV};
 })();
 /*CHVID4END*/
+
+
 
 
 
