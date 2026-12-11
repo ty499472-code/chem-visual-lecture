@@ -10,7 +10,6 @@ boot=('GATE={book:function(id,cb){cb();},getDoc:function(){return Promise.reject
 s=s.replace('applyEd();GATE.start();','applyEd();'+boot)
 import os
 td={f[:-5]:open(R+'public/tools/'+f,encoding='utf8').read() for f in os.listdir(R+'public/tools') if f.endswith('.html')}
-if 'cell3d' in td:td['cell3d']=td['cell3d'].replace('<script src="three.min.js"></script>','<script>'+open(R+'public/tools/three.min.js',encoding='utf8').read().replace('</','<\\/')+'</script>')
 s=s.replace('<script>','<script>var KZ_LOCAL={};window.TOOL_DOC='+json.dumps(td,ensure_ascii=False).replace('</','<\\/')+';',1)
 open('/home/claude/chem-all.html','w',encoding='utf8').write(s)
 print('ok',len(s))
