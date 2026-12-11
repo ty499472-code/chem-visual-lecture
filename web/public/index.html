@@ -826,10 +826,11 @@ function kzSec(CH,kz,pre,all,bk){
 }
 function showKyozai(){
   cancelAnimationFrame(S.raf);S.playing=false;S.view="kyozai";document.body.setAttribute("data-v","kyozai");
-  var h='<main class="wrap"><header class="mast"><div><p class="eyebrow-h">大学受験 化学 ・ 化学基礎 / 理論化学 / 無機化学</p><h1>教材</h1><p class="lead">各回のPDF教材です。「ワーク」は、表が穴埋めプリント、裏が類題の、A4 表裏1枚です。「解答」は別のPDFです。ボタンを押すと中身を表示します。確かめてからダウンロードしてください。章ごとにまとめてダウンロードもできます。</p></div></header><div id="kzmsg" class="kzmsg"></div>';
+  var h='<main class="wrap"><header class="mast"><div><p class="eyebrow-h">大学受験 化学 ・ 化学基礎 / 理論化学 / 無機化学 / 有機化学</p><h1>教材</h1><p class="lead">各回のPDF教材です。「ワーク」は、表が穴埋めプリント、裏が類題の、A4 表裏1枚です。「解答」は別のPDFです。ボタンを押すと中身を表示します。確かめてからダウンロードしてください。章ごとにまとめてダウンロードもできます。</p></div></header><div id="kzmsg" class="kzmsg"></div>';
   h+='<h2 class="kzbook" style="margin:18px 0 6px;font-size:22px">化学基礎</h2>'+kzSec(CH_K,BOOKS[0].kz||{},"",false,"化学基礎");
   h+='<h2 class="kzbook" style="margin:28px 0 6px;font-size:22px">理論化学</h2>'+kzSec(CH_R,BOOKS[1].kz||{},"r",true,"理論化学");
   if(typeof CH_M!=="undefined")h+='<h2 class="kzbook" style="margin:28px 0 6px;font-size:22px">無機化学</h2>'+kzSec(kzSup(CH_M,12,["補12","キレートとキレート滴定【発展・補足】",0]),kzBk("muki").kz||{},"m",true,"無機化学");
+  if(typeof CH_O!=="undefined")h+='<h2 class="kzbook" style="margin:28px 0 6px;font-size:22px">有機化学</h2>'+kzSec(CH_O,kzBk("yuki").kz||{},"y",true,"有機化学");
   $("#app").innerHTML=h+'<p class="foot">ダウンロードしたPDFには、ご購入者のメールアドレスが透かしで入ります。無断での転載・再配布はご遠慮ください。</p></main>';
   window.scrollTo(0,0);
 }

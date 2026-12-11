@@ -3,7 +3,7 @@ import re,os,json,base64,subprocess,glob
 R='/home/claude/chem-visual-lecture/'
 PD=R+'kyozai/riron/'
 def key(n): return str(n).replace('補','s')
-SETS=[('riron','r','理論化学'),('muki','m','無機化学')]
+SETS=[('riron','r','理論化学'),('muki','m','無機化学'),('yuki','y','有機化学')]
 def lessons(PD=PD,L='r'):
     ks=set()
     for f in glob.glob(PD+'ws'+L+'*.pdf'):
