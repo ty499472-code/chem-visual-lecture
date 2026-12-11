@@ -827,10 +827,15 @@ function kzSec(CH,kz,pre,all,bk){
 function showKyozai(){
   cancelAnimationFrame(S.raf);S.playing=false;S.view="kyozai";document.body.setAttribute("data-v","kyozai");
   var h='<main class="wrap"><header class="mast"><div><p class="eyebrow-h">大学受験 化学 ・ 化学基礎 / 理論化学 / 無機化学 / 有機化学</p><h1>教材</h1><p class="lead">各回のPDF教材です。「ワーク」は、表が穴埋めプリント、裏が類題の、A4 表裏1枚です。「解答」は別のPDFです。ボタンを押すと中身を表示します。確かめてからダウンロードしてください。章ごとにまとめてダウンロードもできます。</p></div></header><div id="kzmsg" class="kzmsg"></div>';
-  h+='<h2 class="kzbook" style="margin:18px 0 6px;font-size:22px">化学基礎</h2>'+kzSec(CH_K,BOOKS[0].kz||{},"",false,"化学基礎");
-  h+='<h2 class="kzbook" style="margin:28px 0 6px;font-size:22px">理論化学</h2>'+kzSec(CH_R,BOOKS[1].kz||{},"r",true,"理論化学");
-  if(typeof CH_M!=="undefined")h+='<h2 class="kzbook" style="margin:28px 0 6px;font-size:22px">無機化学</h2>'+kzSec(kzSup(CH_M,12,["補12","キレートとキレート滴定【発展・補足】",0]),kzBk("muki").kz||{},"m",true,"無機化学");
-  if(typeof CH_O!=="undefined")h+='<h2 class="kzbook" style="margin:28px 0 6px;font-size:22px">有機化学</h2>'+kzSec(CH_O,kzBk("yuki").kz||{},"y",true,"有機化学");
+  /* 本ごとのタブ。はじめは、いま開いている本 */
+  var KB=[["kiso","化学基礎"],["riron","理論化学"],["muki","無機化学"],["yuki","有機化学"]].filter(function(x){return x[0]==="kiso"||x[0]==="riron"||(x[0]==="muki"&&typeof CH_M!=="undefined")||(x[0]==="yuki"&&typeof CH_O!=="undefined");});
+  var cur=window.__kzTab||((typeof BK!=="undefined"&&BK&&BK.id)||"kiso");if(!KB.some(function(x){return x[0]===cur;}))cur="kiso";
+  h+='<nav class="kztabs" role="tablist">'+KB.map(function(x){return '<button role="tab" aria-selected="'+(x[0]===cur)+'" class="kztab'+(x[0]===cur?' on':'')+'" data-kztab="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</nav>';
+  h+='<h2 class="kzbook" style="margin:14px 0 6px;font-size:22px">'+KB.filter(function(x){return x[0]===cur;})[0][1]+'</h2>';
+  if(cur==="kiso")h+=kzSec(CH_K,BOOKS[0].kz||{},"",false,"化学基礎");
+  else if(cur==="riron")h+=kzSec(CH_R,BOOKS[1].kz||{},"r",true,"理論化学");
+  else if(cur==="muki")h+=kzSec(kzSup(CH_M,12,["補12","キレートとキレート滴定【発展・補足】",0]),kzBk("muki").kz||{},"m",true,"無機化学");
+  else h+=kzSec(CH_O,kzBk("yuki").kz||{},"y",true,"有機化学");
   $("#app").innerHTML=h+'<p class="foot">ダウンロードしたPDFには、ご購入者のメールアドレスが透かしで入ります。無断での転載・再配布はご遠慮ください。</p></main>';
   window.scrollTo(0,0);
 }
@@ -895,7 +900,7 @@ function kzView(list,name,title,btn){
   }).catch(function(e){btn.disabled=false;btn.textContent=old;kzClose();if(msg)msg.textContent="読み込めませんでした。通信を確認して、もう一度お試しください。";try{console.error("kz:",e&&e.message);}catch(x){}});
 }
 (function(){var st=document.createElement("style");
- st.textContent=".kzch{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}.kzch .kzbts{margin-bottom:12px}"+
+ st.textContent=".kztabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px;position:sticky;top:0;z-index:5;padding:8px 0;background:var(--bg)}.kztab{font:inherit;font-weight:800;font-size:15px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}.kztab.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}"+".kzch{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}.kzch .kzbts{margin-bottom:12px}"+
  ".kzbtn.kzsub{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}.kzbtn.kzall{font-size:13px;padding:7px 14px}"+
  ".kzv{position:fixed;inset:0;z-index:10050;background:rgba(10,16,28,.72);display:flex;flex-direction:column;align-items:center;padding:16px}"+
  ".kzvbar{width:100%;max-width:920px;display:flex;align-items:center;gap:10px;background:var(--surface);color:var(--ink);border-radius:12px 12px 0 0;padding:10px 14px;box-sizing:border-box}"+
@@ -913,6 +918,7 @@ document.addEventListener("click",function(e){
     else if(g==="video"){try{if(true)document.documentElement.setAttribute("data-theme","light");}catch(e){document.documentElement.setAttribute("data-theme","light");}var sv=null;try{sv=localStorage.getItem("chem-book");}catch(x){}var _b0=sv||"kiso";GATE.book(_b0,function(){setBook(_b0);});}
     return;}
   if(t.hasAttribute("data-kz")){var n=t.getAttribute("data-kz");kzView([n],kzName(n),(kzM(n).t||"")+" "+(kzM(n).k||""),t);}
+  if(t.hasAttribute("data-kztab")){window.__kzTab=t.getAttribute("data-kztab");showKyozai();return;}
   if(t.hasAttribute("data-kzc")){kzView(t.getAttribute("data-kzc").split(","),t.getAttribute("data-kzn")+".pdf",t.getAttribute("data-kzn").replace(/_/g," "),t);}
 });
 
