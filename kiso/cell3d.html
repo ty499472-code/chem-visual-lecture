@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>単位格子 3D モデル</title>
+<style>
+:root{--bg:#0b1322;--card:#14213a;--line:#2a3b5e;--ink:#eef2f7;--mu:#9fb0c8;--ac:#E8793B}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;font-size:14px;line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:8px 10px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.grp{display:flex;gap:3px;background:#101b31;border:1px solid var(--line);border-radius:10px;padding:3px}
+.bt{font:inherit;font-size:13px;font-weight:800;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--mu);padding:4px 10px;cursor:pointer}
+.bt.on{background:#2f6fd0;color:#fff}
+.go{font:inherit;font-size:13.5px;font-weight:800;border-radius:9px;border:1px solid #4fb06b;background:#2f7a45;color:#fff;padding:5px 12px;cursor:pointer}
+.go.back{background:#1b2a48;border-color:var(--line)}
+.st{position:relative}
+canvas{width:100%;display:block;border-radius:12px;background:radial-gradient(circle at 35% 40%,#1a2b4e,#0c1528);touch-action:none;cursor:grab}
+.lb{position:absolute;transform:translate(-50%,0);font-weight:800;font-size:13px;text-align:center;white-space:nowrap;pointer-events:none;text-shadow:0 1px 3px #000}
+.cnt{margin-top:6px;background:#14213a;border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:14.5px;line-height:1.8}
+.cnt b{color:#FFD166;font-size:16px}
+.hint{font-size:12px;color:var(--mu)}
+</style></head><body><div class="wrap">
+<div class="bar">
+ <div class="grp"><button class="bt on" data-k="t" data-v="b">体心立方格子</button><button class="bt" data-k="t" data-v="f">面心立方格子</button></div>
+ <div class="grp"><button class="bt" data-k="r" data-v="real">実際の大きさ</button><button class="bt on" data-k="r" data-v="small">小さい球</button></div>
+ <div class="grp"><button class="bt on" data-k="c" data-v="whole">球全体</button><button class="bt" data-k="c" data-v="cut">格子の中だけ</button></div>
+ <button class="go" id="take">取り出して数える ▶</button><button class="bt" id="spin" style="border:1px solid var(--line)">⏸ 回転</button>
+</div>
+<div class="st" id="st"><canvas id="cv"></canvas></div>
+<div class="cnt" id="cnt"></div>
+<div class="hint">ドラッグで回せる。「格子の中だけ」で、頂点は 1/8、面は 1/2 に切った形になる。「取り出して数える」で、かけらを右に集めて球をつくる。</div>
+</div>
+<script src="three.min.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);};
+var S={t:"b",r:"small",c:"whole",out:false,spin:true};
+var cv=$("cv"),W=860,H=420;
+var ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});ren.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,W/H,.1,100);cam.position.set(0,.5,7.6);cam.lookAt(0,0,0);
+scene.add(new THREE.AmbientLight(0xffffff,.55));var dl=new THREE.DirectionalLight(0xffffff,.75);dl.position.set(3,5,6);scene.add(dl);var dl2=new THREE.DirectionalLight(0x99bbff,.3);dl2.position.set(-4,-2,3);scene.add(dl2);
+var cell=new THREE.Group();cell.position.set(-1.25,0,0);scene.add(cell);cell.rotation.set(.38,-.62,0);
+var outG=new THREE.Group();scene.add(outG);
+var COL={c:0x4C86D8,f:0x3FB07A,b:0xE8793B};
+function mat(c){return new THREE.MeshStandardMaterial({color:c,roughness:.42,metalness:.05,side:THREE.DoubleSide});}
+function capMat(c){var m=mat(c);m.color.offsetHSL(0,-.15,.18);return m;}
+/* かけら: 1/8(頂点)・1/2(面)・球 */
+function octant(r,c){var g=new THREE.Group(),m=mat(c),cm=capMat(c);
+ g.add(new THREE.Mesh(new THREE.SphereGeometry(r,20,14,Math.PI/2,Math.PI/2,0,Math.PI/2),m));
+ var q1=new THREE.Mesh(new THREE.CircleGeometry(r,14,0,Math.PI/2),cm);g.add(q1);
+ var q2=new THREE.Mesh(new THREE.CircleGeometry(r,14,0,Math.PI/2),cm);q2.rotation.y=-Math.PI/2;g.add(q2);
+ var q3=new THREE.Mesh(new THREE.CircleGeometry(r,14,0,Math.PI/2),cm);q3.rotation.x=Math.PI/2;g.add(q3);return g;}
+function half(r,c){var g=new THREE.Group();g.add(new THREE.Mesh(new THREE.SphereGeometry(r,28,14,0,Math.PI*2,0,Math.PI/2),mat(c)));
+ var d=new THREE.Mesh(new THREE.CircleGeometry(r,28),capMat(c));d.rotation.x=-Math.PI/2;g.add(d);return g;}
+function ball(r,c){return new THREE.Mesh(new THREE.SphereGeometry(r,32,20),mat(c));}
+var A=[],edges=null,labels=[];
+function radius(){if(S.r==="small")return .13;return S.t==="b"?Math.sqrt(3)/4:Math.sqrt(2)/4;}
+function build(){A.forEach(function(p){(p.o.parent||cell).remove(p.o);});A=[];outG.children.slice().forEach(function(c){outG.remove(c);});clearLabels();
+ if(edges)cell.remove(edges);edges=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1,1,1)),new THREE.LineBasicMaterial({color:0xdde6f2}));edges.scale.set(2,2,2);cell.add(edges);
+ var r=radius()*2,cut=S.c==="cut"||S.out,k,i;
+ /* 頂点 */
+ [-1,1].forEach(function(x){[-1,1].forEach(function(y){[-1,1].forEach(function(z){var o;
+  if(cut){o=octant(r,COL.c);o.scale.set(-x,-y,-z);}else o=ball(r,COL.c);o.position.set(x,y,z);cell.add(o);A.push({o:o,kind:"c",home:new THREE.Vector3(x,y,z)});});});});
+ if(S.t==="b"){var b=ball(r,COL.b);cell.add(b);A.push({o:b,kind:"b",home:new THREE.Vector3(0,0,0)});}
+ else{[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].forEach(function(v){var o;
+  if(cut){o=half(r,COL.f);/* 平らな面を外側、丸い側を内側へ */var n=new THREE.Vector3(-v[0],-v[1],-v[2]);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),n);}else o=ball(r,COL.f);
+  o.position.set(v[0],v[1],v[2]);cell.add(o);A.push({o:o,kind:"f",home:new THREE.Vector3(v[0],v[1],v[2]),ax:Math.abs(v[0])?0:Math.abs(v[1])?1:2});});}
+ count();}
+function count(){var h="";
+ if(S.t==="b")h="頂点 <b>1/8 × 8 = 1</b> 個 ・ 中心 <b>1 × 1 = 1</b> 個 → 合計 <b>2 個</b>";
+ else h="頂点 <b>1/8 × 8 = 1</b> 個 ・ 面の中心 <b>1/2 × 6 = 3</b> 個 → 合計 <b>4 個</b>";
+ var rr=S.t==="b"?"体心立方: 立方体の対角線で接する √3 a = 4r(r ≒ 0.43 a)":"面心立方: 面の対角線で接する √2 a = 4r(r ≒ 0.35 a)";
+ $("cnt").innerHTML=h+'<br><span class="hint" style="font-size:13px">'+rr+(S.r==="small"?" ・ いまは見やすく小さい球で表示":" ・ いまは実際の大きさ")+'</span>';}
+/* 取り出す: かけらを右へ。頂点の 1/8 は 8 つで 1 つの球、面の 1/2 は向かい合う 2 つで 1 つの球になる */
+var anim=[];
+function takeOut(){if(S.out)return;S.out=true;S.spin=false;$("spin").textContent="▶ 回転";if(S.c!=="cut"){S.c="cut";sync();}build();
+ cell.updateMatrixWorld(true);var R0=radius()*2,gapX=1.05;
+ var targ={c:new THREE.Vector3(1.1,.95,0),b:new THREE.Vector3(1.1,-.95,0)},fT=[new THREE.Vector3(.8,-.95,0),new THREE.Vector3(1.75,-.95,0),new THREE.Vector3(2.7,-.95,0)];
+ if(S.t==="f"){targ.c=new THREE.Vector3(1.75,.95,0);}
+ A.forEach(function(p,i){var wp=new THREE.Vector3(),wq=new THREE.Quaternion(),ws=new THREE.Vector3();p.o.getWorldPosition(wp);p.o.getWorldQuaternion(wq);p.o.getWorldScale(ws);
+  cell.remove(p.o);p.o.position.copy(wp);p.o.quaternion.copy(wq);p.o.scale.copy(ws);outG.add(p.o);
+  var to=p.kind==="c"?targ.c:p.kind==="b"?targ.b:fT[p.ax];anim.push({o:p.o,from:wp.clone(),to:to.clone(),t0:performance.now()+i*90,d:900});});
+ setTimeout(function(){var L=[[targ.c,"頂点の 1/8 × 8 = 球 1 個","#7fb0ff"]];
+  if(S.t==="b")L.push([targ.b,"中心 = 球 1 個","#ffb27a"]);else L.push([new THREE.Vector3(1.75,-.95,0),"面の 1/2 × 6 = 球 3 個","#8fe0b0"]);
+  L.forEach(function(x){addLabel(x[0],x[1],x[2]);});addLabel(new THREE.Vector3(S.t==="b"?2.4:2.9,2.3,0),"合計 "+(S.t==="b"?2:4)+" 個","#FFD166",1);},A.length*90+1000);
+ $("take").textContent="◀ もとにもどす";$("take").classList.add("back");}
+function putBack(){S.out=false;anim=[];build();$("take").textContent="取り出して数える ▶";$("take").classList.remove("back");}
+function addLabel(v,t,c,big){var d=document.createElement("div");d.className="lb";d.style.color=c;if(big)d.style.fontSize="17px";d.textContent=t;$("st").appendChild(d);labels.push({d:d,v:big?v.clone():v.clone().add(new THREE.Vector3(0,-(radius()*2+.22),0))});}
+function clearLabels(){labels.forEach(function(l){l.d.remove();});labels=[];}
+function sync(){[].forEach.call(document.querySelectorAll("[data-k]"),function(b){b.classList.toggle("on",S[b.dataset.k]===b.dataset.v);});}
+[].forEach.call(document.querySelectorAll("[data-k]"),function(b){b.onclick=function(){S[b.dataset.k]=b.dataset.v;sync();var wasOut=S.out;S.out=false;anim=[];build();if(wasOut){$("take").textContent="取り出して数える ▶";$("take").classList.remove("back");}};});
+$("take").onclick=function(){if(S.out)putBack();else takeOut();};
+$("spin").onclick=function(){S.spin=!S.spin;this.textContent=S.spin?"⏸ 回転":"▶ 回転";};
+var drag=null;cv.addEventListener("pointerdown",function(e){drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);});
+cv.addEventListener("pointermove",function(e){if(!drag)return;var dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag=[e.clientX,e.clientY];
+ var tgt=S.out?outG:cell;tgt.rotation.y+=dx*.01;tgt.rotation.x=Math.max(-1.4,Math.min(1.4,tgt.rotation.x+dy*.01));});
+cv.addEventListener("pointerup",function(){drag=null;});
+function size(){var w=cv.clientWidth||W,h=Math.round(w*H/W);ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+window.addEventListener("resize",size);
+function ease(u){return u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;}
+function loop(now){if(S.spin&&!drag&&!S.out)cell.rotation.y+=.006;
+ anim.forEach(function(a){var u=Math.max(0,Math.min(1,(now-a.t0)/a.d));a.o.position.lerpVectors(a.from,a.to,ease(u));});
+ ren.render(scene,cam);
+ var rc=cv.getBoundingClientRect();labels.forEach(function(l){var p=l.v.clone();outG.localToWorld(p.applyMatrix4(new THREE.Matrix4()));p.project(cam);l.d.style.left=((p.x+1)/2*rc.width)+"px";l.d.style.top=((1-p.y)/2*rc.height)+"px";});
+ requestAnimationFrame(loop);}
+size();build();requestAnimationFrame(loop);
+try{if(window.frameElement&&window.ResizeObserver){new ResizeObserver(function(){window.frameElement.style.height=(document.body.offsetHeight+6)+"px";size();}).observe(document.body);}}catch(e){}
+})();
+</script></body></html>

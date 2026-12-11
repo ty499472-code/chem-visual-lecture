@@ -1500,6 +1500,25 @@ INSX(5,R5,5,EXR(38,[[0,"沸点を、蒸気圧から考える例題です。外�
  [22,"約 90 ℃"],[30,"外圧が低い → 沸点が下がる"]),"例題 外圧と沸点","外圧 7.0×10⁴ Pa では、飽和蒸気圧がこれに等しくなる約 90 ℃ で沸騰する。");
 /* ========== 理論化学 第6回 結晶格子① ========== */
 function at6(x,y,r,col,t){return G(t,'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.5"/>');}
+/* 球を 8 つに切った形(3D を斜め上から見た図)。gap: 切り分けた間隔、hi: 強調する 1 つ(0〜7、−1 でなし)
+   1 つのかけら(球の 1/8)は凸な立体なので、輪郭は投影した点の凸包。こちらを向いた切り口(平らな面)を上に重ねる */
+function sph8(cx,cy,R,gap,hi,col){var Y=.62,Pp=.42,cY=Math.cos(Y),sY=Math.sin(Y),cP=Math.cos(Pp),sP=Math.sin(Pp);
+ function pr(v){var x=v[0]*cY+v[2]*sY,z1=-v[0]*sY+v[2]*cY,y=v[1]*cP-z1*sP,z=v[1]*sP+z1*cP;return [x,y,z];}
+ function arc(a,b,n){var o=[];for(var i=0;i<=n;i++){var t=i/n*Math.PI/2,c=Math.cos(t),s=Math.sin(t);o.push([a[0]*c+b[0]*s,a[1]*c+b[1]*s,a[2]*c+b[2]*s]);}return o;}
+ function hull(P){P=P.slice().sort(function(a,b){return a[0]-b[0]||a[1]-b[1];});function cr(o,a,b){return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);}
+  var lo=[],up=[],i;for(i=0;i<P.length;i++){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],P[i])<=0)lo.pop();lo.push(P[i]);}
+  for(i=P.length-1;i>=0;i--){while(up.length>=2&&cr(up[up.length-2],up[up.length-1],P[i])<=0)up.pop();up.push(P[i]);}up.pop();lo.pop();return lo.concat(up);}
+ var pcs=[],k=0;[-1,1].forEach(function(sx){[-1,1].forEach(function(sy){[-1,1].forEach(function(sz){pcs.push({s:[sx,sy,sz],i:k++,d:pr([sx,sy,sz])[2]});});});});
+ pcs.sort(function(a,b){return a.d-b.d;});var o="";
+ pcs.forEach(function(p){var sx=p.s[0],sy=p.s[1],sz=p.s[2],off=pr([sx*gap/R,sy*gap/R,sz*gap/R]),ox=cx+off[0]*R,oy=cy-off[1]*R,on=p.i===hi,dim=hi>=0&&!on;
+  function S(v){var q=pr(v);return [ox+q[0]*R,oy-q[1]*R];}
+  function path(L){return 'M'+L.map(function(q){return q[0].toFixed(1)+' '+q[1].toFixed(1);}).join(" L")+' Z';}
+  var pts=[[0,0,0]],a,b2,c;for(a=0;a<=8;a++)for(b2=0;b2<=8-a;b2++){c=8-a-b2;var v=[sx*a,sy*b2,sz*c],n=Math.hypot(v[0],v[1],v[2]);pts.push([v[0]/n,v[1]/n,v[2]/n]);}
+  var H=hull(pts.map(S)),cc=on?OR13:(dim?"#4E5D78":col),op=1,X=[sx,0,0],Yv=[0,sy,0],Z=[0,0,sz];
+  var g='<path d="'+path(H)+'" style="fill:'+cc+';fill-opacity:'+op+';stroke:var(--ink);stroke-width:1.1;stroke-opacity:.75"/>';
+  [[[-sx,0,0],arc(Yv,Z,10)],[[0,-sy,0],arc(Z,X,10)],[[0,0,-sz],arc(X,Yv,10)]].forEach(function(f){if(pr(f[0])[2]>.02)g+='<path d="'+path([S([0,0,0])].concat(f[1].map(S)))+'" style="fill:'+(on?"#FFD7B5":dim?"#7E8BA3":"#CFE0F5")+';fill-opacity:'+op+';stroke:var(--ink);stroke-width:1;stroke-opacity:.6"/>';});
+  o+=g;});
+ return o;}
 /* 立方体(斜投影)。type: "s"(単純) "b"(体心) "f"(面心) */
 function cube6(x,y,s,type,t,ac,bc,r){var k=s*.42,yt=y+k,o="",P=function(a,b){return a+" "+b;};
   var FTL=[x,yt],FTR=[x+s,yt],FBL=[x,yt+s],FBR=[x+s,yt+s],BTL=[x+k,y],BTR=[x+k+s,y],BBL=[x+k,y+s],BBR=[x+k+s,y+s];
@@ -1533,14 +1552,26 @@ var R6=[
   o+=G(50,'<rect x="288" y="282" width="226" height="34" rx="17" style="fill:'+OR13+';fill-opacity:.14;stroke:'+OR13+';stroke-width:1.6"/>')+tc12(401,305,"配位数 12(Cu・Ag・Al)",50.2,14,INK13);
   o+=G(54,'<rect x="536" y="282" width="226" height="34" rx="17" style="fill:'+OR13+';fill-opacity:.14;stroke:'+OR13+';stroke-width:1.6"/>')+tc12(649,305,"配位数 12(Mg・Zn)",54.2,14,INK13);
   return o;}},
-/* 3 単位格子中の原子数 */
-{d:66,caps:[[0,"単位格子の中に、原子が何個含まれるかを、数えましょう。体心立方格子で考えます。"],[12,"立方体の頂点にある原子は、8個の単位格子で、共有されています。そのため、1つの単位格子には、8分の 1 個ぶんしか、含まれません。"],[30,"頂点は 8か所ありますから、8分の 1 かける 8 で、1個です。"],[42,"中心の原子は、この単位格子だけのものなので、1個です。"],[52,"合計は、1 足す 1 で、2個です。"]],
+/* 3 単位格子中の原子数(実際は接している大きな球 → 考えるときは小さな球。頂点の原子は球を 8 つに切った 1 つ) */
+{d:72,caps:[[0,"単位格子の中に、原子が何個含まれるかを、数えましょう。体心立方格子で考えます。"],[6,"実際の結晶では、原子は、もっと大きく、となりの原子と、接しています。それでは中が見えにくいので、数えるときは、球を小さくかいて、考えます。"],[20,"頂点の原子は、8個の単位格子で、共有されています。球を、8つに切り分けると、1つの単位格子に入るのは、そのうちの 1つ、8分の 1 個ぶんです。"],[38,"頂点は 8か所ありますから、8分の 1 かける 8 で、1個です。"],[50,"中心の原子は、この単位格子だけのものなので、1個です。"],[60,"合計は、1 足す 1 で、2個です。"]],
  svg:function(){var o="";
-  o+=cube6(50,50,160,"b",.6,BL13,OR13,13)+G(.8,tc12(168,308,"体心立方格子",.8,14,INK13));
-  o+=G(14,'<rect x="330" y="56" width="450" height="64" rx="12" class="card"/>')+tc12(555,80,"頂点の原子:8個の単位格子で共有",14.2,13.5,INK13)+tc12(555,106,"→ 1個ぶんの 1/8 だけ含まれる",16,15,BL13);
-  o+=G(30,'<rect x="330" y="134" width="450" height="54" rx="12" style="fill:'+BL13+';fill-opacity:.12;stroke:'+BL13+';stroke-width:1.6"/>')+G(31,fe12(350,162,"頂点:","1","8",31,17,"var(--ink)"))+G(33,tt(470,168,"× 8 = 1 個",33,17,"hv","start"));
-  o+=G(42,'<rect x="330" y="200" width="450" height="46" rx="12" style="fill:'+OR13+';fill-opacity:.12;stroke:'+OR13+';stroke-width:1.6"/>')+tc12(555,230,"中心:1 × 1 = 1 個",42.2,17,OR13);
-  o+=G(52,'<rect x="330" y="258" width="450" height="52" rx="26" style="fill:'+OR13+';fill-opacity:.2;stroke:'+OR13+';stroke-width:2"/>')+tc12(555,292,"合計 1 + 1 = 2 個",52.2,21,OR13);
+  function WIN(a,b,inner){return '<g style="opacity:0;animation:trwin '+(b-a).toFixed(2)+'s linear;animation-delay:calc('+a.toFixed(2)+'s - var(--t,0s))">'+inner+'</g>';}
+  o+='<style>@keyframes trwin{from{opacity:1}to{opacity:1}}</style>';
+  o+=cube6(50,50,160,"b",.6,BL13,OR13,11)+G(.8,tc12(168,308,"体心立方格子",.8,14,INK13));
+  /* 実際の大きさ と 小さい球 */
+  o+=WIN(6,19.6,cube6(352,62,100,"b",0,BL13,OR13,40)+tc12(423,262,"実際は大きく、接している",0,13,INK13)+cube6(582,62,100,"b",0,BL13,OR13,9)+tc12(653,262,"数えるときは小さくかく",0,13,OR13)+'<path d="M512 140 h40" style="stroke:'+OR13+';stroke-width:2.4"/><path d="M552 140 l-9 -6 v12 z" style="fill:'+OR13+'"/>');
+  /* 球を 8 つに切る */
+  var cx=470,cy=150,R=58;
+  o+=WIN(19.6,24.5,sph8(cx,cy,R,0,-1,BL13));
+  o+=WIN(24.5,28,sph8(cx,cy,R,16,-1,BL13));
+  o+=WIN(28,37.6,sph8(cx,cy,R,16,7,BL13)+tc12(cx+R+50,cy-34,"この 1 つが",0,15,OR13,"start")+tc12(cx+R+50,cy-12,"単位格子の中",0,15,OR13,"start")+tc12(cx+R+50,cy+18,"= 1/8 個",0,20,OR13,"start"));
+  o+=WIN(20,37.6,tc12(470,262,"球を 8 つに切ると、1 つの単位格子に入るのは 1 つだけ",0,14,INK13));
+  o+=WIN(30,37.6,'<circle cx="50" cy="117" r="22" style="fill:none;stroke:'+OR13+';stroke-width:2.6"/>'+tc12(50,92,"1/8",0,14,OR13));
+  /* 数える */
+  o+=G(38,'<rect x="330" y="56" width="450" height="64" rx="12" class="card"/>')+tc12(555,80,"頂点の原子:8個の単位格子で共有",38.1,13.5,INK13)+tc12(555,106,"→ 1個ぶんの 1/8 だけ含まれる",38.3,15,BL13);
+  o+=G(39,'<rect x="330" y="134" width="450" height="54" rx="12" style="fill:'+BL13+';fill-opacity:.12;stroke:'+BL13+';stroke-width:1.6"/>')+tc12(350,168,"頂点:",39.2,17,INK13,"start")+fr12(420,160,"1","8",39.4,17,"var(--ink)")+tc12(440,168,"× 8 = 1 個",40,17,INK13,"start");
+  o+=G(50,'<rect x="330" y="200" width="450" height="46" rx="12" style="fill:'+OR13+';fill-opacity:.12;stroke:'+OR13+';stroke-width:1.6"/>')+tc12(555,230,"中心:1 × 1 = 1 個",50.2,17,OR13);
+  o+=G(60,'<rect x="330" y="258" width="450" height="52" rx="26" style="fill:'+OR13+';fill-opacity:.2;stroke:'+OR13+';stroke-width:2"/>')+tc12(555,292,"合計 1 + 1 = 2 個",60.2,21,OR13);
   return o;}},
 {d:48,caps:[],svg:function(){return "";}}
 ];
@@ -2012,6 +2043,14 @@ function emHtml(){__em.m="see";return CSS+'<p class="shn" style="margin-top:0">�
 var x={t:"★電気分解マスター★",sub:"ミニゲーム ・ 第13・14回",c:"#2748C0"};Object.defineProperty(x,"html",{get:emHtml,enumerable:true});
 (SH["物質の変化とエネルギー"]=SH["物質の変化とエネルギー"]||[]).push(x);
 })();
+
+/* ========== 理論化学: 単位格子 3D モデル(章「物質の状態」の資料)。中身は tools/cell3d.html ========== */
+(function(){var SH=window.SHIRYO||(window.SHIRYO={});
+var it={t:"単位格子 3D モデル",sub:"第6回 ・ 体心・面心を回す / 1/8・1/2 に切る / 取り出して数える",c:"#4C86D8"};
+Object.defineProperty(it,"html",{get:function(){var D=window.TOOL_DOC&&TOOL_DOC.cell3d;
+ return '<p class="shn" style="margin-top:0">ドラッグで回せます。「格子の中だけ」で切った形に、「取り出して数える」でかけらを集めて球にします。</p><iframe title="単位格子 3D モデル" '+(D?'srcdoc="'+D.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'"':'src="tools/cell3d.html"')+' style="width:100%;height:600px;border:0;border-radius:12px;display:block;background:#0b1322"></iframe>';},enumerable:true});
+SH["物質の状態"]=(SH["物質の状態"]||[]).concat([it]);})();
+
 
 
 /*CHVIDB*/

@@ -26,7 +26,7 @@ out=out[:j0]+rkw+out[j1:]
 open('/home/claude/chem-all.html','w',encoding='utf8').write(out)
 # Web 用
 W='/home/claude/chem-visual-lecture/web/content/'
-open(W+'riron.js','w',encoding='utf8').write(lessons_r+'\n'+vidline()+'\n'+open(d+'part_rfix.js',encoding='utf8').read()+'\n'+open(d+'part_rgame.js',encoding='utf8').read()+'\n')
+open(W+'riron.js','w',encoding='utf8').write(lessons_r+'\n'+vidline()+'\n'+open(d+'part_rfix.js',encoding='utf8').read()+'\n'+open(d+'part_rgame.js',encoding='utf8').read()+'\n'+open(d+'part_rcell.js',encoding='utf8').read()+'\n')
 k=open(W+'kiso.js',encoding='utf8').read()
 a=k.index('KW_R[1]=[');b=k.index('/* ---- 問題データ ---- */',a)
 k=k[:a]+rkw+k[b:]
