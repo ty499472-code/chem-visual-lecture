@@ -572,7 +572,7 @@ askAdd(Y24,ask({ans:"2-プロパノール",q:"C₃H₈O でヨードホルム反
  ac:"答えは、2-プロパノールです。CH₃CH(OH)− の構造をもつため、ヨードホルム反応を示します。",
  figQ:function(r){return ko(r,tt(40,150,"C₃H₈O のアルコール",1,30,"hv","start")+tt(40,206,"ヨードホルム反応を示すのは?",1.6,24,"nm","start"));},
  figA:function(r){return tt(40,150,"2-プロパノール",r,34,"hv","start")+tt(40,198,"CH₃CH(OH)− をもつ",r+1,22,"nm","start");}}),5);
-Y24.push(MS("まとめ",["有機化学の、最終回のまとめです。","構造決定は、不飽和度、官能基、炭素骨格、異性体の、順で進めます。","これで、有機化学の全 24 回が、終わりました。"],function(c){var o="",R=[["手順","不飽和度 → 官能基 → 骨格 → 異性体",c[1]],["反応性","銀鏡 = アルデヒド ・ ヨードホルム = CH₃CO− ・ FeCl₃ = フェノール類",c[2]],["全 24 回","有機化合物 → 脂肪族 → 芳香族 → 天然 ・ 合成高分子",c[3]]];
+Y24.push(MS("まとめ",["有機化学の、最終回のまとめです。","構造決定は、不飽和度、官能基、炭素骨格、異性体の、順で進めます。","これで、有機化学の全 24 回が、終わりました。"],function(c){var o="",R=[["手順","不飽和度 → 官能基 → 骨格 → 異性体",c[1]],["反応性","銀鏡 = アルデヒド ・ ヨードホルム = CH₃CO− ・ FeCl₃ = フェノール類",c[1]+3],["全 24 回","有機化合物 → 脂肪族 → 芳香族 → 天然 ・ 合成高分子",c[2]]];
  R.forEach(function(r,i){var y=60+i*76;o+=cardR(24,y,752,64,r[2])+tt(40,y+40,r[0],r[2]+.2,18,"nm","start")+tt(190,y+40,r[1],r[2]+.5,15,"hv","start");});return o;}));
 /* ========== 有機化学 第3回 元素分析と構造決定 ========== */
 function yFr(x,y,n,d,t,fs){fs=fs||20;var w=Math.max(String(n).length,String(d).length)*fs*.62+8;return G(t,'<text x="'+x+'" y="'+(y-6)+'" text-anchor="middle" font-size="'+fs+'" class="nm">'+n+'</text><line x1="'+(x-w/2)+'" y1="'+y+'" x2="'+(x+w/2)+'" y2="'+y+'" style="stroke:var(--ink);stroke-width:2"/><text x="'+x+'" y="'+(y+fs)+'" text-anchor="middle" font-size="'+fs+'" class="nm">'+d+'</text>');}
