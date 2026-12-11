@@ -49,7 +49,7 @@ var R1=[
   /* 容器と水銀(管が見えるよう、少し透かす) */
   var dish='<path d="M26 258 V306 Q26 324 44 324 H376 Q394 324 394 306 V258" fill="none" stroke="#C9D2DC" stroke-width="3"/>';
   /* 管: 回転を 30 コマで表す。水銀は 760 mm の高さ(LIM)より上には上がらない */
-  var N=30,t0=14,t1=24;
+  var N=100,t0=14,t1=24;
   for(i=0;i<=N;i++){var u=i/N,e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,ph=(3+87*e)*Math.PI/180,sn=Math.sin(ph),sm=Math.min(L,(PY-LIM)/sn),g='';
    g+='<g transform="translate('+PX+' '+PY+') rotate('+(-ph*180/Math.PI).toFixed(2)+')">';
    g+='<rect x="0" y="-8" width="'+sm.toFixed(1)+'" height="16" fill="'+HG+'"/>';
@@ -118,12 +118,21 @@ EXR(40,[[0,"ボイルの法則を、使ってみましょう。1.0 × 10⁵ Pa �
  svg:function(){var o="";
   o+=cyl1(30,120,296,80,.6,6,50,GB1)+tc12(90,318,"0 ℃",.8,15,BL13)+tc12(90,146,"体積 V₀",.8,14,INK13);
   /* 右: 0 ℃ から 273 ℃ まで、ゆっくり温めるとピストンが少しずつ上がる(24 コマ) */
-  (function(){var N=24,a0=10,a1=24,i;
+  /* 右: 0 ℃ から 273 ℃ まで、ゆっくり温めるとピストンがなめらかに上がる(CSS で連続的に動かす) */
+  (function(){var x=190,w=120,yb=296,a0=10,dur=14,i,u;
+   o+='<style>@keyframes trwin{from{opacity:1}to{opacity:1}}@keyframes up1{from{transform:translateY(0)}to{transform:translateY(-80px)}}@keyframes sy1{from{transform:scaleY(1)}to{transform:scaleY(2)}}</style>';
+   var an=function(k){return 'animation:'+k+' '+dur+'s linear both;animation-delay:calc('+a0+'s - var(--t,0s))';};
+   var g='<path d="M'+x+' '+(yb-190)+' V'+yb+' H'+(x+w)+' V'+(yb-190)+'" style="fill:none;stroke:var(--ink);stroke-width:3"/>';
+   g+='<rect x="'+(x+3)+'" y="'+(yb-80)+'" width="'+(w-6)+'" height="80" style="fill:#EAF3FA;fill-opacity:.55;transform-box:fill-box;transform-origin:50% 100%;'+an("sy1")+'"/>';
+   g+='<clipPath id="cl1gas"><rect x="'+(x+3)+'" y="'+(yb-80)+'" width="'+(w-6)+'" height="80" style="transform-box:fill-box;transform-origin:50% 100%;'+an("sy1")+'"/></clipPath>';
+   var pa='';for(i=0;i<6;i++)pa+=bnc(x+5,yb-158,x+w-5,yb-2,6,i<3?GB1:GC1,0,70*(1+(i%3)*.35),70*(.8+(i%2)*.5),x+12+(i*17)%(w-24),yb-70+(i*23)%60);
+   g+='<g clip-path="url(#cl1gas)">'+pa+'</g>';
+   g+='<g style="'+an("up1")+'"><rect x="'+(x+2)+'" y="'+(yb-94)+'" width="'+(w-4)+'" height="14" rx="3" style="fill:#8E9AA6;stroke:var(--ink);stroke-width:1.8"/><path d="M'+(x+w/2)+' '+(yb-94)+' V'+(yb-116)+'" style="stroke:var(--ink);stroke-width:4"/></g>';
+   o+=G(10,g);
+   /* 温度と体積の数字(数字だけ切りかえる) */
    function WIN(a,b,inner){return '<g style="opacity:0;animation:trwin '+(b-a).toFixed(3)+'s linear;animation-delay:calc('+a.toFixed(3)+'s - var(--t,0s))">'+inner+'</g>';}
-   o+='<style>@keyframes trwin{from{opacity:1}to{opacity:1}}</style>';
-   for(i=0;i<=N;i++){var u=i/N,tc=Math.round(273*u),h=80*(1+tc/273),c=u<.5?GB1:GC1,a=i===0?a0:a0+(a1-a0)*(i-.5)/N,b=i===N?999:a0+(a1-a0)*(i+.5)/N;
-    var g=cyl1(190,120,296,h,0,6,50+80*u,c)+tc12(250,318,tc+" ℃",0,15,u<.5?BL13:RD13)+tc12(250,96,"体積 "+(1+tc/273).toFixed(2)+" 倍",0,14,u<.5?INK13:RD13);
-    o+=WIN(a,b,g);}
+   var N=56;for(i=0;i<=N;i++){u=i/N;var tc=Math.round(273*u),A=a0+dur*(i-.5)/N,B=i===N?999:a0+dur*(i+.5)/N;if(i===0)A=a0;
+    o+=WIN(A,B,tc12(250,318,tc+" ℃",0,15,u<.5?BL13:RD13)+tc12(250,96,"体積 "+(1+tc/273).toFixed(2)+" 倍",0,14,u<.5?INK13:RD13));}
    o+=G(10,'<path d="M330 300 q-8 -12 0 -24 q8 12 0 24 z M342 300 q-6 -9 0 -18 q6 9 0 18 z" style="fill:'+OR13+'"/>')+G(10.2,tc12(338,322,"加熱",10.2,12,OR13));})();
   o+=G(24,a10(160,200,186,200,24,OR13,3));
   o+=G(30,'<rect x="350" y="46" width="430" height="270" rx="12" class="card"/><path d="M370 276 H760 M574 276 V70" style="stroke:var(--ink);stroke-width:2;fill:none"/>')+tc12(565,64,"体積 V と温度 t",30.2,14,INK13)+tc12(748,296,"t [℃]",30.4,12,"var(--muted)")+tc12(592,80,"V",30.6,13,"var(--muted)");

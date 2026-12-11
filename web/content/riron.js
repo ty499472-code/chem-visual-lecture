@@ -49,7 +49,7 @@ var R1=[
   /* 容器と水銀(管が見えるよう、少し透かす) */
   var dish='<path d="M26 258 V306 Q26 324 44 324 H376 Q394 324 394 306 V258" fill="none" stroke="#C9D2DC" stroke-width="3"/>';
   /* 管: 回転を 30 コマで表す。水銀は 760 mm の高さ(LIM)より上には上がらない */
-  var N=30,t0=14,t1=24;
+  var N=100,t0=14,t1=24;
   for(i=0;i<=N;i++){var u=i/N,e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,ph=(3+87*e)*Math.PI/180,sn=Math.sin(ph),sm=Math.min(L,(PY-LIM)/sn),g='';
    g+='<g transform="translate('+PX+' '+PY+') rotate('+(-ph*180/Math.PI).toFixed(2)+')">';
    g+='<rect x="0" y="-8" width="'+sm.toFixed(1)+'" height="16" fill="'+HG+'"/>';
@@ -118,12 +118,21 @@ EXR(40,[[0,"ボイルの法則を、使ってみましょう。1.0 × 10⁵ Pa �
  svg:function(){var o="";
   o+=cyl1(30,120,296,80,.6,6,50,GB1)+tc12(90,318,"0 ℃",.8,15,BL13)+tc12(90,146,"体積 V₀",.8,14,INK13);
   /* 右: 0 ℃ から 273 ℃ まで、ゆっくり温めるとピストンが少しずつ上がる(24 コマ) */
-  (function(){var N=24,a0=10,a1=24,i;
+  /* 右: 0 ℃ から 273 ℃ まで、ゆっくり温めるとピストンがなめらかに上がる(CSS で連続的に動かす) */
+  (function(){var x=190,w=120,yb=296,a0=10,dur=14,i,u;
+   o+='<style>@keyframes trwin{from{opacity:1}to{opacity:1}}@keyframes up1{from{transform:translateY(0)}to{transform:translateY(-80px)}}@keyframes sy1{from{transform:scaleY(1)}to{transform:scaleY(2)}}</style>';
+   var an=function(k){return 'animation:'+k+' '+dur+'s linear both;animation-delay:calc('+a0+'s - var(--t,0s))';};
+   var g='<path d="M'+x+' '+(yb-190)+' V'+yb+' H'+(x+w)+' V'+(yb-190)+'" style="fill:none;stroke:var(--ink);stroke-width:3"/>';
+   g+='<rect x="'+(x+3)+'" y="'+(yb-80)+'" width="'+(w-6)+'" height="80" style="fill:#EAF3FA;fill-opacity:.55;transform-box:fill-box;transform-origin:50% 100%;'+an("sy1")+'"/>';
+   g+='<clipPath id="cl1gas"><rect x="'+(x+3)+'" y="'+(yb-80)+'" width="'+(w-6)+'" height="80" style="transform-box:fill-box;transform-origin:50% 100%;'+an("sy1")+'"/></clipPath>';
+   var pa='';for(i=0;i<6;i++)pa+=bnc(x+5,yb-158,x+w-5,yb-2,6,i<3?GB1:GC1,0,70*(1+(i%3)*.35),70*(.8+(i%2)*.5),x+12+(i*17)%(w-24),yb-70+(i*23)%60);
+   g+='<g clip-path="url(#cl1gas)">'+pa+'</g>';
+   g+='<g style="'+an("up1")+'"><rect x="'+(x+2)+'" y="'+(yb-94)+'" width="'+(w-4)+'" height="14" rx="3" style="fill:#8E9AA6;stroke:var(--ink);stroke-width:1.8"/><path d="M'+(x+w/2)+' '+(yb-94)+' V'+(yb-116)+'" style="stroke:var(--ink);stroke-width:4"/></g>';
+   o+=G(10,g);
+   /* 温度と体積の数字(数字だけ切りかえる) */
    function WIN(a,b,inner){return '<g style="opacity:0;animation:trwin '+(b-a).toFixed(3)+'s linear;animation-delay:calc('+a.toFixed(3)+'s - var(--t,0s))">'+inner+'</g>';}
-   o+='<style>@keyframes trwin{from{opacity:1}to{opacity:1}}</style>';
-   for(i=0;i<=N;i++){var u=i/N,tc=Math.round(273*u),h=80*(1+tc/273),c=u<.5?GB1:GC1,a=i===0?a0:a0+(a1-a0)*(i-.5)/N,b=i===N?999:a0+(a1-a0)*(i+.5)/N;
-    var g=cyl1(190,120,296,h,0,6,50+80*u,c)+tc12(250,318,tc+" ℃",0,15,u<.5?BL13:RD13)+tc12(250,96,"体積 "+(1+tc/273).toFixed(2)+" 倍",0,14,u<.5?INK13:RD13);
-    o+=WIN(a,b,g);}
+   var N=56;for(i=0;i<=N;i++){u=i/N;var tc=Math.round(273*u),A=a0+dur*(i-.5)/N,B=i===N?999:a0+dur*(i+.5)/N;if(i===0)A=a0;
+    o+=WIN(A,B,tc12(250,318,tc+" ℃",0,15,u<.5?BL13:RD13)+tc12(250,96,"体積 "+(1+tc/273).toFixed(2)+" 倍",0,14,u<.5?INK13:RD13));}
    o+=G(10,'<path d="M330 300 q-8 -12 0 -24 q8 12 0 24 z M342 300 q-6 -9 0 -18 q6 9 0 18 z" style="fill:'+OR13+'"/>')+G(10.2,tc12(338,322,"加熱",10.2,12,OR13));})();
   o+=G(24,a10(160,200,186,200,24,OR13,3));
   o+=G(30,'<rect x="350" y="46" width="430" height="270" rx="12" class="card"/><path d="M370 276 H760 M574 276 V70" style="stroke:var(--ink);stroke-width:2;fill:none"/>')+tc12(565,64,"体積 V と温度 t",30.2,14,INK13)+tc12(748,296,"t [℃]",30.4,12,"var(--muted)")+tc12(592,80,"V",30.6,13,"var(--muted)");
@@ -199,7 +208,10 @@ function ut10(lL,lR){var o='';
   return o;}
 /* a〜b 秒だけ見える */
 function W10(a,b,inner){return '<g style="opacity:0;animation:trwin '+(b-a).toFixed(2)+'s linear;animation-delay:calc('+a.toFixed(2)+'s - var(--t,0s))">'+inner+'</g>';}
-var W10CSS='<style>@keyframes trwin{from{opacity:1}to{opacity:1}}</style>';
+var W10CSS='<style>@keyframes trwin{from{opacity:1}to{opacity:1}}@keyframes mv10{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}@keyframes fo10{from{opacity:1}to{opacity:0}}</style>';
+/* なめらかに動かす: a 秒から dur 秒かけて (dx,dy) だけ移動。fo10 は消えていく */
+function MV10(a,dur,dx,dy,inner,ez){return '<g style="--dx:'+dx.toFixed(1)+'px;--dy:'+dy.toFixed(1)+'px;animation:mv10 '+dur.toFixed(2)+'s '+(ez||"ease-in-out")+' both;animation-delay:calc('+a.toFixed(2)+'s - var(--t,0s))">'+inner+'</g>';}
+function FO10(a,dur,inner){return '<g style="animation:fo10 '+dur.toFixed(2)+'s linear both;animation-delay:calc('+a.toFixed(2)+'s - var(--t,0s))">'+inner+'</g>';}
 /* 大きなビーカー(x0〜x1、液面 yl、底 yb) */
 function bkr10(x0,x1,yl,yb){return '<path d="M'+(x0-6)+' 66 Q'+x0+' 66 '+x0+' 74 V'+(yb-10)+' Q'+x0+' '+yb+' '+(x0+10)+' '+yb+' H'+(x1-10)+' Q'+x1+' '+yb+' '+x1+' '+(yb-10)+' V66" style="fill:none;stroke:#DDE5F0;stroke-width:2.6"/>'+
  '<path d="M'+(x0+1.5)+' '+yl+' H'+(x1-1.5)+' V'+(yb-10)+' Q'+(x1-1.5)+' '+(yb-1.5)+' '+(x1-10)+' '+(yb-1.5)+' H'+(x0+10)+' Q'+(x0+1.5)+' '+(yb-1.5)+' '+(x0+1.5)+' '+(yb-10)+' Z" style="fill:rgb(120,170,215);fill-opacity:.28"/>'+
@@ -312,16 +324,18 @@ var R10=[
   Z+='<path d="M148 170 l10 -6 v12 z M252 170 l-10 -6 v12 z" style="fill:'+RD13+'"/>';
   Z+='<text x="210" y="132" text-anchor="middle" style="font:800 16px var(--sans);fill:'+RD13+'">同じ − どうしで反発</text>';
   o+=W10(8.2,21.6,scene(0,[],"")+Z+tc12(210,92,"拡大",0,15,"#FFD166"));
-  /* ③ Na⁺ をたくさん、ゆっくり */
-  var N=14,a0=22,a1=43.6;
-  for(k=0;k<=N;k++){var u=k/N,ions=[],m;for(m=0;m<Math.round(u*30);m++){var yy=Math.min(YL+20+((m*53)%170)+ (k-m/30*N)*6,YB-26);ions.push([X0+24+rn10(m,5)*(X1-X0-48),YL+12+rn10(m,6)*186,"+",6]);}
-   o+=W10(a0+(a1-a0)*k/(N+1),a0+(a1-a0)*(k+1)/(N+1),scene(u*.45,ions,"Na⁺(1価)をたくさん → ゆっくり"));}
-  o+=W10(a0,a1,'<path d="M206 40 V60 M196 40 H216 M200 60 L206 70 L212 60" style="fill:none;stroke:#DDE5F0;stroke-width:2.4"/>');
-  /* ④ Al³⁺ を少し、すばやく */
-  var N2=10,b0=43.6,b1=52;
-  for(k=0;k<=N2;k++){var u2=k/N2,io2=[];for(m=0;m<5;m++)io2.push([X0+60+m*60,Math.min(YL+10+u2*160+m*8,YB-30),"3+",8.5]);
-   o+=W10(b0+(b1-b0)*k/(N2+1),k===N2?999:b0+(b1-b0)*(k+1)/(N2+1),scene(u2,io2,"Al³⁺(3価)を少し → すばやく沈む"));}
-  o+=W10(b0,999,'<path d="M206 40 V60 M196 40 H216 M200 60 L206 70 L212 60" style="fill:none;stroke:#DDE5F0;stroke-width:2.4"/>');
+  /* ③ Na⁺ をたくさん、ゆっくり(粒子は少しずつ寄るだけ) */
+  var DX=206,DY=74,g3='',m;
+  P.forEach(function(p,i){g3+=MV10(23+(i%7)*1.2,18,(Q[i][0]-p[0])*.42,(Q[i][1]-p[1])*.42,cp10(p[0],p[1],8.5,BR,"−"));});
+  for(m=0;m<30;m++){var tx=X0+24+rn10(m,5)*(X1-X0-48),ty=YL+12+rn10(m,6)*186,st=22+m*.42;g3+=W10(st,44,MV10(st,1.8,tx-DX,ty-DY,ci10(DX,DY,6,"+"),"ease-in"));}
+  g3+='<path d="M206 40 V60 M196 40 H216 M200 60 L206 70 L212 60" style="fill:none;stroke:#DDE5F0;stroke-width:2.4"/><text x="210" y="92" text-anchor="middle" style="font:800 15px var(--sans);fill:'+OR13+'">Na⁺(1価)をたくさん → ゆっくり</text>';
+  o+=W10(21.6,44,g3);
+  /* ④ Al³⁺ を少し、すばやく(5 個入れると、どの粒子もすぐに底へ) */
+  var g4='';
+  P.forEach(function(p,i){g4+=MV10(45.6+(i%7)*.18,3.4,Q[i][0]-p[0],Q[i][1]-p[1],cp10(p[0],p[1],8.5,BR,"−"),"cubic-bezier(.45,0,.75,1)");});
+  for(m=0;m<5;m++){var q=Q[m*5+2],st2=44.2+m*.25;g4+=W10(st2,999,MV10(st2,1.4,P[m*5+2][0]-DX,P[m*5+2][1]-DY,MV10(45.6+((m*5+2)%7)*.18,3.4,q[0]-P[m*5+2][0],q[1]-P[m*5+2][1],ci10(DX,DY,8.5,"3+"),"cubic-bezier(.45,0,.75,1)"),"ease-in"));}
+  g4+='<path d="M206 40 V60 M196 40 H216 M200 60 L206 70 L212 60" style="fill:none;stroke:#DDE5F0;stroke-width:2.4"/><text x="210" y="92" text-anchor="middle" style="font:800 15px var(--sans);fill:'+OR13+'">Al³⁺(3価)を少し → すばやく沈む</text>';
+  o+=W10(44,999,g4);
   /* 右のカード */
   o+=cd10(420,54,356,76,.8)+tt(436,84,"疎水コロイド",1,16,"nm","start")+tt(436,112,"水との結びつきが弱い(水酸化鉄・粘土)",1.3,12.5,"cl","start");
   o+=cd10(420,142,356,76,22)+tt(436,172,"凝析",22.2,16,"nm","start")+tt(436,200,"少量の電解質で 集まって沈む",22.5,13,"cl","start");
@@ -343,11 +357,12 @@ var R10=[
   for(i=0;i<22;i++){var t=i*2*Math.PI/22;Z+='<circle cx="'+(210+60*Math.cos(t)).toFixed(1)+'" cy="'+(206+60*Math.sin(t)).toFixed(1)+'" r="6.5" style="fill:'+BL13+';stroke:var(--ink);stroke-width:1"/>';}
   Z+='<text x="210" y="132" text-anchor="middle" style="font:800 15px var(--sans);fill:#8FC2FF">水分子がたくさんついている(水和)</text>';
   o+=W10(10.2,18,scene(0,[])+Z+tc12(210,92,"拡大",0,15,"#FFD166"));
-  /* ③ 多量の電解質で水を奪われて沈む */
-  var N=14,a0=18,a1=30;
-  for(k=0;k<=N;k++){var u=k/N,ions=[],m;for(m=0;m<Math.round(u*40);m++)ions.push([X0+20+rn10(m,7)*(X1-X0-40),YL+12+rn10(m,8)*186,m%2?"+":"−"]);
-   o+=W10(a0+(a1-a0)*k/(N+1),k===N?30.2:a0+(a1-a0)*(k+1)/(N+1),scene(u,ions)+'<text x="210" y="92" text-anchor="middle" style="font:800 15px var(--sans);fill:'+OR13+'">多量の電解質 → 水を奪われて沈む(塩析)</text>');}
-  o+=W10(a0,30.2,'<path d="M206 40 V60 M196 40 H216 M200 60 L206 70 L212 60" style="fill:none;stroke:#DDE5F0;stroke-width:2.4"/>');
+  /* ③ 多量の電解質で水を奪われて沈む(水分子がはがれ、粒子が集まって沈む) */
+  var DX=206,DY=74,g3='',m;
+  P.forEach(function(p,i){g3+=MV10(20+(i%5)*.9,8.5,Q[i][0]-p[0],Q[i][1]-p[1],FO10(19+(i%5)*.8,3,hyd(p[0],p[1],17,8,1))+cp10(p[0],p[1],11,GN,""));});
+  for(m=0;m<40;m++){var tx=X0+20+rn10(m,7)*(X1-X0-40),ty=YL+12+rn10(m,8)*186,st=18+m*.2;g3+=W10(st,30.2,MV10(st,1.6,tx-DX,ty-DY,ci10(DX,DY,6,m%2?"+":"−"),"ease-in"));}
+  g3+='<path d="M206 40 V60 M196 40 H216 M200 60 L206 70 L212 60" style="fill:none;stroke:#DDE5F0;stroke-width:2.4"/><text x="210" y="92" text-anchor="middle" style="font:800 15px var(--sans);fill:'+OR13+'">多量の電解質 → 水を奪われて沈む(塩析)</text>';
+  o+=W10(18,30.2,g3);
   /* ④ 保護コロイド: 疎水コロイドを親水コロイドが包む → 電解質を入れても沈まない */
   var Pp='';[[110,170],[200,150],[300,180],[150,250],[260,250],[330,120]].forEach(function(p){Pp+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="20" style="fill:'+GN+';fill-opacity:.55"/>'+cp10(p[0],p[1],10,"#C08A5A","−");});
   [[90,130],[240,200],[180,286],[350,240],[60,240]].forEach(function(q){Pp+=ci10(q[0],q[1],6,"+");});
