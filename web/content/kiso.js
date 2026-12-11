@@ -2974,7 +2974,7 @@ var L5S=[
   var g=ko(42,nuc(660,36.4,iz(60,"Ni*"),"rgba(232,121,59,.35)"))+nuc(660,42,iz(60,"Ni"),DA)
    +'<path class="draw" pathLength="1" d="M'+pts.join(' L')+'" style="--d:41s;--dur:1.6s;stroke:var(--flame);stroke-width:3;fill:none"/>';
   o+=col(660,36,"γ線","","",["γ線 = 波長の短い電磁波","余分なエネルギーを放出","質量数 変わらない","原子番号 変わらない"],g);
-  o+=G(48,'<rect x="150" y="280" width="500" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(400,301,"質量数が 4 減るのは α崩壊だけ",48.4,16,"hv");
+  o+=G(48,'<rect x="150" y="280" width="500" height="30" rx="15" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(400,301,"質量数が 4 減るのは α崩壊だけ",48.4,16,"hv");
   return o;}},
 /* 3 半減期 */
 {d:46,caps:[[0,"放射性同位体の原子は時間が経過すると、決まった割合で別の原子に変わっていきます。"],[5,"はじめにある原子の半分が変わるまでの時間を、半減期といいます。"],[10,"たとえば、はじめに64個あるとします。半減期が1回すぎると残りは 1/2 の32個です。"],[19,"さらに1回すぎると1/2 の 1/2 で、はじめの 1/4、16個です。"],[28,"もう1回すぎると1/8、8個。"],[36,"半減期の回数が n のとき、残りははじめの (1/2)ⁿ です。"]],
@@ -3393,7 +3393,7 @@ var L7=[
   var Q=[["第1問","第3周期(貴ガスを除く)で原子半径が最大の元素は?","Na",0],["第2問","第2周期で第一イオン化エネルギーが最小の元素は?","Li",18],["第3問","電気陰性度が最大の元素は?","F(4.0)",32],["第4問","ハロゲンの価電子の数とできやすい陰イオンの価数は?","7個・1価",44]],o="";
   Q.forEach(function(q,i){var x=24+(i%2)*382,y=50+Math.floor(i/2)*138,d=q[3]+.3;
     o+=cardR(x,y,368,126,d)+tt(x+16,y+30,q[0],d+.2,18,"nm","start")+tt(x+184,y+66,q[1].length>20?q[1]:q[1],d+.5,14,"cl");
-    o+=G(q[3]+(i===0?14:(i===1?28:(i===2?40:52))),'<rect x="'+(x+84)+'" y="'+(y+80)+'" width="200" height="34" rx="17" style="fill:var(--accent);opacity:.14"/><text x="'+(x+184)+'" y="'+(y+104)+'" text-anchor="middle" class="hv" style="font-size:19px">答え:'+q[2]+'</text>');});
+    o+=G(q[3]+(i===0?14:(i===1?28:(i===2?40:52))),'<rect x="'+(x+84)+'" y="'+(y+80)+'" width="200" height="34" rx="17" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/><text x="'+(x+184)+'" y="'+(y+104)+'" text-anchor="middle" class="hv" style="font-size:19px">答え:'+q[2]+'</text>');});
   return o;}},
 /* 9 まとめ */
 {d:30,caps:[[0,"第7回のまとめです。周期表の見方と元素の性質の周期的な変化を、整理しておきましょう。"]],
@@ -3551,7 +3551,7 @@ var L8=[
   o+=cardR(450,84,324,64,8)+tt(612,112,"Na → Na⁺ + e⁻",8.3,20,"hv")+tt(612,136,"K2 L8 M1 → K2 L8(Ne と同じ)",9,14,"cl");
   o+=cardR(450,156,324,64,20)+tt(612,184,"Cl + e⁻ → Cl⁻",20.3,20,"hv")+tt(612,208,"K2 L8 M7 → K2 L8 M8(Ar と同じ)",21,14,"cl");
   o+=G(46,tt(245,70,"静電気力で 引き合う",46.4,17,"hv"))+dbar(206,284,100,46.6,"#C8203F");
-  o+=G(57,'<rect x="450" y="240" width="324" height="56" rx="28" style="fill:var(--accent);opacity:.16"/>')+tt(612,278,"イオン結合",57.4,26,"hv");
+  o+=G(57,'<rect x="450" y="240" width="324" height="56" rx="28" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(612,278,"イオン結合",57.4,26,"hv");
   return o;}},
 /* 2 金属元素と非金属元素 */
 {d:40,caps:[[0,"イオン結合はおもに金属元素と非金属元素の間でできます。"],[8,"周期表の左側の1族と2族の元素は電子を放して、陽イオンになりやすい元素です。"],[18,"右側の16族と17族の元素は電子を受け取って、陰イオンになりやすい元素です。"],[28,"この組み合わせでできる物質には塩化ナトリウム、酸化マグネシウム、塩化カルシウムなどがあります。"]],
@@ -3585,7 +3585,7 @@ var L8=[
     y=yt;q.A.forEach(function(c){as+=blk(cx0+56+50,y,56,c[1],"a",c[2],c[0],pp);y+=c[1]*pp;});
     out+=cardR(q.x,52,184,238,q.t)+G(q.t+.3,cs)+G(q.t+.6,'<g class="trv" style="--d:'+q.s+'s;--dur:3s;--mx:-50px;--my:0px">'+as+'</g>');
     out+=tt(q.x+92,266,q.eq,q.s+2,13,"nm")+tt(q.x+92,284,q.r,q.s+2.3,13,"hv");
-    out+=G(q.s+3.5,'<rect x="'+(q.x+32)+'" y="56" width="120" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(q.x+92,79,q.f,q.s+3.7,22,"hv");});
+    out+=G(q.s+3.5,'<rect x="'+(q.x+32)+'" y="56" width="120" height="30" rx="15" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(q.x+92,79,q.f,q.s+3.7,22,"hv");});
   o+=G(16,out);
   o+=ko(63,G(16.2,tt(400,44,"出っぱり = + の数 ・ へこみ = − の数",16.4,15,"hv")));
   o+=ko(63,G(16.2,tt(400,44,"",16.4,1,"hv")))+G(63,tt(400,44,"組成式",63.4,22,"hv"));
@@ -3609,7 +3609,7 @@ var L8=[
   o+=ko(50,e2);
   var e3=cardR(480,48,300,102,50)+tt(630,84,"NaCl",50.4,24,"nm")+tt(630,116,"塩化 + ナトリウム",50.8,18,"hv")+tt(630,140,"= 塩化ナトリウム",51.2,14,"cl")
    +cardR(480,162,300,102,54)+tt(630,198,"Mg(OH)₂",54.4,24,"nm")+tt(630,230,"水酸化 + マグネシウム",54.8,18,"hv")+tt(630,254,"= 水酸化マグネシウム",55.2,14,"cl");
-  o+=e3+G(50,tt(250,170,"陰イオン → 陽イオン の順に読む",50.4,22,"hv"))+G(50,'<rect x="40" y="130" width="420" height="80" rx="12" style="fill:var(--accent);opacity:.12"/>');
+  o+=e3+G(50,tt(250,170,"陰イオン → 陽イオン の順に読む",50.4,22,"hv"))+G(50,'<rect x="40" y="130" width="420" height="80" rx="12" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>');
   return o;}},
 /* 5 イオン結晶(奥の面から1面ずつ) */
 {d:66,caps:[[0,"塩化ナトリウムの結晶を一番奥の面から、1面ずつ、つくってみましょう。まず、奥の面です。ナトリウムイオンと塩化物イオンがたて・よこに交互にならびます。"],[8,"つぎに、真ん中の面です。奥の面でナトリウムイオンの真ん前には、塩化物イオンがくるようにならびます。"],[15,"最後に、手前の面です。奥の面と同じならび方になります。"],[22,"こうして、ナトリウムイオンと塩化物イオンが立体的に交互にならびます。塩化ナトリウムの固体はこのような結晶で、イオン結晶といいます。"],[34,"1個の塩化物イオンのまわりには6個のナトリウムイオンがとりかこんでいます。このようにあるイオンに接している反対の符号のイオンの数を配位数といいます。塩化ナトリウムの配位数は6です。"],[52,"イオン結晶では静電気力があらゆる方向にはたらいて、イオンを強く結びつけています。そのため、融点が高く、かたい物質です。塩化ナトリウムの融点は801℃です。"]],
@@ -3730,7 +3730,7 @@ var L8S2=[
   [[140,4,"閃亜鉛鉱型","ZnS",16],[400,6,"塩化ナトリウム型","NaCl ・ MgO",17],[660,8,"塩化セシウム型","CsCl",18]].forEach(function(m,i){var t=14+i*5;
     o+=sp82(m[0],160,m[1],t,58,15,14);
     o+=tt(m[0],252,"配位数 "+m[1],t+.6,19,"hv")+tt(m[0],278,m[2],t+.8,15,"nm")+tt(m[0],298,m[3],t+1,13,"cl");});
-  o+=G(36,'<rect x="230" y="40" width="340" height="32" rx="16" style="fill:var(--accent);opacity:.16"/>')+tt(400,63,"決め手 = 半径比  r⁺ / r⁻",36.4,19,"hv");
+  o+=G(36,'<rect x="230" y="40" width="340" height="32" rx="16" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(400,63,"決め手 = 半径比  r⁺ / r⁻",36.4,19,"hv");
   return o;}},
 /* 2 限界 */
 {d:56,caps:[[0,"陽イオンは陰イオンのすき間に入りこんでいます。ここでは陽イオンのまわりに陰イオンが4個ならぶ、断面で考えます。"],[10,"陽イオンがじゅうぶん大きいと陽イオンと陰イオンが接して、陰イオンどうしは離れています。安定な状態です。オレンジの点は接している場所です。"],[24,"陽イオンが小さくなっていくと陰イオンどうしが接する状態になります。ここが限界です。このときの半径の比を限界半径比といいます。"],[38,"それより小さくなると陰イオンどうしが接して、反発します。陽イオンは陰イオンに接することができず、この配置は不安定になります。そのため、まわりの陰イオンが少ない構造に変わります。"]],
@@ -3748,7 +3748,7 @@ var L8S2=[
   o+=G(26,'<line x1="'+(cx-dd)+'" y1="'+cy+'" x2="'+(cx+dd)+'" y2="'+cy+'" style="stroke:'+B+';stroke-width:5"/>');
   o+=G(12,'<rect x="450" y="50" width="12" height="24" rx="3" style="fill:'+O+'"/>')+tt(472,70,"辺 = 2r⁻",12.2,19,"nm","start")+tt(472,100,"対角線 = √2 × 2r⁻",14.5,17,"cl","start");
   o+=G(26,'<rect x="450" y="124" width="12" height="24" rx="3" style="fill:'+B+'"/>')+tt(472,144,"対角線 = 2(r⁺ + r⁻)",26.2,19,"nm","start");
-  o+=tt(472,184,"2(r⁺ + r⁻) = 2√2 r⁻",36.2,18,"cl","start")+G(37.5,'<rect x="450" y="198" width="320" height="34" rx="17" style="fill:var(--accent);opacity:.16"/>')+tt(610,222,"r⁺ / r⁻ = √2 − 1 ≈ 0.414",37.8,20,"hv");
+  o+=tt(472,184,"2(r⁺ + r⁻) = 2√2 r⁻",36.2,18,"cl","start")+G(37.5,'<rect x="450" y="198" width="320" height="34" rx="17" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(610,222,"r⁺ / r⁻ = √2 − 1 ≈ 0.414",37.8,20,"hv");
   o+=tt(610,262,"8個(立方体の頂点)→ 約 0.732",48.4,15,"nm")+tt(610,288,"4個(正四面体の頂点)→ 約 0.225",49.4,15,"nm");
   return o;}},
 /* 4 範囲 */
@@ -3798,12 +3798,12 @@ var L8S=[
     o+=pull(cx+q[2]+6,y,cx+q[2]+6+g,y,q[6],t+.6,"#C8203F")+pull(ax-q[3]-6,y,ax-q[3]-6-g,y,q[6],t+.6,"#C8203F");
     /* 距離 */
     o+=G(t+.3,'<line x1="'+cx+'" y1="'+(y+28)+'" x2="'+ax+'" y2="'+(y+28)+'" style="stroke:#7C8B90;stroke-width:1.6"/><line x1="'+cx+'" y1="'+(y+24)+'" x2="'+cx+'" y2="'+(y+32)+'" style="stroke:#7C8B90;stroke-width:1.6"/><line x1="'+ax+'" y1="'+(y+24)+'" x2="'+ax+'" y2="'+(y+32)+'" style="stroke:#7C8B90;stroke-width:1.6"/>')+tt((cx+ax)/2,y+44,r[4],t+.3,14,"cl");
-    o+=G(t+2,'<rect x="560" y="'+(y-22)+'" width="190" height="44" rx="22" style="fill:var(--accent);opacity:.14"/>')+tt(655,y+8,r[5],t+2.2,22,"hv");});
+    o+=G(t+2,'<rect x="560" y="'+(y-22)+'" width="190" height="44" rx="22" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(655,y+8,r[5],t+2.2,22,"hv");});
   return o;}},
 /* 2 問いかけ: 距離が近い vs 電荷が大きい */
 {d:48,caps:[[0,"4つの物質を比べてみましょう。塩化ナトリウム、フッ化ナトリウム、酸化カルシウム、酸化マグネシウムです。電荷とイオン間の距離はこのとおりです。"],[14,"問いかけです。融点が高くなるのは距離が近いことと、電荷が大きいことのどちらの影響が大きいでしょうか。"],[24,"少し考えてみましょう。"],[32,"答えは電荷が大きいことです。融点は塩化ナトリウム、フッ化ナトリウム、酸化カルシウム、酸化マグネシウムの順に高くなります。距離が近いフッ化ナトリウムよりも電荷が大きい酸化物のほうが、はるかに高い融点です。"]],
  svg:function(){var o="",D=[["NaCl",17.3,30.8,"Na⁺","Cl⁻",.282,"±1",801,C_CAT,C_AN],["NaF",17.3,22.6,"Na⁺","F⁻",.231,"±1",996,C_CAT,C_AN],["CaO",17,23.8,"Ca²⁺","O²⁻",.240,"±2",2613,"#F7B267","#F0875A"],["MgO",12.2,23.8,"Mg²⁺","O²⁻",.211,"±2",2826,"#F7B267","#F0875A"]];
-  o+=G(14,'<rect x="40" y="34" width="720" height="34" rx="17" style="fill:var(--accent);opacity:.14"/>')+ko(32,tt(400,57,"融点が高くなるのは  距離が近い?  電荷が大きい?",14.4,18,"hv"))+G(32,tt(400,57,"答え: 電荷が大きいほうが 影響が大きい",32.2,18,"hv"));
+  o+=G(14,'<rect x="40" y="34" width="720" height="34" rx="17" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+ko(32,tt(400,57,"融点が高くなるのは  距離が近い?  電荷が大きい?",14.4,18,"hv"))+G(32,tt(400,57,"答え: 電荷が大きいほうが 影響が大きい",32.2,18,"hv"));
   D.forEach(function(q,k){var cx=110+k*193,t=.6+k*.6,dist=(q[1]+q[2]);
     o+=tt(cx,96,q[0],t,22,"nm");
     o+=ipair(cx-dist/2,136,q[1],q[2],q[3],q[4],t+.2,q[8],q[9]);
@@ -3822,7 +3822,7 @@ var L8S=[
   B.forEach(function(b){var h=(b[1]-1)*u;
     o+=G(b[4],'<rect x="'+(b[0]-32)+'" y="'+(y0-h)+'" width="64" height="'+h.toFixed(0)+'" rx="4" style="fill:'+b[5]+'"/>')+tt(b[0],y0-h-8,"×"+b[1],b[4]+.4,20,"hv");
     o+=tt(b[0],y0+36,b[2],b[4],14,"nm")+tt(b[0],y0+56,b[3],b[4]+.3,12,"cl");});
-  o+=G(36,'<rect x="170" y="276" width="460" height="32" rx="16" style="fill:var(--accent);opacity:.16"/>')+tt(400,300,"電荷の変化 ≫ 距離の変化",36.4,22,"hv");
+  o+=G(36,'<rect x="170" y="276" width="460" height="32" rx="16" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(400,300,"電荷の変化 ≫ 距離の変化",36.4,22,"hv");
   return o;}},
 /* 4 力の目安と融点 */
 {d:50,caps:[[0,"なぜ、電荷が大きく効くのでしょうか。静電気力の目安を"+FR("電荷の積","(距離)²")+"で、求めてみます。"],[10,"まず、距離の効果です。距離が近いほど、大きくなりますが1.4倍から1.8倍ほどです。"],[18,"つぎに、電荷の効果です。電荷が±1から±2になると電荷の積は1から4へ4倍です。"],[27,"この式で求めた、力の目安は塩化ナトリウムを1とすると、フッ化ナトリウムが約1.5、酸化カルシウムが約5.5、酸化マグネシウムが約7です。"],[38,"実際の融点も同じ順番です。力の目安が大きい物質ほど、融点が高くなっています。"]],
@@ -4009,7 +4009,7 @@ function MK9(k){var M=M9[k],s=M.s,X1=200,X2=600,Yc=170,OP={L:"R",R:"L",T:"B",B:"
     /* 分子模型(回転) */
     var m=M.mdl,atoms=[[m.c[0],m.c[1],m.c[2],m.c[3],m.c[4]]].concat(M.mdl.a),bonds=[];for(i=1;i<atoms.length;i++)bonds.push([0,i]);
     M3D=[{cx:X1,cy:Yc,s:m.sc,atoms:atoms,bonds:bonds}];
-    o+=m3dDefs()+'<g class="fadein" style="--d:37.5s"><g id="m3d"></g></g>'+G(38.5,'<rect x="'+(X1-70)+'" y="296" width="140" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(X1,317,"棒 = 価標",38.8,16,"hv");
+    o+=m3dDefs()+'<g class="fadein" style="--d:37.5s"><g id="m3d"></g></g>'+G(38.5,'<rect x="'+(X1-70)+'" y="296" width="140" height="30" rx="15" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(X1,317,"棒 = 価標",38.8,16,"hv");
     return o;}};}
 var L9=[
 {d:6,caps:[[0,"第9回は原子どうしが電子を共有してできる、共有結合を学びます。"]],svg:title1("共有結合・電子式・構造式・配位結合")},
@@ -4041,7 +4041,7 @@ var L9=[
   o+=cardR(450,40,324,58,14.5)+tt(612,66,"不対電子",14.8,19,"hv")+tt(612,88,"対になっていない電子",15.2,14,"cl");
   o+=cardR(450,106,324,58,64)+tt(612,132,"共有電子対",64.4,19,"hv")+tt(612,154,"共有された電子の対",64.8,14,"cl");
   o+=bohr(490,214,2,0,72,{base:26,nr:5,er:4})+tt(490,262,"He",72,17,"nm")+tt(640,208,"K殻 2個 = He と同じ",72.4,17,"hv")+tt(640,234,"安定な電子配置",73,15,"cl");
-  o+=G(83,'<rect x="450" y="268" width="324" height="40" rx="20" style="fill:var(--accent);opacity:.16"/>')+tt(612,297,"共有結合 = 非金属どうし",83.4,20,"hv");
+  o+=G(83,'<rect x="450" y="268" width="324" height="40" rx="20" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(612,297,"共有結合 = 非金属どうし",83.4,20,"hv");
   return o;}},
 /* 2 電子式 */
 {d:62,caps:[[0,"原子の最外殻電子を点で表した式を電子式といいます。"],[6,"酸素原子で書いてみましょう。酸素は最外殻電子が6個です。元素記号のまわりには、電子が入る席があります。破線の四角の箱で、2席ずつのセットが、上下左右に4組です。"],[17,"はじめの4個は、4組のセットに1個ずつ入れます。5個目と6個目は、すでに電子がいるセットの、空いている席に入れて対にします。"],[27,"対になっている電子を非共有電子対といいます。対になっていない電子が不対電子です。酸素原子には非共有電子対が2組、不対電子が2個あります。"],[41,"ほかの元素も同じように書けます。不対電子の数がほかの原子と結びつく、手の数になります。"]],
@@ -4069,7 +4069,7 @@ MK9('H2O'),MK9('NH3'),MK9('CH4'),MK9('CCl4'),
   o+=ko(55.5,arrD(600,140,172,31))+efm("N2",600,Ya,1.3,{a:32,s:34,h:34.5,l:38,L:38.5});
   o+=ringc(600-41.6,Ya,36,43,"#2E9E6B")+ringc(600+41.6,Ya,36,43.5,"#2E9E6B");
   o+=tt(600,296,"共有電子対 3組 = 三重結合",44,16,"hv")+efr("N2",600,Ya,1.3,43.5,0,"all");
-  o+=G(50,'<rect x="150" y="30" width="500" height="34" rx="17" style="fill:var(--accent);opacity:.14"/>')+tt(400,54,"1組 = 単結合  /  2組 = 二重結合  /  3組 = 三重結合",50.4,17,"hv");
+  o+=G(50,'<rect x="150" y="30" width="500" height="34" rx="17" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(400,54,"1組 = 単結合  /  2組 = 二重結合  /  3組 = 三重結合",50.4,17,"hv");
   M3D=[{cx:225,cy:Yb,s:46,atoms:[["C",0,0,0,19],["O",-1.3,0,0,18],["O",1.3,0,0,18]],bonds:[[0,1,2],[0,2,2]],sw:.55},{cx:600,cy:Yb,s:64,atoms:[["N",-.52,0,0,17],["N",.52,0,0,17]],bonds:[[0,1,3]],sw:.55}];
   o+=m3dDefs()+'<g class="fadein" style="--d:55s"><g id="m3d"></g></g>'+tt(225,156,"二重結合 = 棒2本",56,15,"hv")+tt(600,156,"三重結合 = 棒3本",56.4,15,"hv");
   return o;}},
@@ -4128,10 +4128,10 @@ addHd2(L9,10,[[0,999,"まとめ"]]);
    EL.forEach(function(e,k){var fill=MET[e[0]]?"#FBF0CF":(NOB[e[0]]?"#EEF0F1":"#DFF3E4");
      o+=G(.5+k*.04,'<rect x="'+X(e[2])+'" y="'+Y(e[1])+'" width="46" height="34" rx="6" style="fill:'+fill+';stroke:var(--line);stroke-width:1.4"/>')+tt(X(e[2])+23,Y(e[1])+24,e[0],.5+k*.04,17,"nm");});
    o+=G(.6,'<rect x="24" y="186" width="14" height="14" rx="3" style="fill:#FBF0CF;stroke:var(--line)"/><rect x="100" y="186" width="14" height="14" rx="3" style="fill:#DFF3E4;stroke:var(--line)"/>')+tt(44,198,"金属",.6,13,"cl","start")+tt(120,198,"非金属",.6,13,"cl","start");
-   o+=G(1,'<rect x="24" y="214" width="400" height="44" rx="22" style="fill:var(--accent);opacity:.18"/>')+tt(224,244,"共有結合 = 非金属 + 非金属",1.4,22,"hv");
+   o+=G(1,'<rect x="24" y="214" width="400" height="44" rx="22" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(224,244,"共有結合 = 非金属 + 非金属",1.4,22,"hv");
    o+=G(6,'<rect x="24" y="264" width="400" height="36" rx="18" style="fill:#EEF0F1"/>')+tt(224,290,"(イオン結合 = 金属 + 非金属)",6.4,17,"cl");
    [[0,0],[1,5],[1,3]].forEach(function(q,i){o+=G(11+i*.7,'<rect x="'+(X(q[1])-2)+'" y="'+(Y(q[0])-2)+'" width="50" height="38" rx="8" style="fill:none;stroke:#C8203F;stroke-width:3"/>');});
-   o+=cardR(450,44,326,170,21)+G(21.2,'<rect x="506" y="54" width="214" height="30" rx="15" style="fill:var(--accent);opacity:.2"/>')+tt(613,76,"分子 = 共有結合でできた粒子",21.4,16,"hv");
+   o+=cardR(450,44,326,170,21)+G(21.2,'<rect x="506" y="54" width="214" height="30" rx="15" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(613,76,"分子 = 共有結合でできた粒子",21.4,16,"hv");
    o+=mol("H2",510,140,2,22)+mol("H2O",613,140,2.1,22.6)+mol("CO2",716,140,1.6,23.2)+tt(510,196,"H₂",22.4,18,"nm")+tt(613,196,"H₂O",23,18,"nm")+tt(716,196,"CO₂",23.6,18,"nm");
    o+=cardR(450,226,326,72,34)+tt(613,254,"NaCl ・ MgO など",34.4,18,"nm")+tt(613,282,"→ 分子ではない(組成式で表す)",34.8,15,"hv");
    return o;}};
@@ -4168,7 +4168,7 @@ askAdd(L6,ask({ans:"2個放出・Ne と同じ",q:"マグネシウム Mg(原子�
   Q.forEach(function(q,i){var x=24+(i%2)*382,y=50+Math.floor(i/2)*138,d=q[3]+.3;
    o+=cardR(x,y,368,126,d)+tt(x+16,y+30,q[0],d+.2,18,"nm","start")+tt(x+184,y+62,q[1],d+.5,14,"cl");
    o+=ko(q[5],askCue(q[4],8,x+184,y+118,26,"考えてみよう"));
-   o+=G(q[5],'<rect x="'+(x+84)+'" y="'+(y+80)+'" width="200" height="34" rx="17" style="fill:var(--accent);opacity:.14"/><text x="'+(x+184)+'" y="'+(y+104)+'" text-anchor="middle" class="hv" style="font-size:19px">答え:'+q[2]+'</text>');});
+   o+=G(q[5],'<rect x="'+(x+84)+'" y="'+(y+80)+'" width="200" height="34" rx="17" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/><text x="'+(x+184)+'" y="'+(y+104)+'" text-anchor="middle" class="hv" style="font-size:19px">答え:'+q[2]+'</text>');});
   return o;}};
  var i=0;for(;i<L7.length;i++)if(L7[i].caps[0][1].indexOf("確認問題です")===0)break;
  L7[i]=sc;addHd2(L7,i,[[0,25,"問いかけ ①"],[25,48,"問いかけ ②"],[48,66,"問いかけ ③"],[66,90,"問いかけ ④"]]);})();
@@ -4199,7 +4199,7 @@ var L10=[
       o+=G(t,'<rect x="'+x+'" y="'+y+'" width="44" height="44" rx="6" style="fill:#E8793B;opacity:'+op+';stroke:var(--ink);stroke-width:1"/>')+tt(x+22,y+20,e[0],t,15,"nm")+tt(x+22,y+37,e[1].toFixed(1),t,12,"hv");});});
   o+=G(18.5,'<rect x="'+(92+6*46-2)+'" y="84" width="48" height="48" rx="8" style="fill:none;stroke:var(--accent);stroke-width:3"/>')+tt(92+6*46+22,76,"最大",18.6,13,"hv");
   o+=a10(100,196,400,196,17,"#7C8B90",3)+tt(250,222,"右ほど 大きい",17.4,14,"cl")+tt(250,242,"(上ほど 大きい)",17.6,13,"cl");
-  o+=G(53,'<rect x="100" y="262" width="300" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(250,283,"電気の偏り = 極性",53.3,17,"hv");
+  o+=G(53,'<rect x="100" y="262" width="300" height="30" rx="15" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(250,283,"電気の偏り = 極性",53.3,17,"hv");
   /* 右: H-H と H-Cl */
   o+=G(25,'<line x1="430" y1="60" x2="430" y2="300" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:6 6"/>');
   o+=ion(500,96,22,"H",C10H,25.2,18)+ion(640,96,22,"H",C10H,25.2,18)+pairD(570,96,"v",ECOL.H,ECOL.H,26,1.2)+tt(500,134,"2.2",26.4,14,"cl")+tt(640,134,"2.2",26.4,14,"cl")+tt(570,158,"偏りなし → 極性なし",27,15,"hv");
@@ -4226,8 +4226,8 @@ var L10=[
   o+=ion(100,cy,20,"O",AC.O,26,16)+ion(200,cy,17,"C",C10C,26,16)+ion(300,cy,20,"O",AC.O,26,16);
   o+=p10(200,cy+18,100,cy+18,.12,.7,30,OR10,4)+p10(200,cy+18,300,cy+18,.12,.7,30.4,OR10,4);
   o+=G(32,tt(100,cy-34,"δ−",32,15,"hv")+tt(200,cy-30,"δ+",32,15,"hv")+tt(300,cy-34,"δ−",32,15,"hv"));
-  o+=tt(200,112,"同じ強さで 引っぱり合う",39,14,"cl")+G(41,'<rect x="150" y="226" width="100" height="28" rx="14" style="fill:var(--accent);opacity:.16"/>')+tt(200,246,"合計 0",41.2,16,"hv");
-  o+=G(44,'<rect x="105" y="266" width="190" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(200,287,"無極性分子",44.3,18,"hv");
+  o+=tt(200,112,"同じ強さで 引っぱり合う",39,14,"cl")+G(41,'<rect x="150" y="226" width="100" height="28" rx="14" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(200,246,"合計 0",41.2,16,"hv");
+  o+=G(44,'<rect x="105" y="266" width="190" height="30" rx="15" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(200,287,"無極性分子",44.3,18,"hv");
   /* H2O */
   var ox=585,oy=130,h1=[525,188],h2=[645,188];
   o+=tt(585,70,"水 H₂O(折れ線形)",46,16,"nm");
@@ -4235,7 +4235,7 @@ var L10=[
   o+=p10(h1[0],h1[1],ox,oy,.25,.7,53,OR10,4)+p10(h2[0],h2[1],ox,oy,.25,.7,53.4,OR10,4);
   o+=G(56,tt(ox,oy-32,"δ−",56,15,"hv")+tt(h1[0]-16,h1[1]+30,"δ+",56,15,"hv")+tt(h2[0]+16,h2[1]+30,"δ+",56,15,"hv"));
   o+=a10(ox,234,ox,198,59,"var(--accent)",5)+tt(ox,254,"足し合わさる",59.4,14,"hv");
-  o+=G(63,'<rect x="490" y="266" width="190" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(585,287,"極性分子",63.3,18,"hv");
+  o+=G(63,'<rect x="490" y="266" width="190" height="30" rx="15" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(585,287,"極性分子",63.3,18,"hv");
   return o;}},
 /* 3 形と極性(CH4, NH3) */
 {d:60,caps:[[0,"メタン CH₄ を見てみましょう。炭素のほうが水素より電気陰性度が大きいので、結合は炭素の側に少し偏ります。"],[12,"メタンは正四面体形です。4本の偏りが四方に広がって、すべて打ち消し合います。分子全体では極性がありません。"],[26,"アンモニア NH₃ は三角錐形です。3本の偏りが窒素の側に足し合わされて、極性分子になります。"],[40,"このように結合に極性があっても分子の形が対称なら、打ち消し合って、無極性分子になります。対称でなければ、極性分子です。"]],
@@ -4246,7 +4246,7 @@ var L10=[
   P.forEach(function(p,i){o+=p10(p[0],p[1],cx,cy,.3,.68,6+i*.3,OR10,3.6);});
   o+=G(8,tt(cx,cy-34,"δ−",8,15,"hv"))+G(9,tt(P[0][0]-18,P[0][1]-14,"δ+",9,14,"hv")+tt(P[1][0]+18,P[1][1]-14,"δ+",9,14,"hv")+tt(P[2][0]-18,P[2][1]+22,"δ+",9,14,"hv")+tt(P[3][0]+18,P[3][1]+22,"δ+",9,14,"hv"));
   o+=G(16,'<circle cx="'+cx+'" cy="'+(cy+2)+'" r="22" style="fill:none;stroke:var(--accent);stroke-width:2.6;stroke-dasharray:5 4"/>')+tt(cx+78,cy+2,"合計 0",16.4,15,"hv");
-  o+=G(18,'<rect x="105" y="250" width="170" height="28" rx="14" style="fill:var(--accent);opacity:.16"/>')+tt(190,270,"無極性分子",18.3,17,"hv");
+  o+=G(18,'<rect x="105" y="250" width="170" height="28" rx="14" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(190,270,"無極性分子",18.3,17,"hv");
   o+=G(26,'<line x1="400" y1="56" x2="400" y2="282" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:6 6"/>');
   var nx=590,ny=118,Q=[[540,196],[640,196],[590,222]];
   Q.forEach(function(p,i){o+=bd10(nx,ny,p[0],p[1],27.4+i*.3);});
@@ -4254,8 +4254,8 @@ var L10=[
   Q.forEach(function(p,i){o+=p10(p[0],p[1],nx,ny,.3,.7,31+i*.3,OR10,3.6);});
   o+=G(33,tt(nx,ny-30,"δ−",33,15,"hv")+tt(520,214,"δ+",33,14,"hv")+tt(662,214,"δ+",33,14,"hv")+tt(612,240,"δ+",33,14,"hv"));
   o+=a10(700,226,700,150,35,"var(--accent)",5)+tt(728,190,"合計",35.4,14,"hv");
-  o+=G(36,'<rect x="505" y="250" width="170" height="28" rx="14" style="fill:var(--accent);opacity:.16"/>')+tt(590,270,"極性分子",36.3,17,"hv");
-  o+=G(40,'<rect x="60" y="282" width="680" height="26" rx="13" style="fill:var(--accent);opacity:.12"/>')+tt(400,301,"形が対称 → 打ち消し合う(無極性) ・ 対称でない → 足し合わさる(極性)",40.4,15,"hv");
+  o+=G(36,'<rect x="505" y="250" width="170" height="28" rx="14" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(590,270,"極性分子",36.3,17,"hv");
+  o+=G(40,'<rect x="60" y="282" width="680" height="26" rx="13" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(400,301,"形が対称 → 打ち消し合う(無極性) ・ 対称でない → 足し合わさる(極性)",40.4,15,"hv");
   return o;}}
 ];
 /* 問いかけ: CCl4 */
@@ -4329,8 +4329,8 @@ L10.splice(L10.length,0,
     o+=G(t,'<circle cx="596" cy="'+(96+k*28)+'" r="7" style="fill:'+g[1]+'"/>')+tt(612,(96+k*28)+5,g[2]+"  "+g[4],t,14,"nm","start");});
   o+=G(54,[100,20,-33].map(function(v){return '<ellipse cx="190" cy="'+Y(v).toFixed(1)+'" rx="16" ry="14" style="fill:none;stroke:'+OR10+';stroke-width:2.6"/>';}).join(""));
   o+=tt(164,Y(100)+5,"H₂O",54.4,15,"hv","end")+tt(164,Y(20)+5,"HF",54.6,15,"hv","end")+tt(164,Y(-33)+5,"NH₃",54.8,15,"hv","end")+ko(67.5,G(55,tt(676,254,"水素結合の",55,14,"hv")+tt(676,274,"ため 突出",55.2,14,"hv")));
-  o+=G(68,'<rect x="560" y="246" width="214" height="28" rx="14" style="fill:var(--accent);opacity:.16"/>')+tt(667,266,"共有結合より ずっと弱い",68.3,14,"hv");
-  o+=G(74,'<rect x="560" y="280" width="214" height="28" rx="14" style="fill:var(--accent);opacity:.26"/>')+tt(667,300,"でも 性質を変える十分な力",74.3,14,"hv");
+  o+=G(68,'<rect x="560" y="246" width="214" height="28" rx="14" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(667,266,"共有結合より ずっと弱い",68.3,14,"hv");
+  o+=G(74,'<rect x="560" y="280" width="214" height="28" rx="14" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(667,300,"でも 性質を変える十分な力",74.3,14,"hv");
   return o;}},
 /* 7 まとめ */
 {d:40,caps:[[0,"第10回のまとめです。"],[3,"電気陰性度の大きい原子に電子対が偏ると、結合に極性が生じます。"],[13,"分子全体の極性は結合の偏りと分子の形で決まります。形が対称なら、打ち消し合って、無極性分子です。"],[26,"分子間力は質量が大きいほど、また、極性分子ほど強く、沸点が高くなります。"],[33,"フッ素、酸素、窒素と結合した水素は水素結合をつくり、沸点をいちじるしく高くします。"]],
@@ -4360,7 +4360,7 @@ var L10S=[
   o+=tt(595,50,"共有結合の結晶(ダイヤモンド)",28.2,17,"hv");
   o+=dnet(595,160,44,[29,32],AC.C,"C",[11,10,9]);
   o+=G(36,tt(595,262,"原子が 共有結合だけで どこまでも",36,14,"hv")+tt(595,284,"分子という まとまりは ない",37,14,"cl"));
-  o+=G(41.5,'<rect x="60" y="298" width="290" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(205,319,"分子式  CO₂",41.8,15,"hv")+G(43,'<rect x="450" y="298" width="290" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(595,319,"組成式  C",43.3,15,"hv");
+  o+=G(41.5,'<rect x="60" y="298" width="290" height="30" rx="15" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(205,319,"分子式  CO₂",41.8,15,"hv")+G(43,'<rect x="450" y="298" width="290" height="30" rx="15" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(595,319,"組成式  C",43.3,15,"hv");
   return o;}},
 /* 2 融けるとき何が切れるか */
 {d:54,caps:[[0,"結晶を加熱して、融かすときを考えます。分子結晶では分子どうしをつなぐ、弱い分子間力だけが切れて、分子はそのまま動きだします。"],[13,"分子の中の共有結合は切れません。だから、少しの熱で融けたり、昇華したりします。"],[24,"共有結合の結晶は融けるために原子を結ぶ、強い共有結合そのものを切らなければなりません。"],[35,"ですから、融点は非常に高くなります。"],[40,"ドライアイスはマイナス78℃で昇華し、ヨウ素は114℃で融けます。一方、二酸化ケイ素は約1700℃、ダイヤモンドは約3550℃です。"]],
@@ -4393,7 +4393,7 @@ L10S.splice(L10S.length,0,
   o+=tt(330,50,"分子結晶",.6,19,"hv")+tt(590,50,"共有結合の結晶",.8,19,"hv");
   R.forEach(function(r,i){var y=70+i*56,t=r[3];
     o+=cardR(30,y,740,46,t)+tt(60,y+31,r[0],t+.2,19,"nm","start")+tt(330,y+31,r[1],t+.5,17,"cl")+tt(590,y+31,r[2],t+.9,17,"cl");});
-  o+=G(42,'<rect x="150" y="298" width="500" height="32" rx="16" style="fill:var(--accent);opacity:.18"/>')+tt(400,320,"分子をつくる? → つくる=分子結晶 / つくらない=共有結合の結晶",42.4,14,"hv");
+  o+=G(42,'<rect x="150" y="298" width="500" height="32" rx="16" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(400,320,"分子をつくる? → つくる=分子結晶 / つくらない=共有結合の結晶",42.4,14,"hv");
   return o;}},
 /* 5 まとめ */
 {d:34,caps:[[0,"補足のまとめです。"],[4,"分子結晶は分子が弱い分子間力で集まった結晶です。融けるときは分子間力だけが切れ、融点は低くなります。"],[16,"共有結合の結晶は原子が共有結合だけで、どこまでもつながった結晶です。融けるには共有結合を切るので融点は非常に高く、組成式で表します。"],[28,"まず、分子をつくるかどうかで見分けましょう。"]],
@@ -4424,7 +4424,7 @@ L10S2.splice(L10S2.length,0,
     else o+=ion(ax,y,r[4],A,r[6],t+.2,17)+ion(bx,y,r[5],B,r[7],t+.2,k===1?20:17);
     o+=pairD(px,y,"v",ECOL[A]||"#8A5CD6",ECOL[B]||"#3E9B5B",t+.6,1.2);
     o+=tt(ax-r[4]-8,y+5,r[9],t+.6,15,"hv","end")+tt(bx+r[5]+8,y+5,r[10],t+.6,15,"hv","start");
-    o+=G(t+1,'<rect x="500" y="'+(y-20)+'" width="270" height="40" rx="20" style="fill:var(--accent);opacity:.14"/>')+tt(635,y+7,r[12],t+1.2,17,"hv");});
+    o+=G(t+1,'<rect x="500" y="'+(y-20)+'" width="270" height="40" rx="20" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(635,y+7,r[12],t+1.2,17,"hv");});
   o+=G(28,tt(265,146,"δ+",28,16,"hv")+tt(385,137,"δ−",28,16,"hv"));
   o+=G(10.5,tt(430,48,"電気陰性度 = 電子を引きつける強さ(大きいほど強い)",10.8,15,"cl"));
   return o;}},
@@ -4439,7 +4439,7 @@ L10S2.splice(L10S2.length,0,
     o+=tt(x0+W+16,y+7,r[3]===0?"0":"約"+(r[3]===75?"7〜8":"2")+"割",t+.5,19,"hv","start");});
   o+=G(.6,'<rect x="210" y="326" width="0" height="0"/>');
   o+=G(.8,'<rect x="210" y="286" width="16" height="14" style="fill:#4F86C6"/>')+tt(232,298,"共有結合の性質",.8,13,"cl","start")+G(.8,'<rect x="360" y="286" width="16" height="14" style="fill:#E8793B"/>')+tt(382,298,"イオン結合の性質",.8,13,"cl","start");
-  o+=G(42,'<rect x="560" y="280" width="214" height="28" rx="14" style="fill:var(--accent);opacity:.16"/>')+tt(667,300,"差 約2以上 → イオン結合",42.4,14,"hv");
+  o+=G(42,'<rect x="560" y="280" width="214" height="28" rx="14" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(667,300,"差 約2以上 → イオン結合",42.4,14,"hv");
   return o;}},
 /* 大学へ一歩: 双極子モーメント */
 {d:62,caps:[[0,"ここから大学の化学へ少しだけ踏みこみます。電気の偏りの大きさは双極子モーメントという量で、実際にはかることができます。"],[12,"双極子モーメントは電気の量 q と、プラスとマイナスの間の距離 r の積です。単位はデバイ D です。"],[24,"もし、塩化水素が完全なイオン、H⁺ と Cl⁻ だったとします。電子1個分の電気 e と結合の長さ0.127ナノメートルから、約6.1デバイになります。"],[37,"ところが実測値は約1.1デバイです。"+FR("1.1","6.1")+"で約0.18。つまり、イオンの割合は約18パーセントです。"],[48,"電気陰性度の差から見積もった、約2割とよく合っています。"],[55,"なお、分子全体の極性も各結合の双極子モーメントを足し合わせて決まります。二酸化炭素は0、水は約1.9デバイです。"]],
@@ -4452,7 +4452,7 @@ L10S2.splice(L10S2.length,0,
   o+=G(37,'<rect x="440" y="136" width="340" height="40" rx="10" style="fill:var(--accent-soft)"/>')+tt(610,162,"実測値  μ ≈ 1.1 D",37.4,16,"nm");
   o+=fe12(560,204,"","1.1","6.1",38.6,17,"var(--ink)")+tt(620,210,"≈ 0.18",38.9,18,"hv","start");
   o+=G(40,'<rect x="80" y="262" width="380" height="30" rx="6" style="fill:#4F86C6"/><rect x="'+(80+380*.82)+'" y="262" width="'+(380*.18)+'" height="30" rx="6" style="fill:#E8793B"/>')+tt(270,284,"共有結合の性質 約82%",40.4,13,"nm")+tt(80+380*.91,254,"約18%",40.6,14,"hv");
-  o+=tt(640,254,"イオン結合性",40.8,13,"cl")+G(48,'<rect x="480" y="262" width="290" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(625,283,"電気陰性度の見積もり 約2割 と一致",48.4,13,"hv");
+  o+=tt(640,254,"イオン結合性",40.8,13,"cl")+G(48,'<rect x="480" y="262" width="290" height="30" rx="15" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(625,283,"電気陰性度の見積もり 約2割 と一致",48.4,13,"hv");
   o+=G(55.5,tt(610,236,"CO₂ … 0 D ・ H₂O … 約1.9 D",55.5,14,"cl"));
   return o;}},
 /* 水に溶けると */
@@ -4497,9 +4497,9 @@ var L11=[
   o+=ko(14.4,A)+C+EL;
   o+=G(.6,tt(400,38,"ナトリウムの結晶",.6,17,"hv"));
   o+=ko(14,G(.9,'<circle cx="300" cy="326" r="5" style="fill:'+E11+';stroke:var(--ink);stroke-width:1"/>')+tt(312,331,"価電子(1個)",.9,13,"cl","start"));
-  o+=ko(40.5,G(18,'<rect x="215" y="288" width="370" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(400,309,"自由電子 … 結晶全体を 動きまわる",18.4,15,"hv"));
+  o+=ko(40.5,G(18,'<rect x="215" y="288" width="370" height="30" rx="15" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(400,309,"自由電子 … 結晶全体を 動きまわる",18.4,15,"hv"));
   o+=G(31,'<circle cx="262" cy="326" r="8" style="fill:'+C_CAT+';stroke:var(--ink);stroke-width:1.4"/><circle cx="470" cy="326" r="5" style="fill:'+E11+';stroke:var(--ink);stroke-width:1"/>')+tt(276,331,"Na⁺ … 金属の陽イオン",31,13,"cl","start")+tt(482,331,"自由電子",31,13,"cl","start");
-  o+=G(41,'<rect x="130" y="288" width="540" height="30" rx="15" style="fill:var(--accent);opacity:.18"/>')+tt(400,309,"金属陽イオン と 自由電子 の 静電気的な引力 = 金属結合",41.4,15,"hv");
+  o+=G(41,'<rect x="130" y="288" width="540" height="30" rx="15" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(400,309,"金属陽イオン と 自由電子 の 静電気的な引力 = 金属結合",41.4,15,"hv");
   return o;}},
 /* 2 電気と熱 */
 {d:52,caps:[[0,"金属に電圧をかけると自由電子が一方向に動きます。このため、金属は電気をよく通します。これを電気伝導性といいます。"],[16,"また、金属の一部を熱するとそこの自由電子が、激しく動き、熱を全体に運びます。このため、熱もよく伝えます。これを熱伝導性といいます。"],[34,"金属は自由電子が光を反射するので特有の輝きをもちます。これが金属光沢です。"]],
@@ -4511,7 +4511,7 @@ var L11=[
   A+=tt(400,38,"電気を通す(電気伝導性)",.4,17,"hv")+back(.5,"rgba(63,127,208,.08)","rgba(63,127,208,.38)")+lat(.7,false);
   A+=G(1,'<rect x="150" y="70" width="14" height="200" rx="7" style="fill:#E0554F;stroke:var(--ink);stroke-width:1.4"/><rect x="636" y="70" width="14" height="200" rx="7" style="fill:#3F7FD0;stroke:var(--ink);stroke-width:1.4"/>')+tt(157,296,"−",1,26,"hv")+tt(643,296,"+",1,26,"hv");
   for(k=0;k<4;k++)for(i=0;i<3;i++)A+=G(3,'<g class="mv" style="--d:'+(2+k*.45+i*.05).toFixed(2)+'s;--dur:2.4s;--mx:120px;--my:0px"><circle cx="'+(232+i*120)+'" cy="'+(80+k*60)+'" r="5" style="fill:'+E11+';stroke:var(--ink);stroke-width:1"/></g>');
-  A+=G(5,'<rect x="215" y="288" width="370" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(400,309,"自由電子が 一方向に動く → 電流",5,15,"hv");
+  A+=G(5,'<rect x="215" y="288" width="370" height="30" rx="15" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(400,309,"自由電子が 一方向に動く → 電流",5,15,"hv");
   o+=ko(15.6,A);
   /* 熱 */
   B+=tt(400,38,"熱を伝える(熱伝導性)",16.4,17,"hv");
@@ -4519,13 +4519,13 @@ var L11=[
   B+=lat(16.8,true);
   B+=tt(180,175,"高温",16.8,16,"hv")+tt(620,175,"低温",16.8,16,"hv");
   for(k=0;k<4;k++)for(i=0;i<3;i++)B+=G(18,'<g class="mv" style="--d:'+(18+k*.3).toFixed(2)+'s;--dur:'+(.9+i*.55).toFixed(2)+'s;--mx:'+(110-i*20)+'px;--my:'+((k%2?1:-1)*10)+'px"><circle cx="'+(232+i*120)+'" cy="'+(80+k*60)+'" r="5" style="fill:'+E11+';stroke:var(--ink);stroke-width:1"/></g>');
-  B+=G(20,'<rect x="170" y="288" width="460" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(400,309,"熱いところの 電子が 激しく動いて 熱を運ぶ",20,15,"hv");
+  B+=G(20,'<rect x="170" y="288" width="460" height="30" rx="15" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(400,309,"熱いところの 電子が 激しく動いて 熱を運ぶ",20,15,"hv");
   o+=ko(33.4,B);
   /* 光沢 */
   o+=tt(400,38,"金属光沢",34,17,"hv");
   o+=G(34.4,'<defs><linearGradient id="mt11" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAFBFB"/><stop offset=".45" stop-color="#9FAAB1"/><stop offset=".6" stop-color="#EEF1F2"/><stop offset="1" stop-color="#8C979D"/></linearGradient></defs><polygon points="190,196 610,196 650,166 230,166" style="fill:#F4F7F8;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/><rect x="190" y="196" width="420" height="44" rx="4" style="fill:url(#mt11);stroke:var(--ink);stroke-width:1.6"/><polygon points="610,196 650,166 650,210 610,240" style="fill:#8C979D;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/><polygon points="230,170 330,170 300,194 200,194" style="fill:#fff;opacity:.7"/>');
   o+=G(36,'<line x1="400" y1="176" x2="400" y2="76" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4"/><path d="M140 66 L398 174" style="fill:none;stroke:#F2A81E;stroke-width:4;stroke-linecap:round"/><path d="M398 174 L380.9 173.3 L385.5 162.3Z" style="fill:#F2A81E"/><path d="M402 174 L660 66" style="fill:none;stroke:#F2A81E;stroke-width:4;stroke-linecap:round;stroke-dasharray:1 0"/><path d="M660 66 L647.5 77.7 L642.9 66.7Z" style="fill:#F2A81E"/>')+tt(140,56,"入射光",36,15,"hv","start")+tt(660,56,"反射光",37,15,"hv","end");
-  o+=G(38,'<rect x="215" y="272" width="370" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(400,293,"自由電子が 光を反射する",38,15,"hv");
+  o+=G(38,'<rect x="215" y="272" width="370" height="30" rx="15" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(400,293,"自由電子が 光を反射する",38,15,"hv");
   return o;}}
 ];
 /* 3 電気・熱の伝わりやすさ(順位) */
@@ -4535,7 +4535,7 @@ var RANK11={d:48,caps:[[0,"金属の電気の通しやすさ、電気伝導性�
     o+=cardR(px-10,40,370,262,t0-.2)+tt(px+175,74,p[0],t0,19,"hv")+tt(px+175,96,"銀を100とした比",t0+.2,13,"cl");
     D.forEach(function(d,idx){var y=116+idx*34,v=d[2][k],t=t0+(k?0:6)+idx*.6;
       o+=tt(px+116,y+17,d[0],t,14,"nm","end")+G(t,'<rect x="'+(px+124)+'" y="'+y+'" width="190" height="22" rx="11" style="fill:#EEF1F2"/>')+'<rect class="grow" x="'+(px+124)+'" y="'+y+'" width="'+(v*1.9).toFixed(0)+'" height="22" rx="11" style="--d:'+(t+.3).toFixed(1)+'s;fill:'+d[1]+';stroke:var(--ink);stroke-width:1.3"/>'+tt(px+322,y+17,v,t+.6,14,"hv","start");});});
-  o+=G(38,'<rect x="170" y="308" width="460" height="28" rx="14" style="fill:var(--accent);opacity:.16"/>')+tt(400,327,"銅は 安くて よく通すので 電線に使われる",38.4,14,"hv");
+  o+=G(38,'<rect x="170" y="308" width="460" height="28" rx="14" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(400,327,"銅は 安くて よく通すので 電線に使われる",38.4,14,"hv");
   return o;}};
 L11.splice(3,0,RANK11);
 addHd2(L11,3,[[0,999,"電気・熱の伝わりやすさ"]]);
@@ -4703,7 +4703,7 @@ var L12=[
  svg:function(){var o="",A="",B="",L1="",R1="",L2="",R2="",k;
   A+=tt(400,46,"原子1個の質量",.5,17,"hv")+ion(130,170,30,"C",CH12,1,24)+tt(130,222,"炭素原子 1個",1.2,15,"cl");
   A+=tt(460,140,"約 2 × 10⁻²³ g",3,36,"hv")+tt(460,184,"0."+"0".repeat(22)+"2 g",6,15,"cl");
-  A+=G(9,'<rect x="250" y="222" width="420" height="40" rx="20" style="fill:var(--accent);opacity:.16"/>')+tt(460,248,"1 g の炭素には 約 5 × 10²² 個の原子",9.4,17,"hv")+tt(460,290,"→ このままでは 使いにくい",12,17,"cl");
+  A+=G(9,'<rect x="250" y="222" width="420" height="40" rx="20" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(460,248,"1 g の炭素には 約 5 × 10²² 個の原子",9.4,17,"hv")+tt(460,290,"→ このままでは 使いにくい",12,17,"cl");
   o+=ko(13.8,A);
   B+=tt(400,46,"基準を決めて くらべる",14.4,17,"hv")+ion(170,160,56,iso12("12","C",34),CH12,15,34)+tt(170,244,"炭素12の原子 1個",15.4,15,"cl")+G(17,tt(170,274,"質量を ちょうど 12 とする",17,17,"hv"));
   B+=tt(520,96,"相対質量(くらべた値)",19.4,19,"hv")+ion(390,150,14,"H",H12,22,13)+tt(430,157,"水素 H … 約 1",22.4,20,"nm","start")+ion(390,204,22,"O",O12,24,18)+tt(430,211,"酸素 O … 約 16",24.4,20,"nm","start")+G(26.6,tt(520,262,"くらべた値なので 単位はない",26.6,16,"cl"));
@@ -4715,13 +4715,13 @@ var L12=[
   L2=ion(250,159,26,"O",O12,42.6,20);
   for(k=0;k<16;k++)R2+=ion(501+(k%8)*14,178-Math.floor(k/8)*14,7,"",H12,43.4+k*.3,1);
   o+=bal12(42.2,48.4,2.2,L2,R2)+G(50,tt(400,300,"O 1個 = H 16個   →   酸素の相対質量 ≈ 16",50,19,"hv"));
-  o+=G(55,'<rect x="230" y="62" width="340" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(400,83,"相対質量は くらべた値 → 単位なし",55.3,16,"hv");
+  o+=G(55,'<rect x="230" y="62" width="340" height="30" rx="15" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(400,83,"相対質量は くらべた値 → 単位なし",55.3,16,"hv");
   return o;}},
 /* 2 同位体と原子量 */
 {d:66,caps:[[0,"ところが自然界の塩素原子には質量数が35のものと37のものがあります。陽子の数が同じで中性子の数がちがう原子を、たがいに同位体といいます。"],[14,"存在する割合は質量数35の塩素が約75%、質量数37の塩素が約25%です。塩素原子100個を集めてみましょう。"],[26,"75個が35、25個が37。全体は35×75+37×25=3550。1個あたりの平均は"+FR("3550","100")+"=35.5です。"],[40,"式にすると35×0.75+37×0.25=35.5。これが塩素の原子量です。"],[52,"原子量は各同位体の相対質量と存在比から求めた、平均値です。周期表にはこの値がのっています。"]],
  svg:function(){var o="",A="",i,r,c,row,G1,x0=60,y0=72;
   A+=tt(400,46,"自然界の塩素原子",.5,17,"hv")+ion(250,170,48,iso12("35","Cl",26),Cl12,2,26)+ion(550,170,50,iso12("37","Cl",26),Cl37,5,26);
-  A+=tt(250,244,"質量数 35",3.5,16,"nm")+tt(250,268,"陽子17・中性子18",4.5,13,"cl")+tt(550,244,"質量数 37",6,16,"nm")+tt(550,268,"陽子17・中性子20",7,13,"cl")+G(9,'<rect x="335" y="150" width="130" height="40" rx="20" style="fill:var(--accent);opacity:.18"/>')+tt(400,178,"同位体",9.3,19,"hv");
+  A+=tt(250,244,"質量数 35",3.5,16,"nm")+tt(250,268,"陽子17・中性子18",4.5,13,"cl")+tt(550,244,"質量数 37",6,16,"nm")+tt(550,268,"陽子17・中性子20",7,13,"cl")+G(9,'<rect x="335" y="150" width="130" height="40" rx="20" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(400,178,"同位体",9.3,19,"hv");
   o+=ko(13.8,A);
   o+=tt(150,46,"塩素原子 100個",14.2,16,"hv");
   for(row=0;row<10;row++){G1="";for(c=0;c<10;c++){i=row*10+c;G1+='<circle cx="'+(x0+c*22)+'" cy="'+(y0+row*22)+'" r="9" style="fill:'+(i<75?Cl12:Cl37)+';stroke:var(--ink);stroke-width:1.1"/>';}
@@ -4741,7 +4741,7 @@ var L12=[
   o+=G(26,tt(400,232,"12 + 16 × 2",26,19,"nm"))+G(29,tt(400,270,"= 44",29,26,"hv"));
   o+=ion(620,146,30,"Na⁺",C_CAT,32.6,17)+ion(692,146,38,"Cl⁻",C_AN,32.8,19)+G(33.6,tt(620,200,"23",33.6,17,"hv")+tt(692,200,"35.5",33.8,17,"hv"));
   o+=G(37,tt(655,232,"23 + 35.5",37,19,"nm"))+G(40,tt(655,270,"= 58.5",40,26,"hv"));
-  o+=G(46,'<rect x="240" y="298" width="320" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(400,319,"分子量・式量には 単位がない",46.3,15,"hv");
+  o+=G(46,'<rect x="240" y="298" width="320" height="30" rx="15" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(400,319,"分子量・式量には 単位がない",46.3,15,"hv");
   return o;}},
 /* 4 物質量 */
 {d:84,caps:[[0,"原子や分子は数が多すぎて、1個ずつは数えられません。そこで、粒子の数をまとめて数える、新しい単位を使います。"],[10,"たとえば、鉛筆は12本を1ダースと数えますね。"],[20,"粒子も同じように箱に詰めて数えましょう。ばらばらの粒子を一つの箱に集めます。"],[28,"この箱に粒子が6.0×10²³個、入っているとき、これを1箱と数えます。"],[36,"化学ではこの1箱を1 mol(モル)と書きます。粒子6.0×10²³個の集団を1 molとして表した量を、物質量といいます。"],[48,"1 molあたりの粒子の数、6.0×10²³/molをアボガドロ定数といいます。"],[60,"6.0×10²³は6000垓。6のあとに0が23個もつく、ものすごく大きな数です。"],[72,"だから、モルは粒子を手で扱える量にまとめた単位です。個数は物質量×アボガドロ定数で求まります。"]],
@@ -4787,7 +4787,7 @@ L12.splice(L12.length,0,
  svg:function(){var o="",A="",B="",C="",D="",E="";
   var scale=function(cx,reading,t,ballsHTML,lab){return G(t,'<rect x="'+(cx-90)+'" y="214" width="180" height="62" rx="10" style="fill:#DDE3E6;stroke:var(--ink);stroke-width:2"/><rect x="'+(cx-62)+'" y="226" width="124" height="30" rx="5" style="fill:#1F2D31"/><line x1="'+(cx-78)+'" y1="214" x2="'+(cx+78)+'" y2="214" style="stroke:var(--ink);stroke-width:4;stroke-linecap:round"/>')+ballsHTML+tt(cx,248,reading,t+.8,20,"hv").replace('style="--d','style="fill:#9CF0B0;--d')+tt(cx,296,lab,t+1.2,14,"cl");};
   var pile=function(cx,r0,n,col,t){var h="",i,rows=[4,3,2,1],k=0,j;rows.forEach(function(m,ri){for(j=0;j<m&&k<n;j++,k++){h+=ion((cx-(m-1)*r0+j*2*r0).toFixed(1),(206-r0-ri*r0*1.75).toFixed(1),r0,"",col,t+.2+k*.08,1);}});return h;};
-  A+=tt(400,46,"原子 1個ずつの 質量の比",.5,17,"hv")+ion(200,150,40,"C",CH12,1,28)+ion(560,150,15,"H",H12,2,13)+tt(200,212,"相対質量 12",2.5,20,"hv")+tt(560,212,"相対質量 1",3.5,20,"hv")+G(6,'<rect x="280" y="130" width="200" height="44" rx="22" style="fill:var(--accent);opacity:.16"/>')+tt(380,160,"12 : 1",6.3,28,"hv")+tt(380,266,"C は H の 12倍 重い",9,19,"nm");
+  A+=tt(400,46,"原子 1個ずつの 質量の比",.5,17,"hv")+ion(200,150,40,"C",CH12,1,28)+ion(560,150,15,"H",H12,2,13)+tt(200,212,"相対質量 12",2.5,20,"hv")+tt(560,212,"相対質量 1",3.5,20,"hv")+G(6,'<rect x="280" y="130" width="200" height="44" rx="22" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(380,160,"12 : 1",6.3,28,"hv")+tt(380,266,"C は H の 12倍 重い",9,19,"nm");
   o+=ko(13.8,A);
   B+=tt(400,46,"同じ数(6.0×10²³個)ずつ 集める",14.2,17,"hv");
   B+=scale(200,"12 g",15,pile(200,14,10,CH12,15)+tt(200,92,"C  6.0 × 10²³ 個",15.4,16,"hv"),"炭素 1 mol")+scale(600,"1 g",18,pile(600,7,10,H12,18)+tt(600,92,"H  6.0 × 10²³ 個",18.4,16,"hv"),"水素 1 mol");
@@ -4813,7 +4813,7 @@ L12.splice(L12.length,0,
       o+=G(9+m*.3+j*.1,jt+mol+'</g>');});
     o+=G(10.5,tt(cx,226,gname[j],10.5,22,"hv"));});
   o+=G(14,tt(400,272,"分子の数は どれも 同じ",14,17,"nm"));
-  o+=G(22,'<rect x="150" y="56" width="500" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(400,77,"標準状態  0 ℃ ・ 1.013 × 10⁵ Pa",22.3,16,"hv");
+  o+=G(22,'<rect x="150" y="56" width="500" height="30" rx="15" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(400,77,"標準状態  0 ℃ ・ 1.013 × 10⁵ Pa",22.3,16,"hv");
   o+=G(25,'<rect x="170" y="282" width="460" height="32" rx="16" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8"/>')+tt(400,305,"1 mol  =  22.4 L(標準状態)",25.4,20,"hv");
   X.forEach(function(cx,j){o+=G(36+j*.8,tt(cx,248,mass[j]+" ・ 6.0×10²³個",36+j*.8,15,"cl"));});
   o+=G(54,'<line x1="334" y1="98" x2="334" y2="196" style="stroke:#E8793B;stroke-width:3"/><line x1="326" y1="98" x2="342" y2="98" style="stroke:#E8793B;stroke-width:3"/><line x1="326" y1="196" x2="342" y2="196" style="stroke:#E8793B;stroke-width:3"/>')+G(54.4,tt(326,152,"約 28 cm",54.4,15,"hv","end"));
@@ -4839,7 +4839,7 @@ L12.splice(L12.length,0,
   o+=G(24,'<rect x="'+(cx-62)+'" y="'+(cy-40*k)+'" width="124" height="'+(95*k+2)+'" rx="8" style="fill:none;stroke:'+BL+';stroke-width:3.2;stroke-dasharray:7 5"/><path d="M'+(cx+64)+' 262 C300 262 330 240 440 240" style="fill:none;stroke:'+BL+';stroke-width:2.6"/>');
   /* 計算 */
   o+=tt(640,200,"=",36,22,"hv")+fe12(660,196,"","10 g","100 g",36.4,17,"var(--ink)")+tt(726,202,"× 100",37,17,"nm","start");
-  o+=tt(690,262,"= 10 %",38,30,"hv")+G(48,'<rect x="300" y="286" width="300" height="26" rx="13" style="fill:var(--accent);opacity:.16"/>')+tt(450,304,"分母は 溶液全体(溶質 + 溶媒)",48.4,14,"hv");
+  o+=tt(690,262,"= 10 %",38,30,"hv")+G(48,'<rect x="300" y="286" width="300" height="26" rx="13" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(450,304,"分母は 溶液全体(溶質 + 溶媒)",48.4,14,"hv");
   return o;}},
 /* 6c 溶液の濃度(モル濃度) */
 {d:60,caps:[[0,"モル濃度は溶液 1 L に溶質が何 mol 入っているかを表す量です。だから、1 L あたりで考えます。"],[8,"ここにある溶液は2.0 L です。🟠の粒子が全体に散らばっていて、1個を 0.025 mol とすると、20個で 0.50 mol です。"],[18,"式の分子は溶質の物質量です。溶液に散らばっている🟠の粒子すべてにあたります。"],[30,"分母は溶液の体積です。溶質だけでなく、水もふくめた、溶液全体の体積で目盛りの 2.0 L にあたります。"],[42,"式にあてはめると、c = "+FR("0.50 mol","2.0 L")+" = 0.25 mol/L です。"],[52,"2.0 L を1 L ずつに区切ってみましょう。どちらの 1 L にも10個の粒子、0.25 mol が入っています。これが1 L あたりの量です。"]],
@@ -4886,7 +4886,7 @@ L12.splice(L12.length,0,
   for(i=0;i<5;i++){var bx=520+i*46;o+=bk(bx,200,32,37.5,14,28.6+i*.6)+dt(bx-8,181,6,29+i*.6)+dt(bx+8,181,6,29.2+i*.6);}
   o+=G(32.5,'<path d="M498 216 L498 222 L726 222 L726 216" style="fill:none;stroke:'+BL+';stroke-width:2.6"/>')+tc12(612,240,"合わせて 1 L",32.8,15,BL,"middle");
   o+=tt(612,262,"0.20 L × 5 = 1.0 L",33,15,"hv")+tt(612,284,"0.050 mol × 5 = 0.25 mol",40,15,"hv");
-  o+=G(48,'<rect x="470" y="296" width="320" height="26" rx="13" style="fill:var(--accent);opacity:.16"/>')+tt(630,314,"どちらも 1 L あたり 0.25 mol → 同じ濃さ",48.4,14,"hv");
+  o+=G(48,'<rect x="470" y="296" width="320" height="26" rx="13" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(630,314,"どちらも 1 L あたり 0.25 mol → 同じ濃さ",48.4,14,"hv");
   return o;}},
 /* 7 比計算1 */
 {d:72,caps:[[0,"では、計算してみましょう。水 H₂O 9.0 gに含まれる水分子は、何個でしょうか。比で考えます。"],[8,"水のモル質量は18 g/mol。つまり、水1箱、1 molは18 gで水分子6.0×10²³個です。"],[18,"これを表にします。質量が18 gのとき、個数は6.0×10²³個。9.0 gのとき、個数をx個とします。"],[28,"質量は18 gから9.0 gへ× "+FR("1","2")+" になっています。質量と個数は比例するので個数も× "+FR("1","2")+" になります。"],[40,"比例式で書くと18 : 9.0 = 6.0×10²³ : x。内項の積と外項の積は等しいので18x = 9.0 × 6.0×10²³ です。"],[52,"x = "+FR("9.0 × 6.0×10²³","18")+" = 3.0×10²³ 個です。"],[62,"9.0 gは0.50 mol、つまり、半箱です。個数も半箱分の3.0×10²³個です。"]],
@@ -4906,7 +4906,7 @@ L12.splice(L12.length,0,
   o+=card(690,76,OR,"質量 w [g]","箱の重さ",22,box12(626,66,34,26,22,10,"#7FB6E0")+G(22,'<rect x="604" y="80" width="44" height="9" rx="3" style="fill:#DDE3E6;stroke:var(--ink);stroke-width:1.5"/>'))+a10(604,88,466,142,22.8,OR,4)+a10(462,162,604,108,24.4,OR,4)+fe12(480,86,"n =","w","M",23,14,OR)+tc12(548,150,"w = n × M",24.6,14,OR,"start");
   o+=card(690,264,BL,"気体の体積 V [L]","気体の入る箱",36,cloud12(626,266,.36,36))+a10(604,252,466,200,36.8,BL,4)+a10(462,182,604,232,38.4,BL,4)+fe12(470,276,"n =","V","22.4 L/mol",37,13,BL)+tc12(520,184,"V = n × 22.4 L/mol",38.6,13,BL,"start");
   o+=G(50,'<rect x="22" y="238" width="206" height="76" rx="10" style="fill:var(--card,#fff);stroke:var(--muted);stroke-width:1.2"/>')+tc12(34,260,"● どの物質でも同じ",50.4,14,TL,"start")+tc12(46,280,"粒子の数 ・ 気体の体積",50.8,13,BL,"start")+tc12(34,302,"● 物質で変わる … 質量",51.6,14,OR,"start");
-  o+=G(58,'<rect x="40" y="70" width="330" height="28" rx="14" style="fill:#8E6FC2;opacity:.18"/>')+tc12(205,90,"溶液 … n = c × V (c [mol/L]、V [L])",58.4,14,"#6A4FA3")+G(64,'<rect x="150" y="14" width="500" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(400,35,"どの量も 物質量を経由して 変換する",64.3,16,"hv");
+  o+=G(58,'<rect x="40" y="70" width="330" height="28" rx="14" style="fill:#8E6FC2;opacity:.18"/>')+tc12(205,90,"溶液 … n = c × V (c [mol/L]、V [L])",58.4,14,"#6A4FA3")+G(64,'<rect x="150" y="14" width="500" height="30" rx="15" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(400,35,"どの量も 物質量を経由して 変換する",64.3,16,"hv");
   return o;}},
 /* 10 まとめ */
 {d:40,caps:[[0,"第12回のまとめです。"],[4,"原子量は各同位体の相対質量と存在比から求めた、平均値です。分子量や式量はその総和です。"],[16,"6.0×10²³個の集団が1 mol。モル質量は原子量などにg/mol をつけた値。標準状態の気体1 molは22.4 Lです。"],[30,"計算はまず、比で考えます。それをまとめた式がn = "+FR("w","M")+" などの、公式です。"]],
@@ -5013,7 +5013,7 @@ var L12S=[
   o+=tt(520,146,"NH₄⁺",27,18,"nm","start")+tt(640,146,"2 mol",27.2,18,"hv","start")+tt(520,176,"SO₄²⁻",28,18,"nm","start")+tt(640,176,"1 mol",28.2,18,"hv","start");
   o+=G(35.8,'<line x1="484" y1="190" x2="764" y2="190" style="stroke:var(--muted);stroke-width:1.2"/>');
   R.forEach(function(r,i){var y=214+i*24;o+=G(r[3],'<circle cx="502" cy="'+(y-5)+'" r="8" style="fill:'+r[2]+';stroke:var(--ink);stroke-width:1.4"/>')+tt(524,y,r[0]+" 原子",r[3]+.2,16,"nm","start")+tt(640,y,r[1],r[3]+.4,16,"hv","start");});
-  o+=G(48,'<rect x="560" y="288" width="212" height="28" rx="14" style="fill:var(--accent);opacity:.16"/>')+tt(666,308,"総数 = 15 mol",48.4,17,"hv");
+  o+=G(48,'<rect x="560" y="288" width="212" height="28" rx="14" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(666,308,"総数 = 15 mol",48.4,17,"hv");
   return o;}},
 /* 6 例2 (NH₄)₂SO₄ 6.6 g の NH₄⁺ の数 */
 {d:70,caps:[[0,"硫酸アンモニウム (NH₄)₂SO₄ 6.6 gに、含まれる、アンモニウムイオン NH₄⁺ は何個でしょうか。式量は14×2 + 1×8 + 32 + 16×4 = 132 です。"],[8,"モル質量は132 g/mol。1 molにはNH₄⁺ が2 mol、つまり、1.2×10²⁴個、含まれます。"],[18,"表にします。質量が132 gのとき、NH₄⁺ は1.2×10²⁴個。6.6 gのとき、x個とします。"],[28,"質量は132 gから6.6 gへ× "+FR("1","20")+" です。個数も、× "+FR("1","20")+" になります。"],[40,"比例式は132 : 6.6 = 1.2×10²⁴ : x。132x = 6.6 × 1.2×10²⁴ です。"],[52,"x = "+FR("6.6 × 1.2×10²⁴","132")+" = 6.0×10²² 個です。"],[62,"6.6 gは0.050 mol、つまり、1/20箱です。NH₄⁺ の数も1/20箱分の6.0×10²² 個です。"]],
@@ -5091,7 +5091,7 @@ var L12S2=[
   var wl=wl12("濃度 [%] =",18)+6,W2=Math.max(wl12("16 g",18),wl12("100 g",18))+8;xe=350+wl+W2+12;
   o+=fe12(350,214,"濃度 [%] =","16 g","100 g",50,18,"var(--ink)")+tt(xe,220,"× 100 = 16 %",50.6,18,"hv","start");
   o+=tt(350,262,"無水物 CuSO₄ 16 g + 水 84 g でも 同じ溶液(100 g)",58,14,"nm","start");
-  o+=G(62,'<rect x="330" y="282" width="440" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(550,303,"質量で決める溶液は ビーカーに直接 量り入れてよい",62.4,14,"hv");
+  o+=G(62,'<rect x="330" y="282" width="440" height="30" rx="15" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(550,303,"質量で決める溶液は ビーカーに直接 量り入れてよい",62.4,14,"hv");
   return o;}},
 /* 5 溶液をつくる(体積で決める) */
 {d:74,caps:[[0,"次は、体積で決める場合です。0.20 mol/L の硫酸銅(Ⅱ)水溶液を 500 mL つくります。必要な水和物は 25 g でした。"],[10,"まず、秤で水和物を 25 g 量りとります。"],[20,"次に、小さなビーカーに入れて、少量の水で溶かします。ここでは、水の量は気にしません。"],[32,"溶けたら、500 mL のメスフラスコに移します。ビーカーに残った液も、水で洗って、フラスコに入れます。"],[46,"最後に、標線まで水を加えて、全体を 500 mL にします。"],[58,"体積は、メスフラスコの標線でしか、正確に決められません。だから、初めから大きなビーカーで溶かすのではなく、溶かしてからフラスコで合わせます。"]],
@@ -5109,7 +5109,7 @@ var L12S2=[
   o+=a10(522,200,590,200,46,"#2E9E8F",3);
   /* ④ */
   o+=tc12(c4,84,"④ 標線まで水を加える",46,14,"#2F6FB5","middle")+flk12(c4,46.4,'top')+tt(c4+18,144,"標線",47,13,"hv","start")+tt(c4+48,246,"全体で 500 mL",48,12,"hv","start");
-  o+=G(58,'<rect x="250" y="288" width="500" height="28" rx="14" style="fill:var(--accent);opacity:.16"/>')+tt(500,307,"体積は メスフラスコの標線で決める(水の量は決まっていない)",58.4,14,"hv");
+  o+=G(58,'<rect x="250" y="288" width="500" height="28" rx="14" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(500,307,"体積は メスフラスコの標線で決める(水の量は決まっていない)",58.4,14,"hv");
   return o;}},
 /* 6 言い回しのちがい */
 {d:60,caps:[[0,"問題文の書き方には、2通りあります。「水 100 g に溶かす」と「全体で 100 mL にする」では、溶液がちがいます。"],[10,"「水 100 g に溶かす」場合です。水 100 g に粉末 25 g を溶かすと、溶液の質量は 100 g + 25 g = 125 g になります。体積も 100 mL より大きくなります。"],[28,"「全体で 100 mL にする」場合です。粉末を入れてから、全体が 100 mL になるように水を加えます。だから、水は 100 mL より少なくなります。"],[44,"質量で決めるなら水の質量、体積で決めるなら全体の体積です。どちらで決めているかを、問題文から読みとります。"],[54,"水和物を使うときは、量りとった質量に、結晶水も含まれることを忘れないようにします。"]],
@@ -5119,7 +5119,7 @@ var L12S2=[
   o+=a10(150,215,236,215,10,"#4A8FD6",3)+tt(193,200,"+ 粉末 25 g",10.4,13,"nm");
   o+=beak12(290,260,70,130,88,11)+G(11,'<line x1="250" y1="190" x2="330" y2="190" style="stroke:#E8793B;stroke-width:2;stroke-dasharray:5 4"/>')+cry12(290,260,4,10.6,8)+G(20,ko(28,'<rect x="0" y="0" width="0" height="0"/>'))+tt(290,284,"溶液 125 g",16,14,"hv")+tt(366,180,"ふえる",18,13,"hv","end");
   o+=flk12(560,28,'top')+cry12(560,272,3,28.4,7)+tt(588,144,"標線 = 100 mL",29,13,"hv","start")+tt(616,230,"粉末が体積をしめる",34,13,"nm","start")+tt(616,252,"→ 水は 100 mL より少ない",36,13,"hv","start");
-  o+=G(44,'<rect x="40" y="296" width="320" height="26" rx="13" style="fill:var(--accent);opacity:.16"/>')+tt(200,314,"質量で決める → 水の質量が基準",44.4,13,"hv")+G(46,'<rect x="440" y="296" width="320" height="26" rx="13" style="fill:var(--accent);opacity:.16"/>')+tt(600,314,"体積で決める → 全体の体積が基準",46.4,13,"hv");
+  o+=G(44,'<rect x="40" y="296" width="320" height="26" rx="13" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(200,314,"質量で決める → 水の質量が基準",44.4,13,"hv")+G(46,'<rect x="440" y="296" width="320" height="26" rx="13" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(600,314,"体積で決める → 全体の体積が基準",46.4,13,"hv");
   return o;}},
 /* 4 例2 溶液の調製(モル濃度) */
 {d:70,caps:[[0,"0.20 mol/Lの硫酸銅(Ⅱ)水溶液を、500 mL、つくります。溶質の CuSO₄ は0.20 mol/L × 0.500 L = 0.10 mol 必要です。水和物は水も含めて結晶なのではかり取るのは水和物です。"],[8,"CuSO₄ 1 molは水和物1 mol。水和物のモル質量は250 g/molなので、水和物1 molは250 gです。"],[18,"表にします。水和物が1 molのとき、250 g。0.10 molのとき、水和物をx gとします。"],[28,"水和物は1 molから0.10 molへ、× "+FR("1","10")+" です。質量も、× "+FR("1","10")+" になります。"],[40,"比例式は1 : 0.10 = 250 : x。x = 0.10 × 250 です。"],[52,"x = 0.10 × 250 = 25 g です。"],[62,"水和物25 gを水に溶かして、全体を500 mLにします。結晶水の水も溶媒の一部になるので加える水の量は決まっていません。メスフラスコで全体を500 mLに合わせます。"]],
@@ -5337,7 +5337,7 @@ var L13S=[
   o+=tt(605,70,"折れ曲がる点",.6,18,"hv");
   o+=tc12(430,106,"塩酸の体積",1,16,BL13,"start")+fet13(430,150,"V =","0.040 mol","1.0 mol/L","= 0.040 L",4,17,BL13)+tc12(430,198,"= 40 mL",12,20,BL13,"start");
   o+=tc12(430,234,"水素の体積",16.4,16,OR13,"start")+tc12(430,262,"V = 0.020 × 22.4 = 0.448 L",20,16,OR13,"start")+tc12(430,288,"= 448 mL",24,20,OR13,"start");
-  o+=G(32,'<rect x="430" y="296" width="345" height="22" rx="11" style="fill:var(--accent);opacity:.16"/>')+tt(602,312,"折れ曲がる点 (40 mL, 448 mL)",32.4,14,"hv");
+  o+=G(32,'<rect x="430" y="296" width="345" height="22" rx="11" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(602,312,"折れ曲がる点 (40 mL, 448 mL)",32.4,14,"hv");
   return o;}},
 /* 5 塩酸が不足 */
 {d:66,caps:[[0,"塩酸を25 mL加えたとき、発生する水素の体積と、反応後に残る物質を考えます。塩酸25 mLの物質量は 1.0 mol/L × 0.025 L = 0.025 mol です。"],[14,"亜鉛は0.020 molあります。亜鉛と反応するのに必要な塩酸は0.040 molですが、塩酸は0.025 molしかありません。折れ曲がる点より左なので、塩酸が不足しています。"],[32,"不足している塩酸0.025 molをすべて使います。係数の比から、反応する亜鉛は0.0125 mol、発生する水素も0.0125 molです。"],[48,"亜鉛は 0.020 − 0.0125 = 0.0075 mol 余ります。水素の体積は 0.0125 × 22.4 = 0.280 L で、280 mLです。グラフの点とも一致します。"]],
@@ -5364,7 +5364,7 @@ var L13S=[
  svg:function(){var o="",g=gp13(80,440),C=[["折れ曲がる点","ちょうど反応した点",.6,INK13],["左 … 塩酸が不足","水素は塩酸の量で決まる",10,TL13],["右 … 亜鉛が不足","水素は亜鉛の量で決まる",18,OR13]];
   o+=ax13(80,440,.3)+ln13(g,.5,[[0,0],[40,448],[80,448]],BL13)+dt13(g,40,448,.6,RD13,6);
   C.forEach(function(c,i){var y=66+i*70;o+=cardR(560,y,230,60,c[2]).replace('class="card"','class="card" style="stroke:'+c[3]+';stroke-width:2.4"')+tt(675,y+26,c[0],c[2]+.3,16,"hv")+tt(675,y+48,c[1],c[2]+.6,14,"nm");});
-  o+=G(26,'<rect x="560" y="276" width="230" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(675,297,"不足している物質で決まる",26.4,15,"hv");
+  o+=G(26,'<rect x="560" y="276" width="230" height="30" rx="15" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(675,297,"不足している物質で決まる",26.4,15,"hv");
   o+=ln13(g,36,[[0,0],[20,224],[80,224]],"#7C8B90",true)+dt13(g,20,224,36.5,RD13,6)+tc12(g.x(52),g.y(224)+22,"Zn 0.65 g のとき",37,15,"#5A6A70")+tc12(g.x(20)-4,g.y(224)-14,"(20, 224)",37.5,14,RD13);
   return o;}}
 ];
@@ -7155,7 +7155,7 @@ function SC(h,steps,ans,ansCap,fig,opt){
         if(nn!==null&&j<n-1)pv=ko(nn,pv);
         o+=pv;}
     }
-    if(ans)o+=G(ta,'<rect x="150" y="280" width="500" height="48" rx="14" style="fill:var(--accent);opacity:.16"/>')+tt(400,313,ans,ta+.2,fzz(ans,27),"hv");
+    if(ans)o+=G(ta,'<rect x="150" y="280" width="500" height="48" rx="14" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(400,313,ans,ta+.2,fzz(ans,27),"hv");
     return o;}};
 }
 // 既存の場面(PART)の見出し・式・字幕はそのままに、図だけ差し替える
@@ -8784,6 +8784,8 @@ window.__CHX={st:st,C:C,W_:W_,fzz:fzz,GV:GV,GP:GP,GM:GM,GW:GW,RC:RC,TX:TX,CI:CI,
 
 
 
+
+
 /* ========== 第20回 身近な化学(合金と高分子) ========== */
 var CN19={C:"#9AA0A6",O:"#F0875A",H:"#F4F4F0"};
 function at19(x,y,lab,t,r,col){r=r||10;col=col||CN19[lab]||"#fff";return G(t,'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.4"/><text x="'+x+'" y="'+(y+r*.38)+'" text-anchor="middle" style="font:700 '+Math.round(r*1.1)+'px var(--sans);fill:var(--ink)">'+lab+'</text>');}
@@ -9315,7 +9317,7 @@ var L9S=[
   o+=dnet(600,176,36,[20,23],"#AEB6BC","C",[11,9,7.5]);
   o+=tt(600,262,"原子がすべて共有結合でつながる",25,15,"cl");
   [["ダイヤモンド C",470,112],["黒鉛 C",572,88],["Si",650,56],["SiO₂",722,76]].forEach(function(p,i){var t=32+i*.8;
-    o+=G(t,'<rect x="'+(p[1]-p[2]/2)+'" y="278" width="'+p[2]+'" height="26" rx="13" style="fill:var(--accent);opacity:.16"/>')+tt(p[1],297,p[0],t+.2,14,"hv");});
+    o+=G(t,'<rect x="'+(p[1]-p[2]/2)+'" y="278" width="'+p[2]+'" height="26" rx="13" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(p[1],297,p[0],t+.2,14,"hv");});
   o+=tt(640,248,"",44,1,"cl");
   o+=G(44,'<rect x="420" y="46" width="360" height="0" style="fill:none"/>')+tt(600,100,"",44,1,"cl");
   o+=G(44,tt(710,92,"共有結合を",44,15,"hv")+tt(710,112,"全部切る",44,15,"hv")+tt(710,132,"→ 融点 高い",44,15,"hv"));
@@ -9329,8 +9331,8 @@ var L9S=[
   o+=tt(610,64,"炭素原子 C",8,18,"nm")+edN(610,112,1.5,"C",4,[8.6,9,9.4,9.8],8.2)+tt(610,160,"最外殻電子 4個",9,16,"cl");
   o+=tt(610,194,"→ 共有結合 4本",14,19,"hv");
   o+=tt(610,226,"4個の C は 正四面体の頂点",21,15,"cl");
-  o+=G(46,'<rect x="520" y="244" width="180" height="28" rx="14" style="fill:var(--accent);opacity:.16"/>')+tt(610,264,"非常に硬い",46.2,16,"hv");
-  o+=G(47.5,'<rect x="520" y="278" width="180" height="28" rx="14" style="fill:var(--accent);opacity:.16"/>')+tt(610,298,"電気を通さない",47.7,16,"hv");
+  o+=G(46,'<rect x="520" y="244" width="180" height="28" rx="14" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(610,264,"非常に硬い",46.2,16,"hv");
+  o+=G(47.5,'<rect x="520" y="278" width="180" height="28" rx="14" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(610,298,"電気を通さない",47.7,16,"hv");
   return o;}}
 ];
 /* 問いかけ: 黒鉛の余る電子 */
@@ -9385,8 +9387,8 @@ L9S.splice(L9S.length,0,
   o+=tt(610,64,"二酸化ケイ素 SiO₂",.6,19,"nm")+tt(610,92,"水晶 ・ 石英 ・ ガラス",1.2,15,"cl");
   o+=tt(610,138,"O は 2個の Si に共有される",23,16,"hv");
   o+=tt(610,176,"Si 1個あたり",36,16,"cl")+tt(610,204,"O は 4個 × ½ = 2個",36.4,19,"nm");
-  o+=G(38.4,'<rect x="500" y="218" width="220" height="30" rx="15" style="fill:var(--accent);opacity:.16"/>')+tt(610,240,"Si : O = 1 : 2",38.6,18,"hv")+tt(610,276,"組成式 SiO₂",40,22,"hv");
-  o+=G(47,'<rect x="470" y="284" width="280" height="26" rx="13" style="fill:var(--accent);opacity:.14"/>')+tt(610,303,"硬い ・ 融点が高い ・ 電気を通さない",47.2,14,"hv");
+  o+=G(38.4,'<rect x="500" y="218" width="220" height="30" rx="15" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(610,240,"Si : O = 1 : 2",38.6,18,"hv")+tt(610,276,"組成式 SiO₂",40,22,"hv");
+  o+=G(47,'<rect x="470" y="284" width="280" height="26" rx="13" style="fill:rgb(232,121,59);fill-opacity:.13;stroke:rgb(232,121,59);stroke-opacity:.8;stroke-width:1.4"/>')+tt(610,303,"硬い ・ 融点が高い ・ 電気を通さない",47.2,14,"hv");
   return o;}},
 /* 6 まとめ */
 {d:40,caps:[[0,"補足のまとめです。"],[4,"共有結合の結晶は原子が共有結合で全体につながっているので分子をつくらず、組成式で表します。融点が高く、硬いものが多いです。"],[16,"ダイヤモンドは炭素4本の結合で電気を通しません。"],[22,"黒鉛は3本の結合で余った電子が動けるので、電気を通します。"],[31,"二酸化ケイ素はケイ素と酸素が1対2の割合でつながっています。"]],
@@ -10109,6 +10111,8 @@ Object.keys(QZ).forEach(function(k){QZ[k].mid=[];QZ[k].fin.before=999;});
 
 
 BOOKS[0].kz={"1":{t:"物質の分類",p:10,c:4,k:"",f:""},"w1":{t:"物質の分類",p:2,c:1,k:"ワーク",f:"化学基礎_第1回_ワーク.pdf"},"a1":{t:"物質の分類",p:1,c:1,k:"解答",f:"化学基礎_第1回_解答.pdf"},"2":{t:"混合物の分離",p:10,c:4,k:"",f:""},"w2":{t:"混合物の分離",p:2,c:1,k:"ワーク",f:"化学基礎_第2回_ワーク.pdf"},"a2":{t:"混合物の分離",p:1,c:1,k:"解答",f:"化学基礎_第2回_解答.pdf"},"3":{t:"構成元素の確認",p:8,c:3,k:"",f:""},"w3":{t:"構成元素の確認",p:2,c:1,k:"ワーク",f:"化学基礎_第3回_ワーク.pdf"},"a3":{t:"構成元素の確認",p:1,c:1,k:"解答",f:"化学基礎_第3回_解答.pdf"},"w4":{t:"状態変化と熱運動",p:2,c:1,k:"ワーク",f:"化学基礎_第4回_ワーク.pdf"},"a4":{t:"状態変化と熱運動",p:1,c:1,k:"解答",f:"化学基礎_第4回_解答.pdf"},"w5":{t:"原子の構造",p:2,c:1,k:"ワーク",f:"化学基礎_第5回_ワーク.pdf"},"a5":{t:"原子の構造",p:1,c:1,k:"解答",f:"化学基礎_第5回_解答.pdf"},"w6":{t:"電子配置",p:2,c:1,k:"ワーク",f:"化学基礎_第6回_ワーク.pdf"},"a6":{t:"電子配置",p:1,c:1,k:"解答",f:"化学基礎_第6回_解答.pdf"},"w7":{t:"周期表と元素の性質",p:2,c:1,k:"ワーク",f:"化学基礎_第7回_ワーク.pdf"},"a7":{t:"周期表と元素の性質",p:1,c:1,k:"解答",f:"化学基礎_第7回_解答.pdf"},"w8":{t:"イオンとイオン結合",p:2,c:1,k:"ワーク",f:"化学基礎_第8回_ワーク.pdf"},"a8":{t:"イオンとイオン結合",p:1,c:1,k:"解答",f:"化学基礎_第8回_解答.pdf"},"w9":{t:"共有結合と分子",p:2,c:1,k:"ワーク",f:"化学基礎_第9回_ワーク.pdf"},"a9":{t:"共有結合と分子",p:1,c:1,k:"解答",f:"化学基礎_第9回_解答.pdf"},"w10":{t:"分子の極性と分子間力",p:2,c:1,k:"ワーク",f:"化学基礎_第10回_ワーク.pdf"},"a10":{t:"分子の極性と分子間力",p:1,c:1,k:"解答",f:"化学基礎_第10回_解答.pdf"},"w11":{t:"金属結合と結晶",p:2,c:1,k:"ワーク",f:"化学基礎_第11回_ワーク.pdf"},"a11":{t:"金属結合と結晶",p:1,c:1,k:"解答",f:"化学基礎_第11回_解答.pdf"},"w12":{t:"原子量と物質量",p:2,c:1,k:"ワーク",f:"化学基礎_第12回_ワーク.pdf"},"a12":{t:"原子量と物質量",p:1,c:1,k:"解答",f:"化学基礎_第12回_解答.pdf"},"w13":{t:"化学反応式と量的関係",p:2,c:1,k:"ワーク",f:"化学基礎_第13回_ワーク.pdf"},"a13":{t:"化学反応式と量的関係",p:1,c:1,k:"解答",f:"化学基礎_第13回_解答.pdf"},"w14":{t:"酸と塩基の性質",p:2,c:1,k:"ワーク",f:"化学基礎_第14回_ワーク.pdf"},"a14":{t:"酸と塩基の性質",p:1,c:1,k:"解答",f:"化学基礎_第14回_解答.pdf"},"w15":{t:"中和",p:2,c:1,k:"ワーク",f:"化学基礎_第15回_ワーク.pdf"},"a15":{t:"中和",p:1,c:1,k:"解答",f:"化学基礎_第15回_解答.pdf"},"w16":{t:"酸化還元反応",p:2,c:1,k:"ワーク",f:"化学基礎_第16回_ワーク.pdf"},"a16":{t:"酸化還元反応",p:1,c:1,k:"解答",f:"化学基礎_第16回_解答.pdf"},"w17":{t:"金属のイオン化傾向",p:2,c:1,k:"ワーク",f:"化学基礎_第17回_ワーク.pdf"},"a17":{t:"金属のイオン化傾向",p:1,c:1,k:"解答",f:"化学基礎_第17回_解答.pdf"},"w18":{t:"電池",p:2,c:1,k:"ワーク",f:"化学基礎_第18回_ワーク.pdf"},"a18":{t:"電池",p:1,c:1,k:"解答",f:"化学基礎_第18回_解答.pdf"},"w19":{t:"金属の製錬と精錬",p:2,c:1,k:"ワーク",f:"化学基礎_第19回_ワーク.pdf"},"a19":{t:"金属の製錬と精錬",p:1,c:1,k:"解答",f:"化学基礎_第19回_解答.pdf"},"w20":{t:"身近な化学(合金と高分子)",p:2,c:1,k:"ワーク",f:"化学基礎_第20回_ワーク.pdf"},"a20":{t:"身近な化学(合金と高分子)",p:1,c:1,k:"解答",f:"化学基礎_第20回_解答.pdf"},"w21":{t:"化学の基本法則",p:2,c:1,k:"ワーク",f:"化学基礎_第21回_ワーク.pdf"},"a21":{t:"化学の基本法則",p:1,c:1,k:"解答",f:"化学基礎_第21回_解答.pdf"}};
+
+
 
 
 
