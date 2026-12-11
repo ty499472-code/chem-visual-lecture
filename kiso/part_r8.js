@@ -8,7 +8,7 @@ function wat8(x,y,ang,face,t){x=+x;y=+y;var a0=(face=="O"?ang+180:ang),o="",hs=[
   return G(t,o);}
 function ring8(cx,cy,D,face,t){var o="",i,a;for(i=0;i<4;i++){a=i*90+45;o+=wat8((cx+D*Math.cos(a*Math.PI/180)).toFixed(1),(cy+D*Math.sin(a*Math.PI/180)).toFixed(1),a+180,face,t+i*.4);}return o;}
 /* ビーカー */
-function bk8(x,y,w,h,wl,t){return G(t,'<rect x="'+x+'" y="'+(y+h*(1-wl))+'" width="'+w+'" height="'+(h*wl)+'" style="fill:#CFE6F5;fill-opacity:.7"/><path d="M'+x+' '+y+' V'+(y+h)+' H'+(x+w)+' V'+y+'" style="fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round"/>');}
+function bk8(x,y,w,h,wl,t){return G(t,'<rect x="'+x+'" y="'+(y+h*(1-wl))+'" width="'+w+'" height="'+(h*wl)+'" style="fill:rgb(90,160,230);fill-opacity:.42"/><path d="M'+x+' '+y+' V'+(y+h)+' H'+(x+w)+' V'+y+'" style="fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round"/>');}
 function sd8(x,y,r,col,t){return dotc(x,y,r,col,t,1.2);}
 var R8=[
 {d:6,caps:[[0,"理論化学の第8回は、溶解と溶解度です。物質が、水に溶けるしくみと、溶ける量を、考えます。"]],svg:title1("溶けるしくみ・溶解度・気体の溶解")},
@@ -92,7 +92,7 @@ var R8=[
   return o;}},
 /* 7 まとめ */
 {d:40,caps:[[0,"第8回のまとめです。"],[4,"イオンは、水和して溶けます。似たものは、似たものを溶かします。"],[14,"溶解度は、溶媒 100グラムに、溶ける溶質の最大の質量です。冷やすと、溶解度の差だけ、結晶が出ます。"],[26,"水和物は、結晶の水も、溶媒に数えます。"],[32,"気体の溶解度は、温度が高いほど小さく、圧力、または分圧に比例します。"]],
- svg:function(){var R=[["溶けるしくみ","水和・極性 / 似たものは似たものを溶かす",4],["溶解度","溶媒 100 g に溶ける溶質の最大質量",14],["析出量","溶解度の差 ・ 質量比で計算",20],["水和物","結晶中の水は 溶媒に数える",26],["気体","高温で減る ・ 分圧に比例(ヘンリー)",32]],o="";
+ svg:function(){var R=[["溶けるしくみ","水和・極性、似たものは似たものを溶かす",4],["溶解度","溶媒 100 g に溶ける溶質の最大質量",14],["析出量","溶解度の差 ・ 質量比で計算",20],["水和物","結晶中の水は 溶媒に数える",26],["気体","高温で減る ・ 分圧に比例(ヘンリー)",32]],o="";
   R.forEach(function(r,i){var y=42+i*50;o+=cardR(24,y,752,42,r[2])+tt(40,y+28,r[0],r[2]+.2,16,"nm","start")+tt(230,y+27,r[1],r[2]+.5,13.5,"cl","start");});
   o+=pill13(150,298,500,"溶けるしくみ → 量の計算",36,13.5,OR13);return o;}}
 ];

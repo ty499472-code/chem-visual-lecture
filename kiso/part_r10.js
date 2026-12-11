@@ -4,7 +4,7 @@ function sg10(x,y,r,s,t){return G(t,'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" sty
 /* U字管: 中心 x=200、曲がりの中心 y=220、外半径 80・内半径 40(腕は x 120〜160 と 240〜280)。lL・lR は左右の液面 y。
    左(純水)と右(溶液)は、底の真ん中の半透膜(x=200)で分かれる */
 function ut10(lL,lR){var o='';
-  o+='<path d="M120 '+lL+' V220 A80 80 0 0 0 200 300 V260 A40 40 0 0 1 160 220 V'+lL+' Z" style="fill:#CFE6F5;fill-opacity:.78"/>';
+  o+='<path d="M120 '+lL+' V220 A80 80 0 0 0 200 300 V260 A40 40 0 0 1 160 220 V'+lL+' Z" style="fill:rgb(90,160,230);fill-opacity:.42"/>';
   o+='<path d="M280 '+lR+' V220 A80 80 0 0 1 200 300 V260 A40 40 0 0 0 240 220 V'+lR+' Z" style="fill:#F6DDBF;fill-opacity:.85"/>';
   o+='<path d="M120 60 V220 A80 80 0 0 0 280 220 V60 M160 60 V220 A40 40 0 0 0 240 220 V60" style="fill:none;stroke:var(--ink);stroke-width:2.6"/>';
   o+='<path d="M200 258 V302" style="stroke:'+TL13+';stroke-width:4;stroke-dasharray:4 3"/>';
@@ -83,7 +83,7 @@ var R10=[
   /* チンダル現象 */
   o+=cd10(24,54,372,132,8)+tt(40,80,"チンダル現象",8.2,15,"nm","start");
   o+=G(8.4,'<rect x="38" y="122" width="26" height="16" rx="3" style="fill:#5C6676;stroke:var(--ink);stroke-width:1.4"/><path d="M64 124 L72 120 V140 L64 136 Z" style="fill:#F5D547"/>')+tc12(52,158,"光",8.5,11,"var(--muted)");
-  o+=G(8.6,'<path d="M110 96 V170 H190 V96 M230 96 V170 H310 V96" style="fill:none;stroke:var(--ink);stroke-width:2.2"/><rect x="111" y="112" width="78" height="57" style="fill:#E9C79A;fill-opacity:.55"/><rect x="231" y="112" width="78" height="57" style="fill:#CFE6F5;fill-opacity:.6"/>');
+  o+=G(8.6,'<path d="M110 96 V170 H190 V96 M230 96 V170 H310 V96" style="fill:none;stroke:var(--ink);stroke-width:2.2"/><rect x="111" y="112" width="78" height="57" style="fill:#E9C79A;fill-opacity:.55"/><rect x="231" y="112" width="78" height="57" style="fill:rgb(90,160,230);fill-opacity:.42"/>');
   o+=G(9,'<polygon points="72,126 110,124 190,124 190,136 110,136 72,134" style="fill:#F5D547;fill-opacity:.18"/><polygon points="110,122 190,120 190,140 110,138" style="fill:#FFE680;fill-opacity:.75"/><polygon points="190,124 230,124 310,124 310,136 230,136 190,136" style="fill:#F5D547;fill-opacity:.12"/>');
   [[124,130],[140,126],[156,133],[172,127],[184,131]].forEach(function(p,k){o+=sd8(p[0],p[1],2.6,"#C9762B",9.2+k*.05);});
   o+=tc12(150,184,"コロイド溶液",9.4,12,INK13)+tc12(270,184,"ふつうの水溶液",9.4,12,INK13)+tc12(150,108,"光の道が光る",9.8,11.5,OR13)+tc12(270,108,"見えない",9.8,11.5,"var(--muted)");
@@ -107,7 +107,7 @@ var R10=[
   o+=G(34,'<path d="M40 300 V266" style="stroke:'+RD13+';stroke-width:2.4"/><path d="M35 274 L40 262 L45 274 Z" style="fill:'+RD13+'"/>');
   /* 透析(セロハンの袋を水に浸す) */
   o+=cd10(404,198,372,130,44)+tt(420,222,"透析",44.2,15,"nm","start");
-  o+=G(44.4,'<path d="M440 236 V318 H580 V236" style="fill:none;stroke:var(--ink);stroke-width:2.2"/><rect x="441" y="250" width="138" height="67" style="fill:#CFE6F5;fill-opacity:.6"/><path d="M490 232 Q484 244 478 260 Q470 300 510 304 Q550 300 542 260 Q536 244 530 232 Z" style="fill:#E9C79A;fill-opacity:.7;stroke:var(--ink);stroke-width:1.8;stroke-dasharray:5 3"/><path d="M486 232 H534" style="stroke:var(--ink);stroke-width:3"/>');
+  o+=G(44.4,'<path d="M440 236 V318 H580 V236" style="fill:none;stroke:var(--ink);stroke-width:2.2"/><rect x="441" y="250" width="138" height="67" style="fill:rgb(90,160,230);fill-opacity:.42"/><path d="M490 232 Q484 244 478 260 Q470 300 510 304 Q550 300 542 260 Q536 244 530 232 Z" style="fill:#E9C79A;fill-opacity:.7;stroke:var(--ink);stroke-width:1.8;stroke-dasharray:5 3"/><path d="M486 232 H534" style="stroke:var(--ink);stroke-width:3"/>');
   [[496,272],[520,286],[512,262]].forEach(function(p,k){o+=sd8(p[0],p[1],7,"#A0522D",45+k*.1);});
   [[490,292],[528,268]].forEach(function(p,k){o+=sd8(p[0],p[1],3.5,BL13,45+k*.1);});
   [[556,272],[562,298],[454,286]].forEach(function(p,k){o+=sd8(p[0],p[1],3.5,BL13,48+k*.2);});
@@ -192,7 +192,7 @@ var R10=[
   return o;}},
 /* 8 まとめ */
 {d:40,caps:[[0,"第10回のまとめです。"],[4,"半透膜を通して、溶媒が移動する現象が浸透で、液面差をなくす圧力が、浸透圧です。"],[14,"浸透圧は、Π が c R T。電解質は、電離後の粒子で数えます。"],[24,"コロイド粒子は、1 から 100 ナノメートル。チンダル現象、ブラウン運動、電気泳動、透析が、特徴です。"],[34,"疎水コロイドは凝析、親水コロイドは塩析で、沈みます。親の応援で、行政訴訟、と覚えましょう。"]],
- svg:function(){var R=[["浸透圧","半透膜 ・ Π = c R T(粒子で数える)",4],["コロイド粒子","1〜100 nm ・ ろ紙は通る",14],["コロイドの性質","チンダル ・ ブラウン運動 ・ 電気泳動 ・ 透析",24],["沈殿のさせかた","疎水 → 凝析(少量) / 親水 → 塩析(多量)  「親の応援で行政訴訟」",34]],o="";
+ svg:function(){var R=[["浸透圧","半透膜 ・ Π = c R T(粒子で数える)",4],["コロイド粒子","1〜100 nm ・ ろ紙は通る",14],["コロイドの性質","チンダル ・ ブラウン運動 ・ 電気泳動 ・ 透析",24],["沈殿のさせかた","疎水 → 凝析(少量)、親水 → 塩析(多量)  「親の応援で行政訴訟」",34]],o="";
   R.forEach(function(r,i){var y=44+i*62;o+=cardR(24,y,752,52,r[2])+tt(40,y+33,r[0],r[2]+.2,17,"nm","start")+tt(230,y+32,r[1],r[2]+.5,13.5,"cl","start");});
   o+=pill13(150,298,500,"粒子の大きさと数に注目",34,14,OR13);return o;}}
 ];
