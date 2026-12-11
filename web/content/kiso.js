@@ -4680,7 +4680,7 @@ tt=function(x,y,s,d,sz,cls,an){if(typeof s!=="string"||s.indexOf("÷")<0||s.leng
  var P=dvParts(s);if(!P)return tt_0(x,y,s,d,sz,cls,an);sz=sz||22;cls=cls||"nm";var f=sz*.86,W=0,ws=[],o="",col=cls==="hv"?"var(--accent)":"var(--ink)",cy=y-sz*.34;
  P.forEach(function(q){var w=typeof q==="string"?wl12(q,sz):Math.max(wl12(q[0],f),wl12(q[1],f))+8;ws.push(w);W+=w+5;});W-=5;
  var X=an==="start"||an===false?x:an==="end"?x-W:x-W/2;
- P.forEach(function(q,i){if(typeof q==="string")o+=tt_0(X,y,q,d,sz,cls,"start");else{var c=X+ws[i]/2;o+=G(d,'<line x1="'+X.toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+(X+ws[i]).toFixed(1)+'" y2="'+cy.toFixed(1)+'" style="stroke:'+col+';stroke-width:1.5"/>')+tt_0(c,cy-3.5,q[0],d,f,cls)+tt_0(c,cy+f*.92,q[1],d,f,cls);}X+=ws[i]+5;});return o;};
+ P.forEach(function(q,i){if(typeof q==="string")o+=tt_0(X,y,q,d,sz,cls,"start");else{var c=X+ws[i]/2;o+=G(d,'<line x1="'+X.toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+(X+ws[i]).toFixed(1)+'" y2="'+cy.toFixed(1)+'" style="stroke:'+col+';stroke-width:1.5" data-dv="1"/>')+tt_0(c,cy-3.5,q[0],d,f,cls)+tt_0(c,cy+f*.92,q[1],d,f,cls);}X+=ws[i]+5;});return o;};
 function tc12(x,y,str,d,sz,col,an){return tt(x,y,str,d,sz,"hv",an).replace('style="--d','style="fill:'+col+';--d');}
 function scaleS12(cx,y,reading,t){return G(t,'<rect x="'+(cx-80)+'" y="'+y+'" width="160" height="52" rx="10" style="fill:#DDE3E6;stroke:var(--ink);stroke-width:2"/><rect x="'+(cx-56)+'" y="'+(y+12)+'" width="112" height="28" rx="5" style="fill:#1F2D31"/><line x1="'+(cx-70)+'" y1="'+y+'" x2="'+(cx+70)+'" y2="'+y+'" style="stroke:var(--ink);stroke-width:4;stroke-linecap:round"/>')+tt(cx,y+33,reading,t+.4,19,"hv").replace('style="--d','style="fill:#9CF0B0;--d');}
 /* 比計算の場面 */
@@ -5602,7 +5602,7 @@ var L14S=[
  svg:function(){var o="",n,cx=function(i){return 120+i*140;};
   o+=bar14(100,56,600,.5)+tc12(40,198,"[H⁺]",10,16,"var(--muted)","start");
   for(n=0;n<5;n++)o+=tc12(cx(n),160,"pH "+(n+1),10+n*.5,20,BL13)+tc12(cx(n),198,"10⁻"+"¹²³⁴⁵".charAt(n),10+n*.5,22,INK13);
-  for(n=0;n<4;n++)o+=tc12(cx(n)+70,176,"÷10",12+n*.8,15,OR13)+a10(cx(n)+34,214,cx(n+1)-34,214,12+n*.8,OR13,2.8);
+  for(n=0;n<4;n++)o+=tc12(cx(n)+70,176,"10 で割る",12+n*.8,15,OR13)+a10(cx(n)+34,214,cx(n+1)-34,214,12+n*.8,OR13,2.8);
   o+=G(40,'<path d="M'+cx(1)+' 236 v12 H'+cx(4)+' v-12" style="fill:none;stroke:'+RD13+';stroke-width:3"/>')+tc12((cx(1)+cx(4))/2,276,"pH 2 → pH 5:10 × 10 × 10 = 1000 倍",40.4,18,RD13);
   return o;}},
 /* 5 きれいでない値 */
@@ -6123,7 +6123,7 @@ var L15S=[
   return o;}},
 /* 11 まとめ */
 {d:42,caps:[[0,"食酢の中和滴定のまとめです。"],[4,"食酢は、ホールピペットとメスフラスコで、10倍にうすめます。"],[14,"ホールピペットとビュレットは共洗い、メスフラスコとコニカルビーカーは、水洗いのままで使えます。"],[28,"滴定値から、希釈溶液の濃度を求め、10倍して、食酢の濃度にします。それに 60 g/mol をかけて、食酢の質量で割ると、酸度が求まります。"]],
- svg:function(){var R=[["うすめる","ホールピペット + メスフラスコ で 10倍",4],["洗い方","共洗い: ホールピペット・ビュレット / 水洗いOK: メスフラスコ・コニカル",14],["計算","c → ×10 → ×60 g/mol → ÷ 食酢の質量 × 100 = 酸度",28]],o="";
+ svg:function(){var R=[["うすめる","ホールピペット + メスフラスコ で 10倍",4],["洗い方","共洗い: ホールピペット・ビュレット / 水洗いOK: メスフラスコ・コニカル",14],["計算","c → ×10 → ×60 g/mol → 食酢の質量で割る → × 100 = 酸度",28]],o="";
   R.forEach(function(r,i){var y=60+i*80;o+=cardR(24,y,752,66,r[2])+tt(44,y+40,r[0],r[2]+.2,19,"nm","start")+tt(170,y+39,r[1],r[2]+.5,13.5,"cl","start");});
   return o;}}
 ];
@@ -8780,6 +8780,8 @@ window.__CHX={st:st,C:C,W_:W_,fzz:fzz,GV:GV,GP:GP,GM:GM,GW:GW,RC:RC,TX:TX,CI:CI,
 
 
 
+
+
 /* ========== 第20回 身近な化学(合金と高分子) ========== */
 var CN19={C:"#9AA0A6",O:"#F0875A",H:"#F4F4F0"};
 function at19(x,y,lab,t,r,col){r=r||10;col=col||CN19[lab]||"#fff";return G(t,'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.4"/><text x="'+x+'" y="'+(y+r*.38)+'" text-anchor="middle" style="font:700 '+Math.round(r*1.1)+'px var(--sans);fill:var(--ink)">'+lab+'</text>');}
@@ -10105,6 +10107,8 @@ Object.keys(QZ).forEach(function(k){QZ[k].mid=[];QZ[k].fin.before=999;});
 
 
 BOOKS[0].kz={"1":{t:"物質の分類",p:10,c:4,k:"",f:""},"w1":{t:"物質の分類",p:2,c:1,k:"ワーク",f:"化学基礎_第1回_ワーク.pdf"},"a1":{t:"物質の分類",p:1,c:1,k:"解答",f:"化学基礎_第1回_解答.pdf"},"2":{t:"混合物の分離",p:10,c:4,k:"",f:""},"w2":{t:"混合物の分離",p:2,c:1,k:"ワーク",f:"化学基礎_第2回_ワーク.pdf"},"a2":{t:"混合物の分離",p:1,c:1,k:"解答",f:"化学基礎_第2回_解答.pdf"},"3":{t:"構成元素の確認",p:8,c:3,k:"",f:""},"w3":{t:"構成元素の確認",p:2,c:1,k:"ワーク",f:"化学基礎_第3回_ワーク.pdf"},"a3":{t:"構成元素の確認",p:1,c:1,k:"解答",f:"化学基礎_第3回_解答.pdf"},"w4":{t:"状態変化と熱運動",p:2,c:1,k:"ワーク",f:"化学基礎_第4回_ワーク.pdf"},"a4":{t:"状態変化と熱運動",p:1,c:1,k:"解答",f:"化学基礎_第4回_解答.pdf"},"w5":{t:"原子の構造",p:2,c:1,k:"ワーク",f:"化学基礎_第5回_ワーク.pdf"},"a5":{t:"原子の構造",p:1,c:1,k:"解答",f:"化学基礎_第5回_解答.pdf"},"w6":{t:"電子配置",p:2,c:1,k:"ワーク",f:"化学基礎_第6回_ワーク.pdf"},"a6":{t:"電子配置",p:1,c:1,k:"解答",f:"化学基礎_第6回_解答.pdf"},"w7":{t:"周期表と元素の性質",p:2,c:1,k:"ワーク",f:"化学基礎_第7回_ワーク.pdf"},"a7":{t:"周期表と元素の性質",p:1,c:1,k:"解答",f:"化学基礎_第7回_解答.pdf"},"w8":{t:"イオンとイオン結合",p:2,c:1,k:"ワーク",f:"化学基礎_第8回_ワーク.pdf"},"a8":{t:"イオンとイオン結合",p:1,c:1,k:"解答",f:"化学基礎_第8回_解答.pdf"},"w9":{t:"共有結合と分子",p:2,c:1,k:"ワーク",f:"化学基礎_第9回_ワーク.pdf"},"a9":{t:"共有結合と分子",p:1,c:1,k:"解答",f:"化学基礎_第9回_解答.pdf"},"w10":{t:"分子の極性と分子間力",p:2,c:1,k:"ワーク",f:"化学基礎_第10回_ワーク.pdf"},"a10":{t:"分子の極性と分子間力",p:1,c:1,k:"解答",f:"化学基礎_第10回_解答.pdf"},"w11":{t:"金属結合と結晶",p:2,c:1,k:"ワーク",f:"化学基礎_第11回_ワーク.pdf"},"a11":{t:"金属結合と結晶",p:1,c:1,k:"解答",f:"化学基礎_第11回_解答.pdf"},"w12":{t:"原子量と物質量",p:2,c:1,k:"ワーク",f:"化学基礎_第12回_ワーク.pdf"},"a12":{t:"原子量と物質量",p:1,c:1,k:"解答",f:"化学基礎_第12回_解答.pdf"},"w13":{t:"化学反応式と量的関係",p:2,c:1,k:"ワーク",f:"化学基礎_第13回_ワーク.pdf"},"a13":{t:"化学反応式と量的関係",p:1,c:1,k:"解答",f:"化学基礎_第13回_解答.pdf"},"w14":{t:"酸と塩基の性質",p:2,c:1,k:"ワーク",f:"化学基礎_第14回_ワーク.pdf"},"a14":{t:"酸と塩基の性質",p:1,c:1,k:"解答",f:"化学基礎_第14回_解答.pdf"},"w15":{t:"中和",p:2,c:1,k:"ワーク",f:"化学基礎_第15回_ワーク.pdf"},"a15":{t:"中和",p:1,c:1,k:"解答",f:"化学基礎_第15回_解答.pdf"},"w16":{t:"酸化還元反応",p:2,c:1,k:"ワーク",f:"化学基礎_第16回_ワーク.pdf"},"a16":{t:"酸化還元反応",p:1,c:1,k:"解答",f:"化学基礎_第16回_解答.pdf"},"w17":{t:"金属のイオン化傾向",p:2,c:1,k:"ワーク",f:"化学基礎_第17回_ワーク.pdf"},"a17":{t:"金属のイオン化傾向",p:1,c:1,k:"解答",f:"化学基礎_第17回_解答.pdf"},"w18":{t:"電池",p:2,c:1,k:"ワーク",f:"化学基礎_第18回_ワーク.pdf"},"a18":{t:"電池",p:1,c:1,k:"解答",f:"化学基礎_第18回_解答.pdf"},"w19":{t:"金属の製錬と精錬",p:2,c:1,k:"ワーク",f:"化学基礎_第19回_ワーク.pdf"},"a19":{t:"金属の製錬と精錬",p:1,c:1,k:"解答",f:"化学基礎_第19回_解答.pdf"},"w20":{t:"身近な化学(合金と高分子)",p:2,c:1,k:"ワーク",f:"化学基礎_第20回_ワーク.pdf"},"a20":{t:"身近な化学(合金と高分子)",p:1,c:1,k:"解答",f:"化学基礎_第20回_解答.pdf"},"w21":{t:"化学の基本法則",p:2,c:1,k:"ワーク",f:"化学基礎_第21回_ワーク.pdf"},"a21":{t:"化学の基本法則",p:1,c:1,k:"解答",f:"化学基礎_第21回_解答.pdf"}};
+
+
 
 
 
