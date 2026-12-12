@@ -1184,7 +1184,7 @@ var GW=860;
 function gmFit(){var d=document.getElementById("chal");if(!d||!d.querySelector(".gm"))return;var f=d.querySelector(".gfit"),st=d.querySelector(".gstage");if(!f||!st||gmFit.busy)return;
   gmFit.busy=1;var w=f.clientWidth,h=f.clientHeight,best=null;
   /* 画面の縦横比に合わせて、いちばん大きく見える横幅を選ぶ(横長のスマホでは広く組んで、縮小を少なくする) */
-  [GW,1000,1150,1300].forEach(function(W){if(W>GW&&w/h<1.6)return;var sw=Math.min(W,Math.max(w,320));st.style.width=sw+"px";var nh=st.scrollHeight||1,sc=Math.min(1,w/sw,h/nh);if(!best||sc>best.sc+.02)best={sw:sw,sc:sc};});
+  [GW,1000,1150,1300].forEach(function(W){if(W>GW&&w/h<1.6)return;var sw=Math.min(W,Math.max(w,320));st.style.width=sw+"px";var nh=st.scrollHeight||1,sc=Math.min(1.6,w/sw,(h-6)/nh);if(!best||sc>best.sc+.02)best={sw:sw,sc:sc};});
   st.style.width=best.sw+"px";st.style.transform="translateX(-50%) scale("+best.sc.toFixed(4)+")";setTimeout(function(){gmFit.busy=0;},50);}
 /* 横長の画面で 2 列に組み直す: [箱, 右列の先頭, 左:右の幅] */
 var GSPLIT=[["cgbox",".cgst","2fr 3fr"],["nmbox",".nmst","2fr 3fr"],["embox",".emq","9fr 11fr"],["rg_ali",".rgq","3fr 2fr"],["rg_aro",".rgq","3fr 2fr"]];
