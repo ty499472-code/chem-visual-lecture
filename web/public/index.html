@@ -97,6 +97,15 @@ h1{margin:6px 0 10px;font-family:var(--serif);font-weight:800;font-size:clamp(48
 .kws{display:flex;flex-wrap:wrap;gap:6px}
 .kw{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:1px 11px;font-size:13.5px;font-weight:700;cursor:pointer;line-height:1.7}
 .kw:hover{background:var(--accent);color:var(--accent-ink)}
+.aqbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 18px}
+.aqtabs{display:flex;flex-wrap:wrap;gap:6px}.aqtabs button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer}.aqtabs button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.aqgrp{border-top:1px solid var(--line);padding:16px 0 8px}.aqh{margin:0 0 10px;font-size:17px;color:var(--ink)}.aqh span{display:inline-block;min-width:4.4em;margin-right:10px;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:13px}
+.aqc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px;scroll-margin:90px}.aqc.aqhit{box-shadow:0 0 0 3px var(--gold)}
+.aqq{margin:0 0 6px;font-size:15.5px;line-height:1.8;color:var(--ink)}.aqq b{color:var(--accent);margin-right:10px}
+.aqg{margin:4px 0 8px;padding-left:1.4em;color:var(--muted);font-size:14px;line-height:1.7}
+.aqc details{margin:6px 0 10px}.aqc summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:14px}
+.aqa{margin:8px 0 4px;font-weight:800;color:#C2571A;font-size:16px}.aqs{margin:4px 0;padding-left:1.6em;font-size:14px;line-height:1.75;color:var(--ink)}.aqx{margin:6px 0 0;font-size:13.5px;line-height:1.75;color:var(--muted)}
+.aqgo{border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer}
 .gloss{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
 .gloss h3{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
 .gloss dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:8px 14px;align-items:baseline}
@@ -462,7 +471,7 @@ function renderTabs(){
 /* 付録(便利ツール): 上のタブから開く */
 function showTools(){cancelAnimationFrame(S.raf);S.playing=false;S.view="tools";document.body.setAttribute("data-v","video");
   Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(x){x.setAttribute("aria-selected",x.hasAttribute("data-tools")?"true":"false");});
-  document.getElementById("app").innerHTML='<main class="wrap"><header class="mast tmast"><div><p class="eyebrow-h">大学受験 化学</p><h1>付録</h1><p class="lead">計算や構造式づくりに使える道具と、各分野のミニゲームです。</p></div></header>'+toolsHTML()+gamesHTML()+'</main>';window.scrollTo(0,0);}
+  document.getElementById("app").innerHTML='<main class="wrap"><header class="mast tmast"><div><p class="eyebrow-h">大学受験 化学</p><h1>付録</h1><p class="lead">動画の思考問題をまとめた問題集、計算や構造式づくりに使える道具、各分野のミニゲームです。</p></div></header>'+asksHTML()+toolsHTML()+gamesHTML()+'</main>';window.scrollTo(0,0);}
 function showSoon(b){cancelAnimationFrame(S.raf);S.playing=false;document.documentElement.setAttribute("data-book",b.id);document.body.setAttribute("data-v","video");
   Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(x){x.setAttribute("aria-selected",x.getAttribute("data-book")===b.id?"true":"false");});
   document.getElementById("app").innerHTML='<main class="wrap"><header class="mast"><div><p class="eyebrow-h">大学受験 化学</p><h1>'+b.name+'</h1><p class="lead">準備中です。公開までしばらくお待ちください。</p></div></header></main>';window.scrollTo(0,0);}
@@ -490,7 +499,7 @@ function kwBtn(k,withDef){
   return '<button class="kw ref" data-kwref="'+esc(k[0])+'" title="'+esc(h.def)+'(第'+h.tag+'回で説明)">#'+esc(k[0])+' ↩</button>';
 }
 /* ---- 再登場したキーワード: 字幕に、前の回(前の章を含む)で説明した言葉が出てきたら ↩ で自動的に並べる ---- */
-var KW_STOP={"問いかけ":1,"まとめ":1,"答え":1,"挑戦問題":1},KW_JP=/[\u4E00-\u9FFF\u30A0-\u30FF\u3005\u30FC]/;
+var KW_STOP={"思考問題":1,"まとめ":1,"答え":1,"挑戦問題":1},KW_JP=/[\u4E00-\u9FFF\u30A0-\u30FF\u3005\u30FC]/;
 function kwHits(txt,w){var n=0,i=txt.indexOf(w);while(i>=0){var a=txt.charAt(i-1),z=txt.charAt(i+w.length);
   if(!(KW_JP.test(w.charAt(0))&&KW_JP.test(a))&&!(KW_JP.test(w.charAt(w.length-1))&&KW_JP.test(z)))n++;i=txt.indexOf(w,i+w.length);}return n;}
 var KW_AUTO={},KW_TX={},KW_DF={},KW_NL=0;
@@ -528,7 +537,7 @@ kwGloss=function(p){
 var _ph=playerHTML;
 playerHTML=function(){
   var h=_ph();
-  if(S.ret)h=h.replace('<main class="wrap player">','<main class="wrap player"><div class="retbar"><button class="back" data-ret>↩ 「'+esc(S.ret.title)+'」の動画へ戻る</button></div>');
+  if(S.ret)h=h.replace('<main class="wrap player">','<main class="wrap player"><div class="retbar"><button class="back" data-ret>'+(S.ret.asks?'↩ 思考問題集へ戻る':'↩ 「'+esc(S.ret.title)+'」の動画へ戻る')+'</button></div>');
   return h;
 };
 document.addEventListener("click",function(e){
@@ -548,6 +557,7 @@ document.addEventListener("click",function(e){
   }
   if(t.hasAttribute("data-ret")){
     var r=S.ret;S.ret=null;if(!r)return;
+    if(r.asks){showAsks(r.asks,r.aid);return;}
     if(r.book!==BK.id)setBook(r.book);
     openPage(r.pi,false);S.t=r.t;update(true);setPlaying(true);
     e.stopPropagation();return;
@@ -1349,6 +1359,33 @@ function openGame(i){var g=GAMES[i];if(!g)return;
   GATE.book(g[0],function(){var a=typeof SHIRYO!=="undefined"&&SHIRYO[g[1]],x=a&&a.filter(function(y){return y.t===g[2];})[0];if(!x)return;
     window.__gmc();var d=document.createElement("div");d.id="chal";window.__gmo(d,x);});}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-gm]");if(t){e.stopImmediatePropagation();e.preventDefault();openGame(+t.getAttribute("data-gm"));}},true);
+/* 付録: 思考問題集 ― 各回の動画の思考問題を、問いと答えだけ集めた資料。「動画で確認」でその場面へ戻れる */
+function asksHTML(){var a=BOOKS.filter(function(b){return !b.soon;});
+  return '<section class="chap"><div><div class="roman">付録</div><h2>思考問題集</h2><p class="cnt2" style="color:var(--muted);font-size:13px">動画の思考問題を、問いと答えだけ集めました</p></div><div class="rows">'+a.map(function(b){return '<button class="row" data-asks="'+b.id+'"><span class="no tg">'+esc(b.name.replace("化学",""))+'</span><span class="tt">'+esc(b.name)+' の思考問題<small style="display:block;color:var(--muted);font-size:12px;font-weight:500">問い → 答えを見る → わからなければ動画で確認</small></span><span class="st on">ひらく</span></button>';}).join("")+'</div></section>';}
+function collectAsks(b){var out=[];(b.ch||[]).forEach(function(c){(c.pages||[]).forEach(function(p){var tag=p[0],sc=b.vid&&b.vid[tag];if(!sc)return;
+  sc.forEach(function(s,i){var L=s.asks||(s.ask?[s.ask]:[]);L.forEach(function(a,k){out.push({tag:tag,title:p[1],ch:c.title,i:i,k:k,a:a});});});});});return out;}
+function askLab(tag){return typeof tag==="number"?"第"+tag+"回":String(tag).replace(/^補/,"補足 ").replace(/^ド/,"ドリル ");}
+function showAsks(id,focus){var b=BOOKS.filter(function(x){return x.id===id;})[0];if(!b)return;
+  cancelAnimationFrame(S.raf);S.playing=false;try{audStop();}catch(e){}S.view="asks";document.body.setAttribute("data-v","video");document.documentElement.setAttribute("data-book",b.id);
+  Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(x){x.setAttribute("aria-selected",x.hasAttribute("data-tools")?"true":"false");});
+  var L=collectAsks(b),h='',last=null,n=0;
+  L.forEach(function(x){var a=x.a,key=String(x.tag);n++;
+    if(key!==last){if(last!==null)h+='</div>';h+='<div class="aqgrp"><h3 class="aqh"><span>'+esc(askLab(x.tag))+'</span>'+esc(String(x.title).replace(/\s*【[^】]*】\s*/g,""))+'</h3>';last=key;}
+    var aid='aq-'+key+'-'+x.i+'-'+x.k,q=esc(a.q).split("|").join("<br>");
+    h+='<div class="aqc" id="'+aid+'"><p class="aqq"><b>Q'+n+'</b>'+q+'</p>'+(a.g&&a.g.length?'<ul class="aqg">'+a.g.map(function(t){return '<li>'+esc(t)+'</li>';}).join("")+'</ul>':'')+
+      '<details><summary>答えを見る</summary><p class="aqa">答え:'+esc(a.ans||"")+'</p>'+(a.s&&a.s.length?'<ol class="aqs">'+a.s.map(function(t){return '<li>'+esc(t)+'</li>';}).join("")+'</ol>':'')+(a.ac?'<p class="aqx">'+esc(a.ac)+'</p>':'')+'</details>'+
+      '<button class="aqgo" data-askgo="'+b.id+'|'+key+'|'+x.i+'|'+aid+'">わからなかったら 動画で確認 ▶</button></div>';});
+  if(last!==null)h+='</div>';
+  var tabs='<div class="aqtabs">'+BOOKS.filter(function(x){return !x.soon;}).map(function(x){return '<button data-asks="'+x.id+'" aria-pressed="'+(x.id===id?"true":"false")+'">'+esc(x.name)+'</button>';}).join("")+'</div>';
+  document.getElementById("app").innerHTML='<main class="wrap"><header class="mast tmast"><div><p class="eyebrow-h">付録</p><h1>思考問題集</h1><p class="lead">'+esc(b.name)+'の動画に出てくる思考問題です('+n+'問)。まず自分で考えてから「答えを見る」で確かめましょう。わからなかったら「動画で確認」で、その場面から見直せます。</p></div></header>'+
+    '<div class="aqbar"><button class="back" data-tools>← 付録にもどる</button>'+tabs+'</div>'+(h||'<p class="lead">この本の思考問題は、まだありません。</p>')+'</main>';
+  if(focus){var el=document.getElementById(focus);if(el){el.scrollIntoView({block:"center"});var d=el.querySelector("details");if(d)d.open=true;el.classList.add("aqhit");return;}}
+  window.scrollTo(0,0);}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-asks],[data-askgo]");if(!t)return;e.stopImmediatePropagation();e.preventDefault();
+  if(t.hasAttribute("data-asks")){var id=t.getAttribute("data-asks");GATE.book(id,function(){showAsks(id);});return;}
+  var p=t.getAttribute("data-askgo").split("|"),bid=p[0],tag=p[1],si=+p[2],aid=p[3];
+  GATE.book(bid,function(){if(!BK||BK.id!==bid)setBook(bid);var idx=-1;PAGES.forEach(function(q){if(String(q.tag)===tag)idx=q.i;});if(idx<0)return;
+    S.ret={asks:bid,aid:aid,title:"思考問題集"};openPage(idx,false);var a=0,j;for(j=0;j<si&&j<S.scenes.length;j++)a+=S.scenes[j].d;S.t=a;update(true);setPlaying(true);});},true);
 /* 便利ツール: どの本の目次にも、最後の章として出す */
 function toolItem(i){var x=TOOLS[i],it={t:x.t,sub:x.sub,c:x.c};Object.defineProperty(it,"html",{get:function(){var D=window.TOOL_DOC&&TOOL_DOC[x.f];
   return '<p class="shn" style="margin-top:0">'+x.note+'</p><iframe title="'+x.t+'" '+(D?'srcdoc="'+D.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'"':'src="tools/'+x.f+'.html"')+' style="width:100%;height:520px;border:0;border-radius:12px;display:block;background:#0b1322"></iframe>';}});return it;}
