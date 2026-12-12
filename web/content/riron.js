@@ -1717,11 +1717,11 @@ function hexl6(x,y,n,r,col,t,off){var o="",i,j;for(j=0;j<2;j++)for(i=0;i<n;i++)o
 var R6=[
 {d:6,caps:[[0,"理論化学の第6回は、結晶格子の1回目です。金属結晶の、構造を考えます。"]],svg:title1("金属結晶の単位格子")},
 /* 1 結晶と単位格子 */
-{d:62,caps:[[0,"固体のうち、粒子が、規則正しく並んだものを、結晶といいます。"],[10,"結晶には、4つの種類があります。金属結晶、イオン結晶、共有結合結晶、分子結晶です。"],[28,"結晶の中で、同じ並び方が、くり返されている、最小の単位を、単位格子といいます。"],[44,"第6回では、このうち、金属原子が、規則正しく並んだ、金属結晶を、詳しく見ていきます。"]],
+{d:62,caps:[[0,"固体のうち、粒子が、規則正しく並んだものを、結晶といいます。"],[10,"結晶には、4つの種類があります。金属結晶、イオン結晶、共有結合の結晶、分子結晶です。"],[28,"結晶の中で、同じ並び方が、くり返されている、最小の単位を、単位格子といいます。"],[44,"第6回では、このうち、金属原子が、規則正しく並んだ、金属結晶を、詳しく見ていきます。"]],
  svg:function(){var o="",i,j;
   for(i=0;i<7;i++)for(j=0;j<5;j++)o+=at6(60+i*52,84+j*52,15,i<2&&j<2?OR13:BL13,.6+i*.05);
   o+=G(28,'<rect x="60" y="84" width="52" height="52" style="fill:'+OR13+';fill-opacity:.14;stroke:'+OR13+';stroke-width:3;stroke-dasharray:6 4"/>')+tc12(190,60,"同じ並びが くり返される",28.2,14,INK13)+tc12(86,320,"単位格子",30,14,OR13);
-  var T=[["金属結晶","Cu・Fe・Na",12,OR13],["イオン結晶","NaCl・CaF₂",16,BL13],["共有結合結晶","C(ダイヤモンド)・SiO₂",20,BL13],["分子結晶","CO₂(ドライアイス)・I₂",24,BL13]];
+  var T=[["金属結晶","Cu・Fe・Na",12,OR13],["イオン結晶","NaCl・CaF₂",16,BL13],["共有結合の結晶","C(ダイヤモンド)・SiO₂",20,BL13],["分子結晶","CO₂(ドライアイス)・I₂",24,BL13]];
   T.forEach(function(a,k){var y=60+k*60;o+=G(a[2],'<rect x="460" y="'+y+'" width="320" height="50" rx="12" class="card"/>')+tt(476,y+31,a[0],a[2]+.2,16,"nm","start")+tt(620,y+31,a[1],a[2]+.4,12.5,"cl","start");});
   o+=G(46,'<rect x="456" y="56" width="328" height="58" rx="14" style="fill:none;stroke:'+OR13+';stroke-width:3"/>');
   return o;}},
@@ -1820,7 +1820,7 @@ var F8=[[.25,.25,.25],[.75,.25,.25],[.25,.75,.25],[.75,.75,.25],[.25,.25,.75],[.
 function it7(L,col,r,t){return L.map(function(a){return [a[0],a[1],a[2],col,r,t];});}
 function bond7(){var B=[];IN7.forEach(function(a){FCC7.forEach(function(b){var d=Math.sqrt(Math.pow(a[0]-b[0],2)+Math.pow(a[1]-b[1],2)+Math.pow(a[2]-b[2],2));if(Math.abs(d-.433)<.01)B.push([a[0],a[1],a[2],b[0],b[1],b[2]]);});});return B;}
 var R7=[
-{d:6,caps:[[0,"理論化学の第7回は、結晶格子の2回目です。イオン結晶、共有結合結晶、分子結晶を、考えます。"]],svg:title1("イオン結晶・共有結合結晶・分子結晶")},
+{d:6,caps:[[0,"理論化学の第7回は、結晶格子の2回目です。イオン結晶、共有結合の結晶、分子結晶を、考えます。"]],svg:title1("イオン結晶・共有結合の結晶・分子結晶")},
 /* 1 イオン結晶 */
 {d:42,caps:[[0,"陽イオンと陰イオンが、静電気力で引き合う結合を、イオン結合といいます。"],[8,"イオン結合でできた結晶が、イオン結晶です。陽イオンと、陰イオンが、交互に並んでいます。"],[18,"イオン結晶は、かたいですが、強い力が加わると、割れやすい性質があります。"],[28,"また、融点が高く、固体では電気を通しませんが、液体や水溶液では、電気を通します。"]],
  svg:function(){var o="",i,j;
@@ -1888,8 +1888,8 @@ var R7=[
   o+=G(28,'<rect x="290" y="170" width="486" height="86" rx="12" class="card"/>')+tt(306,196,"Zn²⁺ :",28.2,16,"nm","start")+fe12(376,191,"","1","8",28.2,17,"var(--ink)")+tt(412,197,"× 8 +",28.4,17,"nm","start")+fe12(472,191,"","1","2",28.6,17,"var(--ink)")+tt(508,197,"× 6 = 4 個",28.8,17,"nm","start")+tt(306,236,"S²⁻ : 4 個  →  Zn²⁺ : S²⁻ = 1 : 1",32,16,"hv","start");
   o+=G(40,'<rect x="290" y="270" width="486" height="52" rx="12" style="fill:'+OR13+';fill-opacity:.14;stroke:'+OR13+';stroke-width:1.8"/>')+tt(533,305,"配位数 4 : 4",42,22,"hv");
   return o;}},
-/* 8 共有結合結晶 */
-{d:52,caps:[[0,"原子どうしが、共有結合で、次々とつながってできた結晶を、共有結合結晶といいます。"],[10,"ダイヤモンドは、炭素原子だけでできていて、1個の炭素原子が、4個の炭素原子と、つながっています。"],[22,"単位格子の炭素原子は、頂点が1個、面が3個、内部が4個で、合わせて8個です。"],[34,"二酸化ケイ素 SiO₂ では、ケイ素原子に、酸素原子が4個結合し、Si 対 O は 1 対 2 です。"],[44,"共有結合結晶は、非常にかたく、融点が高いのが、特徴です。"]],
+/* 8 共有結合の結晶 */
+{d:52,caps:[[0,"原子どうしが、共有結合で、次々とつながってできた結晶を、共有結合の結晶といいます。"],[10,"ダイヤモンドは、炭素原子だけでできていて、1個の炭素原子が、4個の炭素原子と、つながっています。"],[22,"単位格子の炭素原子は、頂点が1個、面が3個、内部が4個で、合わせて8個です。"],[34,"二酸化ケイ素 SiO₂ では、ケイ素原子に、酸素原子が4個結合し、Si 対 O は 1 対 2 です。"],[44,"共有結合の結晶は、非常にかたく、融点が高いのが、特徴です。"]],
  svg:function(){var o="",x=40,y=60,s=130;
   o+=frame7(x,y,s,.6)+cell7(x,y,s,it7(FCC7.concat(IN7),TL13,10,10),bond7(),12);
   o+=tc12(141,254,"ダイヤモンドの単位格子",1,14,INK13);
@@ -1908,13 +1908,34 @@ var R7=[
   var T=[["分子間力で 弱く 結びつく","分子どうしを引き合わせる 弱い力",8],["やわらかく、融点が低い","昇華しやすいものも多い",28],["例","CO₂(ドライアイス) , I₂(ヨウ素) , ナフタレン",30],["電気を通さない","",40]];
   T.forEach(function(a,k){var y=56+k*66;o+=G(a[2],'<rect x="320" y="'+y+'" width="456" height="56" rx="12" class="card"/>')+tt(336,y+(a[1]?26:36),a[0],a[2]+.2,16.5,"nm","start");if(a[1])o+=tt(336,y+46,a[1],a[2]+.5,12.5,"cl","start");});
   return o;}},
+/* 9-2 結晶と非晶質 */
+{d:56,caps:[[0,"結晶は、粒子が規則正しく並んだ固体です。これに対して、粒子の並びに規則性がない固体を、非晶質(アモルファス)といいます。"],[12,"二酸化ケイ素 SiO₂ で比べましょう。左の石英は、Si と O が規則正しく並んだ結晶です。右の石英ガラスは、並び方に規則性がありません。"],[28,"加熱すると、結晶は決まった温度で融解し、融点が一定です。非晶質は一定の融点を示さず、だんだんやわらかくなります。"],[44,"非晶質には、ガラスのほか、太陽電池に使うアモルファスシリコンや、アモルファス金属があります。"]],
+ svg:function(){var o="";
+  function net(x0,y0,w,h,jit,seed,t){var L=25,a=L*Math.sqrt(3),R=lcg(seed),P={},B=[],i,j,s="",q="";
+   function pt(i,j,k){var key=i+","+j+","+k;if(!P[key]){var x=x0+12+i*a+j*a/2,y=y0+12+j*1.5*L+(k?L:0);P[key]=[x+(R()-.5)*2*jit,y+(R()-.5)*2*jit,x,y];}return P[key];}
+   for(j=0;j<5;j++)for(i=-3;i<6;i++){var A=pt(i,j,0),Bp=pt(i,j,1);B.push([A,Bp]);B.push([Bp,pt(i,j+1,0)]);B.push([Bp,pt(i-1,j+1,0)]);}
+   var inn=function(p){return p[2]>x0+4&&p[2]<x0+w-4&&p[3]>y0+4&&p[3]<y0+h-4;};
+   B.forEach(function(b){if(!inn(b[0])||!inn(b[1]))return;s+='<line x1="'+b[0][0].toFixed(1)+'" y1="'+b[0][1].toFixed(1)+'" x2="'+b[1][0].toFixed(1)+'" y2="'+b[1][1].toFixed(1)+'" style="stroke:#AFC0CB;stroke-width:1.6"/>';q+='<circle cx="'+((b[0][0]+b[1][0])/2).toFixed(1)+'" cy="'+((b[0][1]+b[1][1])/2).toFixed(1)+'" r="3.6" style="fill:#E0574A;stroke:var(--ink);stroke-width:.8"/>';});
+   for(var k in P){var p=P[k];if(inn(p))q+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5.6" style="fill:#5B7FD6;stroke:var(--ink);stroke-width:1"/>';}
+   return G(t,'<rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" rx="10" style="fill:#fff;fill-opacity:.04;stroke:var(--line);stroke-width:1.4"/>'+s+q);}
+  o+=net(30,74,240,150,0,1,12)+tc12(150,64,"石英(結晶)",12.2,15,BL13)+tc12(150,244,"規則正しく並ぶ",12.6,13,INK13);
+  o+=net(296,74,240,150,8,7,16)+tc12(416,64,"石英ガラス(非晶質)",16.2,15,OR13)+tc12(416,244,"並びに規則性がない",16.6,13,INK13);
+  o+=G(12,'<circle cx="44" cy="266" r="5.6" style="fill:#5B7FD6;stroke:var(--ink);stroke-width:1"/><circle cx="96" cy="266" r="3.6" style="fill:#E0574A;stroke:var(--ink);stroke-width:.8"/>')+tc12(54,271,"Si",12,12,INK13,"start")+tc12(104,271,"O",12,12,INK13,"start");
+  /* 加熱したときの温度変化 */
+  var gx=566,gy=74,gw=200,gh=150,X=function(t){return gx+t*gw/100;},Yv=function(v){return gy+gh-v*gh/100;};
+  o+=G(28,'<path d="M'+gx+' '+gy+' V'+(gy+gh)+' H'+(gx+gw)+'" style="fill:none;stroke:var(--ink);stroke-width:2"/>')+tt(gx+2,gy-8,"温度",28,12,"nm","start")+tt(gx+gw,gy+gh+18,"加熱時間",28,12,"nm","end");
+  o+=dr15("M"+X(0)+" "+Yv(6)+" L"+X(34)+" "+Yv(52)+" L"+X(70)+" "+Yv(52)+" L"+X(96)+" "+Yv(90),29,3,BL13,3)+tc12(X(52),Yv(52)-8,"融点で一定",31,11.5,BL13);
+  o+=dr15("M"+X(0)+" "+Yv(6)+" C"+X(30)+" "+Yv(20)+" "+X(60)+" "+Yv(30)+" "+X(96)+" "+Yv(66),33,3,OR13,3)+tc12(X(60),Yv(28)+20,"一定の融点がない",35,11.5,OR13);
+  o+=G(29.4,tc12(X(97),Yv(90)-6,"結晶",29.4,12,BL13,"end"))+G(35.4,tc12(X(96),Yv(66)+18,"非晶質",35.4,12,OR13,"end"));
+  o+=pill13(60,292,680,"非晶質の例:ガラス ・ アモルファスシリコン(太陽電池) ・ アモルファス金属",44,14,OR13);
+  return o;}},
 /* 10 まとめ */
-{d:42,caps:[[0,"第7回のまとめです。"],[4,"イオン結晶は、陽イオンと陰イオンが、静電気力で結びついた結晶です。NaCl 型は、配位数が6、CsCl 型は 8、ZnS 型は 4 です。"],[16,"共有結合結晶は、原子が共有結合でつながった結晶で、ダイヤモンドや SiO₂ があります。"],[28,"分子結晶は、分子間力で集まった結晶で、ドライアイスなどがあります。"],[36,"どの結晶も、イオンや原子の数を数え、質量を体積で割って、密度を求めます。"]],
- svg:function(){var R=[["イオン結晶","配位数 NaCl型 6、CsCl型 8、ZnS型 4",4],["共有結合結晶","C(ダイヤモンド)・SiO₂ : かたい",16],["分子結晶","ドライアイス・I₂ : やわらかい",28],["密度","ρ = 単位格子の質量 ÷ 体積",36]],o="";
+{d:42,caps:[[0,"第7回のまとめです。"],[4,"イオン結晶は、陽イオンと陰イオンが、静電気力で結びついた結晶です。NaCl 型は、配位数が6、CsCl 型は 8、ZnS 型は 4 です。"],[16,"共有結合の結晶は、原子が共有結合でつながった結晶で、ダイヤモンドや SiO₂ があります。"],[28,"分子結晶は、分子間力で集まった結晶で、ドライアイスなどがあります。"],[36,"どの結晶も、イオンや原子の数を数え、質量を体積で割って、密度を求めます。"]],
+ svg:function(){var R=[["イオン結晶","配位数 NaCl型 6、CsCl型 8、ZnS型 4",4],["共有結合の結晶","C(ダイヤモンド)・SiO₂ : かたい",16],["分子結晶","ドライアイス・I₂ : やわらかい",28],["密度","ρ = 単位格子の質量 ÷ 体積",36]],o="";
   R.forEach(function(r,i){var y=44+i*62;o+=cardR(24,y,752,52,r[2])+tt(40,y+33,r[0],r[2]+.2,17,"nm","start")+tt(230,y+32,r[1],r[2]+.5,13.5,"cl","start");});
   o+=pill13(150,298,500,"数える → 質量 を 体積 で割る",36,14,OR13);return o;}}
 ];
-addHd2(R7,1,[[0,42,"イオン結晶"]]);addHd2(R7,2,[[0,56,"NaCl型の構造"]]);addHd2(R7,3,[[0,60,"単位格子のイオンの数"]]);addHd2(R7,4,[[0,48,"イオン半径と辺の長さ"]]);addHd2(R7,5,[[0,52,"密度の計算"]]);addHd2(R7,6,[[0,40,"CsCl型"]]);addHd2(R7,7,[[0,48,"ZnS型"]]);addHd2(R7,8,[[0,52,"共有結合結晶"]]);addHd2(R7,9,[[0,46,"分子結晶"]]);addHd2(R7,10,[[0,42,"まとめ"]]);
+addHd2(R7,1,[[0,42,"イオン結晶"]]);addHd2(R7,2,[[0,56,"NaCl型の構造"]]);addHd2(R7,3,[[0,60,"単位格子のイオンの数"]]);addHd2(R7,4,[[0,48,"イオン半径と辺の長さ"]]);addHd2(R7,5,[[0,52,"密度の計算"]]);addHd2(R7,6,[[0,40,"CsCl型"]]);addHd2(R7,7,[[0,48,"ZnS型"]]);addHd2(R7,8,[[0,52,"共有結合の結晶"]]);addHd2(R7,9,[[0,46,"分子結晶"]]);addHd2(R7,10,[[0,56,"結晶と非晶質"]]);addHd2(R7,11,[[0,42,"まとめ"]]);
 askAdd(R7,askT({"q": "塩化ナトリウムの単位格子(NaCl 型)の一辺は 0.56 nm である。|Na⁺ と Cl⁻ の中心間距離は? Na⁺ に最も近い Cl⁻ は何個か。", "ans": "0.28 nm・6 個", "ac": "答えは、0.28 nm、6個です。NaCl 型では、一辺の上に、Na⁺ と Cl⁻ が交互に並び、接しています。中心間距離は一辺の半分です。Na⁺ のまわりには、上下・左右・前後に Cl⁻ が6個あります。", "g": ["NaCl 型:Na⁺ と Cl⁻ が 交互に並ぶ", "一辺 a = 0.56 nm"], "s": ["辺の上で Na⁺ − Cl⁻ − Na⁺ と並ぶ", "中心間距離 = a / 2 = 0.28 nm", "上下・左右・前後に 1 個ずつ", "→ 0.28 nm ・ 配位数 6"], "think": 12}),8);
 INSX(7,R7,5,EXR(40,[[0,"イオン半径の例題です。塩化ナトリウムの単位格子の一辺は、0.56 nm です。塩化物イオンの半径を 0.17 nm とすると、ナトリウムイオンの半径は、いくらでしょうか。"],[12,"NaCl 型では、一辺の上で、陽イオンと陰イオンが、接しています。一辺の長さは、陽イオンと陰イオンの半径の和の、2倍です。"],[24,"Na⁺ の半径は、0.56 ÷ 2 − 0.17 で、0.11 nm です。"],[32,"一辺 = 2 ×(陽イオンの半径 + 陰イオンの半径)です。"]],
  "イオンの半径を求める",["NaCl の単位格子の一辺は 0.56 nm、Cl⁻ の半径は 0.17 nm である。","Na⁺ の半径は何 nm か。"],
@@ -2073,6 +2094,29 @@ var R9=[
   var C=[["純溶媒: 一定の温度で凝固","凝固の間は 温度が変わらない",.8],["凝固点降下 Δt_f","溶液の凝固点 < 純溶媒の凝固点",16],["溶液は 右下がり","溶媒だけが固まり 濃度が増す",32]];
   C.forEach(function(a,k){var y=66+k*84;o+=G(a[2],'<rect x="480" y="'+y+'" width="296" height="72" rx="12" class="card"/>')+tt(496,y+30,a[0],a[2]+.2,14.5,"nm","start")+tt(496,y+54,a[1],a[2]+.5,13,"cl","start");});
   return o;}},
+/* 3-2 冷却曲線と過冷却 */
+{d:58,caps:[[0,"冷却曲線を、もう少しくわしく見ましょう。液体を冷やすと、凝固点より低くなっても、液体のままのことがあります。これを過冷却といいます。"],[14,"過冷却の状態で凝固が始まると、凝固熱が出て、温度が一時的に上がります。純溶媒では、そのあと凝固点で一定になります。"],[28,"溶液でも過冷却が起こり、凝固が始まると温度が上がります。そのあとは溶媒だけが固まって濃度が増すので、右下がりになります。"],[42,"溶液の凝固点は、右下がりの直線を左へのばして、冷やしていく線と交わる点で読みます。過冷却がなかったとして、凝固が始まる温度です。"]],
+ svg:function(){var o="",Y=function(T){return 150-T*36;},cl=function(t){return 1.6-.107*t;},
+  ax=function(x0,t,lab){var s=G(t,'<path d="M'+x0+' 66 V272 H'+(x0+300)+'" style="fill:none;stroke:var(--ink);stroke-width:2.2"/><line x1="'+x0+'" y1="'+Y(0)+'" x2="'+(x0+300)+'" y2="'+Y(0)+'" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4"/>')+tt(x0-6,Y(0)+5,"0",t,12,"mut","end")+tt(x0+4,62,"温度",t,12.5,"nm","start")+tt(x0+300,290,"冷却時間",t,12.5,"nm","end");return s+tc12(x0+150,62,lab,t,15,lab==="純溶媒"?BL13:OR13);},
+  P=function(X,a){return "M"+a.map(function(p){return X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1);}).join(" L");};
+  var X1=function(t){return 70+t*4;},X2=function(t){return 450+t*4;};
+  /* 純溶媒 */
+  o+=ax(70,.4,"純溶媒");
+  o+=dr15(P(X1,[[0,1.6],[20,cl(20)]]),1,8,BL13)+dr15(P(X1,[[20,cl(20)],[22,0],[50,0],[70,-2.0]]),14,6,BL13);
+  o+=tc12(X1(20),Y(cl(20))+24,"過冷却",6,14,RD13)+G(6,'<path d="M'+X1(14)+' '+(Y(0)+3)+' L'+X1(19.6)+' '+(Y(cl(20))-2)+'" style="stroke:'+RD13+';stroke-width:5;stroke-linecap:round;opacity:.35"/>');
+  o+=G(15,a10(X1(26),Y(-.75),X1(22.6),Y(-.12),15,OR13,1.6))+tc12(X1(27),Y(-.85),"凝固熱で 温度が上がる",15.2,12,OR13,"start");
+  o+=tc12(X1(36),Y(0)-10,"凝固点(一定)",17,13,BL13);
+  /* 溶液 */
+  var tf=22.43,Tf=cl(tf);
+  o+=ax(450,28,"溶液");
+  o+=G(28,'<line x1="450" y1="'+Y(0)+'" x2="750" y2="'+Y(0)+'" style="stroke:'+BL13+';stroke-width:1.4;stroke-dasharray:4 4"/>')+tc12(748,Y(0)-6,"純溶媒の凝固点",28.2,11.5,BL13,"end");
+  o+=dr15(P(X2,[[0,1.6],[32,cl(32)]]),28.4,4,OR13)+dr15(P(X2,[[32,cl(32)],[34,-1.0],[60,-1.45],[72,-2.5]]),32.4,5,OR13);
+  o+=tc12(X2(32),Y(cl(32))+24,"過冷却",33,14,RD13)+tc12(X2(50),Y(-1.25)-14,"右下がり",36,13,OR13);
+  o+=G(42,'<line x1="'+X2(34)+'" y1="'+Y(-1.0)+'" x2="'+X2(tf)+'" y2="'+Y(Tf)+'" style="stroke:'+OR13+';stroke-width:2;stroke-dasharray:5 4"/>')+G(44,dotc(X2(tf),Y(Tf),6,RD13,44));
+  o+=G(44,'<line x1="'+X2(10)+'" y1="'+Y(Tf)+'" x2="'+X2(tf)+'" y2="'+Y(Tf)+'" style="stroke:'+RD13+';stroke-width:1.2;stroke-dasharray:3 3"/><path d="M'+X2(10)+' '+Y(0)+' V'+Y(Tf)+' M'+(X2(10)-5)+' '+Y(0)+' H'+(X2(10)+5)+' M'+(X2(10)-5)+' '+Y(Tf)+' H'+(X2(10)+5)+'" style="fill:none;stroke:'+RD13+';stroke-width:2"/>')+tc12(X2(10)-8,(Y(0)+Y(Tf))/2+5,"Δt_f",44.4,14,RD13,"end");
+  o+=tc12(X2(tf)-10,Y(Tf)+26,"溶液の凝固点",44.6,13,RD13,"end");
+  o+=ko(14,pill13(150,300,500,"過冷却:凝固点より下がっても 液体のまま",.8,14,OR13))+ko(28,pill13(150,300,500,"凝固が始まると 凝固熱で温度が一時的に上がる",14,14,OR13))+ko(42,pill13(150,300,500,"溶液は 溶媒だけが固まり 濃度が増すので右下がり",28,14,OR13))+pill13(110,300,580,"溶液の凝固点:右下がりの直線をのばし、冷やしていく線と交わる点",42,14,OR13);
+  return o;}},
 /* 4 質量モル濃度とΔt=Km */
 {d:52,caps:[[0,"沸点上昇と、凝固点降下の大きさは、溶液の、質量モル濃度に、比例します。"],[8,"質量モル濃度は、溶媒 1キログラムあたりに、溶けている溶質の、物質量です。単位は、mol 毎 kg です。"],[22,"溶液の体積を使わないので、温度が変わっても、値は変わりません。"],[30,"式で書くと、Δt は、K かける m。K は、溶媒で決まる定数で、モル沸点上昇、モル凝固点降下と、いいます。"],[42,"水では、沸点上昇が 0.52、凝固点降下が 1.85 です。"]],
  svg:function(){var o="";
@@ -2110,8 +2154,8 @@ var R9=[
   R.forEach(function(r,i){var y=44+i*62;o+=cardR(24,y,752,52,r[2])+tt(40,y+33,r[0],r[2]+.2,17,"nm","start")+tt(290,y+32,r[1],r[2]+.5,13.5,"cl","start");});
   o+=pill13(150,298,500,"粒子の数で決まる",32,14,OR13);return o;}}
 ];
-addHd2(R9,1,[[0,52,"蒸気圧降下"]]);addHd2(R9,2,[[0,56,"沸点上昇"]]);addHd2(R9,3,[[0,52,"凝固点降下"]]);addHd2(R9,4,[[0,52,"質量モル濃度とΔt=Km"]]);addHd2(R9,5,[[0,60,"沸点・凝固点の計算"]]);addHd2(R9,6,[[0,52,"電解質の場合"]]);addHd2(R9,7,[[0,40,"まとめ"]]);
-askAdd(R9,askT({"q": "ある非電解質 3.0 g を水 100 g に溶かすと、凝固点が 0.31 K 下がった。|この物質の分子量はいくらか。(水の K_f = 1.85 K・kg/mol)", "ans": "約 1.8×10²", "ac": "答えは、約 180 です。質量モル濃度は 0.31 割る 1.85 で 0.168 mol/kg。水 100 g には 0.0168 mol 溶けているので、3.0 g をこれで割って、約180です。", "g": ["溶質 3.0 g ・ 水 100 g", "Δt = 0.31 K ・ K_f = 1.85"], "s": ["m = Δt / K_f = 0.31 / 1.85 = 0.168 mol/kg", "溶質 = 0.168 × 0.100 = 1.68×10⁻² mol", "M = 3.0 / 1.68×10⁻² ≒ 179", "→ 約 1.8×10²"], "think": 12}),7);
+addHd2(R9,1,[[0,52,"蒸気圧降下"]]);addHd2(R9,2,[[0,56,"沸点上昇"]]);addHd2(R9,3,[[0,52,"凝固点降下"]]);addHd2(R9,4,[[0,58,"冷却曲線と過冷却"]]);addHd2(R9,5,[[0,52,"質量モル濃度とΔt=Km"]]);addHd2(R9,6,[[0,60,"沸点・凝固点の計算"]]);addHd2(R9,7,[[0,52,"電解質の場合"]]);addHd2(R9,8,[[0,40,"まとめ"]]);
+askAdd(R9,askT({"q": "ある非電解質 3.0 g を水 100 g に溶かすと、凝固点が 0.31 K 下がった。|この物質の分子量はいくらか。(水の K_f = 1.85 K・kg/mol)", "ans": "約 1.8×10²", "ac": "答えは、約 180 です。質量モル濃度は 0.31 割る 1.85 で 0.168 mol/kg。水 100 g には 0.0168 mol 溶けているので、3.0 g をこれで割って、約180です。", "g": ["溶質 3.0 g ・ 水 100 g", "Δt = 0.31 K ・ K_f = 1.85"], "s": ["m = Δt / K_f = 0.31 / 1.85 = 0.168 mol/kg", "溶質 = 0.168 × 0.100 = 1.68×10⁻² mol", "M = 3.0 / 1.68×10⁻² ≒ 179", "→ 約 1.8×10²"], "think": 12}),8);
 
 BOOKS[1].vid={1:R1,2:R2,3:R3,4:R4,5:R5,6:R6,7:R7,8:R8,9:R9,10:R10,11:R11,12:R12,13:R13,"補13":R13S,14:R14,"補14":R14S,15:R15,16:R16,17:R17,18:R18,19:R19,20:R20,21:R21};
 /* ========== 理論化学: 表示の仕上げ(小文字の添字・上付きの 0) ========== */
@@ -2196,7 +2240,7 @@ window.__em={m:"see",sid:"CuSO4",an:"Pt",ca:"Pt",q:null,ok:0,n:0,
  ans:function(side,v){if(this.q.done)return;this.q[side]=v;this.draw();},
  jd:function(){var q=this.q,r=rule(q.sid,q.an,q.ca);if(!q.a||!q.c)return;var A=this.m==="eq"?r.A.k:r.A.p,C=this.m==="eq"?r.C.k:r.C.p;q.ra=q.a===A;q.rc=q.c===C;q.done=true;this.n++;if(q.ra&&q.rc)this.ok++;this.draw();},
  btn:function(k,v,t,on){return '<button class="emb'+(on?' on':'')+'" onclick="__em.pick(\''+k+'\',\''+v+'\')">'+t+'</button>';},
- box:function(){var self=this,h='<div class="emtab">'+[["see","① 観察モード"],["pred","② 陽極・陰極をあてる"],["eq","③ ハイレベル: イオン式を選ぶ"]].map(function(t){return '<button class="emt'+(self.m===t[0]?' on':'')+'" onclick="__em.setm(\''+t[0]+'\')">'+t[1]+'</button>';}).join("")+'</div>';
+ box:function(){var self=this,h='<div class="emtab">'+[["see","① 観察モード"],["pred","② 陽極・陰極をあてる"],["eq","③ ハイレベル: イオン反応式を選ぶ"]].map(function(t){return '<button class="emt'+(self.m===t[0]?' on':'')+'" onclick="__em.setm(\''+t[0]+'\')">'+t[1]+'</button>';}).join("")+'</div>';
   if(this.m==="see"){var r0=rule(this.sid,this.an,this.ca);h+='<div class="emfig">'+fig(this.sid,this.an,this.ca)+'</div>'+eqBox(r0)+'<div class="emh">水溶液を選ぶ</div><div class="emr">'+SOL.map(function(s){return self.btn("sid",s[0],s[1],self.sid===s[0]);}).join("")+'</div>';
    h+='<div class="emh">陽極(＋)の極板</div><div class="emr">'+anOK(this.sid).map(function(e){return self.btn("an",e,EL[e][0],self.an===e);}).join("")+'</div><div class="emh">陰極(−)の極板</div><div class="emr">'+caOK(this.sid).map(function(e){return self.btn("ca",e,EL[e][0],self.ca===e);}).join("")+'</div>';
    return h;}
@@ -2210,7 +2254,7 @@ window.__em={m:"see",sid:"CuSO4",an:"Pt",ca:"Pt",q:null,ok:0,n:0,
   return h;},
  draw:function(){var e=document.getElementById("embox");if(e)e.innerHTML=this.box();}};
 var CSS='<style>.emtab{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.emt{font:inherit;font-weight:800;font-size:14px;padding:8px 14px;border-radius:99px;border:2px solid #2748C0;background:#fff;color:#2748C0;cursor:pointer}.emt.on{background:#2748C0;color:#fff}.emh{font-weight:800;font-size:14px;margin:10px 0 4px}.emr{display:flex;flex-wrap:wrap;gap:6px}.emb,.emo{font:inherit;font-size:13.5px;padding:6px 11px;border-radius:10px;border:1.5px solid #9AA6B2;background:#fff;color:#222;cursor:pointer}.emb.on,.emo.on{border-color:#E8793B;background:#FFF2E6;font-weight:800}.emo.ok{border-color:#3FA57A;background:#E4F4EC;font-weight:800}.emo.ng{border-color:#D0453A;background:#FBE6E4}.emfig{margin:12px 0 4px;padding:8px;border-radius:12px;background:#1E2430}.emlr{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}.emcol{display:flex;flex-direction:column;gap:6px}.emcol .emo{text-align:left;font-size:15px;padding:9px 12px}.emlr>div:first-child .emo.on{border-color:#E85A5A;background:#FDECEC}.emlr>div:last-child .emo.on{border-color:#2E7DC0;background:#E8F2FC}.emlr .emo.ok{border-color:#3FA57A;background:#E4F4EC;font-weight:800}.emlr .emo.ng{border-color:#D0453A;background:#FBE6E4;text-decoration:line-through}.emq{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}@media (max-width:640px){.emq{grid-template-columns:1fr}}.ema,.emc{border-radius:12px;padding:10px 12px;font-size:17px;font-weight:800}.ema{border:2px solid #E85A5A;background:rgba(232,90,90,.08)}.emc{border:2px solid #5BB8F0;background:rgba(91,184,240,.1)}.ema b,.emc b{display:block;font-size:12px;margin-bottom:2px}.ema b{color:#D0453A}.emc b{color:#2E7DC0}.ema small,.emc small{display:block;font-size:12.5px;font-weight:500;margin-top:4px;line-height:1.6}.emn{font-size:14px;margin:8px 0 0;color:#B0562C;font-weight:700}.emsc{text-align:right;font-size:14px}.emqq{font-size:20px;font-weight:800;text-align:center;padding:12px;border-radius:12px;border:2px solid #2748C0;background:rgba(39,72,192,.06);margin:4px 0}.emqq small{display:block;font-size:13px;font-weight:600;margin-top:4px}.emgo{text-align:center;margin-top:12px}.emj{font:inherit;font-weight:800;font-size:16px;padding:9px 26px;border-radius:99px;border:0;background:#2748C0;color:#fff;cursor:pointer}.emj:disabled{opacity:.4}.emres{text-align:center;font-size:20px;font-weight:800;color:#D0601E;margin-top:12px}.emres.p{color:#2E8B57}</style>';
-function emHtml(){__em.m="see";return CSS+'<p class="shn" style="margin-top:0">① 水溶液と極板を選ぶと、電気分解のようすが見られる。② 出てきた水溶液で、陽極・陰極に何ができるかをあてる。③ ハイレベル: 陽極・陰極で起こる反応をイオン式で選ぶ。</p><div id="embox">'+__em.box()+'</div>';}
+function emHtml(){__em.m="see";return CSS+'<p class="shn" style="margin-top:0">① 水溶液と極板を選ぶと、電気分解のようすが見られる。② 出てきた水溶液で、陽極・陰極に何ができるかをあてる。③ ハイレベル: 陽極・陰極で起こる反応をイオン反応式で選ぶ。</p><div id="embox">'+__em.box()+'</div>';}
 var x={t:"★電気分解マスター★",sub:"ミニゲーム ・ 第13・14回",c:"#2748C0"};Object.defineProperty(x,"html",{get:emHtml,enumerable:true});
 (SH["物質の変化とエネルギー"]=SH["物質の変化とエネルギー"]||[]).push(x);
 })();
