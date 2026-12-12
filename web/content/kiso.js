@@ -4657,8 +4657,13 @@ function slParts(s){
  return res.some(function(q){return typeof q!=="string";})?res:null;}
 var MWC=null;function mw12(s,sz,wt){s=String(s);try{if(!MWC)MWC=document.createElement("canvas").getContext("2d");MWC.font=(wt||700)+" "+sz+'px "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif';var w=MWC.measureText(s).width;if(w>0)return w;}catch(e){}return wl12(s,sz);}
 var tt_0=tt;
-tt=function(x,y,s,d,sz,cls,an){if(typeof s!=="string"||(s.indexOf("÷")<0&&s.indexOf("/")<0)||s.length>70||s.indexOf("<")>=0)return tt_0(x,y,s,d,sz,cls,an);
- var P=s.indexOf("/")>=0?slParts(s):dvParts(s);if(!P)return tt_0(x,y,s,d,sz,cls,an);sz=sz||22;cls=cls||"nm";var f=sz*.86,W=0,ws=[],o="",col=cls==="hv"?"var(--accent)":"var(--ink)",cy=y-sz*.34;
+/* ½ などの分数の文字も、上下に分けた分数にする */
+var VFR={"½":["1","2"],"⅓":["1","3"],"⅔":["2","3"],"¼":["1","4"],"¾":["3","4"],"⅕":["1","5"],"⅙":["1","6"],"⅛":["1","8"]},VFRX=/[½⅓⅔¼¾⅕⅙⅛]/;
+function vfx(P){var o=[];P.forEach(function(q){if(typeof q!=="string"||!VFRX.test(q)){o.push(q);return;}q.split(/([½⅓⅔¼¾⅕⅙⅛])/).forEach(function(c){if(!c)return;if(VFR[c])o.push(VFR[c].slice());else o.push(c);});});return o;}
+function frParts(s){if(typeof s!=="string")return null;var P=null;if(s.indexOf("/")>=0)P=slParts(s);else if(s.indexOf("÷")>=0)P=dvParts(s);P=vfx(P||[s]);return P.some(function(q){return typeof q!=="string";})?P:null;}
+try{window.__frParts=frParts;}catch(e){}
+tt=function(x,y,s,d,sz,cls,an){if(typeof s!=="string"||(s.indexOf("÷")<0&&s.indexOf("/")<0&&!VFRX.test(s))||s.length>70||s.indexOf("<")>=0)return tt_0(x,y,s,d,sz,cls,an);
+ var P=frParts(s);if(!P)return tt_0(x,y,s,d,sz,cls,an);sz=sz||22;cls=cls||"nm";var f=sz*.86,W=0,ws=[],o="",col=cls==="hv"?"var(--accent)":"var(--ink)",cy=y-sz*.34;
  var wt=cls==="cl"?500:700;var sp=sz*.28;P.forEach(function(q){var w=typeof q==="string"?mw12(q.trim(),sz,wt)+(/^\s/.test(q)?sp:0)+(/\s$/.test(q)?sp:0):Math.max(mw12(q[0],f,wt),mw12(q[1],f,wt))+6;ws.push(w);W+=w+3;});W-=3;
  var X=an==="start"||an===false?x:an==="end"?x-W:x-W/2;
  P.forEach(function(q,i){if(typeof q==="string"){if(q.trim())o+=tt_0(X+(/^\s/.test(q)?sp:0),y,q.trim(),d,sz,cls,"start");}else{var c=X+ws[i]/2;o+=G(d,'<line x1="'+X.toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+(X+ws[i]).toFixed(1)+'" y2="'+cy.toFixed(1)+'" style="stroke:'+col+';stroke-width:1.5" data-dv="1"/>')+tt_0(c,cy-3.5,q[0],d,f,cls)+tt_0(c,cy+f*.92,q[1],d,f,cls);}X+=ws[i]+3;});return o;};
@@ -5528,6 +5533,8 @@ askAdd(L14,askT({"q": "0.010 mol/L の酢酸の電離度は 0.010 である。�
 /* ========== 補14 pH に log を使う理由 / 補14-2 カルボン酸が酸としてはたらくしくみ ========== */
 function tx14(x,y,lab,col,sz,anc){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(anc||"middle")+'" style="font:700 '+(sz||20)+'px var(--sans);fill:'+(col||"var(--ink)")+'">'+lab+'</text>';}
 function bn14(x1,y1,x2,y2,w,col){return '<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" style="stroke:'+(col||"var(--ink)")+';stroke-width:'+(w||2.4)+';stroke-linecap:round;fill:none"/>';}
+/* 部分電荷 −1/2(分数の形) */
+function hf14(x,y){return tx14(x,y-3,"−",BL13,14,"start")+'<path d="M'+(x+11)+' '+(y-8)+' H'+(x+21)+'" style="stroke:'+BL13+';stroke-width:1.4"/>'+tx14(x+16,y-11,"1",BL13,11)+tx14(x+16,y+3,"2",BL13,11);}
 /* 酢酸の構造式 mode0:そのまま 1:酢酸イオン+H⁺ 2:酢酸イオン(電荷が広がる)+H⁺ */
 function ac14(x,y,mode){var o="";
   o+=bn14(x+24,y,x+46,y)+bn14(x+74,y,x+108,y)+bn14(x+56,y-12,x+56,y-30)+bn14(x+64,y-12,x+64,y-30);
@@ -5535,7 +5542,7 @@ function ac14(x,y,mode){var o="";
   if(mode===0)o+=bn14(x+132,y,x+156,y)+tx14(x+168,y+7,"H");
   else{o+=c14(x+205,y,13,"H⁺",HP14,10);
     if(mode===1)o+=tx14(x+138,y-10,"−",BL13,22);
-    else o+=tx14(x+82,y-40,"−½",BL13,13,"start")+tx14(x+136,y-8,"−½",BL13,13,"start");}
+    else o+=hf14(x+82,y-40)+hf14(x+136,y-8);}
   return o;}
 function eth14(x,y){return bn14(x+24,y,x+48,y)+bn14(x+92,y,x+114,y)+bn14(x+128,y,x+150,y)+tx14(x,y+7,"CH₃")+tx14(x+70,y+7,"CH₂")+tx14(x+120,y+7,"O")+tx14(x+162,y+7,"H");}
 var L14S=[
@@ -8931,6 +8938,12 @@ window.__CHX={st:st,C:C,W_:W_,fzz:fzz,GV:GV,GP:GP,GM:GM,GW:GW,RC:RC,TX:TX,CI:CI,
 
 
 
+
+
+
+
+
+
 /* ========== 第20回 身近な化学(合金と高分子) ========== */
 var CN19={C:"#9AA0A6",O:"#F0875A",H:"#F4F4F0"};
 function at19(x,y,lab,t,r,col){r=r||10;col=col||CN19[lab]||"#fff";return G(t,'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+col+';stroke:var(--ink);stroke-width:1.4"/><text x="'+x+'" y="'+(y+r*.38)+'" text-anchor="middle" style="font:700 '+Math.round(r*1.1)+'px var(--sans);fill:var(--ink)">'+lab+'</text>');}
@@ -10388,6 +10401,10 @@ BOOKS[0].kz={"1":{t:"物質の分類",p:10,c:4,k:"",f:""},"w1":{t:"物質の分�
 
 
 
+
+
+
+
 /*K15D*/
 /* ========== 第15回 ドリル 中和滴定の計算(価数 × 濃度 × 体積) ========== */
 var D15A="#D0453A",D15B="#3F7FD0";
@@ -10462,6 +10479,9 @@ SH["物質の変化"]=(SH["物質の変化"]||[]).concat([it]);
 /*KBATEND*/
 BOOKS[0].vid={1:L1,2:L2,"補2":L2S,3:L3,"補3":L3S,4:L4,5:L5,"補5":L5S,6:L6,"ド6":L6D,"基6":L6B,"発6":L6A,7:L7,"補7":L7S,8:L8,"補8":L8S,"補8-2":L8S2,9:L9,"補9":L9S,10:L10,"補10":L10S,"補10-2":L10S2,11:L11,"補11":L11S,12:L12,"補12":L12S,"補12-2":L12S2,13:L13,"補13":L13S,14:L14,"補14":L14S,"補14-2":L14S2,15:L15,"ド15":L15DR,"補15":L15S,"補15-2":L15S2,"補15-3":L15S3,16:L16,17:L17,"補16":L16S,"補16-2":L16S2,"補17":L17S,18:L18,19:L19,20:L20,21:L21};
 window.__EV=function(x){return eval(x);};
+
+
+
 
 
 
