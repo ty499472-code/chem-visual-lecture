@@ -50,7 +50,7 @@ function CUT(cx,cy,e,t,L){var a=OV[e],b=OV[(e+1)%8],mx=cx+(a[0]+b[0])/2*L,my=cy+
 
 var EZH='<svg viewBox="0 0 620 400" style="display:block;width:100%;max-width:620px;margin:12px auto;background:#FFFFFF;border-radius:10px">'+ezCool({x0:62,y0:16,w:540,h:328,fs:12,lw:1.8},null).s+'</svg>'+
   '<p style="text-align:center;margin:0 0 6px;font-size:14px;font-weight:700">図 溶媒と溶液 A〜C の冷却曲線</p>';
-var EZST='<svg viewBox="0 0 300 200" style="display:block;width:100%;max-width:300px;margin:8px auto;--t:99s;background:#0F1B33;border-radius:14px">'+OCT(150,100,[],{0:"OH",4:"OH"},0,40,{fs:19})+'</svg>';
+var EZST='<svg viewBox="0 0 300 200" style="display:block;width:100%;max-width:300px;margin:8px auto;--t:99s;--ink:#E8EEF5;--muted:#A7B6CC;--line:#3A4A66;background:#0F1B33;border-radius:14px">'+OCT(150,100,[],{0:"OH",4:"OH"},0,40,{fs:19})+'</svg>';
 
 window.EZ_DATA=window.EZ_DATA||{};
 window.EZ_DATA.ez1={t:"問題(実験 1〜5 と冷却曲線)",

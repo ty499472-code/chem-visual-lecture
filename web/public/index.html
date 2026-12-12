@@ -1469,7 +1469,11 @@ var EZ_META=[
  {id:"ez1",no:"01",book:"yuki",title:"冷却曲線から突き止める 環状アルコールの構造",
   lead:"凝固点降下で分子量を出し、元素分析・アルコールの反応・二重結合の酸化開裂で構造を決める。理論と有機をまたぐ 7 問。",
   tags:["冷却曲線","凝固点降下","元素分析","アルコール","酸化開裂"],
-  req:[["riron",9],["yuki",3],["yuki",5],["yuki",7],["yuki",24]]}
+  req:[["riron",9],["yuki",3],["yuki",5],["yuki",7],["yuki",24]]},
+ {id:"ez2",no:"02",book:"riron",title:"上は 47 ℃、下は −13 ℃ ― 温度のちがう容器と水の蒸気圧",
+  lead:"加熱・冷却・圧縮、そして上下で温度のちがう容器。窒素と水蒸気の分圧を、操作ごとに見きわめる 5 問。",
+  tags:["分圧","飽和蒸気圧","昇華圧","状態方程式"],
+  req:[["riron",1],["riron",2],["riron",3],["riron",5]]}
 ];
 var WT={},WT_KEY="chem-watch",WT_HOOK=null;try{WT=JSON.parse(localStorage.getItem(WT_KEY)||"{}");}catch(er){WT={};}
 function wtSave(){try{localStorage.setItem(WT_KEY,JSON.stringify(WT));}catch(er){}if(WT_HOOK){try{WT_HOOK(WT);}catch(er){}}}
@@ -1527,7 +1531,7 @@ function ezCard(m){var n=ezDone(m),N=m.req.length,op=n>=N;
 function showEZ(){cancelAnimationFrame(S.raf);S.playing=false;if(typeof audStop==="function")audStop();S.view="ez";document.body.setAttribute("data-v","video");
   Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(x){x.setAttribute("aria-selected",x.hasAttribute("data-ez")?"true":"false");});
   var op=EZ_META.filter(ezOpen).length,nw=Object.keys(WT).filter(function(k){return k.indexOf(":")>0;}).length;
-  document.getElementById("app").innerHTML='<main class="wrap"><header class="ezhero"><div class="ezk">UNLOCK BY WATCHING</div><h1>EXTREME ZONE</h1><p>分野をまたいでつながる、入試の融合問題です。それぞれの問題に関係する 5 本の動画を最後まで見ると、挑戦できるようになります。</p><div class="ezst"><span>視聴ずみ '+nw+' 本</span><span>解放 '+op+' / '+EZ_META.length+' 問</span></div></header>'+EZ_META.map(ezCard).join("")+'</main>';window.scrollTo(0,0);}
+  document.getElementById("app").innerHTML='<main class="wrap"><header class="ezhero"><div class="ezk">UNLOCK BY WATCHING</div><h1>EXTREME ZONE</h1><p>分野をまたいでつながる、入試の融合問題です。それぞれの問題に関係する動画をすべて最後まで見ると、挑戦できるようになります。</p><div class="ezst"><span>視聴ずみ '+nw+' 本</span><span>解放 '+op+' / '+EZ_META.length+' 問</span></div></header>'+EZ_META.map(ezCard).join("")+'</main>';window.scrollTo(0,0);}
 function ezToast(m){var o=document.getElementById("ezToast");if(o)o.remove();
   var d=document.createElement("div");d.id="ezToast";d.innerHTML='<div><b>UNLOCKED</b><span>EXTREME '+m.no+'「'+esc(m.title)+'」が解放されました</span></div><button data-ez>挑戦しに行く</button>';
   document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.remove();},9000);}
