@@ -876,9 +876,12 @@ if(tw&&!tw.querySelector(".homebtn"))tw.insertAdjacentHTML("beforeend",'<button 
 })();
 var _sc0=showCover;
 showCover=function(){document.body.setAttribute("data-v","video");_sc0();};
+/* ホームの画像: ページを開くたびに、ランダムに 1 枚を選ぶ(画像を増やすときは HERO_ALT に足す) */
+var HERO_ALT=["themes/hero2.jpg"],HERO_PICK=Math.floor(Math.random()*(1+HERO_ALT.length));
+function heroImg(){return HERO_PICK?'<img alt="" src="'+HERO_ALT[HERO_PICK-1]+'">':HERO_SVG;}
 function showHome(){
   cancelAnimationFrame(S.raf);S.playing=false;S.view="home";document.body.setAttribute("data-v","home");document.documentElement.removeAttribute("data-book");
-  $("#app").innerHTML='<main class="wrap"><section class="hero">'+HERO_SVG+'<h1 class="logo">化学 ビジュアル講義</h1></section>'+
+  $("#app").innerHTML='<main class="wrap"><section class="hero">'+heroImg()+'<h1 class="logo">化学 ビジュアル講義</h1></section>'+
    '<section class="news" id="news" style="display:none"></section>'+'<div class="pearls"><button class="pearl" data-go="video"><span>動画学習</span></button><button class="pearl" data-go="kyozai"><span>教材</span></button></div></main>';
   window.scrollTo(0,0);
   try{GATE.news(function(items){var n=document.getElementById("news");if(!n||S.view!=="home")return;
