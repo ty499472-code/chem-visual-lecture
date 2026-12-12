@@ -1433,6 +1433,8 @@ window.ezSync=function(db,path,email){
 ".ezc .ezno{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.18em;padding:4px 12px;border-radius:99px;background:linear-gradient(100deg,#5B2BE0,#D6246E);color:#FFFFFF}"+
 ".ezc h2{margin:10px 0 6px;font-size:20px;line-height:1.5}.ezc .ezl{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--muted)}"+
 ".ezc .eztg{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.ezc .eztg span{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;border:1.4px solid #7B5CC4;color:#5B3FA8}"+
+".ezc .ezd summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:6px 0}.ezc .ezd summary::-webkit-details-marker{display:none}.ezc .ezd summary .ezbar{flex:1;margin:0}"+
+".ezc .ezsw{flex:none;font-size:12.5px;font-weight:800;padding:4px 12px;border-radius:99px;border:1.5px solid #7B5CC4;color:#5B3FA8;white-space:nowrap}.ezc .ezsw:after{content:' ▼';font-size:10px}.ezc .ezd[open] .ezsw:after{content:' ▲'}.ezc .ezd summary:hover .ezsw{background:#7B5CC4;color:#FFFFFF}"+
 ".ezc .ezbar{display:flex;align-items:center;gap:10px;margin:4px 0 10px;font-size:13px;font-weight:800;color:var(--ink)}.ezc .ezbar i{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden;position:relative}.ezc .ezbar i b{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#5B2BE0,#D6246E)}"+
 ".ezc .ezr{display:grid;grid-template-columns:28px auto 1fr auto;gap:10px;align-items:center;padding:8px 6px;border-top:1px dashed var(--line);font-size:14px}"+
 ".ezc .ezr .ok{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;border:2px solid var(--line);color:var(--muted)}.ezc .ezr.done .ok{background:#1E9E5A;border-color:#1E9E5A;color:#FFFFFF}"+
@@ -1450,13 +1452,13 @@ document.head.appendChild(st);})();
 function ezCard(m){var n=ezDone(m),N=m.req.length,op=n>=N;
   return '<section class="ezc'+(op?' open':'')+'"><span class="ezno">EXTREME '+m.no+'</span><h2>'+esc(m.title)+'</h2><p class="ezl">'+esc(m.lead)+'</p>'+
    '<div class="eztg">'+m.tags.map(function(t){return '<span>#'+esc(t)+'</span>';}).join("")+'</div>'+
-   '<div class="ezbar">'+(op?'解放ずみ':'解放まで')+'<i><b style="width:'+(n/N*100)+'%"></b></i>'+n+' / '+N+' 本</div>'+
-   m.req.map(function(r){var d=!!WT[r[0]+":"+r[1]],b=ezBook(r[0]);return '<div class="ezr'+(d?' done':'')+'"><span class="ok">'+(d?'✓':'')+'</span><span class="bk">'+esc(b?b.name:r[0])+'</span><span class="tl">'+(typeof r[1]==="number"?'第'+r[1]+'回 ':'')+esc(ezTitle(r[0],r[1]))+'</span><button data-ezgo="'+r[0]+'|'+r[1]+'">'+(d?'もう一度 ▶':'見る ▶')+'</button></div>';}).join("")+
-   (op?'<button class="ezgo" data-ezplay="'+m.id+'">挑戦する ▶</button>':'<div class="ezlock">🔒 上の '+N+' 本の動画を最後まで見ると、解放されます</div>')+'</section>';}
+   '<details class="ezd"><summary><span class="ezbar">'+(op?'解放ずみ':'解放まで')+'<i><b style="width:'+(n/N*100)+'%"></b></i>'+n+' / '+N+' 本</span><span class="ezsw">関係する動画</span></summary>'+
+   m.req.map(function(r){var d=!!WT[r[0]+":"+r[1]],b=ezBook(r[0]);return '<div class="ezr'+(d?' done':'')+'"><span class="ok">'+(d?'✓':'')+'</span><span class="bk">'+esc(b?b.name:r[0])+'</span><span class="tl">'+(typeof r[1]==="number"?'第'+r[1]+'回 ':'')+esc(ezTitle(r[0],r[1]))+'</span><button data-ezgo="'+r[0]+'|'+r[1]+'">'+(d?'もう一度 ▶':'見る ▶')+'</button></div>';}).join("")+'</details>'+
+   (op?'<button class="ezgo" data-ezplay="'+m.id+'">挑戦する ▶</button>':'<div class="ezlock">🔒 関係する '+N+' 本の動画を最後まで見ると、解放されます</div>')+'</section>';}
 function showEZ(){cancelAnimationFrame(S.raf);S.playing=false;if(typeof audStop==="function")audStop();S.view="ez";document.body.setAttribute("data-v","video");
   Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(x){x.setAttribute("aria-selected",x.hasAttribute("data-ez")?"true":"false");});
   var op=EZ_META.filter(ezOpen).length,nw=Object.keys(WT).filter(function(k){return k.indexOf(":")>0;}).length;
-  document.getElementById("app").innerHTML='<main class="wrap"><header class="ezhero"><div class="ezk">UNLOCK BY WATCHING</div><h1>EXTREME ZONE</h1><p>分野の壁をこえて、いくつもの単元を 1 本につないだ最難関の融合問題です。それぞれの問題に関係する 5 本の動画を最後まで見ると、挑戦できるようになります。</p><div class="ezst"><span>視聴ずみ '+nw+' 本</span><span>解放 '+op+' / '+EZ_META.length+' 問</span></div></header>'+EZ_META.map(ezCard).join("")+'</main>';window.scrollTo(0,0);}
+  document.getElementById("app").innerHTML='<main class="wrap"><header class="ezhero"><div class="ezk">UNLOCK BY WATCHING</div><h1>EXTREME ZONE</h1><p>分野をまたいでつながる、入試の融合問題です。それぞれの問題に関係する 5 本の動画を最後まで見ると、挑戦できるようになります。</p><div class="ezst"><span>視聴ずみ '+nw+' 本</span><span>解放 '+op+' / '+EZ_META.length+' 問</span></div></header>'+EZ_META.map(ezCard).join("")+'</main>';window.scrollTo(0,0);}
 function ezToast(m){var o=document.getElementById("ezToast");if(o)o.remove();
   var d=document.createElement("div");d.id="ezToast";d.innerHTML='<div><b>UNLOCKED</b><span>EXTREME '+m.no+'「'+esc(m.title)+'」が解放されました</span></div><button data-ez>挑戦しに行く</button>';
   document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.remove();},9000);}
