@@ -1397,6 +1397,11 @@ SH["天然高分子"]=(SH["天然高分子"]||[]).concat([it]);})();
 
 
 
+
+
+
+
+
 /*CHVIDB*/
 (function(){var X=window.__CHX;if(!X)return;var st=X.st,C=X.C,W_=X.W_,fzz=X.fzz,GV=X.GV,GP=X.GP,GM=X.GM,GW=X.GW,RC=X.RC,TX=X.TX,CI=X.CI,LN=X.LN,AR=X.AR,BX=X.BX,BK=X.BK,GRID=X.GRID,DOTS=X.DOTS,STK=X.STK,HB=X.HB,NB=X.NB,XX=X.XX,OK=X.OK,SC=X.SC,FG=X.FG,FGS=X.FGS,HC=X.HC,HALF=X.HALF,DECAY=X.DECAY,MARK=X.MARK,FILM=X.FILM,PHS=X.PHS,IONS=X.IONS,CELL=X.CELL,FLOW=X.FLOW,FL=X.FL,BOHR=X.BOHR,PR=X.PR,AT=X.AT,BD=X.BD,MOL=X.MOL,MX=X.MX,MN=X.MN,PM=X.PM,EL=X.EL,TSET=X.TSET,TCV=X.TCV,BARS=X.BARS,HLR=X.HLR,DT=X.DT,CUBE=X.CUBE,CORN=X.CORN,FACE=X.FACE,EDGE=X.EDGE,PTS=X.PTS,CHP=X.CHP,HCV=X.HCV;
 /* ===== 有機化学 挑戦問題(第1〜24回)キーは "yuki:回" ===== */
@@ -1885,30 +1890,34 @@ CHAL["yuki:24"]=[
    window.EZ_DATA[id] = {t,q,sub,hints,ans,sol,vid}  ― 表示は index.html の EXTREME ZONE 画面 */
 (function(){
 /* ---- 冷却曲線(溶媒・溶液 A〜C)。sc:{x0,y0,w,h} の枠に描く。anim=null なら静止画 ---- */
-var EZT0=0,EZT1=170,EZY0=-5,EZY1=14,EZTF=[6,4,2,0],EZTC=120*Math.log(21/14),EZS=0.03;
-function ezT(t,k){/* k=0 溶媒, 1〜3 溶液 A〜C。凝固点を横切るのは t = EZTC、80 秒まで過冷却 */
-  var d=k*2,Tf=EZTF[k];
-  if(t<=80)return -8+21*Math.exp(-t/120)-d;
-  var lo=-8+21*Math.exp(-80/120)-d,line=k?Tf-EZS*(t-EZTC):Tf;
-  if(t<=87)return lo+(line-lo)*Math.sin((t-80)/7*Math.PI/2);
-  if(!k&&t>152)return Tf-(t-152)*0.3;
+var EZT0=0,EZT1=170,EZY0=-5,EZY1=14,EZTF=[6,4,2,0],EZS=0.03,EZTB=-14,EZTAU=90,EZT00=[14,13,12,11],EZSC=14,EZJ=1.5;
+/* 冷却曲線のモデル: 液体はニュートン冷却 T = Tb + (T0 − Tb)e^(−t/τ)。凝固点を横切った後 EZSC 秒だけ過冷却し、
+   凝固が始まると約 1.5 秒で急に上がる。溶媒は凝固点で一定(凝固がすべて終わると固体がまた冷える)。
+   溶液は、凝固が進む直線 T = Tf − s(t − tc) に乗る。この直線を左へ延ばすと、冷却曲線と (tc, Tf) で交わる */
+var EZTCK=EZTF.map(function(f,k){return EZTAU*Math.log((EZT00[k]-EZTB)/(f-EZTB));}),EZTC=EZTCK[1];
+function ezL(t,k){return EZTB+(EZT00[k]-EZTB)*Math.exp(-t/EZTAU);}
+function ezT(t,k){var Tf=EZTF[k],tc=EZTCK[k],tj=tc+EZSC;
+  if(t<=tj)return ezL(t,k);
+  var lo=ezL(tj,k),line=k?Tf-EZS*(t-tc):Tf;
+  if(t<=tj+EZJ){var u=(t-tj)/EZJ;return lo+(line-lo)*(1-Math.pow(1-u,3));}
+  if(!k&&t>150)return EZTB+(Tf-EZTB)*Math.exp(-(t-150)/38);
   return line;}
-function ezPath(k,X,Y,t1){var s="",t;t1=t1||165;for(t=0;t<=t1;t+=1)s+=(t?" L":"M")+X(t).toFixed(1)+" "+Y(ezT(t,k)).toFixed(1);return s;}
-function ezSeg(k,X,Y,a,b){var s='',t;for(t=a;t<=b;t++)s+=(t>a?' L':'M')+X(t).toFixed(1)+' '+Y(ezT(t,k)).toFixed(1);return s;}
+function ezPath(k,X,Y,t1){var s="",t;t1=t1||166;for(t=0;t<=t1;t+=0.5)s+=(t?" L":"M")+X(t).toFixed(1)+" "+Y(ezT(t,k)).toFixed(1);return s;}
+function ezSeg(k,X,Y,a,b){var s='',t;for(t=a;t<=b;t+=0.5)s+=(t>a?' L':'M')+X(t).toFixed(1)+' '+Y(ezT(t,k)).toFixed(1);return s;}
 function ezCool(g,anim){
-  var x0=g.x0,y0=g.y0,w=g.w,h=g.h,X=function(t){return x0+(t-EZT0)*w/(EZT1-EZT0);},Y=function(v){return y0+h-(v-EZY0)*h/(EZY1-EZY0);},o="",t,v,fs=g.fs||11;
+  var T1=g.t1||EZT1,V0=g.v0!=null?g.v0:EZY0,x0=g.x0,y0=g.y0,w=g.w,h=g.h,X=function(t){return x0+(t-EZT0)*w/(T1-EZT0);},Y=function(v){return y0+h-(v-V0)*h/(EZY1-V0);},o="",t,v,fs=g.fs||11;
   var gr="",GC=g.vid?"rgba(190,205,225,.22)":"#C9D3DA";
-  for(t=0;t<=EZT1;t+=10)gr+='<line x1="'+X(t)+'" y1="'+y0+'" x2="'+X(t)+'" y2="'+(y0+h)+'" style="stroke:'+GC+';stroke-width:'+(t%50?0.6:1.1)+'"/>';
-  for(v=EZY0;v<=EZY1;v++)gr+='<line x1="'+x0+'" y1="'+Y(v)+'" x2="'+(x0+w)+'" y2="'+Y(v)+'" style="stroke:'+GC+';stroke-width:'+(v%5?0.6:1.1)+'"/>';
+  for(t=0;t<=T1;t+=10)gr+='<line x1="'+X(t)+'" y1="'+y0+'" x2="'+X(t)+'" y2="'+(y0+h)+'" style="stroke:'+GC+';stroke-width:'+(t%50?0.6:1.1)+'"/>';
+  for(v=V0;v<=EZY1;v++)gr+='<line x1="'+x0+'" y1="'+Y(v)+'" x2="'+(x0+w)+'" y2="'+Y(v)+'" style="stroke:'+GC+';stroke-width:'+(v%5?0.6:1.1)+'"/>';
   gr+='<rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" style="fill:none;stroke:'+(g.vid?'var(--ink)':'#33424A')+';stroke-width:1.4"/>';
-  for(t=0;t<=EZT1;t+=20)gr+='<text x="'+X(t)+'" y="'+(y0+h+fs+3)+'" text-anchor="middle" style="font:500 '+fs+'px var(--sans);fill:var(--ink)">'+t+'</text>';
-  for(v=EZY0+1;v<=EZY1;v+=2)gr+='<text x="'+(x0-5)+'" y="'+(Y(v)+fs*.35)+'" text-anchor="end" style="font:500 '+fs+'px var(--sans);fill:var(--ink)">'+v+'</text>';
+  for(t=0;t<=T1;t+=20)gr+='<text x="'+X(t)+'" y="'+(y0+h+fs+3)+'" text-anchor="middle" style="font:500 '+fs+'px var(--sans);fill:var(--ink)">'+t+'</text>';
+  for(v=V0+(V0%2===0?0:1);v<=EZY1;v+=2)gr+='<text x="'+(x0-5)+'" y="'+(Y(v)+fs*.35)+'" text-anchor="end" style="font:500 '+fs+'px var(--sans);fill:var(--ink)">'+v+'</text>';
   gr+='<text x="'+(x0+w/2)+'" y="'+(y0+h+fs*2+8)+'" text-anchor="middle" style="font:600 '+fs+'px var(--sans);fill:var(--ink)">時間 [秒]</text>';
   gr+='<text x="'+(x0-fs*2.6)+'" y="'+(y0+h/2)+'" text-anchor="middle" transform="rotate(-90 '+(x0-fs*2.6)+' '+(y0+h/2)+')" style="font:600 '+fs+'px var(--sans);fill:var(--ink)">温度 [℃]</text>';
   var cols=[g.vid?"var(--ink)":"#33424A","#D0453A","#3F7FD0","#2E9E8F"],nm=["溶媒","溶液 A","溶液 B","溶液 C"],k,cv="";
   for(k=0;k<4;k++){if(g.only&&g.only.indexOf(k)<0)continue;
-    var p='<path d="'+ezPath(k,X,Y)+'"'+(anim?' pathLength="1" class="ezdr"':'')+' style="'+(anim?'--d:'+anim[k]+'s;':'')+'fill:none;stroke:'+(g.mono?'#22313A':cols[k])+';stroke-width:'+(g.lw||2)+';stroke-linejoin:round"/>';
-    var lb='<text x="'+X(k?150:133)+'" y="'+(Y(ezT(k?150:133,k))-6)+'" text-anchor="middle" style="font:700 '+fs+'px var(--sans);fill:'+(g.mono?'#22313A':cols[k])+'">'+nm[k]+'</text>';
+    var p='<path d="'+ezPath(k,X,Y,T1<EZT1?T1:0)+'"'+(anim?' pathLength="1" class="ezdr"':'')+' style="'+(anim?'--d:'+anim[k]+'s;':'')+'fill:none;stroke:'+(g.mono?'#22313A':cols[k])+';stroke-width:'+(g.lw||2)+';stroke-linejoin:round"/>';
+    var lt=T1<EZT1?(k?T1-8:T1-24):(k?150:133);var lb='<text x="'+X(lt)+'" y="'+(Y(ezT(lt,k))-6)+'" text-anchor="middle" style="font:700 '+fs+'px var(--sans);fill:'+(g.mono?'#22313A':cols[k])+'">'+nm[k]+'</text>';
     cv+=anim?p+G(anim[k]+1.4,lb):p+lb;}
   var lg='<rect x="'+X(62)+'" y="'+(Y(13.6))+'" width="'+(X(168)-X(62))+'" height="'+(fs*3.9)+'" style="fill:#FFFFFF;stroke:#33424A;stroke-width:1"/>'+
    ['溶液 A:尿素 0.24 g + 溶媒 10.0 g','溶液 B:尿素 0.48 g + 溶媒 10.0 g','溶液 C:尿素 0.72 g + 溶媒 10.0 g'].map(function(s,i){return '<text x="'+X(65)+'" y="'+(Y(13.6)+fs*1.15*(i+1))+'" style="font:500 '+fs+'px var(--sans);fill:#22313A">'+s+'</text>';}).join("");
@@ -1980,15 +1989,15 @@ window.EZ_DATA.ez1={t:"問題(実験 1〜5 と冷却曲線)",
    for(i=0;i<7;i++){o+=BX(xs[i]-50,110,100,52,L[i][0],L[i][1],tt0[i],15);if(i<6)o+=AR(xs[i]+52,136,xs[i+1]-54,136,tt0[i+1],"var(--muted)",2.4);}
    o+=TX(225,94,"凝固点降下",ts[0],14,C.bl)+TX(445,94,"元素分析",ts[1],14,C.or)+TX(665,94,"有機の反応",ts[2],14,C.pk);
    o+=TX(400,214,"分野をまたいで、ひとつの物質 X を決める",ts[2]+1.2,17,"var(--ink)");return o;}),
-  SC("問1 冷却曲線の読み方 ― 過冷却",[["凝固点より下がっても液体のまま … 過冷却","冷却曲線のくぼみの部分は、過冷却です。凝固点より低くなっても、液体のままで冷えています。"],["凝固が始まると、凝固熱で温度が上がる","凝固が始まると、凝固熱が出て、温度が上がります。"],["溶液は溶媒だけが固体になり、濃くなる → 温度がゆっくり下がる","溶液では、溶媒だけが固体になるので、残った溶液が濃くなります。だから、温度がゆっくり下がり続けます。"],["凝固点 = 直線部分を左へ延ばし、冷却曲線と交わる点","凝固点は、この直線部分を左に延ばし、過冷却がなかったときの冷却曲線と交わる点で読みます。"]],"(ア) 質量モル濃度 (イ) モル凝固点降下 (ウ) 過冷却","問1の答えです。",function(ts){var g=ezCool({x0:62,y0:50,w:390,h:170,fs:11,lw:2.2,vid:1,only:[0,1]},[ts[0],ts[0]+.4,0,0]),o=g.s,X=g.X,Y=g.Y;
-   o+=G(ts[0]+1,'<path d="'+ezSeg(1,X,Y,Math.ceil(EZTC),80)+'" style="fill:none;stroke:'+C.or+';stroke-width:8;opacity:.4;stroke-linecap:round"/>');
-   o+=G(ts[3],'<line x1="'+X(EZTC-14)+'" y1="'+Y(4+EZS*14)+'" x2="'+X(100)+'" y2="'+Y(4-EZS*(100-EZTC))+'" style="stroke:'+C.rd+';stroke-width:2.6;stroke-dasharray:7 5"/>')+eqd15(X(EZTC),Y(4),ts[3]+.6,6);
-   var B=[[64,ezT(64,1)-1.6,C.or,ts[0]+1],[86,ezT(86,1)+1.6,C.rd,ts[1]],[128,ezT(128,1)+1.5,C.bl,ts[2]],[EZTC-8,1.8,C.rd,ts[3]+.6]],L=["過冷却(液体のまま冷える)","凝固開始 → 凝固熱で上がる","溶液が濃くなり、ゆっくり下がる","交点 = 凝固点(A は 4.0 ℃)"],i;
+  SC("問1 冷却曲線の読み方 ― 過冷却",[["凝固点より下がっても液体のまま … 過冷却","冷却曲線のくぼみの部分は、過冷却です。凝固点より低くなっても、液体のままで冷えています。"],["凝固が始まると、凝固熱で温度が上がる","凝固が始まると、凝固熱が出て、温度が上がります。"],["溶液は溶媒だけが固体になり、濃くなる → 温度がゆっくり下がる","溶液では、溶媒だけが固体になるので、残った溶液が濃くなります。だから、温度がゆっくり下がり続けます。"],["凝固点 = 直線部分を左へ延ばし、冷却曲線と交わる点","凝固点は、この直線部分を左に延ばし、過冷却がなかったときの冷却曲線と交わる点で読みます。"]],"(ア) 質量モル濃度 (イ) モル凝固点降下 (ウ) 過冷却","問1の答えです。",function(ts){var g=ezCool({x0:62,y0:50,w:390,h:170,fs:11,lw:2.4,vid:1,only:[0,1],t1:100,v0:-2},[ts[0],ts[0]+.4,0,0]),o=g.s,X=g.X,Y=g.Y;
+   o+=G(ts[0]+1,'<path d="'+ezSeg(1,X,Y,Math.ceil(EZTC),EZTC+EZSC)+'" style="fill:none;stroke:'+C.or+';stroke-width:8;opacity:.4;stroke-linecap:round"/>');
+   o+=G(ts[3],'<line x1="'+X(EZTC-14)+'" y1="'+Y(4+EZS*14)+'" x2="'+X(80)+'" y2="'+Y(4-EZS*(80-EZTC))+'" style="stroke:'+C.rd+';stroke-width:2.6;stroke-dasharray:7 5"/>')+eqd15(X(EZTC),Y(4),ts[3]+.6,6);
+   var B=[[EZTC+EZSC-5,ezT(EZTC+EZSC-5,1)-1.8,C.or,ts[0]+1],[EZTC+EZSC+5,ezT(EZTC+EZSC+5,1)+1.8,C.rd,ts[1]],[82,ezT(82,1)+1.5,C.bl,ts[2]],[EZTC-8,1.4,C.rd,ts[3]+.6]],L=["過冷却(液体のまま冷える)","凝固開始 → 凝固熱で上がる","溶液が濃くなり、ゆっくり下がる","交点 = 凝固点(A は 4.0 ℃)"],i;
    for(i=0;i<4;i++){var n="①②③④"[i];o+=GP(B[i][3],'<circle cx="'+X(B[i][0])+'" cy="'+Y(B[i][1])+'" r="11" style="fill:'+B[i][2]+'"/><text x="'+X(B[i][0])+'" y="'+(Y(B[i][1])+5)+'" text-anchor="middle" style="font:800 14px var(--sans);fill:#FFFFFF">'+(i+1)+'</text>');
     o+=GP(B[i][3],'<circle cx="488" cy="'+(78+i*40)+'" r="12" style="fill:'+B[i][2]+'"/><text x="488" y="'+(83+i*40)+'" text-anchor="middle" style="font:800 14px var(--sans);fill:#FFFFFF">'+(i+1)+'</text>')+TX(508,84+i*40,L[i],B[i][3],16,B[i][2],"start");}
    return o;}),
-  SC("問2 冷却曲線から Kf を求める",[["凝固点:溶媒 6.0 ℃ ・ A 4.0 ℃ ・ B 2.0 ℃ ・ C 0.0 ℃","同じように読むと、溶媒は6.0度、溶液AからCは、4.0度、2.0度、0.0度です。"],["A:Δt = 6.0 − 4.0 = 2.0 K","溶液Aの凝固点降下度は、2.0ケルビンです。"],["A:尿素 0.24 / 60.00 = 0.00400 mol → m = 0.400 mol/kg","尿素0.24グラムは、0.00400モル。溶媒0.0100キログラムで割ると、質量モル濃度は0.400です。"],["Kf = 2.0 / 0.400 = 5.0 K·kg/mol","凝固点降下度を質量モル濃度で割ると、モル凝固点降下は5.0です。BとCでも同じ値になります。"]],"Kf = 5.0 K·kg/mol","この溶媒のモル凝固点降下は、5.0です。",function(ts){var g=ezCool({x0:58,y0:50,w:320,h:170,fs:10,lw:1.8,vid:1},null),o=G(.2,g.s),X=g.X,Y=g.Y,k,cl=["#33424A",C.rd,C.bl,C.tl];
-   for(k=0;k<4;k++){o+=(k?G(ts[0]+k*.3,'<line x1="'+X(EZTC-10)+'" y1="'+Y(EZTF[k]+EZS*10)+'" x2="'+X(100)+'" y2="'+Y(EZTF[k]-EZS*(100-EZTC))+'" style="stroke:'+cl[k]+';stroke-width:2;stroke-dasharray:5 4"/>'):'')+eqd15(X(EZTC),Y(EZTF[k]),ts[0]+k*.3+.3,4.2);}
+  SC("問2 冷却曲線から Kf を求める",[["凝固点:溶媒 6.0 ℃ ・ A 4.0 ℃ ・ B 2.0 ℃ ・ C 0.0 ℃","同じように読むと、溶媒は6.0度、溶液AからCは、4.0度、2.0度、0.0度です。"],["A:Δt = 6.0 − 4.0 = 2.0 K","溶液Aの凝固点降下度は、2.0ケルビンです。"],["A:尿素 0.24 / 60.00 = 0.00400 mol → m = 0.400 mol/kg","尿素0.24グラムは、0.00400モル。溶媒0.0100キログラムで割ると、質量モル濃度は0.400です。"],["Kf = 2.0 / 0.400 = 5.0 K·kg/mol","凝固点降下度を質量モル濃度で割ると、モル凝固点降下は5.0です。BとCでも同じ値になります。"]],"Kf = 5.0 K·kg/mol","この溶媒のモル凝固点降下は、5.0です。",function(ts){var g=ezCool({x0:58,y0:50,w:320,h:170,fs:10,lw:2,vid:1,t1:110},null),o=G(.2,g.s),X=g.X,Y=g.Y,k,cl=["#33424A",C.rd,C.bl,C.tl];
+   for(k=0;k<4;k++){o+=(k?G(ts[0]+k*.3,'<line x1="'+X(EZTCK[k]-10)+'" y1="'+Y(EZTF[k]+EZS*10)+'" x2="'+X(EZTCK[k]+EZSC+20)+'" y2="'+Y(EZTF[k]-EZS*(EZSC+20))+'" style="stroke:'+cl[k]+';stroke-width:2;stroke-dasharray:5 4"/>'):'')+eqd15(X(EZTCK[k]),Y(EZTF[k]),ts[0]+k*.3+.3,4.2);}
    o+=G(ts[2],'<rect x="'+(420+66+82+84)+'" y="84" width="90" height="28" rx="8" style="fill:none;stroke:'+C.rd+';stroke-width:2.4"/>');
    var hx=420,hy=72,rw=[66,82,84,90],hd=["","尿素","m","Δt"],rows=[["A","0.24 g","0.400","2.0"],["B","0.48 g","0.800","4.0"],["C","0.72 g","1.20","6.0"]],i,j,x;
    x=hx;for(j=0;j<4;j++){o+=TX(x+rw[j]/2,hy,hd[j],ts[2],14,"var(--muted)");x+=rw[j];}
