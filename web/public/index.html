@@ -1427,6 +1427,7 @@ var GAMES=[["kiso","物質の変化","中和カードバトル(CPU 対戦)","第
  ["yuki","炭化水素","命名50選クイズ","補6 命名法 ・ 後ろから名前を組み立てる"],
  ["yuki","酸素を含む化合物","反応経路ミニゲーム(脂肪族)","経路図の ? を当てよう"],
  ["yuki","芳香族化合物","反応経路ミニゲーム(芳香族)","経路図の ? を当てよう"],
+ ["yuki","芳香族化合物","分離ミニゲーム(芳香族)","分液漏斗で 〜を単離せよ!"],
  ["yuki","入試で差がつく整理","構造特定ミニゲーム","わかるものをすべて選ぼう"]];
 function gamesHTML(){var bn={};BOOKS.forEach(function(b){bn[b.id]=b.name;});
   return '<section class="chap"><div><div class="roman">付録</div><h2>ミニゲーム</h2><p class="cnt2" style="color:var(--muted);font-size:13px">'+GAMES.length+'つ</p></div><div class="rows">'+GAMES.map(function(g,i){return '<button class="row" data-gm="'+i+'"><span class="no tg">'+esc((bn[g[0]]||"").replace("化学",""))+'</span><span class="tt">'+esc(g[2])+'<small style="display:block;color:var(--muted);font-size:12px;font-weight:500">'+esc(g[3])+'</small></span><span class="st on">あそぶ</span></button>';}).join("")+'</div></section>';}
