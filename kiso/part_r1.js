@@ -1,8 +1,18 @@
 /* ========== 理論化学 第1回 気体の性質 ========== */
 var GC1="#E8793B",GB1="#3F7FD0",GG1="#3FA57A";
 /* シリンダー: 左 x、幅 w、底 yb、気体の高さ h(ピストンは気体の上)。粒子 n 個。t=出す時刻 */
-function cyl1(x,w,yb,h,t,n,sp,col,hw){hw=hw||190;var o=G(t,'<path d="M'+x+' '+(yb-hw)+' V'+yb+' H'+(x+w)+' V'+(yb-hw)+'" style="fill:none;stroke:var(--ink);stroke-width:3"/><rect x="'+(x+3)+'" y="'+(yb-h)+'" width="'+(w-6)+'" height="'+h+'" style="fill:#EAF3FA;fill-opacity:.55"/><rect x="'+(x+2)+'" y="'+(yb-h-14)+'" width="'+(w-4)+'" height="14" rx="3" style="fill:#8E9AA6;stroke:var(--ink);stroke-width:1.8"/><path d="M'+(x+w/2)+' '+(yb-h-14)+' V'+(yb-h-36)+'" style="stroke:var(--ink);stroke-width:4"/>'),i;
-  for(i=0;i<n;i++){o+=bnc(x+5,yb-h+2,x+w-5,yb-2,6,col||GC1,t,sp*(1+(i%3)*.35),sp*(.8+(i%2)*.5),x+10+(i*17)%(w-24),yb-h+8+(i*23)%Math.max(10,h-18));}
+function cyl1(x,w,yb,h,t,n,sp,col,hw,nf){hw=hw||190;var py=yb-h,o='',i;
+  /* シリンダー: ガラスの肉厚(外線+内線)、気体の部分はうすい色(背景が透けない色で) */
+  o+='<rect x="'+(x+3)+'" y="'+py+'" width="'+(w-6)+'" height="'+(h-3)+'" style="fill:rgba(110,170,235,.18)"/>';
+  o+='<path d="M'+x+' '+(yb-hw)+' V'+yb+' H'+(x+w)+' V'+(yb-hw)+'" style="fill:none;stroke:var(--ink);stroke-width:3"/><path d="M'+(x-5)+' '+(yb-hw)+' V'+(yb+5)+' H'+(x+w+5)+' V'+(yb-hw)+'" style="fill:none;stroke:var(--ink);stroke-width:1.4;opacity:.6"/>';
+  o+='<line x1="'+(x+8)+'" y1="'+(yb-hw+8)+'" x2="'+(x+8)+'" y2="'+(yb-10)+'" style="stroke:rgba(255,255,255,.28);stroke-width:3;stroke-linecap:round"/>';
+  /* ピストン(金属・パッキン2本)と棒、取っ手 */
+  o+='<rect x="'+(x+3)+'" y="'+(py-16)+'" width="'+(w-6)+'" height="16" rx="2" style="fill:rgb(150,163,178);stroke:var(--ink);stroke-width:1.8"/><line x1="'+(x+3)+'" y1="'+(py-11)+'" x2="'+(x+w-3)+'" y2="'+(py-11)+'" style="stroke:rgb(70,84,100);stroke-width:2"/><line x1="'+(x+3)+'" y1="'+(py-5)+'" x2="'+(x+w-3)+'" y2="'+(py-5)+'" style="stroke:rgb(70,84,100);stroke-width:2"/>';
+  o+='<path d="M'+(x+w/2)+' '+(py-16)+' V'+(py-40)+'" style="stroke:rgb(150,163,178);stroke-width:6"/><rect x="'+(x+w/2-16)+'" y="'+(py-46)+'" width="32" height="7" rx="3" style="fill:rgb(150,163,178);stroke:var(--ink);stroke-width:1.4"/>';
+  /* 押す力(圧力に比例した本数の矢印) */
+  if(nf){for(i=0;i<nf;i++){var ax=x+w/2+(i-(nf-1)/2)*16;o+='<line x1="'+ax+'" y1="'+(py-74)+'" x2="'+ax+'" y2="'+(py-54)+'" style="stroke:'+RD13+';stroke-width:3"/><path d="M'+(ax-5)+' '+(py-56)+' L'+ax+' '+(py-48)+' L'+(ax+5)+' '+(py-56)+' Z" style="fill:'+RD13+'"/>';}}
+  o=G(t,o);
+  for(i=0;i<n;i++){o+=bnc(x+5,py+2,x+w-5,yb-2,6,col||GC1,t,sp*(1+(i%3)*.35),sp*(.8+(i%2)*.5),x+10+(i*17)%(w-24),py+8+(i*23)%Math.max(10,h-18));}
   return o;}
 /* 例題を、できあがった回の場面列に差し込む(o 番目の場面の前)。キーワード一覧の場面番号もずらす */
 function INSX(key,A,o,sc,title,desc){A.splice(o,0,sc);addHd2(A,o,[[0,sc.d,title]]);
@@ -85,27 +95,39 @@ EXR(52,[[0,"入試では、水銀の入った U字管で、気体の圧力を測
  "U字管で気体の圧力を求める",["大気圧 760 mmHg のもとで、右の装置の","気体の圧力は何 mmHg か。"],
  [[20,"気体の圧力 = 大気圧 + 水銀柱 100 mm"],[34,"= 760 + 100 = 860 mmHg"],[38,{f:["=","860","760","atm ≒ 1.13 atm"]}]],
  [34,"860 mmHg"],[44,"高い側 + 高さの差 = 低い側の圧力"],
- function(){var o="",X=500,hg="#AEB6BF";
-  o+=G(1,'<circle cx="'+(X+20)+'" cy="130" r="40" style="fill:#EAF3FA;fill-opacity:.25;stroke:var(--ink);stroke-width:2.4"/>')+tc12(X+20,136,"気体",1.2,15,INK13);
-  o+=G(1.4,'<path d="M'+(X+60)+' 130 H'+(X+96)+' V210 Q'+(X+96)+' 232 '+(X+118)+' 232 H'+(X+152)+' Q'+(X+174)+' 232 '+(X+174)+' 210 V82" style="fill:none;stroke:var(--ink);stroke-width:2.4"/><path d="M'+(X+80)+' 142 V210 Q'+(X+80)+' 248 '+(X+118)+' 248 H'+(X+152)+' Q'+(X+190)+' 248 '+(X+190)+' 210 V82" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>');
-  o+=G(2,'<path d="M'+(X+82)+' 196 V210 Q'+(X+82)+' 246 '+(X+118)+' 246 H'+(X+152)+' Q'+(X+188)+' 246 '+(X+188)+' 210 V116 H'+(X+176)+' V210 Q'+(X+176)+' 234 '+(X+152)+' 234 H'+(X+118)+' Q'+(X+94)+' 234 '+(X+94)+' 210 V196 Z" style="fill:'+hg+'"/>')+tc12(X+135,264,"水銀",2.2,13,INK13);
-  o+=G(3,tc12(X+182,66,"大気",3,14,BL13)+a10(X+182,72,X+182,108,3,BL13,2.4));
-  o+=G(8,'<path d="M'+(X+70)+' 196 H'+(X+214)+' M'+(X+170)+' 116 H'+(X+214)+'" style="stroke:'+OR13+';stroke-width:1.6;stroke-dasharray:4 3"/><path d="M'+(X+208)+' 116 V196 M'+(X+202)+' 116 H'+(X+214)+' M'+(X+202)+' 196 H'+(X+214)+'" style="stroke:'+OR13+';stroke-width:2;fill:none"/>')+tc12(X+220,152,"100",8.2,16,OR13,"start")+tc12(X+220,172,"mm",8.3,13,OR13,"start");
-  o+=G(20,'<circle cx="'+(X+88)+'" cy="196" r="5" style="fill:#FFD166"/><circle cx="'+(X+182)+'" cy="196" r="5" style="fill:#FFD166"/>')+tc12(X+135,188,"同じ高さ",20.2,12,"#FFD166");
+ function(){var o="",X=500,L=X+88,R=X+182,yl=196,yr=116,top=82,bot=244,gas="rgba(120,190,255,.30)";
+  var C='M'+(X+52)+' 130 H'+(L-14)+' Q'+L+' 130 '+L+' 144 V'+(bot-30)+' Q'+L+' '+bot+' '+(L+30)+' '+bot+' H'+(R-30)+' Q'+R+' '+bot+' '+R+' '+(bot-30)+' V'+top;
+  var Hg='M'+L+' '+yl+' V'+(bot-30)+' Q'+L+' '+bot+' '+(L+30)+' '+bot+' H'+(R-30)+' Q'+R+' '+bot+' '+R+' '+(bot-30)+' V'+yr;
+  var Gs='M'+(X+52)+' 130 H'+(L-14)+' Q'+L+' 130 '+L+' 144 V'+yl;
+  /* 容器(丸底フラスコ)と管: ガラスの肉厚を外線と内側で表す */
+  o+=G(1,'<circle cx="'+(X+14)+'" cy="130" r="42" style="fill:'+gas+';stroke:var(--ink);stroke-width:3"/>'+
+   '<path d="'+C+'" style="fill:none;stroke:var(--ink);stroke-width:24;stroke-linejoin:round"/><path d="'+C+'" style="fill:none;stroke:rgb(16,28,52);stroke-width:18;stroke-linejoin:round"/>'+
+   '<path d="'+Gs+'" style="fill:none;stroke:'+gas+';stroke-width:18"/><rect x="'+(X+44)+'" y="118" width="14" height="24" style="fill:'+gas+'"/>'+
+   '<path d="M'+(X-14)+' 112 a32 32 0 0 1 22 -18" style="fill:none;stroke:rgba(255,255,255,.55);stroke-width:3;stroke-linecap:round"/>')+tc12(X+14,136,"気体",1.2,16,INK13);
+  /* 水銀(表面はわずかに盛り上がる) */
+  o+=G(2,'<path d="'+Hg+'" style="fill:none;stroke:rgb(196,204,214);stroke-width:18"/><path d="'+Hg+'" style="fill:none;stroke:rgba(255,255,255,.55);stroke-width:3;transform:translate(-4px,0)"/>'+
+   '<path d="M'+(L-9)+' '+(yl+2)+' Q'+L+' '+(yl-5)+' '+(L+9)+' '+(yl+2)+' Z M'+(R-9)+' '+(yr+2)+' Q'+R+' '+(yr-5)+' '+(R+9)+' '+(yr+2)+' Z" style="fill:rgb(196,204,214)"/>')+tc12((L+R)/2,bot+26,"水銀",2.2,14,INK13);
+  /* 大気が右の水銀面を押す・気体が左の水銀面を押す */
+  o+=G(3,tc12(R,62,"大気",3,14,BL13)+a10(R,68,R,yr-8,3,BL13,2.6));
+  o+=G(4,a10(L,156,L,yl-8,4,RD13,2.6)+tc12(L-20,176,"気体",4,12,RD13,"end"));
+  o+=G(8,'<path d="M'+(L-16)+' '+yl+' H'+(X+226)+' M'+(R-12)+' '+yr+' H'+(X+226)+'" style="stroke:'+OR13+';stroke-width:1.6;stroke-dasharray:4 3"/><path d="M'+(X+218)+' '+yr+' V'+yl+' M'+(X+211)+' '+yr+' H'+(X+225)+' M'+(X+211)+' '+yl+' H'+(X+225)+'" style="stroke:'+OR13+';stroke-width:2.2;fill:none"/>')+tc12(X+230,152,"100",8.2,17,OR13,"start")+tc12(X+230,172,"mm",8.3,13,OR13,"start");
+  o+=G(20,'<circle cx="'+L+'" cy="'+yl+'" r="5.5" style="fill:#FFD166;stroke:rgb(16,28,52);stroke-width:1.5"/><circle cx="'+R+'" cy="'+yl+'" r="5.5" style="fill:#FFD166;stroke:rgb(16,28,52);stroke-width:1.5"/><line x1="'+L+'" y1="'+yl+'" x2="'+R+'" y2="'+yl+'" style="stroke:#FFD166;stroke-width:1.6;stroke-dasharray:3 3"/>')+tc12((L+R)/2,yl-10,"同じ高さ",20.2,12,"#FFD166");
   return o;}),
 /* 3 ボイルの法則 */
 {d:72,caps:[[0,"温度が一定のとき、気体の体積と圧力の関係を、見てみましょう。右のグラフの縦軸は、壁に当たる分子の、衝突の回数です。"],[8,"ピストンを押して、体積を、半分にします。同じ数の分子が、半分の空間に、集まるので、壁への衝突が増えて、圧力は、2倍になります。"],[26,"さらに、体積を、4分の1にすると、圧力は、4倍です。"],[38,"壁への衝突の回数が、圧力の大きさです。そこで、縦軸を、圧力 P に、書き換えます。このように、一定量の気体では、温度が一定のとき、圧力 P は、体積 V に、反比例します。これを、ボイルの法則といいます。"],[54,"式で書くと、P × V = 一定。変化の前後では、P₁ × V₁ = P₂ × V₂ です。"],[64,"グラフは、反比例の曲線になります。"]],
- svg:function(){var o="",i,pts="";
-  o+=cyl1(30,110,296,160,.6,6,60)+tc12(85,318,"体積 V",.8,14,INK13)+G(2,tc12(85,66,"圧力 P",2,15,INK13));
-  o+=G(8,cyl1(170,110,296,80,8,6,60))+G(8.4,tc12(225,318,"体積 V/2",8.4,14,INK13)+tc12(225,86,"圧力 2P",9,15,RD13));
-  o+=G(26,cyl1(310,110,296,40,26,6,60))+G(26.4,tc12(365,318,"体積 V/4",26.4,14,INK13)+tc12(365,126,"圧力 4P",27,15,RD13));
-  o+=G(.6,'<rect x="450" y="46" width="330" height="270" rx="12" class="card"/><path d="M490 280 H760 M490 280 V70" style="stroke:var(--ink);stroke-width:2;fill:none"/>')+tc12(625,304,"体積 V",.8,12,"var(--muted)");
-  o+=ko(38,tc12(625,66,"衝突回数 と V の関係",1,14,INK13)+tc12(468,166,"衝突",1.2,12,"var(--muted)")+tc12(468,182,"回数",1.2,12,"var(--muted)"));
-  o+=G(38,tc12(625,66,"P と V の関係",38.2,14,INK13)+tc12(470,176,"P",38.6,13,"var(--muted)"));
-  for(i=0;i<=28;i++){var V=.9+i*.12,x=490+V*58,y=280-(4/V)*52;pts+=(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)+" ";}
+ svg:function(){var o="",i,pts="",gx=function(V){return 500+V*62;},gy=function(P){return 284-P*46;};
+  o+=cyl1(30,110,296,160,.6,6,60,0,0,1)+tc12(85,322,"体積 V",.8,15,INK13)+G(2,tc12(85,54,"圧力 P",2,16,INK13));
+  o+=G(8,cyl1(170,110,296,80,8,6,60,0,0,2))+G(8.4,tc12(225,322,"体積 V/2",8.4,15,INK13)+tc12(225,54,"圧力 2P",9,16,RD13));
+  o+=G(26,cyl1(310,110,296,40,26,6,60,0,0,4))+G(26.4,tc12(365,322,"体積 V/4",26.4,15,INK13)+tc12(365,54,"圧力 4P",27,16,RD13));
+  o+=G(.6,'<rect x="452" y="44" width="330" height="276" rx="12" class="card"/>')+a10(500,284,770,284,.8,INK13,2)+a10(500,284,500,70,.8,INK13,2);
+  [[1,"V/4"],[2,"V/2"],[4,"V"]].forEach(function(v){o+=G(1,'<line x1="'+gx(v[0])+'" y1="284" x2="'+gx(v[0])+'" y2="290" style="stroke:var(--ink);stroke-width:1.6"/>')+tc12(gx(v[0]),304,v[1],1,12,"var(--muted)");});
+  o+=ko(38,tc12(640,64,"衝突回数 と V の関係",1,14,INK13)+tc12(474,170,"衝突",1.2,12,"var(--muted)")+tc12(474,186,"回数",1.2,12,"var(--muted)"));
+  o+=G(38,tc12(640,64,"P と V の関係",38.2,14,INK13)+tc12(476,176,"P",38.6,14,INK13));
+  [[1,"P"],[2,"2P"],[4,"4P"]].forEach(function(p){o+=G(38.6,'<line x1="494" y1="'+gy(p[0])+'" x2="500" y2="'+gy(p[0])+'" style="stroke:var(--ink);stroke-width:1.6"/>')+tc12(490,gy(p[0])+4,p[1],38.6,11,"var(--muted)","end");});
+  for(i=0;i<=40;i++){var V=1+i*.08,x=gx(V),y=gy(4/V);pts+=(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)+" ";}
   o+=G(42,'<path d="'+pts+'" style="fill:none;stroke:'+OR13+';stroke-width:3.4"/>');
-  [[4,1,1.4],[2,2,9],[1,4,27]].forEach(function(p,i){o+=G(p[2],'<circle cx="'+(490+p[0]*58)+'" cy="'+(280-p[1]*52)+'" r="5.5" style="fill:'+RD13+';stroke:var(--ink);stroke-width:1.2"/>');});
-  o+=G(56,pill13(618,86,150,"P × V = 一定",56,15,OR13))+G(58,tc12(693,140,"P₁V₁ = P₂V₂",58,16,INK13));
+  [[4,1,1.4],[2,2,9],[1,4,27]].forEach(function(p){o+=G(p[2],'<path d="M500 '+gy(p[1])+' H'+gx(p[0])+' V284" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3"/><circle cx="'+gx(p[0])+'" cy="'+gy(p[1])+'" r="6" style="fill:'+RD13+';stroke:var(--ink);stroke-width:1.4"/>');});
+  o+=G(56,pill13(626,92,150,"P × V = 一定",56,15,OR13))+G(58,tc12(701,146,"P₁V₁ = P₂V₂",58,16,INK13));
   return o;}},
 /* 3-1 例題: ボイルの法則 */
 EXR(40,[[0,"ボイルの法則を、使ってみましょう。1.0 × 10⁵ Pa で 6.0 L の気体を、温度を変えずに、3.0 × 10⁵ Pa にすると、体積は、何 L になるでしょうか。"],[12,"温度一定なので、P₁V₁ = P₂V₂ を使います。はじめの値と、あとの値を、それぞれ代入します。"],[22,"1.0 × 10⁵ × 6.0 = 3.0 × 10⁵ × V₂。V₂ について解くと、2.0 L です。"],[32,"圧力が 3倍になったので、体積は 3分の 1。答えの見当も、つけておきましょう。"]],
