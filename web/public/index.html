@@ -1287,6 +1287,32 @@ var GATE=(function(){
     show(H+'<p style="color:#16262B;font-size:15px;line-height:1.8">'+esc(email)+' は、購入者として登録されていません。</p><p style="color:#52625E;font-size:13px;line-height:1.7">ご購入時のメールアドレスでログインしているかを確認してください。</p><button id="gOut" '+BTN+'>別のメールアドレスでログイン</button>');
     document.getElementById("gOut").onclick=function(){auth.signOut();};
   }
+  /* 端末の登録: 1 人 2 台まで。3 台目は、どれかと入れ替える(30 日に 3 回まで)。記録は members/<メール>/progress/devices */
+  var DEV_MAX=2,SWAP_MAX=3;
+  function devId(){var k="chem-dev",v="";try{v=localStorage.getItem(k)||"";if(!v){v=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem(k,v);}}catch(e){v="nostore";}return v;}
+  function devName(){var u=navigator.userAgent,os=/iPhone/.test(u)?"iPhone":/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?"iPad":/Android/.test(u)?"Android":/Mac/.test(u)?"Mac":/Windows/.test(u)?"Windows":/CrOS/.test(u)?"Chromebook":"その他",
+    br=/Edg\//.test(u)?"Edge":/CriOS|Chrome\//.test(u)?"Chrome":/FxiOS|Firefox\//.test(u)?"Firefox":/Safari\//.test(u)?"Safari":"ブラウザ";return os+" / "+br;}
+  function devCheck(email){
+    if(email==="ty499472@gmail.com"||email==="preview@example.com")return Promise.resolve();
+    var ref=db.doc("members/"+email+"/progress/devices"),id=devId(),now=new Date().toISOString();
+    return ref.get().then(function(d){var o=d.exists?d.data():{},L=(o.list||[]).slice(),sw=(o.swaps||[]).slice(),me=L.filter(function(x){return x.id===id;})[0];
+      var base={logins:(o.logins||0)+1,last:now,lastName:devName()};
+      if(me){me.last=now;me.n=(me.n||0)+1;me.name=devName();return ref.set(Object.assign(base,{list:L,swaps:sw}));}
+      var nd={id:id,name:devName(),first:now,last:now,n:1};
+      if(L.length<DEV_MAX){L.push(nd);return ref.set(Object.assign(base,{list:L,swaps:sw}));}
+      var lim=Date.now()-30*864e5,rec=sw.filter(function(t){return Date.parse(t)>lim;});
+      return new Promise(function(ok){
+        var fd=function(t){var x=new Date(t);return (x.getMonth()+1)+"/"+x.getDate();};
+        if(rec.length>=SWAP_MAX){show(H+'<p style="color:#16262B;font-size:15px;line-height:1.8">端末の入れ替えが多いため、この端末ではご利用いただけません。</p><p style="color:#52625E;font-size:13px;line-height:1.7">登録済みの端末('+L.map(function(x){return esc(x.name);}).join("・")+')でご利用ください。入れ替えが必要なときは、管理者にご連絡ください。</p><button id="gOut" '+BTN+'>ログアウト</button>');
+          document.getElementById("gOut").onclick=function(){auth.signOut();};return;}
+        show(H+'<p style="color:#16262B;font-size:15px;line-height:1.8">登録できる端末は <b>'+DEV_MAX+' 台まで</b>です。この端末('+esc(devName())+')を使うには、どちらかと入れ替えてください。</p>'+
+          L.map(function(x,i){return '<button data-sw="'+i+'" '+BTN+' style="display:block;width:100%;margin:8px 0;text-align:left">'+esc(x.name)+' <small style="font-weight:400">(最後に使った日 '+fd(x.last)+')</small> と入れ替える</button>';}).join("")+
+          '<p style="color:#52625E;font-size:12.5px;line-height:1.7">入れ替えは 30 日に '+SWAP_MAX+' 回まで(あと '+(SWAP_MAX-rec.length)+' 回)。同じ端末でも、ブラウザを変えたり履歴を消したりすると、別の端末として数えます。</p><button id="gOut" style="font:inherit;background:none;border:0;color:#52625E;text-decoration:underline;cursor:pointer">やめてログアウト</button>');
+        document.getElementById("gOut").onclick=function(){auth.signOut();};
+        Array.prototype.forEach.call(document.querySelectorAll("[data-sw]"),function(b){b.onclick=function(){var i=+b.getAttribute("data-sw");L[i]=nd;sw.push(now);
+          ref.set(Object.assign(base,{list:L,swaps:sw.slice(-20)})).then(function(){ok();}).catch(function(){ok();});};});
+      });
+    }).catch(function(e){try{console.error("dev:",e&&e.message);}catch(x){}});}
   function loadContent(user){
     show(H+'<p style="color:#52625E;font-size:15px">読み込み中…</p>');
     var email=(user.email||"").toLowerCase();curEmail=email;
@@ -1295,9 +1321,9 @@ var GATE=(function(){
       if(!m.exists){
         if(!FREE_SIGNUP){denied(email);return null;}
         /* 無料公開期間: 初めてログインした人を、無料の登録者として自動で名簿に入れる */
-        return db.doc("members/"+email).set({active:true,plan:"free",added:new Date().toISOString()}).then(function(){return db.doc("content/kiso").get();});
+        return db.doc("members/"+email).set({active:true,plan:"free",added:new Date().toISOString()}).then(function(){return devCheck(email);}).then(function(){show(H+'<p style="color:#52625E;font-size:15px">読み込み中…</p>');return db.doc("content/kiso").get();});
       }
-      return db.doc("content/kiso").get();
+      return devCheck(email).then(function(){show(H+'<p style="color:#52625E;font-size:15px">読み込み中…</p>');return db.doc("content/kiso").get();});
     }).then(function(c){
       if(c===null||c===undefined)return;
       if(!c.exists||!c.data().pack){show(H+'<p style="color:#B3412F">教材を取得できませんでした。</p>');return;}
