@@ -285,6 +285,13 @@ body[data-v=video] .mast.tmast::before,body[data-v=video] .mast.tmast::after{dis
 .tabs small{font-size:10px;margin-left:4px}
 
 .stage.paused #art *{animation-play-state:paused!important}
+
+/* ホーム: タイトルの両わきに「動画学習」「教材」 */
+.hero .hrow{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,34px);margin:-44px auto 0}
+.hero .hrow h1.logo{margin:0;flex:none;width:min(42vw,360px)}
+.hero .hrow .pearl{flex:none;width:min(19vw,150px);height:min(19vw,150px);border-width:clamp(3px,.9vw,7px)}
+.hero .hrow .pearl span{font-size:clamp(12px,2.7vw,24px);letter-spacing:.04em}
+@media(max-width:600px){.hero .hrow{margin-top:-24px}}
 </style>
 
 <div class="top"><div class="wrap">
@@ -881,8 +888,8 @@ var HERO_ALT=["themes/hero2.jpg"],HERO_PICK=Math.floor(Math.random()*(1+HERO_ALT
 function heroImg(){return HERO_PICK?'<img alt="" src="'+HERO_ALT[HERO_PICK-1]+'">':HERO_SVG;}
 function showHome(){
   cancelAnimationFrame(S.raf);S.playing=false;S.view="home";document.body.setAttribute("data-v","home");document.documentElement.removeAttribute("data-book");
-  $("#app").innerHTML='<main class="wrap"><section class="hero">'+heroImg()+'<h1 class="logo">化学 ビジュアル講義</h1></section>'+
-   '<section class="news" id="news" style="display:none"></section>'+'<div class="pearls"><button class="pearl" data-go="video"><span>動画学習</span></button><button class="pearl" data-go="kyozai"><span>教材</span></button></div></main>';
+  $("#app").innerHTML='<main class="wrap"><section class="hero">'+heroImg()+'<div class="hrow"><button class="pearl" data-go="video"><span>動画学習</span></button><h1 class="logo">化学 ビジュアル講義</h1><button class="pearl" data-go="kyozai"><span>教材</span></button></div></section>'+
+   '<section class="news" id="news" style="display:none"></section>'+'</main>';
   window.scrollTo(0,0);
   try{GATE.news(function(items){var n=document.getElementById("news");if(!n||S.view!=="home")return;
     if(!items.length){n.style.display="none";return;}
