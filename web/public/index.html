@@ -468,7 +468,7 @@ var BOOKS=[
 ];
 function renderTabs(){
   var t=document.getElementById("tabs");if(!t)return;
-  t.innerHTML=BOOKS.map(function(b){return '<button data-book="'+b.id+'" role="tab" aria-selected="'+(BK&&BK.id===b.id?'true':'false')+'"'+'>'+b.name+(b.soon?'<small>準備中</small>':'')+'</button>';}).join("")+'<button data-tools role="tab" aria-selected="false">付録</button>';
+  t.innerHTML=BOOKS.map(function(b){return '<button data-book="'+b.id+'" role="tab" aria-selected="'+(BK&&BK.id===b.id?'true':'false')+'"'+'>'+b.name+(b.soon?'<small>準備中</small>':'')+'</button>';}).join("")+'<button data-tools role="tab" aria-selected="false">付録</button><button data-ez role="tab" aria-selected="false" class="eztab">EXTREME ZONE</button>';
 }
 /* 付録(便利ツール): 上のタブから開く */
 function showTools(){cancelAnimationFrame(S.raf);S.playing=false;S.view="tools";document.body.setAttribute("data-v","video");
@@ -539,7 +539,7 @@ kwGloss=function(p){
 var _ph=playerHTML;
 playerHTML=function(){
   var h=_ph();
-  if(S.ret)h=h.replace('<main class="wrap player">','<main class="wrap player"><div class="retbar"><button class="back" data-ret>'+(S.ret.asks?'↩ 思考問題集へ戻る':'↩ 「'+esc(S.ret.title)+'」の動画へ戻る')+'</button></div>');
+  if(S.ret)h=h.replace('<main class="wrap player">','<main class="wrap player"><div class="retbar"><button class="back" data-ret>'+(S.ret.ez?'↩ EXTREME ZONE へ戻る':S.ret.asks?'↩ 思考問題集へ戻る':'↩ 「'+esc(S.ret.title)+'」の動画へ戻る')+'</button></div>');
   return h;
 };
 document.addEventListener("click",function(e){
@@ -560,6 +560,7 @@ document.addEventListener("click",function(e){
   if(t.hasAttribute("data-ret")){
     var r=S.ret;S.ret=null;if(!r)return;
     if(r.asks){showAsks(r.asks,r.aid);return;}
+    if(r.ez){showEZ();return;}
     if(r.book!==BK.id)setBook(r.book);
     openPage(r.pi,false);S.t=r.t;update(true);setPlaying(true);
     e.stopPropagation();return;
@@ -1001,9 +1002,11 @@ var CH_CUR=null,CH_TAG=null;
 function closeCh(){if(window.cvStop)window.cvStop();var c=document.getElementById("chal");if(c)c.remove();document.body.style.overflow="";}
 function openCh(i){
   var p=PAGES[i],a=(typeof CHAL!=="undefined"&&CHAL[chKey(p)])||[];if(!a.length)return;
+  openChList((typeof p.tag==="number"?'第'+p.tag+'回 ':'')+esc(p.title)+' ― 入試レベル 挑戦問題',a,p.tag);}
+function openChList(head,a,tag,cls){
   closeCh();
-  var h='<div class="chp" role="dialog" aria-label="挑戦問題"><div class="chh"><h2>'+(typeof p.tag==="number"?'第'+p.tag+'回 ':'')+esc(p.title)+' ― 入試レベル 挑戦問題</h2><button class="chx" data-chx>閉じる ✕</button></div><p class="chs">まず自分で解いてみましょう。ヒント・解答・解説は、押すと開きます。</p>';
-  CH_CUR=a;CH_TAG=p.tag;a.forEach(function(q,qi){
+  var h='<div class="chp'+(cls?' '+cls:'')+'" role="dialog" aria-label="挑戦問題"><div class="chh"><h2>'+head+'</h2><button class="chx" data-chx>閉じる ✕</button></div><p class="chs">まず自分で解いてみましょう。ヒント・解答・解説は、押すと開きます。</p>';
+  CH_CUR=a;CH_TAG=tag;a.forEach(function(q,qi){
     h+='<section class="cq"><h3>'+q.t+'</h3><div class="qt">'+q.q+(q.sub?'<ol>'+q.sub.map(function(s){return '<li>'+s+'</li>';}).join("")+'</ol>':'')+'</div>';
     if(q.hints)h+='<details><summary>ヒントを見る</summary><ol class="hn">'+q.hints.map(function(s){return '<li>'+s+'</li>';}).join("")+'</ol></details>';
     h+='<details><summary>解答を見る</summary><div class="an">'+q.ans+'</div></details>';
@@ -1012,6 +1015,7 @@ function openCh(i){
   h+='</div>';
   var d=document.createElement("div");d.id="chal";d.innerHTML=h;document.body.appendChild(d);document.body.style.overflow="hidden";d.scrollTop=0;
 }
+window.openChList=openChList;
 document.addEventListener("click",function(e){
   var t=e.target.closest&&e.target.closest("[data-chal]");
   if(t){e.stopImmediatePropagation();e.preventDefault();openCh(+t.getAttribute("data-chal"));return;}
@@ -1262,7 +1266,7 @@ var GATE=(function(){
       for(k in r)m[k]=1;for(k in loc){if(!m[k])more=true;m[k]=1;}
       CLR=m;try{localStorage.setItem(CLR_KEY,JSON.stringify(m));}catch(e){}
       if(more)CLR_HOOK(m);
-    },function(){CLR=loc;});
+    },function(){CLR=loc;}).then(function(){if(window.ezSync)return ezSync(db,"members/"+email+"/progress/watch",email);});
   }
   function addOut(email){
     if(document.getElementById("gLogout"))return;
@@ -1391,6 +1395,78 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   var p=t.getAttribute("data-askgo").split("|"),bid=p[0],tag=p[1],si=+p[2],aid=p[3];
   GATE.book(bid,function(){if(!BK||BK.id!==bid)setBook(bid);var idx=-1;PAGES.forEach(function(q){if(String(q.tag)===tag)idx=q.i;});if(idx<0)return;
     S.ret={asks:bid,aid:aid,title:"思考問題集"};openPage(idx,false);var a=0,j;for(j=0;j<si&&j<S.scenes.length;j++)a+=S.scenes[j].d;S.t=a;update(true);setPlaying(true);});},true);
+/* ========== EXTREME ZONE: 関連する動画(5 本)をすべて見ると解放される、分野をまたぐ融合問題 ========== */
+var EZ_META=[
+ {id:"ez1",no:"01",book:"yuki",title:"冷却曲線から突き止める 環状アルコールの構造",
+  lead:"凝固点降下で分子量を出し、元素分析・アルコールの反応・二重結合の酸化開裂で構造を決める。理論と有機をまたぐ 7 問。",
+  tags:["冷却曲線","凝固点降下","元素分析","アルコール","酸化開裂"],
+  req:[["riron",9],["yuki",3],["yuki",5],["yuki",7],["yuki",24]]}
+];
+var WT={},WT_KEY="chem-watch",WT_HOOK=null;try{WT=JSON.parse(localStorage.getItem(WT_KEY)||"{}");}catch(er){WT={};}
+function wtSave(){try{localStorage.setItem(WT_KEY,JSON.stringify(WT));}catch(er){}if(WT_HOOK){try{WT_HOOK(WT);}catch(er){}}}
+function ezDone(m){return m.req.filter(function(r){return WT[r[0]+":"+r[1]];}).length;}
+function ezOpen(m){return ezDone(m)>=m.req.length;}
+function ezBook(id){return BOOKS.filter(function(b){return b.id===id;})[0];}
+function ezTitle(bid,tag){var b=ezBook(bid),r=null;if(!b)return "";b.ch.forEach(function(c){c.pages.forEach(function(p){if(String(p[0])===String(tag))r=p[1];});});return r||"";}
+window.ezWatched=function(bid,tag){var k=bid+":"+tag;if(WT[k])return;
+  var before=EZ_META.filter(ezOpen).map(function(m){return m.id;});WT[k]=1;wtSave();
+  var nw=EZ_META.filter(function(m){return ezOpen(m)&&before.indexOf(m.id)<0;});if(nw.length)ezToast(nw[0]);};
+/* ログイン中は、視聴の記録も Firestore に保存(端末が変わっても引き継ぐ) */
+window.ezSync=function(db,path,email){
+  var loc={},k;WT_KEY="chem-watch:"+email;try{loc=JSON.parse(localStorage.getItem(WT_KEY)||"{}");}catch(er){loc={};}
+  for(k in WT)loc[k]=1;
+  WT_HOOK=function(w){db.doc(path).set({w:w}).catch(function(){});};
+  return db.doc(path).get().then(function(d){var r=d.exists&&d.data().w?d.data().w:{},m={},more=false;
+    for(k in r)m[k]=1;for(k in loc){if(!m[k])more=true;m[k]=1;}
+    WT=m;try{localStorage.setItem(WT_KEY,JSON.stringify(m));}catch(er){}if(more)WT_HOOK(m);},function(){WT=loc;});};
+(function(){var st=document.createElement("style");st.textContent=
+"#tabs button.eztab{background:linear-gradient(100deg,#5B2BE0,#D6246E)!important;color:#FFFFFF!important;font-weight:800;letter-spacing:.06em;border-color:transparent!important}"+
+"#tabs button.eztab[aria-selected=true]{box-shadow:0 0 0 3px rgba(214,36,110,.35)}"+
+".ezhero{margin:18px 0 18px;padding:26px 26px 22px;border-radius:20px;background:radial-gradient(120% 140% at 0% 0%,#2A1A6E 0%,#121A3A 55%,#0B1026 100%);color:#EAF0FF;position:relative;overflow:hidden}"+
+".ezhero:after{content:'';position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(214,36,110,.45),transparent 70%)}"+
+".ezhero .ezk{font-size:12px;font-weight:800;letter-spacing:.3em;color:#FF7AB0}"+
+".ezhero h1{margin:6px 0 8px;font-size:clamp(30px,6vw,46px);font-weight:900;letter-spacing:.04em;background:linear-gradient(90deg,#8FB2FF,#C79BFF 45%,#FF6FA8);-webkit-background-clip:text;background-clip:text;color:transparent}"+
+".ezhero p{margin:0;font-size:14.5px;line-height:1.9;color:#C9D4F2;max-width:640px;position:relative;z-index:1}"+
+".ezhero .ezst{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}.ezhero .ezst span{padding:5px 14px;border-radius:99px;border:1.5px solid #5D6BA8;font-size:13px;font-weight:700;color:#EAF0FF}"+
+".ezc{border:2px solid var(--line);border-radius:18px;background:var(--surface);padding:18px 20px;margin:0 0 18px;position:relative}"+
+".ezc.open{border-color:#D6246E;box-shadow:0 10px 30px rgba(214,36,110,.16)}"+
+".ezc .ezno{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.18em;padding:4px 12px;border-radius:99px;background:linear-gradient(100deg,#5B2BE0,#D6246E);color:#FFFFFF}"+
+".ezc h2{margin:10px 0 6px;font-size:20px;line-height:1.5}.ezc .ezl{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--muted)}"+
+".ezc .eztg{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.ezc .eztg span{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;border:1.4px solid #7B5CC4;color:#5B3FA8}"+
+".ezc .ezbar{display:flex;align-items:center;gap:10px;margin:4px 0 10px;font-size:13px;font-weight:800;color:var(--ink)}.ezc .ezbar i{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden;position:relative}.ezc .ezbar i b{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#5B2BE0,#D6246E)}"+
+".ezc .ezr{display:grid;grid-template-columns:28px auto 1fr auto;gap:10px;align-items:center;padding:8px 6px;border-top:1px dashed var(--line);font-size:14px}"+
+".ezc .ezr .ok{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;border:2px solid var(--line);color:var(--muted)}.ezc .ezr.done .ok{background:#1E9E5A;border-color:#1E9E5A;color:#FFFFFF}"+
+".ezc .ezr .bk{font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;border:1.4px solid var(--accent);color:var(--accent);white-space:nowrap}"+
+".ezc .ezr button{font:inherit;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:99px;border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer;white-space:nowrap}.ezc .ezr button:hover{background:var(--accent);color:var(--accent-ink,#fff)}"+
+".ezc .ezgo{display:block;width:100%;margin-top:12px;font:inherit;font-size:17px;font-weight:900;letter-spacing:.08em;padding:14px;border-radius:14px;border:0;cursor:pointer;color:#FFFFFF;background:linear-gradient(100deg,#5B2BE0,#D6246E)}"+
+".ezc .ezgo:hover{filter:brightness(1.08)}.ezc .ezlock{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px dashed #7B5CC4;color:#5B3FA8;font-weight:800;font-size:14px;text-align:center}"+
+"#chal .chp.ezp{border-top:8px solid #D6246E}#chal .chp.ezp .chh h2{font-size:21px}#chal .chp.ezp .cq h3{color:#C21E62}"+
+".ezbadge{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.16em;padding:3px 10px;border-radius:99px;background:linear-gradient(100deg,#5B2BE0,#D6246E);color:#FFFFFF;vertical-align:middle;margin-right:6px}"+
+"#ezToast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:120;max-width:min(92vw,520px);padding:14px 16px 14px 18px;border-radius:16px;background:linear-gradient(110deg,#1B1450,#3A1650);color:#F4F0FF;box-shadow:0 14px 40px rgba(20,10,60,.45);display:flex;gap:14px;align-items:center;animation:ezin .5s ease-out}"+
+"#ezToast b{display:block;font-size:12px;letter-spacing:.25em;color:#FF8BBA}#ezToast span{font-size:14.5px;font-weight:700;line-height:1.5}#ezToast button{font:inherit;font-weight:800;font-size:13px;padding:8px 14px;border-radius:99px;border:0;background:linear-gradient(100deg,#5B2BE0,#D6246E);color:#FFFFFF;cursor:pointer;white-space:nowrap}"+
+"@keyframes ezin{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}"+
+"@media(max-width:600px){.ezc .ezr{grid-template-columns:26px 1fr auto}.ezc .ezr .bk{grid-column:2;justify-self:start}.ezc .ezr .tl{grid-column:2}.ezc .ezr button{grid-column:3;grid-row:1/span 2}}";
+document.head.appendChild(st);})();
+function ezCard(m){var n=ezDone(m),N=m.req.length,op=n>=N;
+  return '<section class="ezc'+(op?' open':'')+'"><span class="ezno">EXTREME '+m.no+'</span><h2>'+esc(m.title)+'</h2><p class="ezl">'+esc(m.lead)+'</p>'+
+   '<div class="eztg">'+m.tags.map(function(t){return '<span>#'+esc(t)+'</span>';}).join("")+'</div>'+
+   '<div class="ezbar">'+(op?'解放ずみ':'解放まで')+'<i><b style="width:'+(n/N*100)+'%"></b></i>'+n+' / '+N+' 本</div>'+
+   m.req.map(function(r){var d=!!WT[r[0]+":"+r[1]],b=ezBook(r[0]);return '<div class="ezr'+(d?' done':'')+'"><span class="ok">'+(d?'✓':'')+'</span><span class="bk">'+esc(b?b.name:r[0])+'</span><span class="tl">'+(typeof r[1]==="number"?'第'+r[1]+'回 ':'')+esc(ezTitle(r[0],r[1]))+'</span><button data-ezgo="'+r[0]+'|'+r[1]+'">'+(d?'もう一度 ▶':'見る ▶')+'</button></div>';}).join("")+
+   (op?'<button class="ezgo" data-ezplay="'+m.id+'">挑戦する ▶</button>':'<div class="ezlock">🔒 上の '+N+' 本の動画を最後まで見ると、解放されます</div>')+'</section>';}
+function showEZ(){cancelAnimationFrame(S.raf);S.playing=false;if(typeof audStop==="function")audStop();S.view="ez";document.body.setAttribute("data-v","video");
+  Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(x){x.setAttribute("aria-selected",x.hasAttribute("data-ez")?"true":"false");});
+  var op=EZ_META.filter(ezOpen).length,nw=Object.keys(WT).filter(function(k){return k.indexOf(":")>0;}).length;
+  document.getElementById("app").innerHTML='<main class="wrap"><header class="ezhero"><div class="ezk">UNLOCK BY WATCHING</div><h1>EXTREME ZONE</h1><p>分野の壁をこえて、いくつもの単元を 1 本につないだ最難関の融合問題です。それぞれの問題に関係する 5 本の動画を最後まで見ると、挑戦できるようになります。</p><div class="ezst"><span>視聴ずみ '+nw+' 本</span><span>解放 '+op+' / '+EZ_META.length+' 問</span></div></header>'+EZ_META.map(ezCard).join("")+'</main>';window.scrollTo(0,0);}
+function ezToast(m){var o=document.getElementById("ezToast");if(o)o.remove();
+  var d=document.createElement("div");d.id="ezToast";d.innerHTML='<div><b>UNLOCKED</b><span>EXTREME '+m.no+'「'+esc(m.title)+'」が解放されました</span></div><button data-ez>挑戦しに行く</button>';
+  document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.remove();},9000);}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-ezgo],[data-ezplay],#ezToast [data-ez]");if(!t)return;e.stopImmediatePropagation();e.preventDefault();
+  if(t.hasAttribute("data-ez")){var ts=document.getElementById("ezToast");if(ts)ts.remove();showEZ();return;}
+  if(t.hasAttribute("data-ezplay")){var ts0=document.getElementById("ezToast");if(ts0)ts0.remove();var m=EZ_META.filter(function(x){return x.id===t.getAttribute("data-ezplay");})[0];if(!m||!ezOpen(m))return;
+    GATE.book(m.book,function(){var d=window.EZ_DATA&&EZ_DATA[m.id];if(!d)return;openChList('<span class="ezbadge">EXTREME '+m.no+'</span>'+esc(m.title),[d],null,"ezp");});return;}
+  var p=t.getAttribute("data-ezgo").split("|"),bid=p[0],tag=p[1];
+  GATE.book(bid,function(){if(!BK||BK.id!==bid)setBook(bid);var idx=-1;PAGES.forEach(function(q){if(String(q.tag)===tag)idx=q.i;});if(idx<0)return;
+    S.ret={ez:1,title:"EXTREME ZONE"};openPage(idx,true);});},true);
 /* 便利ツール: どの本の目次にも、最後の章として出す */
 function toolItem(i){var x=TOOLS[i],it={t:x.t,sub:x.sub,c:x.c};Object.defineProperty(it,"html",{get:function(){var D=window.TOOL_DOC&&TOOL_DOC[x.f];
   return '<p class="shn" style="margin-top:0">'+x.note+'</p><iframe title="'+x.t+'" '+(D?'srcdoc="'+D.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'"':'src="tools/'+x.f+'.html"')+' style="width:100%;height:520px;border:0;border-radius:12px;display:block;background:#0b1322"></iframe>';}});return it;}
@@ -1562,13 +1638,13 @@ function setPlaying(v){
 }
 function tick(ts){
   if(!S.playing)return;
-  S.t=Math.min(S.total,S.t+(ts-S.last)/1000*SPD*AUR);S.last=ts;
+  var dt0=Math.min(.25,(ts-S.last)/1000*SPD*AUR);S.t=Math.min(S.total,S.t+dt0);S.last=ts;S.pl=(S.pl||0)+dt0;
   update(false);
-  if(S.t>=S.total)setPlaying(false);else S.raf=requestAnimationFrame(tick);
+  if(S.t>=S.total){setPlaying(false);if(S.pl>=S.total*.6&&PAGES[S.pi]&&window.ezWatched)ezWatched(BK.id,PAGES[S.pi].tag);}else S.raf=requestAnimationFrame(tick);
 }
 function openPage(i,auto){
   cancelAnimationFrame(S.raf);
-  S.pi=i;S.view="player";S.scenes=getScenes(PAGES[i]);
+  S.pi=i;S.view="player";S.scenes=getScenes(PAGES[i]);S.pl=0;
   S.total=S.scenes.reduce(function(a,s){return a+s.d},0);S.t=0;S.si=-1;S.ci=-1;AUR=1;audStop();S.RT=realTotal();
   $("#app").innerHTML=playerHTML();
   window.scrollTo(0,0);
@@ -1589,6 +1665,7 @@ function applyEd(){
 document.addEventListener("click",function(e){
   var t=e.target.closest("button");if(!t)return;
   if(t.hasAttribute("data-tools")){showTools();return;}
+  if(t.hasAttribute("data-ez")){showEZ();return;}
   if(t.hasAttribute("data-book")){var bb=BOOKS.filter(function(x){return x.id===t.getAttribute("data-book");})[0];if(bb&&bb.soon)showSoon(bb);else{var _bid=t.getAttribute("data-book");GATE.book(_bid,function(){setBook(_bid);});}return;}
   if(t.hasAttribute("data-ed")){S.ed=t.getAttribute("data-ed");try{localStorage.setItem("chem-ed",S.ed);}catch(er){}applyEd();return;}
   if(t.hasAttribute("data-kw")){

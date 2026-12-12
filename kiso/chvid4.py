@@ -15,7 +15,7 @@ if '/*CHVID4*/' in t:
     a=t.index('/*CHVID4*/');b=t.index('/*CHVID4END*/')+len('/*CHVID4END*/');t=t[:a]+t[b:]
 a0="  return {d:d,caps:caps,svg:function(){"
 if a0 in t: t=t.replace(a0,"  return {_h:h,_s:steps,_a:ans,_c:ansCap,d:d,caps:caps,svg:function(){",1)
-BOOKS=[('riron',['chvid7.js','chvid9.js','chvid10.js']),('muki',['chvid11.js']),('yuki',['chvid12.js'])]
+BOOKS=[('riron',['chvid7.js','chvid9.js','chvid10.js']),('muki',['chvid11.js']),('yuki',['chvid12.js','chvid_ez.js'])]
 # 本をまたいで使われている関数は、化学基礎側(共通)へ移す
 bodies={}
 for book,files in BOOKS:bodies[book]=''.join(rd(x) for x in files)
