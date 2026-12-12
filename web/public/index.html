@@ -1478,7 +1478,9 @@ var EZ_META=[
 var WT={},WT_KEY="chem-watch",WT_HOOK=null;try{WT=JSON.parse(localStorage.getItem(WT_KEY)||"{}");}catch(er){WT={};}
 function wtSave(){try{localStorage.setItem(WT_KEY,JSON.stringify(WT));}catch(er){}if(WT_HOOK){try{WT_HOOK(WT);}catch(er){}}}
 function ezDone(m){return m.req.filter(function(r){return WT[r[0]+":"+r[1]];}).length;}
-function ezOpen(m){return ezDone(m)>=m.req.length;}
+/* 管理者(とプレビュー)は、動画を見ていなくても すべて解放して確認できる */
+function ezAdmin(){try{var e=(typeof GATE!=="undefined"&&GATE.email&&GATE.email())||"";return e==="ty499472@gmail.com"||e==="preview@example.com";}catch(x){return false;}}
+function ezOpen(m){return ezAdmin()||ezDone(m)>=m.req.length;}
 function ezBook(id){return BOOKS.filter(function(b){return b.id===id;})[0];}
 function ezTitle(bid,tag){var b=ezBook(bid),r=null;if(!b)return "";b.ch.forEach(function(c){c.pages.forEach(function(p){if(String(p[0])===String(tag))r=p[1];});});return r||"";}
 window.ezWatched=function(bid,tag){var k=bid+":"+tag;if(WT[k])return;
@@ -1522,7 +1524,7 @@ window.ezSync=function(db,path,email){
 "@keyframes ezin{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}"+
 "@media(max-width:600px){.ezc .ezr{grid-template-columns:26px 1fr auto}.ezc .ezr .bk{grid-column:2;justify-self:start}.ezc .ezr .tl{grid-column:2}.ezc .ezr button{grid-column:3;grid-row:1/span 2}}";
 document.head.appendChild(st);})();
-function ezCard(m){var n=ezDone(m),N=m.req.length,op=n>=N;
+function ezCard(m){var n=ezDone(m),N=m.req.length,op=ezOpen(m);
   return '<section class="ezc'+(op?' open':'')+'"><span class="ezno">EXTREME '+m.no+'</span><h2>'+esc(m.title)+'</h2><p class="ezl">'+esc(m.lead)+'</p>'+
    '<div class="eztg">'+m.tags.map(function(t){return '<span>#'+esc(t)+'</span>';}).join("")+'</div>'+
    '<details class="ezd"><summary><span class="ezbar">'+(op?'解放ずみ':'解放まで')+'<i><b style="width:'+(n/N*100)+'%"></b></i>'+n+' / '+N+' 本</span><span class="ezsw">関係する動画</span></summary>'+
@@ -1531,7 +1533,7 @@ function ezCard(m){var n=ezDone(m),N=m.req.length,op=n>=N;
 function showEZ(){cancelAnimationFrame(S.raf);S.playing=false;if(typeof audStop==="function")audStop();S.view="ez";document.body.setAttribute("data-v","video");
   Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(x){x.setAttribute("aria-selected",x.hasAttribute("data-ez")?"true":"false");});
   var op=EZ_META.filter(ezOpen).length,nw=Object.keys(WT).filter(function(k){return k.indexOf(":")>0;}).length;
-  document.getElementById("app").innerHTML='<main class="wrap"><header class="ezhero"><div class="ezk">UNLOCK BY WATCHING</div><h1>EXTREME ZONE</h1><p>分野をまたいでつながる、入試の融合問題です。それぞれの問題に関係する動画をすべて最後まで見ると、挑戦できるようになります。</p><div class="ezst"><span>視聴ずみ '+nw+' 本</span><span>解放 '+op+' / '+EZ_META.length+' 問</span></div></header>'+EZ_META.map(ezCard).join("")+'</main>';window.scrollTo(0,0);}
+  document.getElementById("app").innerHTML='<main class="wrap"><header class="ezhero"><div class="ezk">UNLOCK BY WATCHING</div><h1>EXTREME ZONE</h1><p>分野をまたいでつながる、入試の融合問題です。それぞれの問題に関係する動画をすべて最後まで見ると、挑戦できるようになります。</p><div class="ezst"><span>視聴ずみ '+nw+' 本</span><span>解放 '+op+' / '+EZ_META.length+' 問</span>'+(ezAdmin()?'<span style="border-color:#FF7AB0;color:#FF9EC4">管理者:すべて解放して表示中</span>':'')+'</div></header>'+EZ_META.map(ezCard).join("")+'</main>';window.scrollTo(0,0);}
 function ezToast(m){var o=document.getElementById("ezToast");if(o)o.remove();
   var d=document.createElement("div");d.id="ezToast";d.innerHTML='<div><b>UNLOCKED</b><span>EXTREME '+m.no+'「'+esc(m.title)+'」が解放されました</span></div><button data-ez>挑戦しに行く</button>';
   document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.remove();},9000);}
