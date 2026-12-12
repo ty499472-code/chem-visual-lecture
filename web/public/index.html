@@ -1191,9 +1191,9 @@ var GSPLIT=[["cgbox",".cgst","2fr 3fr"],["nmbox",".nmst","2fr 3fr"],["embox",".e
 function gmSplit(st){GSPLIT.forEach(function(g){var box=st.querySelector("#"+g[0]);if(!box)return;
   var kids=Array.prototype.slice.call(box.children);if(kids.length===2&&kids[0].className==="gL")return;
   var L=document.createElement("div"),R=document.createElement("div");L.className="gL";R.className="gR";
-  /* 問題モードの電気分解: 右列は選択肢(.emlr)だけ。判定後の答えは図の下(左列)に出す */
+  /* 問題モードの電気分解: 右列は選択肢(.emlr)と 判定・次の問題 のボタン。判定後の式の説明は図の下(左列)に出す */
   var only=g[0]==="embox"&&kids.some(function(c){return c.classList&&c.classList.contains("emlr");});
-  if(only){kids.forEach(function(c){(c.classList.contains("emlr")?R:L).appendChild(c);});}
+  if(only){kids.forEach(function(c){var cl=c.classList;(cl.contains("emlr")||cl.contains("emgo")||cl.contains("emres")?R:L).appendChild(c);});}
   else{var k=-1;kids.forEach(function(c,i){if(k<0&&c.matches&&c.matches(g[1]))k=i;});if(k<1)return;
    kids.forEach(function(c,i){(i<k?L:R).appendChild(c);});}box.appendChild(L);box.appendChild(R);box.classList.add("gsp");box.style.gridTemplateColumns=g[2];});}
 window.__gmo=function(d,x){gmOpen(d,x);};window.__gmc=function(){closeCh();};
