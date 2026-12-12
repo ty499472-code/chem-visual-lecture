@@ -1,6 +1,6 @@
 # テーマ(バナー+背景)を追加する
 #   python3 web/tools/add_theme.py <バナー画像> --name 表示名 [--book all|kiso|riron|muki|yuki] [--bg 背景画像] [--id 名前]
-# ・バナーは横 1800px・縦横比 3:1 に切り出して web/public/themes/<id>_b.jpg
+# ・バナーは横 1800px まで(横長の画像はそのまま、縦長ぎみなら 3:1 に切り出し)で web/public/themes/<id>_b.jpg
 # ・背景は --bg の画像(なければバナーの画像)をぼかして web/public/themes/<id>_g.jpg
 # ・画像の明るさで、明るい本用 / 暗い本(無機)用 を自動で判定
 # ・index.html の THEMES に登録(同じ id なら置きかえ)
@@ -15,7 +15,7 @@ def cover(im,w,h):
     r=max(w/im.width,h/im.height);im=im.resize((round(im.width*r),round(im.height*r)),Image.LANCZOS)
     x=(im.width-w)//2;y=(im.height-h)//2;return im.crop((x,y,x+w,y+h))
 src=Image.open(a.banner).convert('RGB')
-W=min(1800,src.width);H=W//3
+W=min(1800,src.width);H=round(src.height*W/src.width) if src.width/src.height>=2 else W//3
 ban=cover(src,W,H)
 L=ImageStat.Stat(ban.convert('L')).mean[0]/255
 dark=(L<0.42) if a.dark=='auto' else a.dark=='yes'

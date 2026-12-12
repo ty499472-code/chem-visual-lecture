@@ -810,7 +810,7 @@ if(tw&&!tw.querySelector(".homebtn"))tw.insertAdjacentHTML("beforeend",'<button 
 })();
 /* テーマの個人設定: アカウントボタンから、本ごとに「バナー+背景」のテーマと、背景のもようを選べる
    追加のテーマは web/public/themes/ の画像と、下の THEMES(tools/add_theme.py が書きかえる)で増やす */
-/*THEMES*/var THEMES=[];/*THEMES_END*/
+/*THEMES*/var THEMES=[{"id": "starnight", "name": "星降る夜の国", "book": "all", "dark": true, "banner": "themes/starnight_b.jpg", "bg": "themes/starnight_g.jpg", "op": 0.22, "bh": 250}, {"id": "crystal", "name": "クリスタルの間", "book": "all", "dark": false, "banner": "themes/crystal_b.jpg", "bg": "themes/crystal_g.jpg", "op": 0.12, "bh": 250}, {"id": "pastel", "name": "パステルの王国", "book": "all", "dark": false, "banner": "themes/pastel_b.jpg", "bg": "themes/pastel_g.jpg", "op": 0.12, "bh": 250}, {"id": "aurora", "name": "光のうねり", "book": "all", "dark": true, "banner": "themes/aurora_b.jpg", "bg": "themes/aurora_g.jpg", "op": 0.22, "bh": 250}, {"id": "heaven", "name": "天空の門", "book": "all", "dark": false, "banner": "themes/heaven_b.jpg", "bg": "themes/heaven_g.jpg", "op": 0.12, "bh": 250}, {"id": "library", "name": "化学の大図書館", "book": "all", "dark": false, "banner": "themes/library_b.jpg", "bg": "themes/library_g.jpg", "op": 0.12, "bh": 250}, {"id": "shrine", "name": "鬼火の社", "book": "all", "dark": true, "banner": "themes/shrine_b.jpg", "bg": "themes/shrine_g.jpg", "op": 0.22, "bh": 250}, {"id": "factory", "name": "未来の工場", "book": "all", "dark": false, "banner": "themes/factory_b.jpg", "bg": "themes/factory_g.jpg", "op": 0.12, "bh": 250}];/*THEMES_END*/
 (function(){
  var KEY="chem-bg",SEL={};try{SEL=JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){SEL={};}
  Object.keys(SEL).forEach(function(k){var v=SEL[k];if(typeof v==="string")SEL[k]=v.indexOf("p:")===0?{p:v}:{t:v};});
@@ -828,12 +828,12 @@ if(tw&&!tw.querySelector(".homebtn"))tw.insertAdjacentHTML("beforeend",'<button 
   ["mol","分子もよう",b,svgU('width="120" height="120"><g fill="none" stroke="'+c+'.12)" stroke-width="1.4"><circle cx="30" cy="34" r="9"/><circle cx="58" cy="22" r="6"/><circle cx="52" cy="58" r="6"/><path d="M38 30l14-6M36 41l11 12"/><circle cx="92" cy="92" r="8"/><circle cx="96" cy="64" r="5"/><path d="M93 84l2-15"/></g></svg>'),"120px"],
   ["sky",dark?"夜空":"淡い空",dark?"#0E1424":"#F3F7FC",dark?svgU('width="140" height="140"><g fill="rgba(230,238,255,.5)"><circle cx="12" cy="20" r="1"/><circle cx="70" cy="44" r="1.4"/><circle cx="118" cy="12" r="0.9"/><circle cx="40" cy="96" r="1.2"/><circle cx="102" cy="110" r="1"/><circle cx="130" cy="72" r="0.8"/></g></svg>'):"linear-gradient(180deg,#EEF4FB,#FBF6EE)",dark?"140px":"100% 100%"],
   ["plain","無地",b,"none","auto"]];}
- /* テーマ一覧: 4 冊の標準テーマ + 追加テーマ。dark のテーマは暗い本(無機)だけ、明るいテーマは明るい本だけに出す */
+ /* テーマ一覧: 4 冊の標準テーマ + 追加テーマ。どの本でも選べる(背景の濃さは本の明るさに合わせる) */
  function themes(id){var I=grab(),dark=id==="muki",o=[];
-  ["kiso","riron","yuki","muki"].forEach(function(k){if(I[k]&&I[k].ban&&(k==="muki")===dark)o.push({id:k===id?"std":"bk:"+k,name:BKN[k]+(k===id?"(標準)":""),ban:I[k].ban,img:I[k].img,sz:I[k].sz,op:I[k].op,bh:I[k].bh||"190px"});});
+  ["kiso","riron","yuki","muki"].forEach(function(k){if(I[k]&&I[k].ban)o.push({id:k===id?"std":"bk:"+k,name:BKN[k]+(k===id?"(標準)":""),ban:I[k].ban,img:I[k].img,sz:I[k].sz,op:I[k].op,bh:I[k].bh||"190px"});});
   o.sort(function(a,b){return a.id==="std"?-1:b.id==="std"?1:0;});
-  THEMES.forEach(function(t){if(!!t.dark!==dark)return;if(t.book&&t.book!=="all"&&t.book!==id)return;
-   o.push({id:"th:"+t.id,name:t.name,ban:'url("'+t.banner+'")',img:t.bg?'url("'+t.bg+'")':"none",sz:t.bgSize||"cover",op:String(t.op||(dark?.22:.12)),bh:(t.bh||190)+"px"});});
+  THEMES.forEach(function(t){if(t.book&&t.book!=="all"&&t.book!==id)return;
+   o.push({id:"th:"+t.id,name:t.name,ban:'url("'+t.banner+'")',img:t.bg?'url("'+t.bg+'")':"none",sz:t.bgSize||"cover",op:String(dark?.22:.12),bh:(t.bh||190)+"px"});});
   return o;}
  function theme(id,k){var a=themes(id);return a.filter(function(x){return x.id===(k||"std");})[0]||a[0];}
  function apply(){var st=document.getElementById("bgpick");if(!st){st=document.createElement("style");st.id="bgpick";document.head.appendChild(st);}
