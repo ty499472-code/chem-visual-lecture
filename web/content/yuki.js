@@ -1402,6 +1402,8 @@ SH["天然高分子"]=(SH["天然高分子"]||[]).concat([it]);})();
 
 
 
+
+
 /*CHVIDB*/
 (function(){var X=window.__CHX;if(!X)return;var st=X.st,C=X.C,W_=X.W_,fzz=X.fzz,GV=X.GV,GP=X.GP,GM=X.GM,GW=X.GW,RC=X.RC,TX=X.TX,CI=X.CI,LN=X.LN,AR=X.AR,BX=X.BX,BK=X.BK,GRID=X.GRID,DOTS=X.DOTS,STK=X.STK,HB=X.HB,NB=X.NB,XX=X.XX,OK=X.OK,SC=X.SC,FG=X.FG,FGS=X.FGS,HC=X.HC,HALF=X.HALF,DECAY=X.DECAY,MARK=X.MARK,FILM=X.FILM,PHS=X.PHS,IONS=X.IONS,CELL=X.CELL,FLOW=X.FLOW,FL=X.FL,BOHR=X.BOHR,PR=X.PR,AT=X.AT,BD=X.BD,MOL=X.MOL,MX=X.MX,MN=X.MN,PM=X.PM,EL=X.EL,TSET=X.TSET,TCV=X.TCV,BARS=X.BARS,HLR=X.HLR,DT=X.DT,CUBE=X.CUBE,CORN=X.CORN,FACE=X.FACE,EDGE=X.EDGE,PTS=X.PTS,CHP=X.CHP,HCV=X.HCV;
 /* ===== 有機化学 挑戦問題(第1〜24回)キーは "yuki:回" ===== */
@@ -1890,13 +1892,15 @@ CHAL["yuki:24"]=[
    window.EZ_DATA[id] = {t,q,sub,hints,ans,sol,vid}  ― 表示は index.html の EXTREME ZONE 画面 */
 (function(){
 /* ---- 冷却曲線(溶媒・溶液 A〜C)。sc:{x0,y0,w,h} の枠に描く。anim=null なら静止画 ---- */
-var EZT0=0,EZT1=170,EZY0=-5,EZY1=14,EZTF=[6,4,2,0],EZS=0.03,EZTB=-14,EZTAU=90,EZT00=[14,13,12,11],EZSC=14,EZJ=1.5;
+var EZT0=0,EZT1=170,EZY0=-5,EZY1=14,EZTF=[6,4,2,0],EZS=0.03,EZTB=-14,EZTAU=90,EZT00=[14,13,12,11],EZSC=14,EZJ=2.5;
 /* 冷却曲線のモデル: 液体はニュートン冷却 T = Tb + (T0 − Tb)e^(−t/τ)。凝固点を横切った後 EZSC 秒だけ過冷却し、
    凝固が始まると約 1.5 秒で急に上がる。溶媒は凝固点で一定(凝固がすべて終わると固体がまた冷える)。
    溶液は、凝固が進む直線 T = Tf − s(t − tc) に乗る。この直線を左へ延ばすと、冷却曲線と (tc, Tf) で交わる */
 var EZTCK=EZTF.map(function(f,k){return EZTAU*Math.log((EZT00[k]-EZTB)/(f-EZTB));}),EZTC=EZTCK[1];
 function ezL(t,k){return EZTB+(EZT00[k]-EZTB)*Math.exp(-t/EZTAU);}
-function ezT(t,k){var Tf=EZTF[k],tc=EZTCK[k],tj=tc+EZSC;
+/* 角を丸める: 生のモデルをガウス関数でなめらかにする(直線部分と曲線の交点はほぼ変わらない) */
+function ezT(t,k){var sg=1.6,a=0,w=0,u,g;for(u=-3*sg;u<=3*sg;u+=sg/4){g=Math.exp(-u*u/(2*sg*sg));a+=g*ezR(t+u,k);w+=g;}return a/w;}
+function ezR(t,k){var Tf=EZTF[k],tc=EZTCK[k],tj=tc+EZSC;
   if(t<=tj)return ezL(t,k);
   var lo=ezL(tj,k),line=k?Tf-EZS*(t-tc):Tf;
   if(t<=tj+EZJ){var u=(t-tj)/EZJ;return lo+(line-lo)*(1-Math.pow(1-u,3));}
