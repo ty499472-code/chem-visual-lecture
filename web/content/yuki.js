@@ -1204,10 +1204,16 @@ function rmSvg(id,st){var M=RMAP[id],BW=118,BH=M.BH||46,s="",hidN=st?st.hn:{},hi
 var alMap='<p class="shn" style="margin-top:0">矢印の上が、反応に使うもの・条件。色: <b style="color:#D0453A">炭化水素</b> → <b style="color:#3F7FD0">アルコール</b> → <b style="color:#C9A227">アルデヒド</b> → <b style="color:#3FA57A">カルボン酸</b> → <b style="color:#2AA198">エステル</b></p>'+rmSvg("ali")+'<p class="shn">エタノール・アセトアルデヒドはヨードホルム反応、アセトアルデヒドは銀鏡反応・フェーリング液の還元を示す。</p>';
 var arMap='<p class="shn" style="margin-top:0">矢印の上が、反応に使うもの・条件。ベンゼンを中心に、置換・付加でつながる。</p>'+rmSvg("aro")+'<p class="shn">クメン法ではフェノールと同時にアセトンができる。フェノールは炭酸より弱い酸なので、ナトリウムフェノキシドに CO₂ と水を加えるとフェノールが遊離する。</p>';
 /* ミニゲーム */
+/* 山札: 全部出し切るまで同じ問題を出さない。足りなくなったら残りを出し、残りを除いて新しく切り直す */
+function ysDeck(key,n,cnt){var D=window.__ysd||(window.__ysd={}),d=D[key]||[],out=[],i,j,x;
+ function fresh(ex){var a=[];for(i=0;i<n;i++)if(ex.indexOf(i)<0)a.push(i);for(i=a.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));x=a[i];a[i]=a[j];a[j]=x;}return a;}
+ while(out.length<cnt){if(!d.length){d=fresh(out);if(!d.length)break;}out.push(d.shift());}
+ D[key]=d;return out;}
 window.__rg={st:{},
- nw:function(id,mode){var M=RMAP[id],st={mode:mode||"n",hn:{},he:{},ok:{},sel:null,miss:0,msg:""},pool=mode==="e"?M.E.map(function(e,k){return k;}):M.N.map(function(n,k){return k;}),i;
-  for(i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=pool[i];pool[i]=pool[j];pool[j]=t;}
-  var pick=pool.slice(0,6);pick.forEach(function(k){(mode==="e"?st.he:st.hn)[k]=1;});
+ nw:function(id,mode){var M=RMAP[id],st={mode:mode||"n",hn:{},he:{},ok:{},sel:null,miss:0,msg:""},nAll=mode==="e"?M.E.length:M.N.length,i,
+   pick=ysDeck("rg:"+id+":"+(mode||"n"),nAll,Math.min(6,nAll)),pool=pick.slice();
+  for(i=0;i<nAll;i++)if(pick.indexOf(i)<0)pool.push(i);
+  for(i=pool.length-1;i>6;i--){var j=6+Math.floor(Math.random()*(i-5)),t=pool[i];pool[i]=pool[j];pool[j]=t;}pick.forEach(function(k){(mode==="e"?st.he:st.hn)[k]=1;});
   var lb=function(k){return mode==="e"?M.E[k][2].replace("|"," "):M.N[k][0];},ans=pick.map(lb),dec=pool.slice(6).map(lb).filter(function(x){return ans.indexOf(x)<0;}).slice(0,2);
   var ch=ans.concat(dec);for(i=ch.length-1;i>0;i--){var j2=Math.floor(Math.random()*(i+1)),t2=ch[i];ch[i]=ch[j2];ch[j2]=t2;}
   st.ch=ch.filter(function(x,i){return ch.indexOf(x)===i;});st.sel=(mode==="e"?"e":"n")+pick[0];this.st[id]=st;return st;},
@@ -1244,7 +1250,7 @@ var KG_T=[["銀鏡反応を示す",["アセトアルデヒド","ホルムアル�
  ["さらし粉水溶液で赤紫",["アニリン"],"アニリンの検出反応。"],
  ["NaOH 水溶液で加水分解(けん化)される",["酢酸エチル","ギ酸メチル"],"エステル −COO− をもつもの。"]];
 window.__kg={st:null,score:0,round:0,
- nw:function(){var t=KG_T[Math.floor(Math.random()*KG_T.length)],ok=t[1].slice(),others=KG_C.map(function(c){return c[0];}).filter(function(n){return ok.indexOf(n)<0;}),i,j,x;
+ nw:function(){var t=KG_T[ysDeck("kg",KG_T.length,1)[0]],ok=t[1].slice(),others=KG_C.map(function(c){return c[0];}).filter(function(n){return ok.indexOf(n)<0;}),i,j,x;
   for(i=others.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));x=others[i];others[i]=others[j];others[j]=x;}
   for(i=ok.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));x=ok[i];ok[i]=ok[j];ok[j]=x;}
   var nOk=Math.min(ok.length,Math.max(1,Math.min(5,ok.length))),pick=ok.slice(0,nOk).concat(others.slice(0,9-nOk));
